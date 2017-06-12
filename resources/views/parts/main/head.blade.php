@@ -15,7 +15,6 @@
     <meta name="Robots" content="all" >
     <meta http-equiv="expires" content="0" >
 
-
     <!-- OpenGraphs TAGS -->
     <meta property="og:title" content="Skydive Cuautla"/>
     <meta property="og:type" content="website"/>

@@ -683,7 +683,7 @@ class Admin extends BaseController
                 'multimedia_id'=>null,
                 'is_leader'=>true,
                 'has_jumped'=>false,
-                'has_price'=>2300,
+                'has_price'=>1800,
                 'clave_budget'=>'SS',
             ]
         );
@@ -694,7 +694,7 @@ class Admin extends BaseController
         $p->type = 'Segundo Salto';
         $p->transaction_string = 'Adelanto Segundo Salto';
         $p->concept = 'Pago Adelanto Segundo Salto';
-        $p->amount = 300;
+        $p->amount = 200;
         $p->currency = 'MXN';
         $p->is_verified = true;
         $p->save();
