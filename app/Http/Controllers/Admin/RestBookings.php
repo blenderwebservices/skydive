@@ -1,0 +1,325 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Dropzone;
+use App\Booking;
+use App\Jump;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Log;
+use phpDocumentor\Reflection\Types\Array_;
+
+class RestBookings extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index($dz,$date)
+    {
+        $dropzone = Dropzone::find($dz);
+        if($dropzone==null){
+            return response('Dropzone Not Found',404);
+        }
+
+        $days = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
+        $mydate = Carbon::parse($date);
+
+        $schedules = $dropzone->exceptions()->where('date',$mydate)->orderBy('hour')->get(['id','hour','capacity']);
+
+        if($schedules->count()>0){
+            $collectSchedules = collect($schedules)
+                ->filter(
+                    function ($item) use ($dropzone,$mydate) {
+                        $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
+                        if(($exception->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour))>0){
+                            return $item;
+                        }
+                    })
+                ->each(
+                    function ($item) use ($dropzone,$mydate){
+                        $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
+                        if($exception!=null){
+                            $item['availability'] = $exception->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour);
+                        }else{
+                            $item['availability'] = $item->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour);
+                        }
+                    });
+            $myarray = array();
+            foreach ($collectSchedules as $c){
+                array_push($myarray,$c);
+            }
+            return $myarray;
+        }
+
+        $schedules = $dropzone->schedules()->where('day_week',$days[$mydate->dayOfWeek])->get(['day_week','hour','capacity']);
+        $collectSchedules = collect($schedules)
+            ->filter(
+                function ($item) use ($dropzone,$mydate) {
+                    $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
+                    if($exception!=null){
+                        return $exception->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour)>0;
+                    } else {
+                        return $item->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour)>0;
+                    }
+            })
+            ->filter(
+                function ($item) use ($dropzone,$mydate) {
+                    $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
+                    if($exception!=null){
+                        return $item;
+                    }else{
+                        return $item->pivot->is_enabled==true;
+                    }
+                })
+            ->each(
+                function ($item) use ($dropzone,$mydate){
+                    $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
+                    if($exception!=null){
+                        $item['availability'] = $exception->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour);
+                    }else{
+                        $item['availability'] = $item->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour);
+                    }
+            });
+
+        $myarray = array();
+        foreach ($collectSchedules as $c){
+            array_push($myarray,$c);
+        }
+        return $myarray;
+    }
+
+    public function indexAdmin($dz,$date)
+    {
+        $dropzone = Dropzone::find($dz);
+        if($dropzone==null){
+            return response('Dropzone Not Found',404);
+        }
+
+        $days = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
+        $mydate = Carbon::parse($date);
+
+        $schedules = $dropzone->exceptions()->where('date',$mydate)->orderBy('hour')->get(['id','hour','capacity']);
+        if($schedules->count()>0){/*
+            $collectSchedules = collect($schedules)
+                ->filter(
+                    function ($item) use ($dropzone,$mydate) {
+                        $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
+                        if(($exception->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour))>0){
+                            return $item;
+                        }
+                    })
+                ->each(
+                    function ($item) use ($dropzone,$mydate){
+                        $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
+                        if($exception!=null){
+                            $item['availability'] = $exception->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour);
+                        }else{
+                            $item['availability'] = $item->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour);
+                        }
+                    });
+            $myarray = array();
+            foreach ($collectSchedules as $c){
+                array_push($myarray,$c);
+            }
+            return $myarray;*/
+            return $schedules;
+        }
+
+        $schedules = $dropzone->schedules()
+            ->where('day_week',$days[$mydate->dayOfWeek])
+            /*->where('capacity','!=',0)*/
+            ->orderBy('hour')
+            ->get(['day_week','hour','capacity']);
+
+        $myarray = array();
+        foreach ($schedules as $c){
+            array_push($myarray,$c);
+        }
+        return $myarray;
+    }
+
+    public function indexPeople($dz,$date,$people)
+    {
+        $dropzone = Dropzone::find($dz);
+        if($dropzone==null){
+            return response('Dropzone Not Found',404);
+        }
+
+        $days = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
+        $mydate = Carbon::parse($date);
+
+        $schedules = $dropzone->exceptions()->where('date',$mydate)->get(['hour','capacity']);
+        if($schedules->count()<=0){
+            $schedules = $dropzone->schedules()->where('day_week',$days[$mydate->dayOfWeek])->orderBy('hour')->get(['day_week','hour','capacity']);
+        }
+
+        $collectSchedules = collect($schedules)
+            ->filter(
+                function ($item) use ($dropzone,$mydate, $people) {
+                    $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
+                    if($exception!=null){
+                        return $exception->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour)>0;
+                    } else {
+                        $diff = $item->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour);
+                        return ($diff>0) and ($diff>=$people);
+                    }
+                })
+            ->filter(
+                function ($item) use ($dropzone,$mydate) {
+                    $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
+                    if($exception!=null){
+                        return $item;
+                    }else{
+                        return $item->pivot->is_enabled==true;
+                    }
+                })
+            ->each(
+                function ($item) use ($dropzone,$mydate){
+                    $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
+                    if($exception!=null){
+                        $item['availability'] = $exception->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour);
+                    }else{
+                        $item['availability'] = $item->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour);
+                    }
+                });
+
+        $myarray = array();
+        foreach ($collectSchedules as $c){
+            array_push($myarray,$c);
+        }
+        return $myarray;
+    }
+    /**
+     * JUMPS
+     */
+    public function getAjaxJump ($jid){
+        $j = Jump::find($jid);
+        if($j==null){
+            return response('Jump not Found',404);
+        }
+        return $j;
+    }
+
+    public function ajaxDropzoneJumps ($did,$jid){
+        $d = Dropzone::find($did);
+        if($d==null){
+            return response('Dz not Found',404);
+        }
+
+        $j = $d->jumps()->where('jump_id',$jid)->first();
+        if($j==null){
+            return response('Jump not Found',404);
+        }
+
+        return $j;
+    }
+
+    public function ajaxDropzoneOffers ($did,$oid){
+        $d = Dropzone::find($did);
+        if($d==null){
+            return response('Dz not Found',404);
+        }
+
+        $o = $d->offers()->where('offer_id',$oid)->first();
+        if($o==null){
+            return response('Offer not Found',404);
+        }
+
+        return $o;
+    }
+
+    public function getBookingsFromCode($code){
+      if($code==null){
+        return response('Not Found', 402);
+      }
+
+      // get your main collection with all the attributes...
+      $bookings = Booking::where('code',$code)->first();
+
+      // build your second collection with a subset of attributes. this new
+      // collection will be a collection of plain arrays, not Users models.
+      // $bookingSubset = $bookings->map(function ($booking) {
+      //     return collect($booking->toArray())
+      //         ->only(['jump_date', 'org_name', 'dropzone_id'])
+      //         ->all();
+      // });
+
+      return response()->json($bookings->toArray());
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($date)
+    {
+        Carbon::parse($date);
+
+
+        return response()->json();
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

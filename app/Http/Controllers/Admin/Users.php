@@ -1,0 +1,304 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\User;
+use Cartalyst\Sentinel\Laravel\Facades\Activation;
+use Cartalyst\Sentinel\Laravel\Facades\Sentinel;
+use Cartalyst\Sentinel\Roles\EloquentRole;
+use Cartalyst\Sentinel\Users\EloquentUser;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Session;
+
+const USERS = 'pages/admin/users/';
+
+class Users extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $users = EloquentUser::whereNull('is_partner')->get();
+        return view(USERS.'index')
+            ->with('users', $users);
+    }
+
+    public function indexPartner()
+    {
+        $agenc = EloquentUser::where('is_partner',true)->get();
+        return view(USERS.'indexPartner')
+            ->with('agenc', $agenc);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        return view(USERS.'create');
+    }
+
+    public function createPartner()
+    {
+        return view(USERS.'createPartner');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        $this->validate($request, [
+            'first_name' => 'required|max:255',
+            'last_name' => 'required|max:255',
+            'email' => 'required|max:255|unique:users',
+            'password' => 'required',
+        ]);
+
+        $user = null;
+
+        if($request->get('activate')=='activate'){
+            $data = $request->all();
+            $user = Sentinel::registerAndActivate($data);
+            Session::flash('alert-success', 'User Registered and Activated Successfully!');
+        } else {
+            $data = $request->all();
+            $user = Sentinel::register($data);
+            Session::flash('alert-success', 'User Registered Successfully!, Wait for the Webmaster to Activate the Account');
+        }
+
+        if($user==null){
+            Session::flash('alert-warning', 'Error: Could Not Register User');
+            return  redirect()->route('admin.users.create');
+        }
+
+        Session::flash('alert-success', 'User Registered Successfully');
+        return  redirect()->route('admin.users.index');
+    }
+
+    public function storePartner(Request $request){
+        $this->validate($request, [
+            'first_name' => 'required|max:255',
+            'last_name' => 'required|max:255',
+            'fee' => 'numeric|required',
+            'dropzone' => 'numeric|max:3',
+            'email' => 'required|max:255|unique:users',
+            'password' => 'required',
+        ]);
+
+        $user = null;
+        $role = Sentinel::findRoleById(5);
+
+        $data = $request->all();
+        $user = Sentinel::registerAndActivate($data);
+        $user->is_partner = true;
+        $user->is_partner_commission = $request->get('fee');
+        $user->dropzone = $request->get('dropzone');
+        $user->update();
+        $role->users()->attach($user);
+        $role->save();
+        Session::flash('alert-success', 'User Registered and Activated Successfully!');
+
+        if($user==null){
+            Session::flash('alert-warning', 'Error: Could Not Register User');
+            return  redirect()->route('admin.users.create');
+        }
+
+        Session::flash('alert-success', 'User Registered Successfully');
+        return  redirect()->route('admin.users.index');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        $user = Sentinel::findById($id);
+        if($user!=null){
+            return response()->json($user);
+        } else{
+            return null;
+        }
+
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        $u = Sentinel::findById($id);
+        if($u!=null){
+            return view(USERS.'edit')
+                ->with('user', $u);
+        }
+        Session::flash('alert-danger', 'Error. User Does Not Exist!');
+        return redirect()->route('admin.users.index');
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        $user = Sentinel::findById($id);
+        if($user!=null){
+            return view(USERS.'edit')
+                ->with('user', $user);
+        }
+
+        $this->validate($request, [
+            'first_name' => 'required|max:255',
+            'last_name' => 'required|max:255',
+            'email' => 'required|max:255',
+        ]);
+
+        $data = $request->all();
+        $user = Sentinel::update($user,$data);
+
+        Session::flash('alert-success', 'User Updated Successfully!');
+        return  redirect()->route('admin.users.edit',['users'=>$id]);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        $user = Sentinel::findById($id);
+        $user->delete();
+
+        Session::flash('alert-success', 'User Deleted Successfully!');
+        return redirect()->route('admin.users.index');
+    }
+
+    public function activateUser(Request $request)
+    {
+        $this->validate($request, [
+            'user_id' => 'required',
+        ]);
+        $user = Sentinel::findById($request->get('user_id'));
+        if($user!=null){
+            if(Activation::exists($user)!=false){
+                Session::flash('alert-warning', 'User Already Activated!');
+            } else {
+                $act = Activation::create($user);
+                if(Activation::complete($user,$act->code)){
+                    Session::flash('alert-success', 'User Activation Completed Successfully!');
+                } else {
+                    Session::flash('alert-warning', 'Error: Could Not Complete Activation!');
+                }
+            }
+        } else {
+            Session::flash('alert-danger', 'Error. User Does Not Exist!');
+        }
+        return redirect()->back();
+    }
+
+    public function  deactivateUser (Request $request)
+    {
+        $this->validate($request, [
+            'user_id' => 'required',
+        ]);
+        $user = Sentinel::findById($request->get('user_id'));
+
+        if($user!=null){
+            if(Activation::completed($user)==null){
+                Session::flash('alert-warning', 'User IS Inactive!');
+            } else {
+                if(Activation::remove($user)){
+                    Session::flash('alert-success', 'User Deactivated Successfully!');
+                } else {
+                    Session::flash('alert-warning', 'Error: Could Not Deactivate User!');
+                }
+            }
+        } else {
+            Session::flash('alert-danger', 'Error. User Does Not Exist!');
+        }
+        return redirect()->route('admin.users.index');
+
+    }
+
+    public function printList()
+    {
+        return 'Print List';
+    }
+
+    /*
+     * USER ADD ROLE
+     */
+    public function roleAdd($id)
+    {
+        $u = Sentinel::findById($id);
+        return view(USERS.'roleAdd')
+            ->with('user',$u)
+            ->with('roles',EloquentRole::all());
+    }
+    public function roleAddDo(Request $request, $id)
+    {
+        $user = Sentinel::findById($id);
+
+        if($user==null){
+            Session::flash('alert-danger', 'Error. User Does Not Exist!');
+            return redirect()->route('admin.users.roleAdd',['users'=>$id]);
+        }
+        $role = Sentinel::findRoleById($request->get('role'));
+        if($role==null){
+            Session::flash('alert-danger', 'Error. Role Does Not Exist!');
+            return redirect()->route('admin.users.roleAdd',['users'=>$id]);
+        }
+
+        if($user->inRole($role)){
+            Session::flash('alert-warning', 'Error. User Already in Role!');
+            return redirect()->route('admin.users.roleAdd',['users'=>$id]);
+        }
+
+        $role->users()->attach($user);
+        $role->save();
+        return redirect()->route('admin.users.roleAdd',array('users'=>$id));
+    }
+    public function roleSub($id)
+    {
+        $u = Sentinel::findById($id);
+        return view(USERS.'roleSub')
+            ->with('user',$u)
+            ->with('roles',$u->roles);
+    }
+    public function roleSubDo(Request $request, $id)
+    {
+        $user = Sentinel::findById($id);
+        if($user==null){ return redirect()->route('admin.users.roleSub'); }
+        $role = Sentinel::findRoleById($request->get('role'));
+        if($role==null){ return redirect()->route('admin.users.roleSub'); }
+
+        $role->users()->detach($user);
+        $role->save();
+        return redirect()->route('admin.users.roleSub',array('users'=>$id));
+    }
+
+}

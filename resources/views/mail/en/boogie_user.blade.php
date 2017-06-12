@@ -1,0 +1,136 @@
+@extends('mail.en.noti_layout')
+
+@section('subtitle', 'New Year\'s Boogie 2017')
+
+@section('subject', 'Automated Diver Registration Message')
+
+@section('content')
+
+        <!-- MODULE ROW // 2 COLUMNS TEXT// -->
+<!--  The "mc:hideable" is a feature for MailChimp which allows
+    you to disable certain row. It works perfectly for our row structure.
+    http://kb.mailchimp.com/article/template-language-creating-editable-content-areas/
+-->
+<tr mc:hideable>
+    <td align="center" valign="top">
+        <!-- CENTERING TABLE // -->
+        <table border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#F8F8F8">
+            <tr>
+                <td align="center" valign="top">
+                    <!-- FLEXIBLE CONTAINER // -->
+                    <table border="0" cellpadding="0" cellspacing="0" width="500" class="flexibleContainer">
+                        <tr>
+                            <td align="center" valign="top" width="500" class="flexibleContainerCell">
+                                <table border="0" cellpadding="30" cellspacing="0" width="100%">
+                                    <tr>
+                                        <td align="center" valign="top">
+
+                                            <!-- CONTENT TABLE // -->
+                                            <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                                <tr>
+                                                    <td valign="top" class="textContent">
+                                                        <!--
+                                                            The "mc:edit" is a feature for MailChimp which allows
+                                                            you to edit certain row. It makes it easy for you to quickly edit row sections.
+                                                            http://kb.mailchimp.com/templates/code/create-editable-content-areas-with-mailchimps-template-language
+                                                        -->
+                                                        <h3 mc:edit="header" style="color:#5F5F5F;line-height:125%;font-family:Helvetica,Arial,sans-serif;font-size:20px;font-weight:normal;margin-top:0;margin-bottom:3px;text-align:left;">Data</h3>
+                                                        <p class="text-muted"> This is an automatic generated message, please do not reply. Verify your information</p>
+                                                        <h6>Phone: <phone> +52 (55) 5517.8529</phone></h6>
+                                                        <div mc:edit="body" style="text-align:left;font-family:Helvetica,Arial,sans-serif;font-size:15px;margin-bottom:0;color:#5F5F5F;line-height:135%;">
+                                                            <table>
+                                                                <tbody >
+                                                                <tr>
+                                                                    <td>Date:</td>
+                                                                    <td><?php echo date('l d-m-y h:i:s A'); ?></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Name</td>
+                                                                    <td>{{ $Name }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Lastname</td>
+                                                                    <td>{{ $LastName }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Email</td>
+                                                                    <td>{{ $Email }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Phone</td>
+                                                                    <td>{{ $Phone }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Jump Number</td>
+                                                                    <td>{{ $Jumps }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>License</td>
+                                                                    <td>{{ $License }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>License Number</td>
+                                                                    <td>{{ $LicenseNumber }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Dropzone</td>
+                                                                    <td>{{ $Dropzone }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Preference</td>
+                                                                    <td>{{ $Preference }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Country</td>
+                                                                    <td>{{ $Country }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>T-Shirt Size</td>
+                                                                    <td>{{ $Tshirt }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Date of Arrival</td>
+                                                                    <td>{{ $DateArrival }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Date of Departure</td>
+                                                                    <td>{{ $DateDeparture }}</td>
+                                                                </tr>
+
+                                                                <tr>
+                                                                    <td>Contact - Full Name</td>
+                                                                    <td>{{ $ContactFullName }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Contact - Phone</td>
+                                                                    <td>{{ $ContactPhone }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Contact - Email</td>
+                                                                    <td>{{ $ContactEmail }}</td>
+                                                                </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                        <h4> If you haven't done your payment yet, please refer to <a href="{{ route('boogies.payment') }}">>>THIS<<</a> page.</h4>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                            <!-- // CONTENT TABLE -->
+
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                    <!-- // FLEXIBLE CONTAINER -->
+                </td>
+            </tr>
+        </table>
+        <!-- // CENTERING TABLE -->
+    </td>
+</tr>
+<!-- // MODULE ROW -->
+
+@endsection

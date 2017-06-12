@@ -1,0 +1,150 @@
+<?php use Collective\Html\FormFacade; ?>
+
+
+@extends('layouts.main')
+
+@section('title', 'Procesar Pago')
+
+@section('content')
+
+    <header class="main-header no-margin-bottom">
+        <div class="container">
+            <h1 class="page-title">{{ trans('titles.bookings') }}</h1>
+
+            <ol class="breadcrumb pull-right">
+                <li><a href="/">{{ trans('titles.home') }}</a></li>
+                <li class="active">{{ trans('titles.bookings') }}</li>
+            </ol>
+        </div>
+    </header>
+
+    <div class="container">
+        <hr class="dotted">
+        <div class="row">
+
+            <div class="col-md-8">
+                <div class="panel panel-primary-dark animated fadeInDown">
+                    <div class="panel-body">
+                        <div class="row">
+                            <h4>Datos de la Reserva</h4>
+                            <table>
+                                <tr>
+                                    <td>Codigo de Reserva:</td>
+                                    <td>{{ $b->code }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Fecha y Hora del Salto:</td>
+                                    <td>{{ $b->jump_date->format('d-m-Y').' a las '.\Carbon\Carbon::parse($b->jump_time)->format('H:i:s') }} horas </td>
+                                </tr>
+                                <tr>
+                                    <td>A nombre de:</td>
+                                    <td>{{ $b->getLeader()->first_name.' '.$b->getLeader()->last_name}}</td>
+                                </tr>
+                                <tr>
+                                    <td>Tipo de Salto</td>
+                                    <td>{{ $b->getJump()->description }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Cant. Personas:</td>
+                                    <td>{{ $b->customers->count() }} personas</td>
+                                </tr>
+                            </table>
+                            <h4>Datos del Organizador</h4>
+                            <table>
+                                <tr>
+                                    <td>Nombre</td>
+                                    <td>{{ $b->org_name }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Email</td>
+                                    <td>{{ $b->org_email }} </td>
+                                </tr>
+                                <tr>
+                                    <td>Teléfono</td>
+                                    <td>{{ $b->org_phone }} </td>
+                                </tr>
+                            </table>
+                            <h4>Detalles del Grupo</h4>
+                            <table>
+                                <tr >
+                                    <td>Nombre Completo</td>
+                                    <td>Importe</td>
+                                </tr>
+                                @foreach($b->customers as $c)
+                                    <tr>
+                                        <td >
+                                            {{ $c->first_name.' '.$c->last_name }}
+                                        </td>
+                                        <td > $
+                                            @if($c->pivot->has_price!=null)
+                                                {{ $c->pivot->has_price }}
+                                            @else
+                                                {{ $b->getJump()->desired_price }}
+                                            @endif
+                                            MXN
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </table>
+                            <h4>Pagos Realizados</h4>
+                            <table >
+                                <tr>
+                                    <td>Fecha</td>
+                                    <td>Referencia</td>
+                                    <td>Tipo de Movimiento</td>
+                                    <td>Importe</td>
+                                </tr>
+                                @foreach($b->getPayments() as $p)
+                                    <tr>
+                                        <td>{{ \Carbon\Carbon::parse($p->created_at)->format('l d-M-y')}}</td>
+                                        <td>{{ $p->transaction_string }}</td>
+                                        <td>{{ $p->type }}</td>
+                                        <td>$ {{ $p->amount }} {{ $p->currency }}</td>
+                                    </tr>
+                                @endforeach
+                            </table>
+                        </div>
+                    </div>
+                    <div class="panel-footer">
+                        <div class="row">
+                            <form>
+                                <div class="col-lg-6">
+                                    <a class="btn btn-block btn-danger" href="{{ route('online.step.one',[$dz->id]) }}">Realizar otra reservacion</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <section>
+                    <div class="panel panel-primary">
+                        <div class="panel-heading"><i class="fa fa-envelope-o"></i> {{ trans('bookings.extra_info') }}</div>
+                        <div class="panel-body">
+                            <!-- Business Hours -->
+                            <h4 class="section-title no-margin-top">{{ trans('bookings.hours') }}</h4>
+                            <h6><abbr title="Phone">P:</abbr><phone>+52(55)55178529</phone><br></h6>
+                            <ul class="list-unstyled">
+                                <li><strong>{{ trans('bookings.schedule') }}</strong> 9am - 6pm</li>
+                            </ul>
+                            <h4 class="section-title no-margin-top"> {{ trans('bookings.contact') }}</h4>
+                            <address>
+                                <strong>Skydive Cuautla</strong><br>
+                                Av. Euskaro # 86,<br>
+                                Colonia Industrial,<br>
+                                Delegacion Gustavo A. Madero, CP. 07800 <br>
+                                Mail: <a href="#">info@skydivecuautla.com</a>
+                            </address>
+
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('customscripts')
+
+
+@endsection

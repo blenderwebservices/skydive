@@ -1,0 +1,285 @@
+<?php use Collective\Html\FormFacade; ?>
+
+@extends('layouts.admin')
+
+@section('title', 'Booking #'.$b->code)
+
+@section('subtitle', 'Booking Data')
+
+@section('content')
+
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Information Booking <b>#{{ $b->code }}</b>
+                        @if($b->is_pending!=false)
+                            <span class="label label-warning">PENDING</span>
+                        @endif
+                    </h3>
+                </div>
+                <div class="box-body">
+
+                    <div class="row">
+                        <div class="col-xs-12 col-md-6">
+                            <h4 class="text-blue text-bold">Booking Details</h4>
+                            <table class="table table-hover table-responsive">
+                                <tr>
+                                    <th class="col-xs-4">Booking Code</th>
+                                    <td><b>{{ $b->code }}</b></td>
+                                </tr>
+                                <tr>
+                                    <th class="col-xs-4">Dropzone</th>
+                                    <td>{{ $b->dropzone->name }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="col-xs-4">Booking Date</th>
+                                    <td>{{ $b->created_at->format('l d \o\f M, Y') }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="col-xs-4">Sold By</th>
+                                    @if($b->seller!=null)
+                                        <td>{{ $b->seller->first_name.' '.$b->seller->last_name }} <b>{{$b->seller->email}}</b></td>
+                                    @endif
+                                </tr>
+                                <tr>
+                                    <th class="col-xs-4">Budget</th>
+                                    <td>{{ $b->budget }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="col-xs-4">Status</th>
+                                    <td>
+                                        @if($b->is_confirmed==3)
+                                            <span class="label label-success" style="background-color: darkgreen !important;">Confirmed</span>
+                                        @elseif($b->is_confirmed==2)
+                                            <span class="label label-success" style="background-color: yellowgreen !important;">Confirmed</span>
+                                        @elseif($b->is_confirmed==1)
+                                            <span class="label label-warning">Confirmed</span>
+                                        @else
+                                            <span class="label label-danger">Unconfirmed</span>
+                                        @endif
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-xs-12 col-md-6">
+                            <h4 class="text-blue text-bold">Jump Details</h4>
+                            <table class="table table-hover table-responsive">
+                                <tr>
+                                    <th class="col-xs-4">Jump Type</th>
+                                    <td>{{ $b->getJump()->description }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="col-xs-4">Jump Date</th>
+                                    <td>{{ $b->jump_date->format('l d \o\f M, Y') }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="col-xs-4">Jump Time</th>
+                                    <td>{{ $b->jump_time }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="col-xs-4">Jumpers</th>
+                                    <td>{{ $b->customers->count() }} People</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-md-6">
+                            <h4 class="text-blue text-bold">Organizer</h4>
+                            <table class="table table-hover table-responsive">
+                                <tr>
+                                    <th class="col-xs-4">Organizer Name</th>
+                                    <td>{{ $b->org_name }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="col-xs-4">Organizer Email</th>
+                                    <td>{{ $b->org_email}}</td>
+                                </tr>
+                                <tr>
+                                    <th class="col-xs-4">Organizer Phone</th>
+                                    <td>{{ $b->org_phone }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <h4 class="text-blue text-bold">Customer Details</h4>
+                            <table class="table table-responsive">
+                                <thead>
+                                <tr>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Package</th>
+                                    <th>Promo</th>
+                                    <th>Deposit</th>
+                                    <th>Price</th>
+                                </tr>
+                                </thead>
+                                <tfoot>
+                                <tr>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Package</th>
+                                    <th>Promo</th>
+                                    <th>Deposit</th>
+                                    <th>Price</th>
+                                </tr>
+                                </tfoot>
+                                <tbody>
+                                @foreach($b->customers as $c)
+                                    @if($c->pivot->is_leader)
+                                        <tr style="background-color: #e3ffec">
+                                    @else
+                                        <tr>
+                                            @endif
+                                            <td>
+                                                {{ $c->first_name.' '.$c->last_name }}
+                                            </td>
+                                            <td>
+                                                {{ $c->email }}
+                                            </td>
+                                            <td>
+                                                {{ $c->phone }}
+                                            </td>
+                                            <td>
+                                                @if($c->pivot->multimedia_id!=null)
+                                                    {{ \App\Multimedia::find($c->pivot->multimedia_id)->description }}
+                                                @else
+                                                    No Package
+                                                @endif
+                                            </td>
+                                            <td>
+                                                @if($c->pivot->clave_promo!="0")
+                                                    @if(\App\Offer::find($c->pivot->clave_promo)!=null)
+                                                        {{ \App\Offer::find($c->pivot->clave_promo)->code }}
+                                                    @else
+                                                        {{ $c->pivot->clave_promo }}
+                                                    @endif
+                                                @else
+                                                    N/A
+                                                @endif
+                                            </td>
+                                            <td>
+                                                @if($c->pivot->has_deposit!=null)
+                                                    {{ $c->pivot->has_deposit }}
+                                                @else
+                                                    N/A
+                                                @endif
+                                            </td>
+                                            <td>
+                                                @if($c->pivot->has_price!=null)
+                                                    {{ $c->pivot->has_price }}
+                                                @else
+                                                    {{ $b->getJump()->desired_price }}
+                                                @endif
+                                            </td>
+                                        </tr>
+                                        @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    @if(\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->hasAccess('admin.bookings.info.payments'))
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <h4 class="text-blue text-bold">Payment Details</h4>
+                            <table class="table table-hover table-responsive">
+                                <thead>
+                                <tr>
+                                    <th>Datetime</th>
+                                    <th>Type</th>
+                                    <th>Reference</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($b->getPayments() as $p)
+                                    <tr>
+                                        <td>
+                                            {{ $p->created_at->format('l d-M-Y') }}
+                                        </td>
+                                        <td>{{ $p->type }}</td>
+                                        <td>{{ $p->transaction_string }}</td>
+                                        <td>{{ $p->concept }}</td>
+                                        <td>$ {{ $p->amount }}</td>
+
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                                <tfoot>
+                                <tr class="success">
+                                    <th>Total</th>
+                                    <td colspan="5">$ {{ $b->getPaymentsTotal() }}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="6"><a href="{{ route('admin.bookings.info.payments',['bookings'=>$b->id]) }}" class="btn btn-sm btn-flat btn-block btn-success"><i class="fa fa-plus"></i>Payment</a></td>
+                                </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                        <div class="col-xs-12 ">
+                            <div class="form-group">
+                                <label for="dropzone" class="control-label">Comments</label>
+                                <p class="comment-text">{{ $b->comments }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    @endif
+                    <div class="row">
+                        <div class="col-xs-4 pull-left">
+                            <a href="{{ route('admin.bookings.view.date',[$b->dropzone_id,$b->jump_date->format('Y-m-d')]) }}" class="btn btn-danger btn-block btn-flat">Back to Bookings</a>
+                        </div>
+                        <div class="col-xs-4">
+                            @if($b->is_pending==true)
+                                @if($b->budget=='SS')
+                                    <a href="{{ route('admin.bookings.info.secondjump.send-mail',[$b->id]) }}" class="btn btn-info btn-block btn-flat">Re-Send SS Mail</a>
+                                @endif
+                            @else
+                                <a href="{{ route('admin.bookings.info.send-mail',[$b->id]) }}" class="btn btn-info btn-block btn-flat">Re-Send Reservation Email</a>
+                            @endif
+                        </div>
+                        @if(\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->hasAccess('admin.bookings.edit'))
+                        <div class="col-xs-4 pull-right">
+                            <a href="{{ route('admin.bookings.edit',[$b->id]) }}" class="btn btn-warning btn-block btn-flat">Edit Booking</a>
+                        </div>
+                        @endif
+                        <!-- /.col -->
+                    </div>
+                </div>
+                <!-- /.box-body -->
+            </div>
+        </div>
+    </div>
+
+
+
+@endsection
+
+@section('page-scripts')
+
+    <script src="{{ asset('bower_components/moment/moment.js') }}"></script>
+    <script src="{{ asset('bower_components/datetimepicker/build/js/bootstrap-datetimepicker.min.js') }}"></script>
+    <link href="{{ asset('bower_components/datetimepicker/build/css/bootstrap-datetimepicker.min.css') }}"/>
+
+
+    <script>
+        $(function () {
+            $('#jump_date').datetimepicker({
+                format: 'DD-MM-YYYY'
+            });
+
+            $('#jump_time').datetimepicker({
+                format: 'HH:mm',
+                stepping: 15
+            });
+
+        });
+    </script>
+@endsection
