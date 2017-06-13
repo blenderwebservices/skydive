@@ -39,6 +39,18 @@
                         </p>
                         <div class="content-box box-default">
                             <div class="col-lg-4">
+                                <img class="img-responsive img-rounded" src="{{ asset('img/boogie/NY2018/Boogie_web2.png') }}">
+                            </div>
+                            <div class="col-lg-8">
+                                <h3>New Years Beach Boogie 2018</h3>
+                                <h4>27 Dec 2017 - 02 Jan 2018</h4>
+                                <p> at <a href="http://www.skydivepuertoescondido.com">Skydive Puerto Escondido</a>, Playa Zicatela, Oaxaca, Mexico.</p>
+                                <a href="{{ route('boogies.nyear2018') }}">Ver Mas</a>
+                            </div>
+                        </div>
+                        <hr class="dotted">
+                        <div class="content-box box-default">
+                            <div class="col-lg-4">
                                 <img class="img-responsive img-rounded" src="{{ asset('img/boogie/NY2017/Boogie_web1.png') }}">
                             </div>
                             <div class="col-lg-8">
