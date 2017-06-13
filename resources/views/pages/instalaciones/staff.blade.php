@@ -1,7 +1,9 @@
 @extends('layouts.main')
 
-@section('title', 'Instalaciones, Staff')
-
+@section('meta-tags')
+  <title>Staff en la Zona de Salto | Skydive Cuautla</title>
+  <meta name="description" content="Tenemos los mejores instructores a nivel nacional, cada uno con multiples certificaciones y una gran cantidad de saltos.">
+@stop
 @section('content')
 
     <header class="main-header" style="margin-bottom: 0px;">

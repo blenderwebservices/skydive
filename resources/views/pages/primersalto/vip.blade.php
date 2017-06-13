@@ -1,7 +1,9 @@
 @extends('layouts.main')
 
-@section('title', 'Primer Salto, Tandem')
-
+@section('meta-tags')
+  <title>Salto en Paracaídas VIP | Skydive Cuautla</title>
+  <meta name="description" content="¡Vive la experiencia de un salto en paracaídas VIP y relájate mientras nosotros nos encargamos de todo para que tu solo te dediques a disfrutar de tu salto!">
+@stop
 @section('content')
     <header class="main-header" style="margin-bottom: 0px;">
         <div class="container">

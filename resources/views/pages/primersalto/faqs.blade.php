@@ -1,6 +1,9 @@
 @extends('layouts.main')
 
-@section('title', 'Primer Salto, F.Q.A.\'s')
+@section('meta-tags')
+  <title>Primer Salto, F.Q.A.\'s | Skydive Cuautla</title>
+  <meta name="description" content="Practica el paracaidismo de manera segura con un instructor. Aprovecha nuestra promoción y salta cuando quieras hasta por $1,000 pesos, ¡Vive el skydiving!">
+@stop
 
 @section('content')
     <header class="main-header" style="margin-bottom: 0px;">

@@ -1,6 +1,9 @@
 @extends('layouts.main')
 
-@section('title', 'Skydive University')
+@section('meta-tags')
+  <title>Curso de Paracaidismo: Sobre la Seguridad | Skydive Cuautla</title>
+  <meta name="description" content="Al tomar tu curso de paracaidismo, tienes que tener en cuenta las medidas de seguridad, y aprender solo de los mejores ¿qué esperas?">
+@stop
 
 @section('content')
     <header class="main-header" style="margin-bottom: 0px;">

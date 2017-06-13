@@ -1,6 +1,9 @@
 @extends('layouts.main')
 
-@section('title', 'Primer Salto, Multimedia')
+@section('meta-tags')
+  <title>Tu Primer Salto En Paracaídas: Foto y Video | Skydive Cuautla</title>
+  <meta name="description" content="Tu primer salto en paracaídas merece el mejor recuerdo. En Skydive Cuautla contamos con camarógrafos y paracaidistas profesionales para que te acompañen.">
+@stop
 
 @section('content')
     <header class="main-header" style="margin-bottom: 0px;">

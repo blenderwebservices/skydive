@@ -1,6 +1,9 @@
 @extends('layouts.main')
 
-@section('title', 'Experimentados, Eventos')
+@section('meta-tags')
+  <title>Eventos de Paracaidismo en México | Skydive Cuautla</title>
+  <meta name="description" content="Somos líderes nacionales en la organización de eventos de paracaidismo, reconocidos como zona de salto afiliada a la USPA">
+@stop
 
 @section('content')
 

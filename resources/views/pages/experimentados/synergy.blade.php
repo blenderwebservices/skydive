@@ -1,7 +1,9 @@
 @extends('layouts.main')
 
-@section('title', 'Experimentados, Programa Synergy')
-
+@section('meta-tags')
+  <title>Programa Synergy: Por el Paracaidismo Femenil | Skydive Cuautla</title>
+  <meta name="description" content="Creemos en la necesidad de incentivar este deporte a las mujeres de méxico y el mundo, preguntanos y conoce más sobre esta iniciativa.">
+@stop
 @section('content')
 
     <header class="main-header" style="margin-bottom: 0px;">

@@ -1,6 +1,9 @@
 @extends('layouts.main')
 
-@section('title', 'Experimentados, Como Tramitar Tu Licencia')
+@section('meta-tags')
+  <title>Licencia de Paracaidismo: ¿Cúales son los requisitos? | Skydive Cuautla</title>
+  <meta name="description" content="Existen una serie de requisitos antes de obtener tu licencia, como socios de la USPA, podemos asesorarte en la solicitud de tu licencia internacional.">
+@stop
 
 @section('content')
 

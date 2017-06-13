@@ -3,12 +3,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-
-    <title>{{ trans('titles.main') }} - @yield('title')</title>
-
+    @yield('meta-tags')
+    
     <link rel="shortcut icon" href="{{ asset('img/favicon.png') }}" />
     <link rel="alternate" hreflang="en" href="http://www.skydivecuautla.com/en">
-    <meta name="description" content="Aprovecha hoy mismo nuestra promoción y salta cuando quieras hasta por $1,000 pesos, ¡LLAMA YA! 5555178529. La zona número 1 de México, instructores y equipos certificados, la mayor altura y el mejor ambiente">
     <meta name="Keywords" content="paracaidismo, paracaidas, salto en paracaidas, caida libre, salto tandem, skyjump, salto,
          diver, skydiver, skydiving, mexico, parachuting, parachute, freefall, wingsuit, dropzone, skydive, escuela de paracaidismo, dive,
          tandem, zona de salto,curso de paracaidismo,lanzarse en paracaidasad" >

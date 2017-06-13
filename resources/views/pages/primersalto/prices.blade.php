@@ -1,8 +1,10 @@
 
 @extends('layouts.main')
 
-@section('title', 'Primer Salto, Precios')
-
+@section('meta-tags')
+  <title>Salto En Paracaídas Precio | Skydive Cuautla</title>
+  <meta name="description" content="Conoce todo lo que debes de saber sobre el salto en paracaídas. En Skydive Cuautla te asesoramos y te brindamos el mejor precio.">
+@stop
 @section('content')
     <header class="main-header" style="margin-bottom: 0px;">
         <div class="container">
@@ -265,7 +267,7 @@
                         </div>
                         <div class="text-center">
                             <span class="button-wrap">
-                                    <a href="{{ route('reservas') }}" class="button button-pill button-raised button-primary ">{{ trans('titles.booknow') }}</a>
+                                    <a href="{{ route('online.step.one',[1]) }}" class="button button-pill button-raised button-primary ">{{ trans('titles.booknow') }}</a>
                             </span>
                         </div>
                     </div>

@@ -1,6 +1,9 @@
 @extends('layouts.main')
 
-@section('title', 'Skydive University')
+@section('meta-tags')
+  <title>Curso de Paracaidismo: Formulario de Contacto | Skydive Cuautla</title>
+  <meta name="description" content="Al querer tomar tu curso de paracaidismo pueden surgir ciertas dudas, regalanos una llamada o escribenos a través del formulario ¡Ven y aprende de los mejores!">
+@stop
 
 @section('content')
     <header class="main-header" style="margin-bottom: 0px;">

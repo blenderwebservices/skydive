@@ -1,6 +1,9 @@
 @extends('layouts.main')
 
-@section('title', 'Skydive University')
+@section('meta-tags')
+  <title>Curso de Paracaidismo: Niveles y Maniobras | Skydive Cuautla</title>
+  <meta name="description" content="El curso de paracaidismo que tenemos junto con Skydive University tiene varios niveles y está aprobado a nivel mundial ¡Aprende a saltar en paracaídas solo!">
+@stop
 
 @section('content')
     <header class="main-header" style="margin-bottom: 0px;">

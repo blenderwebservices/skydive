@@ -1,6 +1,10 @@
 @extends('layouts.main')
 
-@section('title', 'Primer Salto, Tandem')
+
+@section('meta-tags')
+  <title>Primer Salto en Paracaídas, Tandem | Skydive Cuautla</title>
+  <meta name="description" content="Vive el salto en paracaídas más seguro  en Skydive Cuautla, acompañado de un instructor certificado internacionalmente ¡No esperes más  y haz el salto tandem!">
+@stop
 
 @section('content')
     <header class="main-header" style="margin-bottom: 0px;">

@@ -1,7 +1,8 @@
 @extends('layouts.main')
-
-@section('title', 'Instalaciones, Aviones')
-
+@section('meta-tags')
+  <title>Nuestros Aviones | Skydive Cuautla</title>
+  <meta name="description" content="Aviones de clase mundial, seguros y especificos para su uso en el deporte.">
+@stop
 @section('content')
 
     <header class="main-header" style="margin-bottom: 0px;">

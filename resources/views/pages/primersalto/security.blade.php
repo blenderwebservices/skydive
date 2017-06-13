@@ -1,7 +1,9 @@
 @extends('layouts.main')
 
-@section('title', 'Primer Salto, Seguridad')
-
+@section('meta-tags')
+  <title>Salto en Paracaídas Seguro | Skydive Cuautla</title>
+  <meta name="description" content="En Skydive Cuautla cuenta con todo  realizar un salto en paracaídas seguro, los aviones,  instructores, los equipos y la zona de aterrizaje.Todos certificados">
+@stop
 @section('content')
     <header class="main-header" style="margin-bottom: 0px;">
         <div class="container">

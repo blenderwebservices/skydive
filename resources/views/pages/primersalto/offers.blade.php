@@ -1,6 +1,9 @@
 @extends('layouts.main')
 
-@section('title', 'Primer Salto, Promociones')
+@section('meta-tags')
+  <title>Promociones de Paracaidismo | Skydive Cuautla</title>
+  <meta name="description" content="Las mejores promociones de paracaidismo las encontrarás en Skydive Cuautla. Descubre todo lo que ofrecemos y no te pierdas la experiencia del paracaidismo.">
+@stop
 
 @section('content')
     <header class="main-header" style="margin-bottom: 0px;">

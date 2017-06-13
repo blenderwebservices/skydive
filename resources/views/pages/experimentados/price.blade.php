@@ -1,7 +1,9 @@
 @extends('layouts.main')
 
-@section('title', 'Experimentados, Precios')
-
+@section('meta-tags')
+  <title>Paracaidistas Experimentados: Precios por salto | Skydive Cuautla</title>
+  <meta name="description" content="Tenemos las mejores precios para Solo Divers en México, ven salta en nuestra zona con alguno de nuestros Load Organizers">
+@stop
 @section('content')
 
     <header class="main-header" style="margin-bottom: 0px;">

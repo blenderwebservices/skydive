@@ -1,6 +1,10 @@
 @extends('layouts.main')
 
-@section('title', 'Principal')
+@section('meta-tags')
+  <title>Paracaidismo en Cuautla | Skydive Cuautla</title>
+  <meta name="description" content="Practica el paracaidismo de manera segura con un instructor. Aprovecha nuestra promoción y salta cuando quieras hasta por $1,000 pesos, ¡Vive el skydiving!">
+@stop
+
 @section('extra-css')
 <link rel="stylesheet" href="{{ asset('newlanding/css/promo.css') }}">
 <script src="https://use.fontawesome.com/99cfb17603.js"></script>

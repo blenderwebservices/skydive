@@ -1,7 +1,9 @@
 @extends('layouts.main')
 
-@section('title', 'Experimentados, Licencias')
-
+@section('meta-tags')
+  <title>Obtén Tu Licencia De Paracaidista Experimentado | Skydive Cuautla</title>
+  <meta name="description" content="Si quieres obtener una licencia para saltar en paracaídas acude con nosotros. Skydive Cuautla cumple con todos los estándares y es válida a nivel mundial.">
+@stop
 @section('content')
 
     <header class="main-header" style="margin-bottom: 0px;">

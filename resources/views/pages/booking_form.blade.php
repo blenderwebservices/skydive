@@ -1,6 +1,9 @@
 @extends('layouts.main')
 
-@section('title', 'Reservaciones')
+@section('meta-tags')
+  <title>Reserva Ahora Tu Salto En Paracaídas | Skydive Cuautla</title>
+  <meta name="description" content="Reserva ahora tu salto en paracaídas. Aprovecha nuestra promoción y salta cuando quieras hasta por $1,000 pesos, ¡Vive el skydiving en Skydive Cuautla!">
+@stop
 
 @section('content')
 

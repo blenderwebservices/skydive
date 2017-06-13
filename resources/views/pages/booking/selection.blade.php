@@ -4,7 +4,7 @@
 
 @section('content')
 
-        <!-- Google Code for Reservaciones en L&iacute;nea Conversion Page -->
+<!-- Google Code for Reservaciones en L&iacute;nea Conversion Page -->
 <script type="text/javascript">
     /* <![CDATA[ */
     var google_conversion_id = 944342398;

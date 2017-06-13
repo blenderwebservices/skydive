@@ -1,7 +1,8 @@
 @extends('layouts.main')
-
-@section('title', 'Experimentados, Licencias')
-
+@section('meta-tags')
+  <title>Boletines de Nuestros Partners | Skydive Cuautla</title>
+  <meta name="description" content="Mantente actualizado con los boletines de seguridad de nuestros distintos partners.">
+@stop
 @section('content')
 
     <header class="main-header" style="margin-bottom: 0px;">

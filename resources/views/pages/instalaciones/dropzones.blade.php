@@ -1,7 +1,9 @@
 @extends('layouts.main')
 
-@section('title', 'Instalaciones, Zona de Salto')
-
+@section('meta-tags')
+  <title>Instalaciones y Zona de Paracaidismo | Skydive Cuautla</title>
+  <meta name="description" content="Skydive Cuautla es la mejor zona para vivir la experiencia del salto en paracaídas. No esperes más y aprovecha nuestras promociones ¡Vive el skydiving!">
+@stop
 @section('content')
 
     <header class="main-header" style="margin-bottom: 0px;">
