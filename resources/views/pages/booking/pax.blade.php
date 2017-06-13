@@ -1,6 +1,8 @@
 @extends('layouts.bookings')
 
-@section('title', 'Reservación en Línea - Selección de Salto')
+@section('meta-tags')
+  <title>Reservación en Línea: Cantidad de Pasajeros | Skydive Cuautla</title>
+@stop
 
 @section('content')
 

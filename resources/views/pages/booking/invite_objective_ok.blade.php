@@ -1,6 +1,8 @@
 @extends('layouts.invite')
 
-@section('title', 'Referidos - Invitación')
+@section('meta-tags')
+  <title>Inviación para saltar en Paracaídas | Skydive Cuautla</title>
+@stop
 
 @section('customscripts')
   <link href="{{ asset('referrals/tandem/css/custom.css') }}" rel="stylesheet" title="default">

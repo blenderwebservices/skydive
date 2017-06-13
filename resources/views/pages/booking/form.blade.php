@@ -3,7 +3,11 @@
 
 @extends('layouts.main')
 
-@section('title', 'Reservar')
+@section('meta-tags')
+  <title>Reservas en Línea | Skydive Cuautla</title>
+  <meta name="description" content="Reserva con nosotros a través de nuestro Sistema en Línea">
+@stop
+
 
 @section('content')
 

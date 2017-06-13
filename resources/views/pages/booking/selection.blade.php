@@ -1,28 +1,11 @@
 @extends('layouts.bookings')
 
-@section('title', 'Reservación en Línea - Selección de Salto')
+@section('meta-tags')
+  <title>Reservación en Línea: Zonas de Salto | Skydive Cuautla</title>
+  <meta name="description" content="Contamos con 3 zonas de salto a nivel nacional, elige la que más te convenga.">
+@stop
 
 @section('content')
-
-<!-- Google Code for Reservaciones en L&iacute;nea Conversion Page -->
-<script type="text/javascript">
-    /* <![CDATA[ */
-    var google_conversion_id = 944342398;
-    var google_conversion_language = "en";
-    var google_conversion_format = "3";
-    var google_conversion_color = "ffffff";
-    var google_conversion_label = "nwF-COfv8W8Q_oqmwgM";
-    var google_remarketing_only = false;
-    /* ]]> */
-</script>
-<script type="text/javascript" src="//www.googleadservices.com/pagead/conversion.js">
-</script>
-<noscript>
-    <div style="display:inline;">
-        <img height="1" width="1" style="border-style:none;" alt="" src="//www.googleadservices.com/pagead/conversion/944342398/?label=nwF-COfv8W8Q_oqmwgM&amp;guid=ON&amp;script=0"/>
-    </div>
-</noscript>
-
 
 <header class="main-header no-margin-bottom">
     <div class="container">

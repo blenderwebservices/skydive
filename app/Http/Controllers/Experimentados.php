@@ -35,6 +35,7 @@ class Experimentados extends BaseController
     public function boogieNewYear(){ return view('pages/experimentados/boogies/newyears'); }
     public function boogieHolyWeek(){ return view('pages/experimentados/boogies/ssanta'); }
     public function boogieNewYears2017(){ return view('pages/experimentados/boogies/newyears2017'); }
+    public function boogieNewYears2018(){ return view('pages/experimentados/boogies/newyears2018'); }
 
     public function boogiePayment(){ return view('pages/experimentados/boogies/payment'); }
     public function boogieRegister(){ return view('pages/experimentados/boogies/register'); }

@@ -1,6 +1,9 @@
 @extends('layouts.invite')
 
-@section('title', 'Referidos - Invitación Cumplida')
+@section('meta-tags')
+  <title>Invitación Completada | Skydive Cuautla</title>
+  <meta name="description" content="Esta reservación fue completada satisfactoriamente.">
+@stop
 
 @section('extra-css')
   <link href="{{ asset('referrals/tandem/css/custom.css') }}" rel="stylesheet" title="default">

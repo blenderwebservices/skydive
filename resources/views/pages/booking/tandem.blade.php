@@ -1,6 +1,9 @@
 @extends('layouts.tandem')
 
-@section('title', 'Acerca del Salto Tandem')
+@section('meta-tags')
+  <title>Acerca del Salto Tandem | Skydive Cuautla</title>
+  <meta name="description" content="Vive el salto en paracaídas más seguro en Skydive Cuautla, saltarás con un instructor certificado, desde un avión especificamente adaptado para este deporte extremo">
+@stop
 
 @section('extra-css')
 

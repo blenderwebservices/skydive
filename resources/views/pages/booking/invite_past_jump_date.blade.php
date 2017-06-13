@@ -1,7 +1,9 @@
 @extends('layouts.invite')
 
-@section('title', 'Referidos - Invitación')
-
+@section('meta-tags')
+  <title>Referidos: Invitación Expirada | Skydive Cuautla</title>
+  <meta name="description" content="Esta reservación ya ha expirado.">
+@stop
 @section('customscripts')
   <link href="{{ asset('referrals/tandem/css/custom.css') }}" rel="stylesheet" title="default">
   <link href="{{ asset('referrals/tandem/css/structure.css') }}" rel="stylesheet" title="default">

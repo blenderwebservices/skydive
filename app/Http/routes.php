@@ -102,6 +102,11 @@ Route::group([
         Route::get('/new-years-2017/payment', 'Experimentados@boogiePayment')->name('nyear2017.payment');
         Route::get('/new-years-2017/register', 'Experimentados@boogieRegister')->name('nyear2017.register');
         Route::post('/new-years-2017/register', 'Experimentados@boogieRegisterDo')->name('nyear2017.register.do');
+
+        Route::get('/new-years-2018', 'Experimentados@boogieNewYears2018')->name('nyear2018');
+        Route::get('/new-years-2018/payment', 'Experimentados@boogiePayment')->name('nyear2018.payment');
+        Route::get('/new-years-2018/register', 'Experimentados@boogieRegister')->name('nyear2018.register');
+        Route::post('/new-years-2018/register', 'Experimentados@boogieRegisterDo')->name('nyear2018.register.do');
     });
 
     Route::get('/instalaciones', 'Instalaciones@main')->name('instalaciones');
