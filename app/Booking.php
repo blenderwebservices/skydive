@@ -67,7 +67,6 @@ class Booking extends Model
         }
     }
 
-<<<<<<< HEAD
     public function getReferrals(){
         return Referral::where('referredBy_id',$this->id)->where('is_confirmed',true)->get();
     }
@@ -107,12 +106,10 @@ class Booking extends Model
             return null;
 
     }
-=======
     public function isReferral(){
         return Referral::where('taken_booking_id',$this->id)->first();
     }
 
->>>>>>> 4b277a2bb5ef476c708739797ed0f97456c6b76a
     public function getJump(){
         $jump = Jump::find($this->getLeader()->pivot->jump_id);
         return $jump;

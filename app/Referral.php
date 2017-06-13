@@ -25,21 +25,16 @@ class Referral extends Model
 
     protected $dates = ['deleted_at'];
 
-<<<<<<< HEAD
     public function getSon(){
         return Booking::find($this->taken_booking_id);
     }
 
     public function getParent (){
         return Booking::find($this->referredBy_id);
-=======
-    public function getParent(){
-        return Booking::find($this->referredBy_id);
     }
 
     public function getChild(){
         return Booking::find($this->taken_booking_id);
->>>>>>> 4b277a2bb5ef476c708739797ed0f97456c6b76a
     }
 
 }

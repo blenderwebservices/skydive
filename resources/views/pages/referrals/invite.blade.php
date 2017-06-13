@@ -27,14 +27,6 @@
                   <h3 class="text-uppercase text-black-ct"><strong>¡Y te invita a vivir esta gran experiencia!</strong></h3>
                   <p class="text-muted">Sólo tienes que seguir los siguientes pasos:</p>
                 </div>
-<<<<<<< HEAD
-
-                <div class="row">
-                    <div class="col-lg-12">
-                        <a href="{{ route('online.step.one',[$ref->dropzone_id,$ref->code]) }}" target="_blank" class="btn btn-flat btn-block btn-success">
-                            ¡Reserva Ahora!
-                        </a>
-=======
                 <div class="column one-third column_list">
                   <div class="list_item lists_4 clearfix">
                     <div class="circle-custom">
@@ -52,7 +44,6 @@
                     </div>
                     <div class="list_right_custom">
                         Elige la <strong>fecha de tu salto</strong><small class="small-hiper">1</small>
->>>>>>> 4b277a2bb5ef476c708739797ed0f97456c6b76a
                     </div>
                   </div>
                 </div>
