@@ -44,32 +44,31 @@
                                 <p> El Fee Tiene un Costo de 110 USD (Haga click en el boton de Paypal)</p>
                                 <p> Cost of the Fee: 110 USD (Click on the Paypal button)</p>
 
-                                <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" >
-
+                                <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
                                     <input type="hidden" name="cmd" value="_s-xclick">
-
                                     <input type="hidden" name="hosted_button_id" value="LVMRH6BFAVRBG">
-
                                     <table width="100%">
-
-                                        <tr><td><input type="hidden" name="on0" value="Payment options">Payment options</td></tr><tr><td><select name="os0">
-
+                                        <tr>
+                                            <td>
+                                                <input type="hidden" name="on0" value="Payment options">Payment options
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td align="center">
+                                                <select name="os0">
                                                     <option value="Boogie Fee">Boogie Fee $110.00 USD</option>
-
-                                                    <option value="Boogie Fee + 25 jumps combo">Boogie Fee + 25 jumps combo $830.00 USD</option>
-
-                                                </select> </td></tr>
-
+                                                    <option value="Boogie Fee + 25 jumps combo">Boogie Fee + 25 jumps combo $790.00 USD</option>
+                                                </select> 
+                                                
+                                            </td>
+                                        </tr>
                                     </table>
-
+                                    <br />
+                                    <br />
                                     <input type="hidden" name="currency_code" value="USD">
-
                                     <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_paynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
-
                                     <img alt="" border="0" src="https://www.paypalobjects.com/es_XC/i/scr/pixel.gif" width="1" height="1">
-
                                 </form>
-
                             </div>
                         </div>
 
