@@ -93,11 +93,14 @@ class BasicRoutes extends BaseController
                         ->subject('Notificacion de Reserva de '.$data['InputName']);
                 });
 
-            return redirect()->route('contacto')
+            return redirect()->route('contacto.gracias')
                 ->with('success', 'true')
                 ->with($data);
         }
     }
+
+    public function contactoConfirm(){ return view('pages/contact-gracias'); }
+
     public function servicios(){ return redirect()->route('primersalto.precios'); }
 
     public function reservas(){ return view('pages/booking_form'); }
