@@ -42,48 +42,38 @@
             <div class="col-md-12">
                 <h2 class="section-title"> {{ trans('contact.title') }}</h2>
             </div>
-            <div class="col-md-8">
+            <div class="col-md-12 text-center">
                 <div class="alert alert-success">
                     <h4>¡Gracias por tu mensaje!</h4>
                     <p>¡En breve nos pondremos en contacto contigo!</p>
                 </div>
-            </div>
 
-            <div class="col-md-4">
-                <section>
-                    <div class="panel panel-primary">
-                        <div class="panel-heading"><i class="fa fa-envelope-o"></i>{{ trans('bookings.extra_info') }}</div>
-                        <div class="panel-body">
-                            <h4 class="section-title no-margin-top">{{ trans('bookings.contact') }}</h4>
-                            <address>
-                                <strong>Skydive Cuautla</strong><br>
-                                Carretera Cuautla-Huitzililla, Aerodromo de Cuautla<br>
-                                Huitzililla,<br>
-                                Estado de Morelos.<br>
-                                <abbr title="Phone"><i class="fa fa-phone"></i></abbr><a href="tel:+525555178529">+52 (55) 5517.8529</a><br>
-                                <i class="fa fa-whatsapp"></i>+52 (55) 4236.4655 <br>
-                                Mail: <a href="#">info@skydivecuautla.com</a>
-                            </address>
-                            <address>
-                                <strong>Skydive Puebla</strong><br>
-                                Av. 6 Sur de Atlixco, Aerodromo de Atlixco,<br>
-                                Atlixco,<br>
-                                Estado de Puebla<br>
-                                <abbr title="Phone"><i class="fa fa-phone"></i></abbr><a href="tel:+525555178529">+52 (55) 5517.8529</a><br>
-                                <i class="fa fa-whatsapp"></i>+52 (55) 4236.4655 <br>
-                                Mail: <a href="#">info@skydivepuebla.com</a>
-                            </address>
+                <h3>O también puedes contactarnos por alguno de los siguientes medios...</h3>
+                <div class="panel panel-primary">
+                    <div class="panel-body">
+                        <address>
+                            <strong>Skydive Cuautla</strong><br>
+                            <abbr title="Phone"><i class="fa fa-phone"></i></abbr><a href="tel:+525555178529">+52 (55) 5517.8529</a><br>
+                            <i class="fa fa-whatsapp"></i>+52 (55) 4236.4655 <br>
+                            Mail: <a href="#">info@skydivecuautla.com</a>
+                        </address>
+                        <address>
+                            <strong>Skydive Puebla</strong><br>
+                            <abbr title="Phone"><i class="fa fa-phone"></i></abbr><a href="tel:+525555178529">+52 (55) 5517.8529</a><br>
+                            <i class="fa fa-whatsapp"></i>+52 (55) 4236.4655 <br>
+                            Mail: <a href="#">info@skydivepuebla.com</a>
+                        </address>
 
 
-                            <!-- Business Hours -->
-                            <h4 class="section-title no-margin-top">{{ trans('bookings.hours') }}</h4>
-                            <ul class="list-unstyled">
-                                <li><strong>{{ trans('bookings.schedule') }}</strong> 9am - 6pm</li>
-                            </ul>
-                        </div>
+                        <!-- Business Hours -->
+                        <h4 class="section-title no-margin-top">{{ trans('bookings.hours') }}</h4>
+                        <ul class="list-unstyled">
+                            <li><strong>{{ trans('bookings.schedule') }}</strong> 9am - 6pm</li>
+                        </ul>
                     </div>
-                </section>
+                </div>
             </div>
+            
         </div>
         <div class="row">
             <h1 class="rigth-line">{{ trans('dropzones') }}</h1>
