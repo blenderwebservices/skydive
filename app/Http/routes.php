@@ -128,6 +128,7 @@ Route::group([
 
     Route::get('/contacto', 'BasicRoutes@contacto')->name('contacto');
     Route::post('/contacto', 'BasicRoutes@contactoDo')->name('contacto.mail');
+    Route::get('/contacto/gracias', 'BasicRoutes@contactoConfirm')->name('contacto.gracias');
 
     Route::get('/reservas', 'BasicRoutes@reservas')->name('reservas');
     Route::post('/reservas', 'BasicRoutes@reservasDo')->name('reservas.mail');
