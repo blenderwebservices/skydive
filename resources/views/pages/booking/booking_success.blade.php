@@ -9,7 +9,6 @@
 @stop
 
 @section('content')
-
     <!-- Google Code for Reservaciones en L&iacute;nea Conversion Page -->
     <script type="text/javascript">
         /* <![CDATA[ */
