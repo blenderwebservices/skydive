@@ -239,7 +239,7 @@
                                             <td>{{ $p->created_at->format('l d-M-Y') }}</td>
                                             <td>{{ $p->transaction_string }}</td>
                                             <td>{{ $p->concept }}</td>
-                                            <td>{{ $p->type }}{{ $p->user_id }}</td>
+                                            <td>{{ $p->type }}</td>
                                             <td>{{ $p->amount }}</td>
                                             <td>{{ $p->currency }}</td>
                                             <td>
