@@ -60,4 +60,40 @@
                    src="https://www.facebook.com/tr?id=251785488518536&ev=PageView&noscript=1"
         /></noscript>
     <!-- End Facebook Pixel Code -->
+
+    <style>
+        .phones {
+            display: none;
+        }
+
+        .showPhoneButton {
+            background-color:#0099da; 
+            border-color:#0099da;
+            font-family: Alien;
+        }
+
+        .orange {
+            background-color:#e95424; 
+            border-color:#e95424;
+        }
+
+        .orange:hover {
+            background-color:#e95424; 
+            border-color:#e95424;
+        }
+
+    </style>
+    <script>
+        function showPhone(){
+            var els = document.getElementsByClassName('phones');
+            for(var i=0; i < els.length; i++ ){
+                els[i].style.display = 'inline';
+            }
+            
+            var btns = document.getElementsByClassName('showPhoneButton');
+            for(var j=0; j < btns.length; j++ ){
+                btns[j].style.display = 'none';
+            }
+        };
+    </script>
 </head>

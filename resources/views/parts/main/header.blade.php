@@ -5,7 +5,13 @@
                 <a href="/">{{ trans('titles.main_1') }} <span> {{ trans('titles.main_2') }}</span>
                 </a>
             </h1>
-            <p class="animated fadeInRight" style="font-family: Alien">
+            <button 
+                style="background-color:#0099da; border-color:#0099da;font-family: Alien;" 
+                class="btn btn-primary btn-flat showPhoneButton" 
+                onClick="showPhone()">
+                Mostrar Numeros Telefonicos
+            </button>
+            <p class="animated fadeInRight phones" style="font-family: Alien;">
                 <phone>01-800<span style="color: #0099da;"> SKYDIVE</span></phone>
                 / <a href="tel:+525555178529">+52 (55) 5517<span style="color: #0099da;">.8529</span></a>
             </p>
