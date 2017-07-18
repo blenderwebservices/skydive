@@ -19,8 +19,13 @@
             <div class="col-xs-12 col-sm-10 col-md-8 col-lg-8">
               <div class="p-header-tleft text-center">
                 <h2 class="t-white"><strong>¡LLAMA AHORA!</strong></h2>
-                <p>01 800 SKYDIVE / +52(55)55178529</p>
-                <p><i class="fa fa-whatsapp"></i> 5534489178</p>
+                <button 
+                  class="btn btn-primary btn-flat showPhoneButton orange" 
+                  onClick="showPhone()">
+                  Mostrar Numeros Telefonicos
+                </button>
+                <p class="phones">01 800 SKYDIVE / +52(55)55178529</p>
+                <p class="phones"><i class="fa fa-whatsapp"></i> 5534489178</p>
               </div>
             </div>
             <div class="col-sm-2 col-md-4 col-lg-4">
@@ -43,7 +48,7 @@
           <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
             <p class="p-bg-black t-white text-center">CON EL MEJOR AVIÓN <br> PARA ESTE DEPORTE</p>
             <p class="t-white text-center " style="line-height: 0.7em;"><strong>CÓDIGO DE PROMOCIÓN: TJC</strong></p>
-            <p class="text-center  t-white" style="line-height: 0.7em;"><strong>ABR-MAY 2017</strong></p>
+            <p class="text-center  t-white" style="line-height: 0.7em;"><strong>JUL-AGO 2017</strong></p>
           </div>
           <div class="clearfix"></div>
           <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
