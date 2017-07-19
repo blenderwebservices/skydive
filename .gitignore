@@ -3,3 +3,4 @@
 /public
 skydive_cuautla_system.sql
 .DS_Store
+.env

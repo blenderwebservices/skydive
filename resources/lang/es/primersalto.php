@@ -71,7 +71,7 @@ return [
     'war1' => 'Realizar reservación con 8 días de anticipación y confirmarla mínimo 5 días antes de la fecha elegida mediante un depósito bancario (llamar a reservaciones para datos del depósito).',
     'war2' => 'Camarógrafo profesional externo solo está disponible en saltos a 17,000 ft snm (sobre el nivel del Mar).',
     'war3' => 'Precios válidos solo con depósito bancario.',
-    'war4' => 'Si alguno de tus acompañantes se anima a saltar sin tener reservación, pagará el precio normal. Actualmente es de $3,200  a 13 mil pies snm y de $3,800.00 a 17 mil pies snm. El precio de pago anticipado (Contado) sólo aplica con la ficha de depósito.',
+    'war4' => 'Si alguno de tus acompañantes se anima a saltar sin tener reservación, pagará el precio normal. Actualmente es de $2,600  a 13 mil pies snm y de $3,200.00 a 17 mil pies snm. El precio de pago anticipado (Contado) sólo aplica con la ficha de depósito.',
     'war5' => 'Consulte las restricciones y recomendaciones.',
 
     'war6' => 'Indispensable haber dado like a nuestra página de facebook para acceder a estas promociones.',

@@ -71,7 +71,7 @@ return [
     'war1' => 'Make a Reservation 8 days in advance and to confirm at least 5 days before the chosen date on supported banks (Call to customer support in case of doubts).',
     'war2' => 'External Professional cameraman is only available in leaps 17,000 ft (Above Sea Level).',
     'war3' => 'Prices valid only with bank deposit.',
-    'war4' => 'If any of your passengers are encouraged to jump without reservation, will pay the normal price currently is $ 3,200 to 13,000 ft above sea level and $ 3,800.00 to 17,000 feet above sea level, the price of reservation applies only with the deposit.',
+    'war4' => 'If any of your passengers are encouraged to jump without reservation, will pay the normal price currently is $ 2,600 to 13,000 ft above sea level and $ 3,200.00 to 17,000 feet above sea level, the price of reservation applies only with the deposit.',
     'war5' => 'See Restrictions and Recommendations.',
 
     'war6' => 'Indispensable to like our Facebook page to get this prices.',

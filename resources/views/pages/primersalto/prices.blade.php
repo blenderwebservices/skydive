@@ -97,7 +97,7 @@
                                             {{ trans('primersalto.highest') }}
                                         </span>
                                     </td>
-                                    <td class="warning " style="vertical-align: middle;">$ 3,400 </td>
+                                    <td class="warning " style="vertical-align: middle;">$ 3,200 </td>
                                     <td colspan="3" class="success " style="vertical-align: middle;"> $ 2,990 </td>
                                 </tr>
                                 </tbody>
@@ -144,7 +144,7 @@
                                 </tr>
                                 <tr>
                                     <td>{{ trans('primersalto.nores') }}</td>
-                                    <td class="warning " style="vertical-align: middle;">$ 3,400 </td>
+                                    <td class="warning " style="vertical-align: middle;">$ 3,200 </td>
                                 </tr>
                                 <tr>
                                     <td>{{ trans('primersalto.monthur') }}</td>
