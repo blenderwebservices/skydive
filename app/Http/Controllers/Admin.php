@@ -149,6 +149,8 @@ class Admin extends BaseController
             return redirect()->route('secondjump.main');
         } elseif($user->inRole('partners')){
             return redirect()->route('partner.month',[$user->dropzone]);
+        } elseif($user->inRole('staff-dz-divers')){
+            return redirect()->route('check.diver.main',[$user->dropzone]);
         } else {
             $dropzones = Dropzone::all();
             return view('pages/admin/dashboard')
@@ -1538,4 +1540,79 @@ class Admin extends BaseController
         Session::flash('alert-danger','ORGANIZER DATA UPDATED!');
         return redirect()->back();
     }
+
+    /*
+     * Check Divers
+     */
+    public function checkDiverMain () {
+        $dz = Dropzone::find(1);
+        $divers = $dz->bookings()
+                    ->where('jump_date','2017-08-28')
+                    ->where('budget','DIVER')
+                    ->orWhere('budget','STAFF')
+                    ->get();
+
+        return view('pages/admin/checkDivers/main')
+        ->with('dz', $dz)
+        ->with('bookings', $divers);
+    }
+
+    public function checkDiverInfo (Request $request, $code){
+        $b = Booking::where('code',$code)->first();
+        if($b == null ) {
+            Session::flash('alert-danger','No Such Diver');
+            return redirect()->back();
+        }
+
+        return view('pages/admin/checkDivers/info')
+                    ->with('b', $b);
+    }
+
+    public function checkDiverAdd ( Request $request, $code ) {
+        $b = Booking::where('code',$code)->first();
+        if($b == null && ($b->budget == 'STAFF' || $b->budget == 'DIVER') ) {
+            Session::flash('alert-danger','No Such Diver');
+            return redirect()->back();
+        }
+
+        $p = new Payment();
+        $p->booking_id = $b->id;
+        $p->created_at = Carbon::now();
+        $p->transaction_string = $request->get('reference');
+        $p->type = 'INVITACION';
+        $p->concept = 'Promo INVITA AMIGOS';
+        $p->amount = 400;
+        $p->currency = 'MXN';
+        $p->is_verified = true;
+        $p->save();
+        
+        Session::flash('alert-success','Ticket Added To Diver');
+        return redirect()->back();
+    }
+
+    public function checkDiverRemove ( Request $request, $code ) {
+        $b = Booking::where('code',$code)->first();
+        if($b == null && ($b->budget == 'STAFF' || $b->budget == 'DIVER') ) {
+            Session::flash('alert-danger','No Such Diver');
+            return redirect()->back();
+        }
+
+        $p = Payment::find($request->get('invite'));
+
+        if( $p!=null ){
+            $p->type = 'REDENCION';
+            $p->concept = 'REDENCION Promo INVITA AMIGOS';
+
+            $p->update();
+            Session::flash('alert-success','Ticket Redemeed');
+            return redirect()->back();
+        } else {
+            Session::flash('alert-danger','Error');
+            return redirect()->back();
+        }
+        Session::flash('alert-success','Ticket Redemeed');
+        return redirect()->back();
+    }
+
+
 }
