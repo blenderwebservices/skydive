@@ -508,6 +508,15 @@ Route::group([
         Route::get('/second-jump', 'Admin@sjMain')->name('secondjump.main');
         Route::post('/second-jump', 'Admin@sjMainDo')->name('secondjump.main.do');
 
+        /*
+         * Diver Check Status Dashboard
+         */
+        Route::get('/divers','Admin@checkDiverMain')->name('check.diver.main');
+        Route::get('/divers/{code}','Admin@checkDiverInfo')->name('check.diver.check');
+        Route::post('/divers/{code}/add-ticket','Admin@checkDiverAdd')->name('check.diver.add');
+        Route::post('/divers/{code}/remove-ticket','Admin@checkDiverRemove')->name('check.diver.remove');
+
+
     });
 
 
