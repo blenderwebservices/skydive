@@ -38,6 +38,8 @@
         @include('parts.admin.sidebar-partners')
     @elseif(Sentinel::getUser()->inRole('sj-seller'))
         @include('parts.admin.sidebar-secondjump')
+    @elseif(Sentinel::getUser()->inRole('partners'))
+        @include('parts.admin.sidebar-partners-seller')
     @elseif(Sentinel::getUser()->inRole('staff-dz-divers'))
         @include('parts.admin.sidebar-divers')
     @else
