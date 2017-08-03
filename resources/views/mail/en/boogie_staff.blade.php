@@ -2,7 +2,7 @@
 
 @section('message_type','Skydive Cuautla Boogie Registration')
 
-@section('subtitle', 'Holy Week Boogie Registration')
+@section('subtitle', 'New Year\'s Beach Boogie')
 
 @section('subject', 'Automatically generated Message')
 

@@ -1,6 +1,6 @@
 @extends('mail.notificaciones')
 
-@section('subtitle', 'BOOGIE 2015')
+@section('subtitle', 'BOOGIE 2017')
 
 @section('subject', 'Mensaje automatico de Registro de Diver')
 
