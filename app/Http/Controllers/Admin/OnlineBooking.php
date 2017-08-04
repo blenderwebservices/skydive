@@ -18,9 +18,12 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
 
+use Openpay;
+
 class OnlineBooking extends Controller
 {
     private $_api_context;
+    private $_openpay;
 
     public function __construct()
     {
@@ -28,6 +31,11 @@ class OnlineBooking extends Controller
         $this->_api_context = new \MP(
             'APP_USR-5362752873498941-101315-7cc3466f96c5c19ee1580a39efe0c944__LD_LB__-62988176' //Access Token
         );
+        
+        $this->_openpay = \Openpay::getInstance('mk7e0z5xras6v7qblvuo','sk_dfb8342ae7624e37bb885bab1902d5e1');
+
+        
+
     }
 
     public function selectionDropzone(){
@@ -135,247 +143,95 @@ class OnlineBooking extends Controller
 
     }
 
-    public function paymentDo (Request $request, $iDz){
+
+    public function paymentDo (Request $request, $iDz) {
+        // Checks is Valid Dropzone
         $dz = Dropzone::find($iDz);
         if($dz==null){
             Session::flash('alert-danger','Zona de Salto Inválida');
             return redirect()->back();
         }
 
+        // Checks that is a valid jump type
         $jump = Jump::find($request->session()->get('jump_id'));
         if($dz==null){
             Session::flash('alert-danger','Tipo de Salto Inválida');
             return redirect()->back();
         }
 
+        // Checks that the reservation already has a code
         $code = $request->session()->get('code');
         if($code==null){
             Session::flash('alert-danger','Error');
             return redirect()->back();
         }
+        // Gets Date & Hour & People Qty for the Booking
         $jump_date = Carbon::parse($request->session()->get('jump_date'));
         $jump_time = $request->session()->get('jump_time');
         $people = $request->session()->get('people');
+        $has_ref = $request->session()->get('ref');
 
-        // Inicia MercadoPago
+        /*
+         * OpenPay process
+         */ 
 
-        $payment = $this->mercadoPagoProcess(
-            $request,
-            $people." x ".$jump->description." (Reserva #".$code.")",
-            intval($request->session()->get('total_payment')),
-            $request->get('token')
+        // Creates Customer for the Transaction
+        $customer = $this->createOpenpayCustomer(
+            $request->session()->get('org_firstname'),
+            $request->session()->get('org_lastname'),
+            $request->session()->get('org_email'),
+            $request->session()->get('org_phone')
         );
 
-        $payment_status = $this->mercadoPagoValidation($payment);
-        if($payment_status==null) return redirect()->back();
+        // Process the payment with openpay API
+        $payment = $this->openPayProcess(
+            $request,
+            $customer,
+            $people." x ".$jump->description." (Reserva #".$code.")",
+            intval($request->session()->get('total_payment'))
+        );
 
-        // FIN MercadoPago
-        if($payment['response']['status']=="approved" OR $payment['response']['status']=="in_process"){
-            // INICIO New Booking
-            $b = new Booking();
-            $b->code = $code;
-            $b->jump_date = $jump_date;
-            $b->jump_time = $jump_time;
-            $b->budget = $request->session()->get('budget');
-            $b->follow_date = $request->session()->get('follow_date');
-            $b->comments = $request->session()->get('comments');
-            $b->is_confirmed = 2; // Crear usuario onlinebooking
-            $b->seller_id = 3;
+        // Check Payment Status
+        $payment_is_valid=$this->openPayValidation($payment);
+        
+        if($payment_is_valid){
+            $booking = App\Booking::create(
+                ['code'=>$code],
+                ['jump_date'=>$jump_date],
+                ['jump_time'=>$jump_time],
+                ['budget'=>$request->session()->get('budget')],
+                ['follow_date'=>$request->session()->get('follow_date')],
+                ['comments'=>$request->session()->get('comments')],
+                ['is_confirmed'=>2],
+                ['seller_id'=>3],
+                ['promo_id'=>($dz->getPromoActive()!=null) ? $dz->getPromoActive()->id : null]
+                );
+            
+            $this->createOrganizer($request,$booking, $jump);
+            
+            $this->createGroupCustomers($request, $booking, $jump, $people);
 
-            $b->promo_id = ($dz->getPromoActive()!=null) ? $dz->getPromoActive()->id : null;
+            $this->saveBookingPayment($payment,$booking);
 
-            $dz->bookings()->save($b);
+            $this->checkInBookingReferrals($request, $booking, $people);
 
-            /*$deposit = true;
-            if($request->session()->get('org_payment')=="D"){
-                $deposit = false;
-            }*/
+            $this->checkParentBookingReferral($request, $booking, $people, $has_ref);
 
-            $has_price = $jump->regular_price;
-            if($request->session()->get('org_payment')=="D")
-            {
-                if($request->session()->get('ref')!=null){
-                    $has_price = $jump->referral_price;
-                } else {
-                    $has_price = $jump->regular_price;
-                }
-            } else {
-                if($request->session()->get('ref')!=null){
-                    $has_price = $jump->referral_price;
-                } else {
-                    $has_price = $jump->regular_price;
-                }
-            }
-
-            $c = new Customer();
-            $c->first_name = $request->session()->get('org_firstname');
-            $c->last_name = $request->session()->get('org_lastname');
-            $c->email = $request->session()->get('org_email');
-            $c->phone = $request->session()->get('org_phone');
-            $c->phone_work = '123'.str_random(4);
-            $c->phone_mobile = '123'.str_random(4);
-            $b->customers()->save($c,
-                [
-                    'jump_id'=>$jump->id,
-                    'multimedia_id'=>null,
-                    'is_leader'=>true,
-                    'has_jumped'=>false,
-                    'has_price'=>$has_price,
-                    'clave_budget'=>'ONLINE BOOKING',
-                ]
-            );
-
-            $b->org_name = $c->first_name.' '.$c->last_name;
-            $b->org_email = $c->email;
-            $b->org_phone = $c->phone;
-            $b->update();
-
-            $max = $request->session()->get('people');
-            if($max>1){
-                for($i=2;$i<=$max;$i++){
-                    $c = new Customer();
-/*
-                    $deposit = true;
-                    if($request->session()->put('paym_pax'.$i,$request->get('InputPayment'.$i))=="D"){
-                        $deposit = false;
-                    }
-*/
-                    $has_price = $jump->regular_price;
-                    if($request->session()->get('paym_pax'.$i)=="D"){
-                        if($request->session()->get('ref')!=null){
-                            $has_price = $jump->referral_price;
-                        } else {
-                            $has_price = $jump->regular_price;
-                        }
-                    }else{
-                        if($request->session()->get('ref')!=null){
-                            $has_price = $jump->referral_price;
-                        } else {
-                            $has_price = $jump->regular_price;
-                        }
-                    }
-
-                    $c->first_name = $request->session()->get('name_pax'.$i);
-                    $c->last_name =  $request->session()->get('last_pax'.$i);
-                    $c->email = 'Jumper#'.$i.'@mail.com';
-                    $c->phone = '123'.str_random(4);
-                    $c->phone_work = '123'.str_random(4);
-                    $c->phone_mobile = '123'.str_random(4);
-                    $b->customers()->save($c,
-                        [
-                            'jump_id'=>$jump->id,
-                            'multimedia_id'=>null,
-                            'is_leader'=>false,
-                            'has_jumped'=>false,
-                            'has_price'=>$has_price,
-                            'clave_budget'=>'ONLINE BOOKING',
-                        ]);
-
-
-                }
-            }
-            // END New Booking
-
-            /*
-             * REGISTER PAYMENT
-             */
-            $this->methodPaymentProcess($payment,$b);
-
-            /* $payment["response"]["transaction_amount"]
-             * IN-BOOKING REFERRALS
-             */
-            if($payment['response']['status']=='approved'){
-                if($b->promo_id==1 AND  $b->getReservationDiff()!=0){
-                    if($b->customers()->count()>1){
-                        for($i=2;$i<=$max;$i++){
-                            $cpay = new Payment();
-                            $cpay->booking_id = $b->id;
-                            $cpay->created_at = Carbon::now();
-                            $cpay->transaction_string = $request->session()->get('name_pax'.$i).' '.$request->session()->get('last_pax'.$i);
-                            $cpay->concept = 'Promo INVITA AMIGOS';
-                            $cpay->type = 'INVITACION';
-                            $cpay->amount = $b->promotion->promo_amount;
-                            $cpay->currency = 'MXN';
-                            $cpay->is_verified = true;
-                            $cpay->save();
-                        }
-                    }
-                }
-            }
-            /*
-             * REGISTER REFERRAL
-             */
-            if($request->session()->get('ref')!=null){
-
-                $referral =  Booking::where('code',$request->session()->get('ref'))->first();
-                if($referral!=null){
-                    $ref = new Referral();
-                    $ref->code = $referral->code.'_'.$b->code;
-                    $ref->referredBy_code = $referral->code;
-                    $ref->referredBy_id = $referral->id;
-                    $ref->taken_flag = ($payment['response']['status']=='approved') ? true : false;
-                    $ref->taken_booking_code = $b->code;
-                    $ref->taken_booking_id = $b->id;
-                    $ref->date = Carbon::now('America/Mexico_City');
-                    $ref->is_confirmed = true;
-                    $ref->amount = $referral->promotion->promo_amount;
-                    $ref->save();
-
-                    // Referral Benefit
-
-                    if($payment['response']['status']=='approved'){
-                        $p = new Payment();
-                        $p->booking_id = $referral->id;
-                        $p->created_at = Carbon::now();
-                        $p->transaction_string = $b->org_name;
-                        $p->concept = 'Promo INVITA AMIGOS';
-
-                        $p->type = 'INVITACION';
-                        $p->amount = $b->promotion->promo_amount;
-                        $p->currency = 'MXN';
-                        $p->is_verified = true;
-                        $p->save();
-
-                        Mail::send('mail/referral_addition',
-                            array('b' => $b,'ref' => $referral),
-                            function ($m) use($b,$referral) {
-                                $m->to($referral->org_email,$referral->org_name)
-                                    ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
-                                    ->subject(''.$b->org_name.' ha aceptado tu Invitación en '.$b->dropzone->name);
-                            });
-                    }
-                }
-            }
-            /*
-             * END REFERRAL
-             */
-
-            // SEND MAILS
-            $this->mercadoPagoSendMails($b,$payment_status);
+            $this->openPaySendMails($booking);
 
             $request->session()->flush();
             Session::flash('alert alert-success','Tu Reservación fue Procesada Satisfactoriamente!');
             Session::flash('alert alert-info','Estado del Pago: '.$payment_status);
-            return redirect()->route('online.step.seven',[$b->dropzone->id,$b->code]);
-        } else{
-            Session::flash('alert alert-warning','Hubo un Error al intentar procesar la reservación, intentelo
-             con una tarjeta diferente, o más tarde');
+            return redirect()->route('online.step.seven',[$booking->dropzone->id,$booking->code]);
+        } else {
             return redirect()->back();
         }
     }
 
-    public function selectionDate(){
-
-    }
-    public function selectionNames(){
-
-    }
-    public function selectionTerms(){
-
-    }
-    public function selectionPayment(){
-
-    }
+    public function selectionDate(){}
+    public function selectionNames(){}
+    public function selectionTerms(){}
+    public function selectionPayment(){}
 
     public function paymentSuccess(Request $request, $iDz, $code){
         $dz = Dropzone::find($iDz);
@@ -514,23 +370,60 @@ class OnlineBooking extends Controller
         }
     }
 
-    public function checkConfirmationStatus($b){
-        if($b->getPaymentsTotal()>=$b->getDepositTotal()){
-            $b->is_confirmed=3;
+    public function checkConfirmationStatus($booking){
+        if($booking->getPaymentsTotal()>=$booking->getDepositTotal()){
+            $booking->is_confirmed=3;
         } else {
-            if($b->getPaymentsTotal()>=($b->getDepositTotal()/2)){
-                $b->is_confirmed=2;
+            if($booking->getPaymentsTotal()>=($booking->getDepositTotal()/2)){
+                $booking->is_confirmed=2;
             } else {
-                if($b->getPaymentsTotal()>0){
-                    $b->is_confirmed=1;
+                if($booking->getPaymentsTotal()>0){
+                    $booking->is_confirmed=1;
                 } else{
-                    $b->is_confirmed=0;
+                    $booking->is_confirmed=0;
                 }
             }
         }
-        $b->save();
+        $booking->save();
     }
 
+    /** 
+     * OpenPay Methods
+     */
+
+    public function createOpenpayCustomer ($name, $last, $phone, $email){
+        return array(
+                    'name' => $name,
+                    'last_name' => $last,
+                    'phone_number' => $phone,
+                    'email' => $email
+                    );
+    } 
+    public function openPayProcess(
+                                Request $request,
+                                $customer,
+                                $description,
+                                $amount
+                            ){
+
+        $token = $request->get('token_id');
+        $device_session_id = $request->get('device_session_id');
+
+        $chargeData = array(
+            'method' => 'card',
+            'source_id' => $token,
+            'amount' => (float)$amount,
+            'description' => $description,
+            'device_session_id' => $device_session_id,
+            'customer' => $customer
+            );
+
+        $charge = $this->_openpay->charges->create($chargeData);
+        Log::info('Response ------> '.$charge);
+        return $charge;
+    }
+
+  
     /**
      * Mercado Pago
      */
@@ -561,6 +454,14 @@ class OnlineBooking extends Controller
         return $this->_api_context->post("/v1/payments",$payment_data);
     }
 
+    public function openPayValidation ($payment) {
+        if($payment['status']=='completed'){
+            return true;
+        } else {
+            Session::flash('alert-danger',$payment['description']);
+            return false;
+        }
+    }
     public function mercadoPagoValidation ($payment){
         if($payment['status']==201){
             $payment_status = null;
@@ -638,10 +539,31 @@ class OnlineBooking extends Controller
         return $payment_status;
     }
 
-    public function methodPaymentProcess($payment,$b){
+    public function saveBookingPayment ($payment, $booking){
+        $p = new Payment();
+        $p->additional_data = json_encode($payment);
+
+        $p->booking_id = $booking->id;
+        $p->created_at = Carbon::now('America/Mexico_City');
+        $p->transaction_string = $payment['status'].' | '.$payment["id"];
+        $p->type = 'Pago en Linea | '.'OPENPAY';
+
+        $p->concept = $payment["status"].
+            ' | '.$payment["transaction_type"].
+            ' | '.$payment["card"]["type"].' ('.$payment["card"]["brand"].')';
+        $p->amount = $payment["amount"];
+        $p->currency = $payment["currency"];
+        $p->is_verified = true;
+        
+        $booking->is_confirmed = 3;
+        $booking->update();
+        $p->save();
+    }
+
+    public function methodPaymentProcess($payment,$booking){
         $p = new Payment();
         $p->id = $payment["response"]["id"];
-        $p->booking_id = $b->id;
+        $p->booking_id = $booking->id;
         $p->created_at = Carbon::now('America/Mexico_City');
         $p->transaction_string = $payment['response']['status'].' | '.$payment["response"]["id"];
         $p->type = 'Pago en Linea | '.'MERCADOPAGO';
@@ -653,7 +575,7 @@ class OnlineBooking extends Controller
                 ' | '.$payment["response"]["payment_method_id"];
             $p->amount = $payment["response"]["transaction_amount"];
             $p->is_verified = true;
-            $b->is_confirmed = 3;
+            $booking->is_confirmed = 3;
         } else {
             $p->concept = 'MERCADOPAGO'.
                 ' |$'.$payment["response"]["transaction_amount"].
@@ -662,16 +584,16 @@ class OnlineBooking extends Controller
                 ' | '.$payment["response"]["payment_method_id"];
             $p->amount = 0;
             $p->is_verified = false;
-            $b->is_confirmed = 2;
+            $booking->is_confirmed = 2;
         }
-        $b->update();
+        $booking->update();
         $p->currency = $payment["response"]["currency_id"];
         $p->additional_data = json_encode($payment);
 
         $p->save();
     }
 
-    public function mercadoPagoSendMails($b,$payment_status){
+    public function mercadoPagoSendMails($booking,$payment_status){
 
         $files = [
                 [
@@ -693,12 +615,12 @@ class OnlineBooking extends Controller
 
         if($payment_status=="pending_contingency"){
             Mail::send('mail/mail_inprocess',
-                array('b' => $b,'pending'=>$payment_status),
-                function ($m) use($b, $files) {
-                    $m->to($b->org_email,$b->org_name)
+                array('b' => $booking,'pending'=>$payment_status),
+                function ($m) use($booking, $files) {
+                    $m->to($booking->org_email,$booking->org_name)
                         ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
-                        ->subject('Confirmación de Reservación de '.$b->org_name.' en '.$b->dropzone->name);
-                    switch($b->dropzone_id){
+                        ->subject('Confirmación de Reservación de '.$booking->org_name.' en '.$booking->dropzone->name);
+                    switch($booking->dropzone_id){
                         case 2:
                             $m->attach($files[1][0], ['as' => $files[1][1], 'mime' => $files[1][2]]);
                             $m->attach($files[2][0], ['as' => $files[2][1], 'mime' => $files[2][2]]);
@@ -710,11 +632,11 @@ class OnlineBooking extends Controller
                 });
         } else if($payment_status=="pending_review_manual"){
             Mail::send('mail/mail_inprocess',
-                array('b' => $b,'pending'=>$payment_status),
-                function ($m) use($b, $files) {
-                    $m->to($b->org_email,$b->org_name)
+                array('b' => $booking,'pending'=>$payment_status),
+                function ($m) use($booking, $files) {
+                    $m->to($booking->org_email,$booking->org_name)
                         ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
-                        ->subject('Confirmación de Reservación de '.$b->org_name.' en '.$b->dropzone->name);
+                        ->subject('Confirmación de Reservación de '.$booking->org_name.' en '.$booking->dropzone->name);
                     switch($b->dropzone_id){
                         case 2:
                             $m->attach($files[1][0], ['as' => $files[1][1], 'mime' => $files[1][2]]);
@@ -726,11 +648,11 @@ class OnlineBooking extends Controller
                     }
                 });
         } else {
-            Mail::send('mail/mail_success_approved', array('b' => $b,'ps'=>$b->getPayments()),
-                function ($m) use($b, $files) {
-                    $m->to($b->org_email,$b->org_name)
+            Mail::send('mail/mail_success_approved', array('b' => $booking,'ps'=>$booking->getPayments()),
+                function ($m) use($booking, $files) {
+                    $m->to($booking->org_email,$booking->org_name)
                         ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
-                        ->subject('Confirmación de Reservación de '.$b->org_name.' en '.$b->dropzone->name);
+                        ->subject('Confirmación de Reservación de '.$booking->org_name.' en '.$booking->dropzone->name);
                     switch($b->dropzone_id){
                         case 2:
                             $m->attach($files[1][0], ['as' => $files[1][1], 'mime' => $files[1][2]]);
@@ -749,8 +671,8 @@ class OnlineBooking extends Controller
      */
     public function mercadoPagoOxxo (Request
         $request,
-        $b){
-        $booking = Booking::find($b);
+        $bookingId){
+        $booking = Booking::find($bookingId);
         if($booking==null){
             return redirect()->back();
         }
@@ -840,10 +762,10 @@ class OnlineBooking extends Controller
             'code'=>'required|max:255'
         ]);
         $code = $request->get('code');
-        $b = Booking::where('code','LIKE',$code)->first();
+        $booking = Booking::where('code','LIKE',$code)->first();
 
-        if($b!=null){
-            return redirect()->route('my.booking.code',[$b->code]);
+        if($booking!=null){
+            return redirect()->route('my.booking.code',[$booking->code]);
         } else {
             Session::flash('alert-danger','Código no Válido');
             return redirect()->back();
@@ -851,19 +773,19 @@ class OnlineBooking extends Controller
 
     }
     public function myBookingInfo ($code){
-        $b = Booking::where('code','LIKE',$code)->first();
-        if($b!=null){
-            if(Carbon::now()>=$b->jump_date){
+        $booking = Booking::where('code','LIKE',$code)->first();
+        if($booking!=null){
+            if(Carbon::now()>=$booking->jump_date){
                 Session::flash('alert-danger','Código Expirado');
                 return redirect()->route('my.booking');
             }
-            if($b->promo_id!=null AND $b->jump_date->format('d-m-Y')=='28-08-2017'){
-                return view('pages/booking/mybooking/frequentClient/1-frequent')->with('b',$b)->with('dz',$b->dropzone);
+            if($booking->promo_id!=null AND $booking->jump_date->format('d-m-Y')=='28-08-2017'){
+                return view('pages/booking/mybooking/frequentClient/1-frequent')->with('b',$booking)->with('dz',$booking->dropzone);
             }
-            if($b->is_pending){
-                return view('pages/booking/mybooking/secondJumps/1-frequent')->with('b',$b)->with('dz',$b->dropzone);
+            if($booking->is_pending){
+                return view('pages/booking/mybooking/secondJumps/1-frequent')->with('b',$booking)->with('dz',$booking->dropzone);
             }
-            return view('pages/booking/mybooking/3-referral')->with('b',$b)->with('dz',$b->dropzone);
+            return view('pages/booking/mybooking/3-referral')->with('b',$booking)->with('dz',$booking->dropzone);
         } else {
             Session::flash('alert-danger','Código no Válido');
             return redirect()->route('my.booking');
@@ -902,56 +824,56 @@ class OnlineBooking extends Controller
     }
 
     public function myBookingPayment (Request $request, $code,$promo=0){
-        $b = Booking::where('code',$code)->first();
-        if($b==null) {
+        $booking = Booking::where('code',$code)->first();
+        if($booking==null) {
             Session::flash('alert-danger','Error. Reservación no encontrada');
             return redirect()->back();
         }
         if($promo==1){
-            return view('pages/booking/booking_payment_existing')->with('b',$b)->with('promo',1);
+            return view('pages/booking/booking_payment_existing')->with('b',$booking)->with('promo',1);
         }else{
-            return view('pages/booking/booking_payment_existing')->with('b',$b);
+            return view('pages/booking/booking_payment_existing')->with('b',$booking);
         }
     }
 
     Public function myBookingPaymentDo (Request $request, $idBook,$promo=0)
     {
-        $b = Booking::find($idBook);
-        if ($b == null) {
+        $booking = Booking::find($idBook);
+        if ($booking == null) {
             Session::flash('alert-danger', 'Codigo de Reserva Inválida');
             return redirect()->back();
         }
 
-        $jump = Jump::find($b->getJump()->id);
+        $jump = Jump::find($booking->getJump()->id);
         if ($jump == null) {
             Session::flash('alert-danger', 'Tipo de Salto Inválida');
             return redirect()->back();
         }
 
-        if($promo==1 AND $b->promo_id != null){
+        if($promo==1 AND $booking->promo_id != null){
             $payment = $this->mercadoPagoProcess(
                 $request,
-                $b->code . ' Complemento de Pago',
-                $b->calculoPagarAhora(),
+                $booking->code . ' Complemento de Pago',
+                $booking->calculoPagarAhora(),
                 $request->get('token')
             );
             $payment_status = $this->mercadoPagoValidation($payment);
-            $this->methodPaymentProcess($payment,$b);
+            $this->methodPaymentProcess($payment,$booking);
 
             if($payment['response']['status']=='approved'){
-                $b->deleteReferrals();
-                $b->updateCustomersPrice($b->getJump()->desired_price);
+                $booking->deleteReferrals();
+                $booking->updateCustomersPrice($booking->getJump()->desired_price);
             }
         } else {
             $payment = $this->mercadoPagoProcess(
                 $request,
-                $b->code . ' Pago en Línea',
-                $b->getReservationDiff(),
+                $booking->code . ' Pago en Línea',
+                $booking->getReservationDiff(),
                 $request->get('token')
             );
             $payment_status = $this->mercadoPagoValidation($payment);
-            $this->methodPaymentProcess($payment,$b);
-            $this->mercadoPagoSendMails($b,$payment_status);
+            $this->methodPaymentProcess($payment,$booking);
+            $this->mercadoPagoSendMails($booking,$payment_status);
         }
 
         return redirect()->route('my.booking.code',[$b->code]);
@@ -991,31 +913,31 @@ class OnlineBooking extends Controller
         $jump_time = '10:00:00';
 
         // INICIO New Booking
-        $b = new Booking();
-        $b->code = str_random(5);
-        $b->jump_date = $jump_date;
-        $b->jump_time = $jump_time;
-        $b->budget = $request->get('budget');
-        $b->follow_date = $jump_date->addWeek();
-        $b->comments = 'N/A';
-        $b->is_confirmed = 3; // Crear usuario onlinebooking
-        $b->seller_id = 1;
-        $b->promo_id = $dz->getPromoActive()->id;
+        $booking = new Booking();
+        $booking->code = str_random(5);
+        $booking->jump_date = $jump_date;
+        $booking->jump_time = $jump_time;
+        $booking->budget = $request->get('budget');
+        $booking->follow_date = $jump_date->addWeek();
+        $booking->comments = 'N/A';
+        $booking->is_confirmed = 3; // Crear usuario onlinebooking
+        $booking->seller_id = 1;
+        $booking->promo_id = $dz->getPromoActive()->id;
 
-        $b->org_name = $request->get('first_name').' '.$request->get('last_name');
-        $b->org_email = $request->get('email');
-        $b->org_phone = $request->get('phone');
+        $booking->org_name = $request->get('first_name').' '.$request->get('last_name');
+        $booking->org_email = $request->get('email');
+        $booking->org_phone = $request->get('phone');
 
-        $dz->bookings()->save($b);
+        $dz->bookings()->save($booking);
 
-        $c = new Customer();
-        $c->first_name = $request->get('first_name');
-        $c->last_name = $request->get('last_name');
-        $c->email = $request->get('email');
-        $c->phone = $request->get('phone');
-        $c->phone_work = '123'.str_random(4);
-        $c->phone_mobile = '123'.str_random(4);
-        $b->customers()->save($c,
+        $customer = new Customer();
+        $customer->first_name = $request->get('first_name');
+        $customer->last_name = $request->get('last_name');
+        $customer->email = $request->get('email');
+        $customer->phone = $request->get('phone');
+        $customer->phone_work = '123'.str_random(4);
+        $customer->phone_mobile = '123'.str_random(4);
+        $booking->customers()->save($customer,
             [
                 'jump_id'=>$jump->id,
                 'multimedia_id'=>null,
@@ -1026,32 +948,206 @@ class OnlineBooking extends Controller
             ]
         );
 
-        $p = new Payment();
-        $p->booking_id = $b->id;
-        $p->created_at = Carbon::now('America/Mexico_City');
-        $p->type = 'Ingreso de Asociado';
-        $p->transaction_string = 'Asociado';
-        $p->concept = 'Suscripcion de Asociado';
-        $p->amount = 1000;
-        $p->currency = 'MXN';
-        $p->is_verified = true;
-        $p->save();
+        $payment = new Payment();
+        $payment->booking_id = $booking->id;
+        $payment->created_at = Carbon::now('America/Mexico_City');
+        $payment->type = 'Ingreso de Asociado';
+        $payment->transaction_string = 'Asociado';
+        $payment->concept = 'Suscripcion de Asociado';
+        $payment->amount = 1000;
+        $payment->currency = 'MXN';
+        $payment->is_verified = true;
+        $payment->save();
 
-        $subject = 'Registro de Asociado de '.$b->org_name.' en '.$b->dropzone->name;
+        $subject = 'Registro de Asociado de '.$booking->org_name.' en '.$booking->dropzone->name;
 
         Mail::send('mail/associate_notification',
-            array('b' => $b),
-            function ($m) use($b,$subject) {
-                $m->to($b->org_email,$b->org_name)
+            array('b' => $booking),
+            function ($m) use($booking,$subject) {
+                $m->to($booking->org_email,$booking->org_name)
                     ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
                     ->subject($subject);
             });
 
-        Session::flash('alert-success','Booking #'.$b->code.' Successfully Created');
+        Session::flash('alert-success','Booking #'.$booking->code.' Successfully Created');
         return redirect()->route('admin.dz',[$dz->id]);
     }
 
+    public function createOrganizer (Request $request, $booking, $jump){
+        $has_price = $this->hasPrice($request,$jump);
 
+        $customer = new Customer();
+        $customer->first_name = $request->session()->get('org_firstname');
+        $customer->last_name = $request->session()->get('org_lastname');
+        $customer->email = $request->session()->get('org_email');
+        $customer->phone = $request->session()->get('org_phone');
+        $customer->phone_work = '123'.str_random(4);
+        $customer->phone_mobile = '123'.str_random(4);
+        $booking->customers()->save($customer,
+            [
+                'jump_id'=>$jump->id,
+                'multimedia_id'=>null,
+                'is_leader'=>true,
+                'has_jumped'=>false,
+                'has_price'=>$has_price,
+                'clave_budget'=>'ONLINE BOOKING',
+            ]
+        );
 
-}
+        $booking->org_name = $customer->first_name.' '.$customer->last_name;
+        $booking->org_email = $customer->email;
+        $booking->org_phone = $customer->phone;
+        $booking->update();
+    }
+
+    public function createGroupCustomers ( Request $request, $booking, $jump, $max){
+        if($max>1){
+            for($i=2;$i<=$max;$i++){
+                $has_price = $this->hasPrice(
+                        $jump,
+                        $request->session()->get('paym_pax'.$i),
+                        $request->session()->get('ref')
+                        );
+
+                $customer = new Customer();
+                $customer->first_name = $request->session()->get('name_pax'.$i);
+                $customer->last_name =  $request->session()->get('last_pax'.$i);
+                $customer->email = ' ';
+                $customer->phone = ' ';
+                $customer->phone_work = ' ';
+                $customer->phone_mobile = ' ';
+                $booking->customers()->save($customer,
+                    [
+                        'jump_id'=>$jump->id,
+                        'multimedia_id'=>null,
+                        'is_leader'=>false,
+                        'has_jumped'=>false,
+                        'has_price'=>$has_price,
+                        'clave_budget'=>'ONLINE BOOKING',
+                    ]);
+            }
+        }
+    }
+
+    public function hasPrice($jump, $pay_pax, $referral){
+        $has_price = $jump->regular_price;
+        if($pay_pax=="D"){ // "D" of Deposit
+            if($referral!=null){
+                $has_price = $jump->referral_price;
+            } else {
+                $has_price = $jump->regular_price;
+            }
+        }else{ // Everything Else
+            if($referral!=null){
+                $has_price = $jump->referral_price;
+            } else {
+                $has_price = $jump->regular_price;
+            }
+        }
+        return $has_price;
+    }
+
+    public function checkInBookingReferrals(Request $request, $booking, $max){
+        if($booking->promo_id==1 AND  $booking->getReservationDiff()!=0){
+            if($booking->customers()->count()>1){
+                for($i=2;$i<=$max;$i++){
+                    $cpay = new Payment();
+                    $cpay->booking_id = $booking->id;
+                    $cpay->created_at = Carbon::now();
+                    $cpay->transaction_string = $request->session()->get('name_pax'.$i).' '.$request->session()->get('last_pax'.$i);
+                    $cpay->concept = 'Promo INVITA AMIGOS';
+                    $cpay->type = 'INVITACION';
+                    $cpay->amount = $booking->promotion->promo_amount;
+                    $cpay->currency = 'MXN';
+                    $cpay->is_verified = true;
+                    $cpay->save();
+                }
+            }
+        }
+    }
+
+    public function checkParentBookingReferral(Request $request, $booking, $max, $ref){
+        if($ref!=null){
+            $referral = Booking::where('code',$ref)->first();
+            if($referral!=null){
+                $newRef = new Referral();
+                $newRef->code = $referral->code.'_'.$booking->code;
+                $newRef->referredBy_code = $referral->code;
+                $newRef->referredBy_id = $referral->id;
+                $newRef->taken_flag = ($payment['status']=='completed') ? true : false;
+                $newRef->taken_booking_code = $booking->code;
+                $newRef->taken_booking_id = $booking->id;
+                $newRef->date = Carbon::now('America/Mexico_City');
+                $newRef->is_confirmed = true;
+                $newRef->amount = $referral->promotion->promo_amount;
+                $newRef->save();
+
+                // Referral Benefit
+
+                if($payment['status']=='completed'){
+                    $p = new Payment();
+                    $p->booking_id = $referral->id;
+                    $p->created_at = Carbon::now();
+                    $p->transaction_string = $booking->org_name;
+                    $p->concept = 'Promo INVITA AMIGOS';
+
+                    $p->type = 'INVITACION';
+                    $p->amount = $booking->promotion->promo_amount;
+                    $p->currency = 'MXN';
+                    $p->is_verified = true;
+                    $p->save();
+
+                    Mail::send('mail/referral_addition',
+                        array('b' => $booking,'ref' => $referral),
+                        function ($m) use($booking,$referral) {
+                            $m->to($referral->org_email,$referral->org_name)
+                                ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
+                                ->subject(''.$booking->org_name.' ha aceptado tu Invitación en '.$booking->dropzone->name);
+                    });
+                }
+            }
+        }
+    }
+
+    public function openPaySendMails($booking){
+
+        $files = [
+                [
+                    "pdf/SKYDIVE_CUAUTLA-min.pdf",
+                    "Skydive_Cuautla.pdf",
+                    "application/pdf"
+                ],
+                [
+                    "pdf/SKYDIVE_PUEBLA-min.pdf",
+                    "Skydive_Puebla.pdf",
+                    "application/pdf"
+                ],
+                [
+                    "pdf/XTREMO.pdf",
+                    "Parque_Xtremo.pdf",
+                    "application/pdf"
+                ]
+        ];
+
+        Mail::send(
+            'mail/mail_success_approved',
+            array('b' => $booking,'ps'=>$booking->getPayments()),
+            function ($m) use ($booking, $files) {
+                $m->to($booking->org_email,$booking->org_name)
+                    ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
+                    ->subject('Confirmación de Reservación de '.$booking->org_name.' en '.$booking->dropzone->name);
+                
+                switch($booking->dropzone_id){
+                    case 2:
+                        $m->attach($files[1][0], ['as' => $files[1][1], 'mime' => $files[1][2]]);
+                        $m->attach($files[2][0], ['as' => $files[2][1], 'mime' => $files[2][2]]);
+                        break;
+                    case 1:
+                    default:
+                        $m->attach($files[0][0], ['as' => $files[0][1], 'mime' => $files[0][2]]);
+                }
+            });
+    }
+
+} // END CLASS
 
