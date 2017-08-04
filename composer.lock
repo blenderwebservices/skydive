@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
-    "content-hash": "5cae056d3b9af88f2a2bcbc9ad90a2bb",
+    "content-hash": "61dcddb4c41fd68f2e60a84f6cf3cffc",
     "packages": [
         {
             "name": "barryvdh/laravel-cors",
@@ -1764,16 +1764,16 @@
         },
         {
             "name": "openpay/sdk",
-            "version": "1.2.0",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "https://github.com/open-pay/openpay-php.git",
-                "reference": "6ec357af74453eccf94aa103f91d661277cb8cad"
+                "reference": "020fe1efd8a400f511550b1da2de853c9037a544"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/open-pay/openpay-php/zipball/6ec357af74453eccf94aa103f91d661277cb8cad",
-                "reference": "6ec357af74453eccf94aa103f91d661277cb8cad",
+                "url": "https://api.github.com/repos/open-pay/openpay-php/zipball/020fe1efd8a400f511550b1da2de853c9037a544",
+                "reference": "020fe1efd8a400f511550b1da2de853c9037a544",
                 "shasum": ""
             },
             "require": {
@@ -1807,7 +1807,7 @@
                 }
             ],
             "description": "This is a client implementing the payment services for Openpay at openpay.mx",
-            "time": "2016-06-22T18:41:51+00:00"
+            "time": "2017-06-09 16:21:18"
         },
         {
             "name": "paragonie/random_compat",
@@ -4614,7 +4614,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": [],
+    "stability-flags": {
+        "openpay/sdk": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
