@@ -128,11 +128,12 @@
                 <form method="post" id="pay" name="pay"  class="form-horizontal" role="form" action="{{ route('online.step.six.post',[$sb['dropzone']]) }}">
                 @endif
                     {{ csrf_field() }}
+                    <input type="hidden" name="token_id" id="token_id">
                     <fieldset>
                         <div class="form-group">
                             <label for="cardholderName" class="col-sm-4 control-label">Nombre del titular de la tarjeta: <span>*</span></label>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control" id="cardholderName" data-checkout="cardholderName" placeholder="" />
+                                <input type="text" class="form-control" id="cardholderName" data-checkout="cardholderName" placeholder="" data-openpay-card="holder_name"/>
                             </div>
                         </div>
                         <div class="form-group">
@@ -148,7 +149,7 @@
                         <div class="form-group">
                             <label for="cardNumber" class="col-sm-4 control-label">Numero de tarjeta: <span>*</span></label>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control" id="cardNumber" data-checkout="cardNumber" placeholder="4509 9535 6623 3704" />
+                                <input type="text" class="form-control" id="cardNumber" data-checkout="cardNumber" placeholder="4509 9535 6623 3704" data-openpay-card="card_number"/>
                             </div>
                         </div>
                         <div class="form-group">
@@ -162,7 +163,7 @@
                             <label for="securityCode" class="col-sm-4 control-label">Código de seguridad (CVV)
                             </label>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control" id="securityCode" data-checkout="securityCode" placeholder="123" />
+                                <input type="text" class="form-control" id="securityCode" data-checkout="securityCode" placeholder="123" data-openpay-card="cvv2"/>
                             </div>
                         </div>
                         <div class="form-group">
@@ -170,7 +171,7 @@
                             <div class="col-sm-8">
                                 <div class="row">
                                     <div class="col-sm-6">
-                                        <select id="cardExpirationMonth" class="form-control" data-checkout="cardExpirationMonth" >
+                                        <select id="cardExpirationMonth" class="form-control" data-checkout="cardExpirationMonth" data-openpay-card="expiration_month">
                                             <option value="1">01</option>
                                             <option value="2">02</option>
                                             <option value="3">03</option>
@@ -186,8 +187,7 @@
                                         </select>
                                     </div>
                                     <div class="col-sm-6">
-                                        <select id="cardExpirationYear" class="form-control" data-checkout="cardExpirationYear" >
-                                            <option value="2016">2016</option>
+                                        <select id="cardExpirationYear" class="form-control" data-checkout="cardExpirationYear" data-openpay-card="expiration_year">
                                             <option value="2017">2017</option>
                                             <option value="2018">2018</option>
                                             <option value="2019">2019</option>
@@ -235,7 +235,7 @@
                         </div>
                         <div class="form-group">
                             <div class="col-sm-6 pull-right">
-                                <input class="btn btn-flat btn-primary btn-block" type="submit" value="Procesar Pago" onsubmit="mercadopagosubmit()" />
+                                <a id="pay-button" class="btn btn-flat btn-primary btn-block">Procesar Pago<a/>
                             </div>
                         </div>
 
@@ -251,6 +251,8 @@
 
 @section('customscripts')
     <script src="https://secure.mlstatic.com/sdk/javascript/v1/mercadopago.js"></script>
+    <script type="text/javascript" src="https://openpay.s3.amazonaws.com/openpay.v1.min.js"></script>
+    <script type='text/javascript' src="https://openpay.s3.amazonaws.com/openpay-data.v1.min.js"></script>
     <style>
         .container {
             padding: 0;
@@ -407,8 +409,41 @@
             }
         }
 
+        /*-------------------Open pay section Init-------------------*/
+
+        function sucess_callbak(response) {
+            var token_id = response.data.id;
+            $('#token_id').val(token_id);
+            doSubmit = true;
+            $('#pay').submit();
+        }
+
+        function error_callbak(response) {
+            var desc = response.data.description != undefined ? response.data.description : response.message;
+            alert("ERROR [" + response.status + "] " + desc);
+        }
+
+        function openpayDoPay(event){
+            event.preventDefault();
+            if(!doSubmit){
+                OpenPay.token.extractFormAndCreate('pay', sucess_callbak, error_callbak);
+            }
+        }
+
+        /*-------------------Open pay section Finish-------------------*/
+
         $(document).ready(function() {
             Mercadopago.setPublishableKey("APP_USR-70426966-42a2-49dc-a954-06f42ac95a9c");
+
+            /*-------------------Open pay section Init-------------------*/
+
+            OpenPay.setId('mk7e0z5xras6v7qblvuo');
+            OpenPay.setApiKey('pk_d884a8ace1514b91b05ed0c21c6bae1f');
+            OpenPay.setSandboxMode(true);
+            //Se genera el id de dispositivo
+            var deviceSessionId = OpenPay.deviceData.setup("pay", "device_session_id");
+
+            /*-------------------Open pay section Finish-------------------*/
 
             var cardField = document.querySelector("#cardNumber");
             addEvent( cardField, 'change', guessingPaymentMethod);
