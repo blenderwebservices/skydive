@@ -43,9 +43,9 @@
             <div class="col-sm-8 col-sm-offset-2 col-xs-12">
                 <h3 class="text-center">Datos de la tarjeta de crédito o débito</h3>
                 @if(isset($b))
-                <form method="post" id="pay" class="form-horizontal" name="pay" role="form" action="{{ route('online.step.six.post',[$b->dropzone->id]) }}">
+                <form method="post" id="pay" class="form-horizontal well" name="pay" role="form" action="{{ route('online.step.six.post',[$b->dropzone->id]) }}">
                 @else
-                <form method="post" id="pay" class="form-horizontal" name="pay" role="form" action="{{ route('online.step.six.post',[$sb['dropzone']]) }}">
+                <form method="post" id="pay" class="form-horizontal well" name="pay" role="form" action="{{ route('online.step.six.post',[$sb['dropzone']]) }}">
                 @endif
                     {{ csrf_field() }}
                     <fieldset>
@@ -112,8 +112,8 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <div class="col-sm-6 pull-right">
-                                <a id="pay-button" class="btn btn-flat btn-primary btn-block"><i class="fa fa-lock" aria-hidden="true"></i> Pagar <span>
+                            <div class="col-sm-6  col-sm-offset-4">
+                                <a id="pay-button" class="btn btn-flat btn-primary btn-block lead"><i class="fa fa-lock" aria-hidden="true"></i> Pagar <span>
                                     @if(isset($b))
                                     @else
                                         ${{ $sb['total_payment'] }} MXN
@@ -313,7 +313,7 @@
         /*-------------------Open pay section Finish-------------------*/
 
         $(document).ready(function() {
-            Mercadopago.setPublishableKey("APP_USR-70426966-42a2-49dc-a954-06f42ac95a9c");
+            //Mercadopago.setPublishableKey("APP_USR-70426966-42a2-49dc-a954-06f42ac95a9c");
 
             /*-------------------Open pay section Init-------------------*/
 
