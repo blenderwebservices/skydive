@@ -179,8 +179,8 @@ class OnlineBooking extends Controller
         $customer = $this->createOpenpayCustomer(
             $request->session()->get('org_firstname'),
             $request->session()->get('org_lastname'),
-            $request->session()->get('org_email'),
-            $request->session()->get('org_phone')
+            $request->session()->get('org_phone'),
+            $request->session()->get('org_email')
         );
 
         // Process the payment with openpay API
@@ -195,17 +195,8 @@ class OnlineBooking extends Controller
         $payment_is_valid=$this->openPayValidation($payment);
         
         if($payment_is_valid){
-            $booking = App\Booking::create(
-                ['code'=>$code],
-                ['jump_date'=>$jump_date],
-                ['jump_time'=>$jump_time],
-                ['budget'=>$request->session()->get('budget')],
-                ['follow_date'=>$request->session()->get('follow_date')],
-                ['comments'=>$request->session()->get('comments')],
-                ['is_confirmed'=>2],
-                ['seller_id'=>3],
-                ['promo_id'=>($dz->getPromoActive()!=null) ? $dz->getPromoActive()->id : null]
-                );
+
+            $booking = $this->createOnlineBooking($request, $code, $jump_date, $jump_time);
             
             $this->createOrganizer($request,$booking, $jump);
             
@@ -419,7 +410,7 @@ class OnlineBooking extends Controller
             );
 
         $charge = $this->_openpay->charges->create($chargeData);
-        Log::info('Response ------> '.$charge);
+        Log::info('Response ------> '.json_encode($charge));
         return $charge;
     }
 
@@ -455,7 +446,7 @@ class OnlineBooking extends Controller
     }
 
     public function openPayValidation ($payment) {
-        if($payment['status']=='completed'){
+        if($payment->status=='completed'){
             return true;
         } else {
             Session::flash('alert-danger',$payment['description']);
@@ -545,14 +536,14 @@ class OnlineBooking extends Controller
 
         $p->booking_id = $booking->id;
         $p->created_at = Carbon::now('America/Mexico_City');
-        $p->transaction_string = $payment['status'].' | '.$payment["id"];
+        $p->transaction_string = $payment->status.' | '.$payment->id;
         $p->type = 'Pago en Linea | '.'OPENPAY';
 
-        $p->concept = $payment["status"].
-            ' | '.$payment["transaction_type"].
-            ' | '.$payment["card"]["type"].' ('.$payment["card"]["brand"].')';
-        $p->amount = $payment["amount"];
-        $p->currency = $payment["currency"];
+        $p->concept = $payment->status.
+            ' | '.$payment->transaction_type.
+            ' | '.$payment->card->type.' ('.$payment->card->brand.')';
+        $p->amount = $payment->amount;
+        $p->currency = $payment->currency;
         $p->is_verified = true;
         
         $booking->is_confirmed = 3;
@@ -973,8 +964,24 @@ class OnlineBooking extends Controller
         return redirect()->route('admin.dz',[$dz->id]);
     }
 
+    public function createOnlineBooking(Request $request, $code, $jump_date, $jump_time) {
+        $booking = new Booking();
+        $booking->code = $code;
+        $booking->jump_date = $jump_date;
+        $booking->jump_time = $jump_time;
+        $booking->budget = $request->session()->get('budget');
+        $booking->follow_date = $request->session()->get('follow_date');
+        $booking->comments = $request->session()->get('comments');
+        $booking->is_confirmed = 2;
+        $booking->seller_id = 3;
+        $booking->promo_id = ($dz->getPromoActive()!=null) ? $dz->getPromoActive()->id : null;
+        
+        $booking->save();
+        return $booking;
+    }
+
     public function createOrganizer (Request $request, $booking, $jump){
-        $has_price = $this->hasPrice($request,$jump);
+        $has_price = $this->hasPrice($request,$jump, $request->get('ref'));
 
         $customer = new Customer();
         $customer->first_name = $request->session()->get('org_firstname');
@@ -1030,18 +1037,24 @@ class OnlineBooking extends Controller
     }
 
     public function hasPrice($jump, $pay_pax, $referral){
+        Log::info('hasPrice Method ------> Starts');
         $has_price = $jump->regular_price;
+        Log::info('hasPrice Method ------> beforeIf = '.$has_price);
         if($pay_pax=="D"){ // "D" of Deposit
             if($referral!=null){
                 $has_price = $jump->referral_price;
+                Log::info('hasPrice Method ------> D-RefTrue = '.$has_price);
             } else {
                 $has_price = $jump->regular_price;
+                Log::info('hasPrice Method ------> D-RefFalse = '.$has_price);
             }
         }else{ // Everything Else
             if($referral!=null){
                 $has_price = $jump->referral_price;
+                Log::info('hasPrice Method ------> T-RefTrue = '.$has_price);
             } else {
                 $has_price = $jump->regular_price;
+                Log::info('hasPrice Method ------> T-RefFalse = '.$has_price);
             }
         }
         return $has_price;
