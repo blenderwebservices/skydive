@@ -37,136 +37,56 @@
             <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%">
             </div>
         </div>
-        <hr class="dotted">
-        @include('parts.booking.referidopor')
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2 col-xs-12">
-                <form method="GET" action="{{ route('paypal.proceed',['bookings'=>0]) }}">
-                    <div class="panel panel-primary-dark animated fadeInDown">
-                        <div class="panel-body">
-                            <h3 class="text-center" >Detalles</h3>
-                            <div class="row">
-                                <div class="col-lg-6 col-sm-12 text-right">Zona de Salto</div>
-                                <div class="col-lg-6 col-sm-12">
-                                    @if(isset($b))
-                                        {{ $b->dropzone->name }}
-                                    @else
-                                        {{ \App\Dropzone::find($sb['dropzone'])->name }}
-                                    @endif
-                                </div>
-                                <div class="col-lg-6 col-sm-12 text-right">Tipo de Salto</div>
-                                <div class="col-lg-6 col-sm-12">
-                                    @if(isset($b))
-                                        {{ $b->getJump()->description }}
-                                    @else
-                                        {{ \App\Jump::find($sb['jump_id'])->description }}
-                                    @endif
-                                </div>
-                                <div class="col-lg-6 col-sm-12 text-right">Fecha de Salto</div>
-                                <div class="col-lg-6 col-sm-12">
-                                    @if(isset($b))
-                                        {{ $b->jump_date }}
-                                    @else
-                                        {{ $sb['jump_date'] }}
-                                    @endif
-                                </div>
-                                <div class="col-lg-6 col-sm-12 text-right">Hora de Salto</div>
-                                <div class="col-lg-6 col-sm-12">
-                                    @if(isset($b))
-                                        {{ $b->jump_time }}
-                                    @else
-                                        {{ $sb['jump_time'] }}
-                                    @endif
-                                </div>
-                            </div>
-                            <!--
-                            if($sb['people']>=1)
-                                <div class="row">
-                                    <div class="col-lg-2 text-right"># 1</div>
-                                    <div class="col-lg-4 text-center">{ $sb['org_firstname']." ".$sb['org_lastname'] }}</div>
-                                    <div class="col-lg-6 text-success">
-                                        a pagar
-                                        if($sb['org_payment']=='D')
-                                            depósito de $ { \App\Jump::find($sb['jump_id'])->online_deposit }} Pesos
-                                        else
-                                            salto de $ { \App\Jump::find($sb['jump_id'])->desired_price }} Pesos
-                                        endif
-                                    </div>
-                                    for($i=2;$i<=$sb['people'];$i++)
-                                        <div class="col-lg-2 text-right"># { $i }}</div>
-                                        <div class="col-lg-4 text-center">{ $sb['name_pax'.$i]." ".$sb['last_pax'.$i] }}</div>
-                                        <div class="col-lg-6 text-success">
-                                            a pagar
-                                            if($sb['paym_pax'.$i]=='D')
-                                                depósito de $ { \App\Jump::find($sb['jump_id'])->online_deposit }} Pesos
-                                            else
-                                                salto de $ { \App\Jump::find($sb['jump_id'])->desired_price }} Pesos
-                                            endif
-                                        </div>
-                                    endfor
-
-                                </div>
-                            endif
-                                            -->
-
-                        </div>
-
-                    </div>
-                </form>
-            </div>
-        </div>
         <!--
         -->
         <div class="row">
             <div class="col-sm-8 col-sm-offset-2 col-xs-12">
-                <h3 class="text-center">Datos de la Tarjeta de Crédito/Débito</h3>
+                <h3 class="text-center">Datos de la tarjeta de crédito o débito</h3>
                 @if(isset($b))
-                <form method="post" id="pay" name="pay"  class="form-horizontal" role="form" action="{{ route('online.step.six.post',[$b->dropzone->id]) }}">
+                <form method="post" id="pay" class="form-horizontal well" name="pay" role="form" action="{{ route('online.step.six.post',[$b->dropzone->id]) }}">
                 @else
-                <form method="post" id="pay" name="pay"  class="form-horizontal" role="form" action="{{ route('online.step.six.post',[$sb['dropzone']]) }}">
+                <form method="post" id="pay" class="form-horizontal well" name="pay" role="form" action="{{ route('online.step.six.post',[$sb['dropzone']]) }}">
                 @endif
                     {{ csrf_field() }}
-                    <input type="hidden" name="token_id" id="token_id">
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <p>Tarjetas de crédito</p>
+                            <img class="img-responsive" src="{{ asset('img/openpay/cards1.png') }}" alt="Tarjetas de crédito img">
+                        </div>
+                        <div class="col-sm-8">
+                            <p>Tarjetas de débito</p>
+                            <img class="img-responsive" src="{{ asset('img/openpay/cards2.png') }}" alt="Tarjetas de crédito img">
+                        </div>
+                    </div>
                     <fieldset>
+                        <input type="hidden" name="token_id" id="token_id">
                         <div class="form-group">
-                            <label for="cardholderName" class="col-sm-4 control-label">Nombre del titular de la tarjeta: <span>*</span></label>
-                            <div class="col-sm-8">
-                                <input type="text" class="form-control" id="cardholderName" data-checkout="cardholderName" placeholder="" data-openpay-card="holder_name"/>
+                            <div class="col-sm-8 col-sm-offset-2">
+                                <label for="cardholderName">Nombre (así como aparece en la tarjeta)</label>
+                                <input type="text" class="form-control" id="cardholderName" name="cardholderName" data-openpay-card="holder_name"/>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="email" class="col-sm-4 control-label">Correo electrónico del titular <span>*</span></label>
-                            <div class="col-sm-8">
-                                @if(isset($b))
-                                    <input id="email" class="form-control" name="email" value="{{ $b->org_email }}" type="email" placeholder="email@email.com" />
-                                @else
-                                    <input id="email" class="form-control" name="email" value="{{ $sb['org_email'] }}" type="email" placeholder="email@email.com" />
-                                @endif
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="cardNumber" class="col-sm-4 control-label">Número de tarjeta: <span>*</span></label>
-                            <div class="col-sm-8">
+                            <div class="col-sm-8 col-sm-offset-2">
+                                <label for="cardNumber">Número de la tarjeta</label>
                                 <input type="text" class="form-control" id="cardNumber" data-checkout="cardNumber" placeholder="4509 9535 6623 3704" data-openpay-card="card_number"/>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="inputTypeJ" class="col-sm-4 control-label text-muted"></label>
-                            <div class="col-sm-8" id="inputTypeJ">
+                            <div class="col-sm-8 col-sm-offset-2" id="inputTypeJ">
                                 <input type="text" class="form-control" id="paymentMethodDisplayer" value="" placeholder="Tipo de Tarjeta" disabled>
                                 <input type="text" class="form-control" id="paymentMethodId" name="paymentMethodId" style="display: none;">
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="securityCode" class="col-sm-4 control-label">Código de seguridad (CVV)
-                            </label>
-                            <div class="col-sm-8">
+                            <div class="col-sm-8 col-sm-offset-2">
+                                <label for="securityCode">Código de seguridad (CVV)</label>
                                 <input type="text" class="form-control" id="securityCode" data-checkout="securityCode" placeholder="123" data-openpay-card="cvv2"/>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="col-sm-4 control-label"  for="cardExpirationMonth">Expiration Month & Year: <span>*</span></label>
-                            <div class="col-sm-8">
+                            <div class="col-sm-8 col-sm-offset-2">
+                                <label for="cardExpirationMonth">Fecha de expiración</label>
                                 <div class="row">
                                     <div class="col-sm-6">
                                         <select id="cardExpirationMonth" class="form-control" data-checkout="cardExpirationMonth" data-openpay-card="expiration_month">
@@ -201,50 +121,32 @@
 
                             </div>
                         </div>
-                        <div class="form-group" style="display: none">
-                            <label class="col-sm-4 control-label" for="docType">Document type:</label>
-                            <div class="col-sm-8">
-                                <select id="docType" class="form-control" data-checkout="docType">
-
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="form-group" style="display: none">
-                            <label class="col-sm-4 control-label" for="docNumber">Document number:</label>
-                            <div class="col-sm-8">
-                                <input type="text" class="form-control" id="docNumber" data-checkout="docNumber" placeholder="12345678" />
-                            </div>
-                        </div>
                         <div class="form-group">
-                            <div class="col-sm-12">
-                                <div class="row">
-                                    <div class="col-xs-8 text-right">
-                                        <h4>Total</h4>
-                                    </div>
-                                    <div class="col-xs-4 text-left">
-                                        @if(isset($b))
-                                        @else
-                                            <h4>$ {{ $sb['total_payment'] }} MXN</h4>
-                                        @endif
-                                    </div>
-                                </div>
+                            <div class="col-sm-8 col-sm-offset-2">
+                                <span>Transacciones realizadas vía:</span>
+                                <img class="img-responsive" src="{{ asset('img/openpay/openpay.png') }}" alt="openpay logo img">
+                            </div>
+                            <div class="col-sm-6  col-sm-offset-4">
+                                <a id="pay-button" class="btn btn-flat btn-primary btn-block lead"><i class="fa fa-lock" aria-hidden="true"></i> Pagar <span>
+                                    @if(isset($b))
+                                    @else
+                                        ${{ $sb['total_payment'] }} MXN
+                                    @endif
+                                </span><a/>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-6 pull-right">
-                                <a id="pay-button" class="btn btn-flat btn-primary btn-block">Procesar Pago<a/>
-                            </div>
-                        </div>
-
                     </fieldset>
+                    <div class="form-group">
+                        <div class="col-sm-8 col-sm-offset-2">
+                            <img class="img-responsive" src="{{ asset('img/openpay/security.png') }}" alt="security img">
+                            <p>Tus pagos se ejecutan de forma segura con encriptación de 256 bits.</p>
+                        </div>    
+                    </div>
                 </form>
             </div>
         </div>
     </div>
-    <div style="min-height: 100px;">
-
-    </div>
+    <div style="min-height: 100px;"></div>
 @endsection
 
 @section('customscripts')
