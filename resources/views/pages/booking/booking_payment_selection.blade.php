@@ -48,12 +48,22 @@
                 <form method="post" id="pay" class="form-horizontal well" name="pay" role="form" action="{{ route('online.step.six.post',[$sb['dropzone']]) }}">
                 @endif
                     {{ csrf_field() }}
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <p>Tarjetas de crédito</p>
+                            <img class="img-responsive" src="{{ asset('img/openpay/cards1.png') }}" alt="Tarjetas de crédito img">
+                        </div>
+                        <div class="col-sm-8">
+                            <p>Tarjetas de débito</p>
+                            <img class="img-responsive" src="{{ asset('img/openpay/cards2.png') }}" alt="Tarjetas de crédito img">
+                        </div>
+                    </div>
                     <fieldset>
                         <input type="hidden" name="token_id" id="token_id">
                         <div class="form-group">
                             <div class="col-sm-8 col-sm-offset-2">
                                 <label for="cardholderName">Nombre (así como aparece en la tarjeta)</label>
-                                <input type="text" class="form-control" id="cardholderName" data-openpay-card="holder_name"/>
+                                <input type="text" class="form-control" id="cardholderName" name="cardholderName" data-openpay-card="holder_name"/>
                             </div>
                         </div>
                         <div class="form-group">
@@ -112,6 +122,10 @@
                             </div>
                         </div>
                         <div class="form-group">
+                            <div class="col-sm-8 col-sm-offset-2">
+                                <span>Transacciones realizadas vía:</span>
+                                <img class="img-responsive" src="{{ asset('img/openpay/openpay.png') }}" alt="openpay logo img">
+                            </div>
                             <div class="col-sm-6  col-sm-offset-4">
                                 <a id="pay-button" class="btn btn-flat btn-primary btn-block lead"><i class="fa fa-lock" aria-hidden="true"></i> Pagar <span>
                                     @if(isset($b))
@@ -122,6 +136,12 @@
                             </div>
                         </div>
                     </fieldset>
+                    <div class="form-group">
+                        <div class="col-sm-8 col-sm-offset-2">
+                            <img class="img-responsive" src="{{ asset('img/openpay/security.png') }}" alt="security img">
+                            <p>Tus pagos se ejecutan de forma segura con encriptación de 256 bits.</p>
+                        </div>    
+                    </div>
                 </form>
             </div>
         </div>
@@ -313,7 +333,7 @@
         /*-------------------Open pay section Finish-------------------*/
 
         $(document).ready(function() {
-            //Mercadopago.setPublishableKey("APP_USR-70426966-42a2-49dc-a954-06f42ac95a9c");
+            Mercadopago.setPublishableKey("APP_USR-70426966-42a2-49dc-a954-06f42ac95a9c");
 
             /*-------------------Open pay section Init-------------------*/
 
