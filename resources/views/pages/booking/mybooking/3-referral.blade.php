@@ -139,12 +139,7 @@
                                                     -->
                                                 </td>
                                                 <td> $
-                                                    @if($c->pivot->has_price!=null)
-                                                        {{ $c->pivot->has_price }}
-                                                    @else
-                                                        {{ $b->getJump()->desired_price-\Cartalyst\Sentinel\Native\Facades\Sentinel::getUser()->is_partner_commission }}
-                                                    @endif
-                                                    MXN
+                                                   {{ $c->has_price }}
                                                 </td>
                                             </tr>
                                         @endforeach
