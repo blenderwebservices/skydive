@@ -72,12 +72,14 @@
                                 <input type="text" class="form-control" id="cardNumber" data-checkout="cardNumber" placeholder="4509 9535 6623 3704" data-openpay-card="card_number"/>
                             </div>
                         </div>
+                        <!--
                         <div class="form-group">
                             <div class="col-sm-8 col-sm-offset-2" id="inputTypeJ">
                                 <input type="text" class="form-control" id="paymentMethodDisplayer" value="" placeholder="Tipo de Tarjeta" disabled>
                                 <input type="text" class="form-control" id="paymentMethodId" name="paymentMethodId" style="display: none;">
                             </div>
                         </div>
+                        -->
                         <div class="form-group">
                             <div class="col-sm-8 col-sm-offset-2">
                                 <label for="securityCode">Código de seguridad (CVV)</label>
@@ -321,11 +323,13 @@
         function error_callbak(response) {
             var desc = response.data.description != undefined ? response.data.description : response.message;
             alert("ERROR [" + response.status + "] " + desc);
+            $("#pay-button").prop("disabled", false);
         }
 
         function openpayDoPay(event){
             event.preventDefault();
             if(!doSubmit){
+                $("#pay-button").prop("disabled", true);
                 OpenPay.token.extractFormAndCreate('pay', sucess_callbak, error_callbak);
             }
         }
@@ -333,7 +337,7 @@
         /*-------------------Open pay section Finish-------------------*/
 
         $(document).ready(function() {
-            Mercadopago.setPublishableKey("APP_USR-70426966-42a2-49dc-a954-06f42ac95a9c");
+            //Mercadopago.setPublishableKey("APP_USR-70426966-42a2-49dc-a954-06f42ac95a9c");
 
             /*-------------------Open pay section Init-------------------*/
 
@@ -344,6 +348,11 @@
             var deviceSessionId = OpenPay.deviceData.setup("pay", "device_session_id");
 
             /*-------------------Open pay section Finish-------------------*/
+
+            var flashMessage = document.getElementById('flashMessage');
+            var pay = document.getElementById('pay');
+            pay.appendChild(flashMessage)
+            pay.insertBefore(flashMessage, pay.childNodes[0]);
 
             var cardField = document.querySelector("#cardNumber");
             addEvent( cardField, 'change', guessingPaymentMethod);
