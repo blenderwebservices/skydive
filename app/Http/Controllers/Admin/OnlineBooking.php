@@ -789,7 +789,7 @@ class OnlineBooking extends Controller
                 Session::flash('alert-danger','Código Expirado');
                 return redirect()->route('my.booking');
             }
-            if($booking->promo_id!=null AND $booking->jump_date->format('d-m-Y')=='28-08-2017'){
+            if($booking->promo_id!=null AND $booking->jump_date->format('d-m-Y')=='07-05-2018'){
                 return view('pages/booking/mybooking/frequentClient/1-frequent')->with('b',$booking)->with('dz',$booking->dropzone);
             }
             if($booking->is_pending){
