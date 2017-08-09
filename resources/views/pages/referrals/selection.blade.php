@@ -74,11 +74,6 @@
                                     @else
                                         <li><i class="fa fa-car"></i> Ver Ubicación (<a href="https://goo.gl/maps/r7uorZKMEF42" target="_blank">ver mapa</a>)</li>
                                     @endif
-                                    <li><i class="fa fa-money"></i>Metodos de Pago en Línea:
-                                        <ul>
-                                            <li>Tarjetas de Débito o Crédito (Visa, MasterCard, AmericanExpress)</li>
-                                        </ul>
-                                    </li>
                                     <li><i class="fa fa-ban"></i>Reserva con 72 horas de Anticipación</li>
                                     <li><i class="fa fa-ban"></i>(**) No Incluye servicios de fotos o video</li>
                                 </ul>
@@ -93,6 +88,20 @@
 
             </div>
             <div class="row">
+                <div class="col-sm-12">
+                    <div class="well">
+                        <p>Método de pago en línea a través de:</p>
+                        <div class="col-sm-12 col-sm-offset-4">
+                            <img class="img-responsive" src="{{ asset('img/openpay/openpay.png') }}" alt="openpay logo img">
+                        </div>
+                        <p>Tarjetas de crédito:</p>
+                        <div class="col-sm-12 col-sm-offset-3">
+                            <img class="img-responsive" src="{{ asset('img/openpay/cards1.png') }}" alt="Tarjetas de crédito img">
+                        </div>
+                        <p>Tarjetas de débito:</p>
+                        <img class="img-responsive" src="{{ asset('img/openpay/cards2.png') }}" alt="Tarjetas de crédito img">
+                    </div>
+                </div>
                 <div class="col-sm-12">
                     <div class="alert alert-info">
                         <ul>
