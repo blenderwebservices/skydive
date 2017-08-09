@@ -1547,7 +1547,7 @@ class Admin extends BaseController
     public function checkDiverMain () {
         $dz = Dropzone::find(1);
         $divers = $dz->bookings()
-                    ->where('jump_date','2017-08-28')
+                    ->where('jump_date','2018-05-07')
                     ->where('budget','DIVER')
                     ->orWhere('budget','STAFF')
                     ->get();
