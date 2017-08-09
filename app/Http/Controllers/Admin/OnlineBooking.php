@@ -33,9 +33,7 @@ class OnlineBooking extends Controller
         );
         
         $this->_openpay = \Openpay::getInstance('mk7e0z5xras6v7qblvuo','sk_dfb8342ae7624e37bb885bab1902d5e1');
-
-        
-
+        \Openpay::setProductionMode(env('PRODUCTION_MODE',true));
     }
 
     public function selectionDropzone(){
@@ -165,6 +163,14 @@ class OnlineBooking extends Controller
             Session::flash('alert-danger','Error');
             return redirect()->back();
         }
+
+        // Validate Token & Device Session ID
+        $this->validate($request, [
+            'device_session_id'=>'required',
+            'token_id'=>'required',
+            'cardholderName'=>'required',
+        ]);
+
         // Gets Date & Hour & People Qty for the Booking
         $jump_date = Carbon::parse($request->session()->get('jump_date'));
         $jump_time = $request->session()->get('jump_time');
@@ -193,10 +199,10 @@ class OnlineBooking extends Controller
 
         // Check Payment Status
         $payment_is_valid=$this->openPayValidation($payment);
-        
+
         if($payment_is_valid){
 
-            $booking = $this->createOnlineBooking($request, $code, $jump_date, $jump_time);
+            $booking = $this->createOnlineBooking($request, $dz, $code, $jump_date, $jump_time);
             
             $this->createOrganizer($request,$booking, $jump);
             
@@ -212,7 +218,7 @@ class OnlineBooking extends Controller
 
             $request->session()->flush();
             Session::flash('alert alert-success','Tu Reservación fue Procesada Satisfactoriamente!');
-            Session::flash('alert alert-info','Estado del Pago: '.$payment_status);
+            Session::flash('alert alert-info','Estado del Pago: '.$payment->status);
             return redirect()->route('online.step.seven',[$booking->dropzone->id,$booking->code]);
         } else {
             return redirect()->back();
@@ -399,8 +405,9 @@ class OnlineBooking extends Controller
 
         $token = $request->get('token_id');
         $device_session_id = $request->get('device_session_id');
-
-        $chargeData = array(
+        $charge = null;
+        try {
+            $chargeData = array(
             'method' => 'card',
             'source_id' => $token,
             'amount' => (float)$amount,
@@ -408,8 +415,22 @@ class OnlineBooking extends Controller
             'device_session_id' => $device_session_id,
             'customer' => $customer
             );
+            
+            $charge = $this->_openpay->charges->create($chargeData);
+        } catch (\OpenpayApiTransactionError $e) {
+            Session::flash('alert-danger',$e->getdescription());
+        } catch (\OpenpayApiRequestError $e) {
+            Session::flash('alert-danger',$e->getdescription());
+        } catch (\OpenpayApiConnectionError $e) {
+            Session::flash('alert-danger',$e->getdescription());
+        } catch (\OpenpayApiAuthError $e) {
+            Session::flash('alert-danger',$e->getdescription());
+        } catch (\OpenpayApiError $e) {
+            Session::flash('alert-danger',$e->getdescription());
+        } catch (Exception $e) {
+            Session::flash('alert-danger',$e->getdescription());
+        }
 
-        $charge = $this->_openpay->charges->create($chargeData);
         Log::info('Response ------> '.json_encode($charge));
         return $charge;
     }
@@ -446,10 +467,11 @@ class OnlineBooking extends Controller
     }
 
     public function openPayValidation ($payment) {
+        if($payment == null) return false;
         if($payment->status=='completed'){
             return true;
         } else {
-            Session::flash('alert-danger',$payment['description']);
+            Session::flash('alert-danger',json_encode($payment));
             return false;
         }
     }
@@ -536,12 +558,9 @@ class OnlineBooking extends Controller
 
         $p->booking_id = $booking->id;
         $p->created_at = Carbon::now('America/Mexico_City');
-        $p->transaction_string = $payment->status.' | '.$payment->id;
+        $p->transaction_string = $payment->status;
         $p->type = 'Pago en Linea | '.'OPENPAY';
-
-        $p->concept = $payment->status.
-            ' | '.$payment->transaction_type.
-            ' | '.$payment->card->type.' ('.$payment->card->brand.')';
+        $p->concept = $payment->card->type.' ('.$payment->card->brand.')';
         $p->amount = $payment->amount;
         $p->currency = $payment->currency;
         $p->is_verified = true;
@@ -964,8 +983,9 @@ class OnlineBooking extends Controller
         return redirect()->route('admin.dz',[$dz->id]);
     }
 
-    public function createOnlineBooking(Request $request, $code, $jump_date, $jump_time) {
+    public function createOnlineBooking(Request $request, $dz, $code, $jump_date, $jump_time) {
         $booking = new Booking();
+        $booking->dropzone_id = $dz->id;
         $booking->code = $code;
         $booking->jump_date = $jump_date;
         $booking->jump_time = $jump_time;

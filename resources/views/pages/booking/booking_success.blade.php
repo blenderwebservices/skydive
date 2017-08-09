@@ -50,12 +50,13 @@
                                 @if($b->getPayments()->count()>0)
                                     @if($b->getPayments()->count()==1)
                                         @foreach($b->getPayments() as $p)
-                                            @if( strpos( $p->transaction_string, 'approved' ) !== false )
-                                                <div class="alert alert-success">
+                                            {{ $p->transaction_string }}
+                                            @if($p->transaction_string == 'completed')
+                                                <div class="alert alert-success text-center">
                                                     <h3>Pago Exitoso</h3>
                                                 </div>
                                             @else
-                                                <div class="alert alert-warning">
+                                                <div class="alert alert-warning text-center">
                                                     <h3>Pago en Proceso</h3>
                                                 </div>
                                             @endif
@@ -85,65 +86,14 @@
                                         <td>{{ $b->customers->count() }} personas</td>
                                     </tr>
                                 </table>
-                                <h4>Datos del Organizador</h4>
-                                <table class="table table-responsive">
-                                    <tr>
-                                        <td>Nombre</td>
-                                        <td>{{ $b->org_name }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Email</td>
-                                        <td>{{ $b->org_email }} </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Teléfono</td>
-                                        <td>{{ $b->org_phone }} </td>
-                                    </tr>
-                                </table>
-                                <h4>Detalles del Grupo</h4>
-                                <table class="table table-responsive">
-                                    <tr >
-                                        <td>Integrantes</td>
-                                        <td>Precio del Salto</td>
-                                    </tr>
-                                    @foreach($b->customers as $c)
-                                        <tr>
-                                            <td >
-                                                {{ $c->first_name.' '.$c->last_name }}
-                                            </td>
-                                            <td > $
-                                                @if($c->pivot->has_price!=null)
-                                                    {{ $c->pivot->has_price }}
-                                                @else
-                                                    {{ $b->getJump()->desired_price }}
-                                                @endif
-                                                MXN
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </table>
-                                <h4>Pagos Realizados</h4>
-                                <table class="table table-responsive">
-                                    <tr>
-                                        <td>Fecha</td>
-                                        <td>Referencia</td>
-                                        <td>Tipo de Movimiento</td>
-                                        <td>Importe</td>
-                                    </tr>
-                                    @foreach($b->getPayments() as $p)
-                                        <tr>
-                                            <td>{{ \Carbon\Carbon::parse($p->created_at)->format('l d-M-y')}}</td>
-                                            <td>{{ $p->transaction_string }}</td>
-                                            <td>{{ $p->type }}</td>
-                                            <td>$ {{ $p->amount }} {{ $p->currency }}</td>
-                                        </tr>
-                                    @endforeach
-                                </table>
                             </div>
                             <div class="panel-footer">
                                 <div class="row">
                                     <div class="col-lg-6 col-lg-offset-3">
-                                        <a class="btn btn-block btn-success btn-flat" href="{{ route('my.booking.code',[$b->code]) }}"> Ir al Panel de Mi Reserva</a>
+                                        <a class="btn btn-block btn-success btn-flat" href="{{ route('my.booking.code',[$b->code]) }}"> Ir al Panel de Reserva</a>
+                                        <p class="text-muted text-center" style="color:white;text-shadow: -1px 0 black, 0 1px black, 1px 0 black, 0 -1px black;">
+                                            * En el panel de reserva se encuentra toda la información referente a tus pagos.
+                                        </p>
                                     </div>
                                 </div>
                             </div>
