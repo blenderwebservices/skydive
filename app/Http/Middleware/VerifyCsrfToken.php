@@ -12,7 +12,7 @@ class VerifyCsrfToken extends BaseVerifier
      * @var array
      */
     protected $except = [
-        'mercadopago/webhook/skydive-cuautla',
+        'webhooks/openpay',
         'api/v1',
     ];
 }
