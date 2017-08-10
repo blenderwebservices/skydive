@@ -23,6 +23,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        // Facade to Object binding
+        $this->app->bind('channellog', 'App\Helpers\ChannelWriter');
     }
 }
