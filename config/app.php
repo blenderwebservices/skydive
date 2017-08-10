@@ -253,6 +253,10 @@ return [
          */
         'PDF' => Barryvdh\DomPDF\Facade::class,
 
+        /*
+         * Custom Alias Class
+         */
+        'ChannelLog' => App\Contracts\Facades\ChannelLog::class,
     ],
 
 ];

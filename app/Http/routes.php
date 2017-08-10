@@ -222,6 +222,11 @@ Route::group([
     Route::get('/api/v1/bookings/availability/{dropzone}/{date}/{people}','Admin\RestBookings@indexPeople')->name('api.bookings.availability.people');
 
     /*
+     * Openpay WebHook
+     */
+    Route::post('webhooks/openpay','Admin\OnlineBooking@handleOpenpayWebhook')->name('webhook.openpay');
+
+    /*
      * Mercado Pago WebHook
      */
     Route::post('mercadopago/webhook/skydive-cuautla','Admin\OnlineBooking@receivePayment')->name('mercado.pago.web.hook');

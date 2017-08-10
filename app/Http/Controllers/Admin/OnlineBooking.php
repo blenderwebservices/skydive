@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
 
+use ChannelLog;
 use Openpay;
 
 class OnlineBooking extends Controller
@@ -242,6 +243,10 @@ class OnlineBooking extends Controller
             return redirect()->back();
         }
         return view('pages/booking/booking_success')->with('dz',$dz)->with('b',$b);
+    }
+
+    public function handleOpenpayWebhook(Request $request) {
+        ChannelLog::write('openpay', $request->getContent());
     }
 
     public function receivePayment(Request $request) {
