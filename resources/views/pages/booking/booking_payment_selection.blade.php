@@ -207,9 +207,73 @@
         .progressbar li.active + li:after {
             background-color: #55b776;
         }
+        .mastercard {
+            background-image:url("{{ asset('img/openpay/mastercard.png') }}");
+            background-repeat: no-repeat;
+            background-position: 98% 50%;
+            background-size: 45px;
+        }
+        .visa {
+            background-image:url("{{ asset('img/openpay/visa.png') }}");
+            background-repeat: no-repeat;
+            background-position: 98% 50%;
+            background-size: 45px;
+        }
+        .visa-electron {
+            background-image:url("{{ asset('img/openpay/visa-electron.png') }}");
+            background-repeat: no-repeat;
+            background-position: 98% 50%;
+            background-size: 45px;
+        }
+        .american {
+            background-image:url("{{ asset('img/openpay/american.png') }}");
+            background-repeat: no-repeat;
+            background-position: 98% 50%;
+            background-size: 45px;
+        }
+        .diners {
+            background-image:url("{{ asset('img/openpay/diners.png') }}");
+            background-repeat: no-repeat;
+            background-position: 98% 50%;
+            background-size: 45px;
+        }
+        .discover {
+            background-image:url("{{ asset('img/openpay/discover.png') }}");
+            background-repeat: no-repeat;
+            background-position: 98% 50%;
+            background-size: 45px;
+        }
+        .jcb {
+            background-image:url("{{ asset('img/openpay/jcb.png') }}");
+            background-repeat: no-repeat;
+            background-position: 98% 50%;
+            background-size: 45px;
+        }
     </style>
 
     <script>
+        function hasClass(el, className) {
+            if (el.classList)
+                return el.classList.contains(className)
+            else
+                return !!el.className.match(new RegExp('(\\s|^)' + className + '(\\s|$)'))
+        }
+
+        function addClass(el, className) {
+            if (el.classList)
+                el.classList.add(className)
+            else if (!hasClass(el, className)) el.className += " " + className
+        }
+
+        function removeClass(el, className) {
+            if (el.classList)
+                el.classList.remove(className)
+            else if (hasClass(el, className)) {
+                var reg = new RegExp('(\\s|^)' + className + '(\\s|$)')
+                el.className=el.className.replace(reg, ' ')
+            }
+        }
+
         function addEvent(el, eventName, handler){
             if (el.addEventListener) {
                 el.addEventListener(eventName, handler, false);
@@ -222,96 +286,54 @@
 
         function typeOfCard(typeString){
             switch (typeString){
-                case "debvisa":
-                    return "VISA";
-                case "debmaster":
-                    return "MASTER";
-                case "visa":
-                    return "VISA";
-                case "master":
-                    return "MASTER";
-                case "amex":
-                    return "AMERICAN EXPRESS";
+                case "Mastercard":
+                    return "mastercard";
+                case "Visa":
+                    return "visa";
+                case "Visa Electron":
+                    return "visa-electron";
+                case "American Express":
+                    return "american";
+                case "Diners Club Carte Blanche":
+                    return "diners";
+                case "Discover":
+                    return "discover";
+                case "JCB":
+                    return "jcb";
+                default:
+                    return "none";
             }
         }
 
-        function getBin() {
+        function getCardNumber() {
             var ccNumber = document.querySelector('input[data-checkout="cardNumber"]');
-            return ccNumber.value.replace(/[ .-]/g, '').slice(0, 6);
+            return ccNumber.value.replace(/[ .-]/g, '')
         }
 
         function guessingPaymentMethod(event) {
-            var bin = getBin();
+            var cardNumber = getCardNumber()
+            var cardNumberInput = document.getElementById('cardNumber')
+            var typeCard
+            var cardClass
+
+            cardNumberInput.setAttribute('class', 'form-control')
 
             if (event.type == "keyup") {
-                if (bin.length >= 6) {
-                    Mercadopago.getPaymentMethod({
-                        "bin": bin
-                    }, setPaymentMethodInfo);
+                if (cardNumber.length >=6) {
+                    typeCard = OpenPay.card.cardType(cardNumber)
+                    var cardClass = typeOfCard(typeCard)
+                    addClass(cardNumberInput, cardClass)
                 }
             } else {
                 setTimeout(function() {
-                    if (bin.length >= 6) {
-                        Mercadopago.getPaymentMethod({
-                            "bin": bin
-                        }, setPaymentMethodInfo);
+                    if (cardNumber.length >=6) {
+                        typeCard = OpenPay.card.cardType(cardNumber)
+                        var cardClass = typeOfCard(typeCard)
+                        addClass(cardNumberInput,cardClass)
                     }
                 }, 100);
             }
         }
-
-        function setPaymentMethodInfo(status, response) {
-            if (status == 200) {
-                // do somethings ex: show logo of the payment method
-                var pmField = document.querySelector('input[id=paymentMethodDisplayer]');
-                pmField.setAttribute('value',typeOfCard(response[0].id));
-
-                var form = document.querySelector('#pay');
-                if (document.querySelector("input[name=paymentMethodId]") == null) {
-                    var paymentMethod = document.createElement('input');
-                    paymentMethod.setAttribute('name', "paymentMethodId");
-                    paymentMethod.setAttribute('type', "hidden");
-                    paymentMethod.setAttribute('value', response[0].id);
-
-                    form.appendChild(paymentMethod);
-                } else {
-                    document.querySelector("#paymentMethodId").setAttribute('value',response[0].id);
-                }
-            }
-        }
-
-        function doPay(event){
-            event.preventDefault();
-            if(!doSubmit){
-                var $form = document.querySelector('#pay');
-
-                Mercadopago.createToken($form, sdkResponseHandler); // The function "sdkResponseHandler" is defined below
-
-                return false;
-            }
-        }
-
-
-        function sdkResponseHandler(status, response) {
-            if (status != 200 && status != 201) {
-                alert("verify filled data");
-            } else {
-
-                var form = document.querySelector('#pay');
-
-                var card = document.createElement('input');
-                card.setAttribute('name', "token");
-                card.setAttribute('type', "hidden");
-                card.setAttribute('value', response.id);
-                form.appendChild(card);
-
-                //alert("About to submit form: " + JSON.stringify(response));
-                doSubmit = true;
-                form.submit();
-            }
-        }
-
-        /*-------------------Open pay section Init-------------------*/
 
         function sucess_callbak(response) {
             var token_id = response.data.id;
@@ -334,20 +356,13 @@
             }
         }
 
-        /*-------------------Open pay section Finish-------------------*/
-
         $(document).ready(function() {
-            //Mercadopago.setPublishableKey("APP_USR-70426966-42a2-49dc-a954-06f42ac95a9c");
-
-            /*-------------------Open pay section Init-------------------*/
 
             OpenPay.setId('mk7e0z5xras6v7qblvuo');
             OpenPay.setApiKey('pk_d884a8ace1514b91b05ed0c21c6bae1f');
             OpenPay.setSandboxMode(true);
             //Se genera el id de dispositivo
             var deviceSessionId = OpenPay.deviceData.setup("pay", "device_session_id");
-
-            /*-------------------Open pay section Finish-------------------*/
 
             var flashMessage = document.getElementById('flashMessage');
             var pay = document.getElementById('pay');
