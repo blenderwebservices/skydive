@@ -151,7 +151,7 @@ class PaypalController extends Controller
             'InputHour' => 'required',
             'InputPeople' => 'required',
             'InputPaymentOrg' => 'required',
-            'g-recaptcha-response' => 'required',
+            //'g-recaptcha-response' => 'required',
         ]);
 
         /*
@@ -277,8 +277,8 @@ class PaypalController extends Controller
         if($request->get('InputPhone')!=null) $leader->phone = $request->get('InputPhone');
         $leader->update();
 
-        Log::info($request->get('g-recaptcha-response'));
-        $recaptcha = new ReCaptcha(CAPTCHA_SECRET);
+        //Log::info($request->get('g-recaptcha-response'));
+        //$recaptcha = new ReCaptcha(CAPTCHA_SECRET);
         /*$resp = $recaptcha->verify($request->get('g-recaptcha-response'),$request->getClientIp());
         if(!$resp->isSuccess()){
             Session::flash('alert-danger', $resp->getErrorCodes());
