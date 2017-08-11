@@ -72,14 +72,6 @@
                                 <input type="text" class="form-control" id="cardNumber" data-checkout="cardNumber" placeholder="4509 9535 6623 3704" data-openpay-card="card_number"/>
                             </div>
                         </div>
-                        <!--
-                        <div class="form-group">
-                            <div class="col-sm-8 col-sm-offset-2" id="inputTypeJ">
-                                <input type="text" class="form-control" id="paymentMethodDisplayer" value="" placeholder="Tipo de Tarjeta" disabled>
-                                <input type="text" class="form-control" id="paymentMethodId" name="paymentMethodId" style="display: none;">
-                            </div>
-                        </div>
-                        -->
                         <div class="form-group">
                             <div class="col-sm-8 col-sm-offset-2">
                                 <label for="securityCode">Código de seguridad (CVV)</label>
