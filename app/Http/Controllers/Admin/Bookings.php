@@ -1061,7 +1061,7 @@ class Bookings extends Controller
         return redirect()->back();
     }
 
-    public function sendReminder ($idDz,$d) {
+    public function sendReminder ($idDz, $d) {
         $dropzone = Dropzone::find($idDz);
         if ($dropzone==null){
             Session::flash('alert-danger', 'Error. Booking not found!');
@@ -1092,6 +1092,36 @@ class Bookings extends Controller
         }
 
         Session::flash('alert-info', 'Email reminder sent successfully!');
+        return redirect()->route('admin.bookings.view.date',[$idDz,$date->format('Y-m-d')]);
+    }
+
+    public function sendSmsReminder ($idDz, $d) {
+        $dropzone = Dropzone::find($idDz);
+        if ($dropzone==null){
+            Session::flash('alert-danger', 'Error. Booking not found!');
+            return redirect()->route('admin.bookings.view.date',[$idDz,$d]);
+        }
+
+        $date = Carbon::parse($d);
+
+        $bookings = Booking::where('dropzone_id',$idDz)
+            ->where('jump_date',$date->format('Y-m-d'))
+            ->where('is_confirmed',0)
+            ->get();
+
+        if($bookings->count()>0){
+            foreach($bookings as $b) {
+                $jump_time = Carbon::parse($b->jump_time);
+
+                $smsMessage = "Recordatorio de pago para tu reservación de salto en paracaidas en {$dropzone->name} el día {$b->jump_date->format('d-m-Y')} a las {$jump_time->toTimeString()}.";
+
+                $mobile_phone = $this->formatMobilePhone($b->org_phone);
+
+                $this->sendSms($smsMessage, $mobile_phone);
+            }
+        }
+
+        Session::flash('alert-info', 'SMS reminder sent successfully!');
         return redirect()->route('admin.bookings.view.date',[$idDz,$date->format('Y-m-d')]);
     }
 
@@ -1469,6 +1499,8 @@ class Bookings extends Controller
 
     public function formatMobilePhone($mobile_phone) {
         $phoneUtil = PhoneNumberUtil::getInstance();
+
+        $mobile_phone_proto = $phoneUtil->getExampleNumber('MX');
 
         try {
             $mobile_phone_proto = $phoneUtil->parse($mobile_phone, "MX");

@@ -483,6 +483,7 @@ Route::group([
         Route::get('/search/{dropzone}/{week?}', 'Admin@mainDz')->name('admin.dz');
         Route::get('/search/{dropzone}/date/{date}', 'Admin@viewDate')->name('admin.bookings.view.date');
         Route::get('/search/{dropzone}/date/{date}/send-reminder', 'Admin\Bookings@sendReminder')->name('admin.bookings.mail.reminder');
+        Route::get('/search/{dropzone}/date/{date}/send-sms-reminder', 'Admin\Bookings@sendSmsReminder')->name('admin.bookings.sms.reminder');
         Route::get('/search/{dropzone}/date/{date}/generate-pdf', 'Admin@generateDateFiles')->name('admin.bookings.view.date.generate.files');
         Route::get('/search/{dropzone}/date/{date}/generate-csv', 'Admin@generateDateCsv')->name('admin.bookings.view.date.generate.csv');
         Route::get('/search/{dropzone}/hour/{date}/{hour}', 'Admin@viewHour')->name('admin.bookings.view.time');
