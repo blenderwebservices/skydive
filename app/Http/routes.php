@@ -339,7 +339,7 @@ Route::group([
         Route::get('/bookings/{bookings}/info/payments', 'Admin\Bookings@payments')->name('admin.bookings.info.payments');
         Route::post('/bookings/{bookings}/info/payments', 'Admin\Bookings@paymentsDo')->name('admin.bookings.info.payments.do');
         Route::get('/bookings/{bookings}/info/payments/delete/{payments}', 'Admin\Bookings@paymentsDelete')->name('admin.bookings.info.payments.delete');
-        Route::get('/bookings/{bookings}/info/payments/send-mail', 'Admin\Bookings@paymentsSendMail')->name('admin.bookings.info.payments.send-mail');
+        Route::post('/bookings/{bookings}/info/payments/send-mail', 'Admin\Bookings@paymentsSendMail')->name('admin.bookings.info.payments.send-mail');
         Route::post('/bookings/{bookings}/info/payments/confirm', 'Admin\Bookings@onConfirmChange')->name('admin.bookings.info.payments.confirm');
         Route::get('/bookings/{bookings}/info/resend-mail', 'Admin\Bookings@resendMail')->name('admin.bookings.info.send-mail');
         Route::get('/bookings/{bookings}/info/resend-ss-mail', 'Admin\Bookings@sendSecondJumpMail')->name('admin.bookings.info.secondjump.send-mail');

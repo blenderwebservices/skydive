@@ -629,6 +629,8 @@ class Bookings extends Controller
             return redirect()-back();
         }
 
+        $dropzone=Dropzone::find($b->dropzone_id);
+
         $cl = $b->getLeader();
         $p = $b->getPayments();
         $jump = $b->getJump();
@@ -710,6 +712,14 @@ class Bookings extends Controller
                     ->bcc(Sentinel::getUser()->email)
                     ->from($b->seller->email,'Reservaciones Skydive Cuautla');
             });*/
+
+        if($request->get('sms-confirmation')!=null){
+            $smsMessage = "El pago de tu reservación de salto en paracaidas en {$dropzone->name} el día {$b->jump_date->format('d-m-Y')} a las {$b->jump_time} ha sido confirmado.";
+
+            $mobile_phone = SmsService::formatMobilePhone($b->org_phone);
+
+            SmsService::sendSms($smsMessage, $mobile_phone);
+        }
 
         Session::flash('alert-success', 'Email Sent Successfully!');
         return redirect()->route('admin.bookings.info',[$b->id]);
