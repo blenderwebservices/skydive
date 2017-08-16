@@ -8,6 +8,7 @@ use App\Dropzone;
 use App\Jump;
 use App\Payment;
 use App\Referral;
+use App\SmsService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -218,6 +219,13 @@ class OnlineBooking extends Controller
             $this->openPaySendMails($booking);
 
             $request->session()->flush();
+
+            $smsMessage = "Tu reservación para saltar en {$dz->name} el día {$jump_date->format('d-m-Y')} a las {$jump_time} ha sido copmletada.";
+
+            $mobile_phone = SmsService::formatMobilePhone($request->session()->get('org_phone'));
+
+            SmsService::sendSms($smsMessage, $mobile_phone);
+
             Session::flash('alert alert-success','Tu Reservación fue Procesada Satisfactoriamente!');
             Session::flash('alert alert-info','Estado del Pago: '.$payment->status);
             return redirect()->route('online.step.seven',[$booking->dropzone->id,$booking->code]);
