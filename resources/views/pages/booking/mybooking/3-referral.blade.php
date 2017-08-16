@@ -134,12 +134,9 @@
                                             <tr>
                                                 <td>
                                                     {{$c->Fullname() }}
-                                                    <!--
-                                                    <input type="text" class="form-control" name="first_name{{$c->id}}" value="{{ $c->first_name }}">
-                                                    -->
                                                 </td>
-                                                <td> $
-                                                   {{ $c->has_price }}
+                                                <td>
+                                                    $ {{ $c->pivot->has_price }} MXN
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -148,15 +145,6 @@
                                             <td>$ {{ $b->getReservationTotal() }} MXN</td>
                                         </tr>
                                     </table>
-                                    <!--
-                                    <div class="col-lg-6 col-lg-offset-3 col-sm-8 col-sm-offset-2 col-xs-12">
-                                        @if($b->is_confirmed==1 or $b->is_confirmed==0)
-                                            <button type="submit" class="btn btn-sm btn-block btn-flat btn-success">Confirmar Reservación</button>
-                                        @else
-                                            <button type="submit"  class="btn btn-sm btn-block btn-flat btn-success">Actualizar Reservación</button>
-                                        @endif
-                                    </div>
-                                    -->
                                     </form>
                                 </div>
                             </div>

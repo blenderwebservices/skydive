@@ -350,9 +350,8 @@
 
         $(document).ready(function() {
 
-            OpenPay.setId('mk7e0z5xras6v7qblvuo');
-            OpenPay.setApiKey('pk_d884a8ace1514b91b05ed0c21c6bae1f');
-            OpenPay.setSandboxMode(true);
+            OpenPay.setId('m2ebhc55gei4camqqsmp');
+            OpenPay.setApiKey('pk_b6b39458ae2a47c9b22617239668f24d');
             //Se genera el id de dispositivo
             var deviceSessionId = OpenPay.deviceData.setup("pay", "device_session_id");
 
