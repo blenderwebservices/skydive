@@ -9,6 +9,7 @@ use App\Jump;
 use App\Offer;
 use App\Payment;
 use App\Schedule;
+use App\SmsService;
 use App\User;
 use Carbon\Carbon;
 use Cartalyst\Sentinel\Laravel\Facades\Sentinel;
@@ -25,13 +26,8 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\View;
-use Httpful\Request as ApiRequest;
-use libphonenumber\PhoneNumberUtil;
-use libphonenumber\NumberParseException;
-use libphonenumber\PhoneNumberFormat;
 
 const BOOK = 'pages/admin/bookings/';
-const SMS_API_URI = 'http://localhost:3000/service/sms';
 
 class Bookings extends Controller
 {
@@ -291,9 +287,9 @@ class Bookings extends Controller
 
         $smsMessage = "Tu reservación para saltar en {$dz->name} el día {$b->jump_date->format('d-m-Y')} a las {$jump_time->toTimeString()} ha sido registrada.";
 
-        $mobile_phone = $this->formatMobilePhone($b->org_phone);
+        $mobile_phone = SmsService::formatMobilePhone($b->org_phone);
 
-        $this->sendSms($smsMessage, $mobile_phone);
+        SmsService::sendSms($smsMessage, $mobile_phone);
 
         Session::flash('alert-success','Booking #'.$b->code.' Successfully Created');
         return redirect()->route('admin.dz',[$dz->id]);
@@ -1115,9 +1111,9 @@ class Bookings extends Controller
 
                 $smsMessage = "Recordatorio de pago para tu reservación de salto en paracaidas en {$dropzone->name} el día {$b->jump_date->format('d-m-Y')} a las {$jump_time->toTimeString()}.";
 
-                $mobile_phone = $this->formatMobilePhone($b->org_phone);
+                $mobile_phone = SmsService::formatMobilePhone($b->org_phone);
 
-                $this->sendSms($smsMessage, $mobile_phone);
+                SmsService::sendSms($smsMessage, $mobile_phone);
             }
         }
 
@@ -1489,39 +1485,5 @@ class Bookings extends Controller
         $dz = Dropzone::find($id);
         $schedules = $dz->schedules()->where('day_week',$d->format('l'))->get();
         return $schedules->toArray();
-    }
-
-    public function sendSms($message, $mobile_phone) {
-        $jsonApiRequestBody = '{"message":"'.$message.'", "to": "'.$mobile_phone.'"}';
-
-        ApiRequest::post(SMS_API_URI)->body($jsonApiRequestBody)->sendsJson()->send();
-    }
-
-    public function formatMobilePhone($mobile_phone) {
-        $phoneUtil = PhoneNumberUtil::getInstance();
-
-        $mobile_phone_proto = $phoneUtil->getExampleNumber('MX');
-
-        try {
-            $mobile_phone_proto = $phoneUtil->parse($mobile_phone, "MX");
-        } catch (NumberParseException $e) {
-            Log::error($e);
-        }
-
-        try {
-            $this->validateMobilePhoneProto($mobile_phone_proto);
-        } catch (\Exception $e) {
-            Log::error($e);
-        }
-
-        return $phoneUtil->format($mobile_phone_proto, PhoneNumberFormat::E164);
-    }
-
-    public function validateMobilePhoneProto($mobile_phone_proto) {
-        $phoneUtil = PhoneNumberUtil::getInstance();
-
-        if (!$phoneUtil->isValidNumber($mobile_phone_proto)) {
-            throw new \Exception("Invalid Phone Number", 1);
-        }
     }
 }
