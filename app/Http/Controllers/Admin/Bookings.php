@@ -139,8 +139,6 @@ class Bookings extends Controller
         $jump_date = Carbon::parse($request->get('jump_date'));
         $jump_time = Carbon::parse($request->get('jump_time'));
 
-        Log::info("Jump Date: {$jump_date->toFormattedDateString()}");
-
         $b = new Booking();
         $b->jump_date = $jump_date;
         $b->jump_time = $jump_time;
