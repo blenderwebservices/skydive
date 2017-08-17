@@ -34,7 +34,7 @@ class OnlineBooking extends Controller
             'APP_USR-5362752873498941-101315-7cc3466f96c5c19ee1580a39efe0c944__LD_LB__-62988176' //Access Token
         );
         
-        $this->_openpay = \Openpay::getInstance('mk7e0z5xras6v7qblvuo','sk_dfb8342ae7624e37bb885bab1902d5e1');
+        $this->_openpay = \Openpay::getInstance('m2ebhc55gei4camqqsmp','sk_fba3283cafdc43b8be0e024fae43b3d1');
         \Openpay::setProductionMode(env('PRODUCTION_MODE',true));
     }
 
@@ -932,7 +932,7 @@ class OnlineBooking extends Controller
             return redirect()->back();
         }
 
-        $jump_date = Carbon::parse('2017-08-28');
+        $jump_date = Carbon::parse('2018-05-07');
         $jump_time = '10:00:00';
 
         // INICIO New Booking

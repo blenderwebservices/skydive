@@ -87,10 +87,7 @@
                                         <br>
                                     </h3>
                                     <h3>
-                                        <span style="font-size: .5em;color: darkred;">Precios válidos si reservas antes del 31 de Marzo</span>
-                                    </h3>
-                                    <h3>
-                                        <span style="font-size: .5em;color: darkred;">(Exclusivo para pago en línea)</span>
+                                        <span style="font-size: .5em;color: darkred;">Precios de promoción</span>
                                     </h3>
                                 @else
                                     <h3>
