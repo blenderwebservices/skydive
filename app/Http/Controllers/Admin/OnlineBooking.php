@@ -220,7 +220,7 @@ class OnlineBooking extends Controller
 
             $request->session()->flush();
 
-            $smsMessage = "Tu reservación para saltar en {$dz->name} el día {$jump_date->format('d-m-Y')} a las {$jump_time} ha sido copmletada.";
+            $smsMessage = "Tu reserva online para saltar en {$dz->name} con fecha {$jump_date->format('d-m-Y')} a las {$jump_time} ha sido copmletada.";
 
             $mobile_phone = SmsService::formatMobilePhone($request->session()->get('org_phone'));
 

@@ -285,7 +285,7 @@ class Bookings extends Controller
                     });
         }
 
-        $smsMessage = "Tu reservación para saltar en {$dz->name} el día {$b->jump_date->format('d-m-Y')} a las {$jump_time->toTimeString()} ha sido registrada.";
+        $smsMessage = "Tu cita para saltar en {$dz->name} con fecha {$b->jump_date->format('d-m-Y')} a las {$jump_time->toTimeString()} ha sido registrada.";
 
         $mobile_phone = SmsService::formatMobilePhone($b->org_phone);
 
@@ -714,7 +714,7 @@ class Bookings extends Controller
             });*/
 
         if($request->get('sms-confirmation')!=null){
-            $smsMessage = "El pago de tu reservación de salto en paracaidas en {$dropzone->name} el día {$b->jump_date->format('d-m-Y')} a las {$b->jump_time} ha sido confirmado.";
+            $smsMessage = "El pago de tu reserva para Salto Tandem en {$dropzone->name} con fecha {$b->jump_date->format('d-m-Y')} a las {$b->jump_time} ha sido confirmado.";
 
             $mobile_phone = SmsService::formatMobilePhone($b->org_phone);
 
@@ -1119,7 +1119,7 @@ class Bookings extends Controller
             foreach($bookings as $b) {
                 $jump_time = Carbon::parse($b->jump_time);
 
-                $smsMessage = "Recordatorio de pago para tu reservación de salto en paracaidas en {$dropzone->name} el día {$b->jump_date->format('d-m-Y')} a las {$jump_time->toTimeString()}.";
+                $smsMessage = "Te recordamos realizar el pago por \${$b->getDepositTotal()} correspondiente a tu reserva en {$dropzone->name} con fecha  {$b->jump_date->format('d-m-Y')} a las {$jump_time->toTimeString()}.";
 
                 $mobile_phone = SmsService::formatMobilePhone($b->org_phone);
 
