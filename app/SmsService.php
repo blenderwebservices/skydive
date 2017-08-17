@@ -9,7 +9,8 @@ use libphonenumber\PhoneNumberFormat;
 
 use Illuminate\Support\Facades\Log;
 
-const SMS_API_URI = 'http://localhost:3000/service/sms';
+// const SMS_API_URI = 'http://localhost:3000/service/sms'; // For development only
+const SMS_API_URI = 'http://35.192.78.135/service/sms';
 
 class SmsService {
 
