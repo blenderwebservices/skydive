@@ -306,8 +306,8 @@ class Payments extends Controller
             $condition = ($verified==1) ? true : false;
             $payments = Payment::where('type','LIKE','%OPENPAY%')
                 ->where('is_conciliated',$condition)
-                ->orderBy('created_at','DESC')->get();
+                ->orderBy('created_at','DESC')->take(100)->get();
         }
-        return view('pages/admin/payments/index_mp')->with('payments',$payments)->with('verified',$verified); 
+        return view('pages/admin/payments/index_openpay')->with('payments',$payments)->with('verified',$verified); 
     }
 }
