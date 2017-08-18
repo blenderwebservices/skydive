@@ -562,7 +562,7 @@ class OnlineBooking extends Controller
         $p->additional_data = json_encode($payment);
 
         $p->booking_id = $booking->id;
-        $p->created_at = Carbon::now();
+        $p->created_at = Carbon::now('America/Mexico_City');
         $p->transaction_string = $payment->status;
         $p->type = 'OPENPAY | '.$payment->authorization;
         $p->concept = $payment->transaction_type.' - '.$payment->method.' ('.$payment->card->brand.')';
