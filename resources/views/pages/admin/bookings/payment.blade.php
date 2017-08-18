@@ -119,22 +119,6 @@
                                     <td>$ {{ $b->getReservationDiff() }}</td>
                                 </tr>
                             </table>
-                            <table>
-                                <tr>Send Oxxo Request</tr>
-                                <tr>
-                                    <form method="POST" action="{{ route('admin.bookings.info.payments.oxxo',[$b->id]) }}">
-                                        {{ csrf_field() }}
-                                        <td>
-                                            <input placeholder="Amount $ MXN" type="number" name="amount" class="form-control">
-                                        </td>
-                                        <td>
-                                            <button type="submit" class="btn btn-sm btn-flat btn-success">
-                                                Send Request Mail
-                                            </button>
-                                        </td>
-                                    </form>
-                                </tr>
-                            </table>
                         </div>
                         <div class="col-xs-12 col-sm-6">
                             <h5 class="text-blue text-bold">Change Booking Status</h5>
