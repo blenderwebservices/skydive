@@ -564,11 +564,12 @@ class OnlineBooking extends Controller
         $p->booking_id = $booking->id;
         $p->created_at = Carbon::now('America/Mexico_City');
         $p->transaction_string = $payment->status;
-        $p->type = 'Pago en Linea | '.'OPENPAY';
-        $p->concept = $payment->card->type.' ('.$payment->card->brand.')';
+        $p->type = 'OPENPAY | '.$payment->authorization;
+        $p->concept = $payment->transaction_type.' - '.$payment->method.' ('.$payment->card->brand.')';
         $p->amount = $payment->amount;
         $p->currency = $payment->currency;
         $p->is_verified = true;
+        $p->is_conciliated = false;
         
         $booking->is_confirmed = 3;
         $booking->update();

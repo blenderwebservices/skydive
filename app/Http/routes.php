@@ -423,6 +423,8 @@ Route::group([
         Route::get('/payments/{payment}/conciliate/verify','Admin\Payments@verify')->name('admin.payments.conciliate.verify');
         Route::get('/payments/{payment}/conciliate/decline','Admin\Payments@decline')->name('admin.payments.conciliate.decline');
 
+        Route::get('/payments/openpay/{verified?}','Admin\Payments@openPayPanel')->name('admin.payments.openpay');
+
 
         /*
          * Customers

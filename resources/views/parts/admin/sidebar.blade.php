@@ -32,6 +32,7 @@
             <li><a href="{{ route('admin.bookings.index.custom') }}">My Bookings</a></li>
             <li><a href="{{ route('admin.bookings.view.pending') }}">Sencond Jumps</a></li>
             <li><a href="{{ route('admin.payments.mercadopago') }}">Payments</a></li>
+            <li><a href="{{ route('admin.payments.openpay') }}">OpenPay Control</a></li>
              <li><a href="{{ route('check.diver.main') }}">Divers Balance</a></li>
 
             <li class="header">Administrator</li>
