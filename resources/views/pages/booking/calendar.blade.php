@@ -219,7 +219,7 @@
             dayNamesMin: ['Dom', 'Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab'],
             format: 'YYYY-mm-dd',
             maxDate: "+6m",
-            minDate: 4,
+            minDate: 1,
             onSelect: function(date){
                 $('#date-select').goTo();
                 $.ajax({url: "/api/v1/bookings/availability/{{{ $dz->id }}}/"+date+"/{{{ Session::get('people') }}}",
