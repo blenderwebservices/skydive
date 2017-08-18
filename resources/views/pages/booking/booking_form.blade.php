@@ -257,17 +257,6 @@
                                                 @endif
                                             </label>
                                         </div>
-                                        <div class="radio">
-                                            <input type="radio" name="InputPaymentOrg" id="InputPaymentOrgF" value="F" required="required">
-                                            <label for="InputPaymentOrgF">
-                                                @if($dz->getPromoActive()!=null)
-                                                    Pago Anticipado - $ {{ \App\Jump::find(Session::get('jump'))->regular_price }} MXN.
-                                                    <small>(Sin acceso a promoción "Invita Amigos")</small>
-                                                @else
-                                                    Pago Anticipado - $ {{ \App\Jump::find(Session::get('jump'))->regular_price }} MXN.
-                                                @endif
-                                            </label>
-                                        </div>
                                     @endif
 
                                 </div>
