@@ -305,9 +305,10 @@ class Payments extends Controller
                 ->orderBy('created_at','DESC')->get();
         } else {
             $condition = ($verified==1) ? true : false;
-            $payments = Payment::where('type','LIKE','%OPENPAY%')
-                ->orWhere('type','LIKE','OPENPAY%')
-                ->where('is_conciliated',$condition)
+            $matchThese = ['type'=>'%OPENPAY%', 'is_conciliated' => $condition ];
+            $orThese = ['type'=>'OPENPAY%', 'is_conciliated' => $condition ];
+            $payments = Payment::where($matchThese)
+                ->orWhere($orThese)
                 ->orderBy('created_at','DESC')->take(100)->get();
         }
         return view('pages/admin/payments/index_openpay')->with('payments',$payments)->with('verified',$verified); 
