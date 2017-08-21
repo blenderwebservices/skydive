@@ -56,7 +56,7 @@ class OnlineBooking extends Controller
                     ->with('dz',$dz);
             }
 
-            if(Carbon::now()>$booking->jump_date->subDays(4)){ // Fuera de Fecha / Invitación Expirada
+            if(Carbon::now()>$booking->jump_date->subDays(1)){ // Fuera de Fecha / Invitación Expirada
                 return view('pages/booking/selection')
                     ->with('dz',$dz)
                     ->with('code','EXPIRADO')

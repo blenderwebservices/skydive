@@ -94,9 +94,6 @@
                                         $ {{ number_format($jump->regular_price,0,'.',',') }} MXN
                                     </h3>
                                     <h3>
-                                        <span style="font-size: .5em;color: darkred;">Precios válidos si reservas antes del 31 de Marzo</span>
-                                    </h3>
-                                    <h3>
                                         <span style="font-size: .5em;color: darkred;">(Exclusivo para pago en línea)</span>
                                     </h3>
                                 @endif
@@ -113,7 +110,7 @@
                                     @else
                                         <li><i class="fa fa-car"></i> Ver Ubicación (<a href="https://goo.gl/maps/r7uorZKMEF42" target="_blank">ver mapa</a>)</li>
                                     @endif                                    
-                                    <li><i class="fa fa-ban"></i>Reserva mínimo con 7 días de Anticipación</li>
+                                    <li><i class="fa fa-ban"></i>Reserva mínimo con 1 día de Anticipación</li>
                                     <li><i class="fa fa-ban"></i>(**) No Incluye servicios de fotos o video</li>
                                 </ul>
                             </div>
