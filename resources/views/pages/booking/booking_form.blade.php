@@ -316,18 +316,6 @@
                                                     @else
                                                         Pago Depósito - $ {{ \App\Jump::find(Session::get('jump'))->online_deposit }} MXN.
                                                     @endif
-
-                                                </label>
-                                            </div>
-                                            <div class="radio">
-                                                <input type="radio" name="InputPayment{{$i}}" id="InputPayment{{$i}}F" value="F" required="required">
-                                                <label for="InputPayment{{$i}}F">
-                                                    @if($dz->getPromoActive()!=null)
-                                                        Pago Anticipado - $ {{ \App\Jump::find(Session::get('jump'))->regular_price }}.
-                                                        <small>(Sin acceso a promoción "Invita Amigos")</small>
-                                                    @else
-                                                        Pago Anticipado - $ {{ \App\Jump::find(Session::get('jump'))->regular_price }}.
-                                                    @endif
                                                 </label>
                                             </div>
                                         @endif
@@ -378,10 +366,6 @@
                                                 Promoción Vigente
                                             </p>
                                             <hr class="dotted invite">
-                                            <!--<h4 style="margin-top: 5px;" class="text-center">INVITA AMIGOS</h4>
-                                            <p class="text-center">
-                                                Promoción Vigente
-                                            </p>-->
                                             <p class="">
                                                 Aprovecha esta promoción y podrás cubrir hasta
                                                 <span class="" id="totalDzPromo">$ - MXN</span> invitando amigos y
