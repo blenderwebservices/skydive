@@ -49,7 +49,7 @@ class ReferralsController extends Controller
             if(Carbon::now()>$booking->promotion->is_active_to){ // Enviar a Invitacion 2
                 return view('pages/booking/invite2')->with('ref',$booking);
             }
-            if(Carbon::now()>$booking->jump_date->subDays(4)){ // Fuera de Fecha / Invitación Expirada
+            if(Carbon::now()>$booking->jump_date->subDays(1)){ // Fuera de Fecha / Invitación Expirada
                 return view('pages/booking/invite_expired')->with('ref',$booking);
             }
             if($booking->getReservationDiff()==0){ // Enviar a Objetivo Cumplido
