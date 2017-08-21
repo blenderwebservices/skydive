@@ -246,6 +246,7 @@ class OnlineBooking extends Controller
     }
 
     public function handleOpenpayWebhook(Request $request) {
+
         ChannelLog::write('openpay', $request->getContent());
     }
 
@@ -259,19 +260,6 @@ class OnlineBooking extends Controller
             if (count($request->json()->all())) {
                 $json = $request->json()->all();
             }
-
-            /*
-            Log::info('TYPE '.$type);
-            Log::info('DATA '.implode($data));
-
-            Log::info('RESPONSE'.$json['id']);
-            Log::info('RESPONSE'.$json['live_mode']);
-            Log::info('RESPONSE'.$json['type']);
-            Log::info('RESPONSE'.$json['date_created']);
-            Log::info('RESPONSE'.$json['user_id']);
-            Log::info('RESPONSE'.$json['api_version']);
-            Log::info('RESPONSE'.$json['action']);
-            Log::info('RESPONSE'.$json['data']['id']);*/
 
             Mail::raw('NEW PAYMENT: \n | ID:' .$json['id']
                 .' | Live_mode: '.$json['live_mode']
@@ -1007,7 +995,11 @@ class OnlineBooking extends Controller
     }
 
     public function createOrganizer (Request $request, $booking, $jump){
-        $has_price = $this->hasPrice($request,$jump, $request->get('ref'));
+        $has_price = $this->hasPrice(
+            $jump,
+            $request->session()->get('org_payment'),
+            $request->session()->get('ref')
+        );
 
         $customer = new Customer();
         $customer->first_name = $request->session()->get('org_firstname');
