@@ -300,11 +300,13 @@ class Payments extends Controller
     public function openPayPanel ($verified=null) {
        if($verified==null){
             $payments = Payment::where('type','LIKE','%OPENPAY%')
+                ->orWhere('type','LIKE','OPENPAY%')
                 ->whereNull('is_conciliated')
                 ->orderBy('created_at','DESC')->get();
         } else {
             $condition = ($verified==1) ? true : false;
             $payments = Payment::where('type','LIKE','%OPENPAY%')
+                ->orWhere('type','LIKE','OPENPAY%')
                 ->where('is_conciliated',$condition)
                 ->orderBy('created_at','DESC')->take(100)->get();
         }
