@@ -1058,21 +1058,12 @@ class OnlineBooking extends Controller
         Log::info('hasPrice Method ------> Starts');
         $has_price = $jump->regular_price;
         Log::info('hasPrice Method ------> beforeIf = '.$has_price);
-        if($pay_pax=="D"){ // "D" of Deposit
-            if($referral!=null){
-                $has_price = $jump->regular_price;
-                Log::info('hasPrice Method ------> D-RefTrue = '.$has_price);
-            } else {
-                $has_price = $jump->regular_price;
-                Log::info('hasPrice Method ------> D-RefFalse = '.$has_price);
-            }
-        }else{ // Everything Else
+        if( $pay_pax=='F' ){
             if($referral!=null){
                 $has_price = $jump->referral_price;
                 Log::info('hasPrice Method ------> T-RefTrue = '.$has_price);
             } else {
                 $has_price = $jump->regular_price;
-                Log::info('hasPrice Method ------> T-RefFalse = '.$has_price);
             }
         }
         return $has_price;
