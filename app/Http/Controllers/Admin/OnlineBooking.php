@@ -1081,9 +1081,9 @@ class OnlineBooking extends Controller
         }
     }
 
-    public function checkParentBookingReferral(Request $request, $booking, $max, $ref){
-        if($ref!=null){
-            $referral = Booking::where('code',$ref)->first();
+    public function checkParentBookingReferral(Request $request, $booking, $max, $refCode){
+        if($refCode!=null){
+            $referral = Booking::where('code',$refCode)->first();
             if($referral!=null){
                 $newRef = new Referral();
                 $newRef->code = $referral->code.'_'.$booking->code;
@@ -1098,28 +1098,25 @@ class OnlineBooking extends Controller
                 $newRef->save();
 
                 // Referral Benefit
+                $p = new Payment();
+                $p->booking_id = $referral->id;
+                $p->created_at = Carbon::now();
+                $p->transaction_string = $booking->org_name;
+                $p->concept = 'Promo INVITA AMIGOS';
 
-                if($payment['status']=='completed'){
-                    $p = new Payment();
-                    $p->booking_id = $referral->id;
-                    $p->created_at = Carbon::now();
-                    $p->transaction_string = $booking->org_name;
-                    $p->concept = 'Promo INVITA AMIGOS';
+                $p->type = 'INVITACION';
+                $p->amount = $booking->promotion->promo_amount;
+                $p->currency = 'MXN';
+                $p->is_verified = true;
+                $p->save();
 
-                    $p->type = 'INVITACION';
-                    $p->amount = $booking->promotion->promo_amount;
-                    $p->currency = 'MXN';
-                    $p->is_verified = true;
-                    $p->save();
-
-                    Mail::send('mail/referral_addition',
-                        array('b' => $booking,'ref' => $referral),
-                        function ($m) use($booking,$referral) {
-                            $m->to($referral->org_email,$referral->org_name)
-                                ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
-                                ->subject(''.$booking->org_name.' ha aceptado tu Invitación en '.$booking->dropzone->name);
-                    });
-                }
+                Mail::send('mail/referral_addition',
+                    array('b' => $booking,'ref' => $referral),
+                    function ($m) use($booking,$referral) {
+                        $m->to($referral->org_email,$referral->org_name)
+                            ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
+                            ->subject(''.$booking->org_name.' ha aceptado tu Invitación en '.$booking->dropzone->name);
+                });
             }
         }
     }
