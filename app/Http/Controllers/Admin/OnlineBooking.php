@@ -348,7 +348,6 @@ class OnlineBooking extends Controller
                     }
                     return response('OK',200);
                 } else { // DID NOT GET THE PAYMENT
-                    Log::info($payment["status"]);
                     return response('OK',200);
                 }
             }
@@ -424,7 +423,6 @@ class OnlineBooking extends Controller
             Session::flash('alert-danger',$e->getdescription());
         }
 
-        Log::info('Response ------> '.json_encode($charge));
         return $charge;
     }
 
@@ -715,8 +713,6 @@ class OnlineBooking extends Controller
         );
 
         $payment = $this->_api_context->post("/v1/payments",$payment_data);
-
-        Log::info($booking->code.' '.json_encode($payment));
 
         $p = new Payment();
         $p->id = $payment["response"]["id"];
@@ -1055,13 +1051,10 @@ class OnlineBooking extends Controller
     }
 
     public function hasPrice($jump, $pay_pax, $referral){
-        Log::info('hasPrice Method ------> Starts');
         $has_price = $jump->regular_price;
-        Log::info('hasPrice Method ------> beforeIf = '.$has_price);
         if( $pay_pax=='F' ){
             if($referral!=null){
                 $has_price = $jump->referral_price;
-                Log::info('hasPrice Method ------> T-RefTrue = '.$has_price);
             } else {
                 $has_price = $jump->regular_price;
             }
