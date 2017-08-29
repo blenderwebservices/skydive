@@ -1094,11 +1094,6 @@ class OnlineBooking extends Controller
         }
     }
 
-<<<<<<< HEAD
-    public function checkParentBookingReferral(Request $request, $booking, $max, $refCode){
-        if($refCode!=null){
-            $referral = Booking::where('code',$refCode)->first();
-=======
     public function checkParentBookingReferral(Request $request, $booking, $max, $ref){
         Log::info("REF - Session - checkPaymentBookingReferral -----> ".$request->session()->get('ref'));
         Log::info("REF - Reference - checkPaymentBookingReferral -----> ".$ref);
@@ -1106,7 +1101,6 @@ class OnlineBooking extends Controller
             Log::info("REF!=NULL - Session - checkPaymentBookingReferral -----> ".$request->session()->get('ref'));
             Log::info("REF!=NULL - Reference - checkPaymentBookingReferral -----> ".$ref);        
             $referral = Booking::where('code',$ref)->first();
->>>>>>> master
             if($referral!=null){
                 $newRef = new Referral();
                 $newRef->code = $referral->code.'_'.$booking->code;
@@ -1140,14 +1134,11 @@ class OnlineBooking extends Controller
                             ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
                             ->subject(''.$booking->org_name.' ha aceptado tu Invitación en '.$booking->dropzone->name);
                 });
-<<<<<<< HEAD
-=======
             
             } else {
                 Log::info("REF==NULL - Session - checkPaymentBookingReferral -----> ".$request->session()->get('ref'));
                 Log::info("REF==NULL - Reference - checkPaymentBookingReferral -----> ".$ref);
                 Log::error('No Referral Code Found!');
->>>>>>> master
             }
         }
     }
