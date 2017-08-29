@@ -71,6 +71,7 @@ class OnlineBooking extends Controller
             }
 
             $request->session()->put('ref',$ref);
+            Log::info("REF - selectionJump -----> ".$request->session()->get('ref'));
             return view('pages/booking/selection')->with('dz',$dz)->with('ref',$booking);
         }
         return view('pages/booking/selection')->with('dz',$dz);
@@ -93,6 +94,7 @@ class OnlineBooking extends Controller
         $request->session()->put('jump',$iDj);
 
         if($request->session()->get('ref')!=null){
+            Log::info("REF - selectionPax -----> ".$request->session()->get('ref'));
             $b = Booking::where('code',$request->session()->get('ref'))->first();
             return view('pages/booking/pax')
                 ->with('ref',$b)
@@ -129,6 +131,7 @@ class OnlineBooking extends Controller
         $request->session()->put('people',$pax);
 
         if($request->session()->get('ref')!=null){
+            Log::info("REF - selectionPaxPost -----> ".$request->session()->get('ref'));
             $b = Booking::where('code',$request->session()->get('ref'))->first();
             return view('pages/booking/calendar')
                 ->with('ref',$b)
@@ -144,25 +147,32 @@ class OnlineBooking extends Controller
 
 
     public function paymentDo (Request $request, $iDz) {
-        // Checks is Valid Dropzone
+        // Checks if it's Valid Dropzone
         $dz = Dropzone::find($iDz);
         if($dz==null){
             Session::flash('alert-danger','Zona de Salto Inválida');
             return redirect()->back();
         }
 
-        // Checks that is a valid jump type
+        // Checks if it's a valid jump type
         $jump = Jump::find($request->session()->get('jump_id'));
         if($dz==null){
             Session::flash('alert-danger','Tipo de Salto Inválida');
             return redirect()->back();
         }
 
-        // Checks that the reservation already has a code
+        // Checks if the reservation already has a code
         $code = $request->session()->get('code');
         if($code==null){
             Session::flash('alert-danger','Error');
             return redirect()->back();
+        }
+
+        // Checks if Code is Already been Used
+        if ($this->codeAlreadyUsed($code)){
+            do {
+                $code = str_random(5);
+            } while ($this->codeAlreadyUsed($code));
         }
 
         // Validate Token & Device Session ID
@@ -177,6 +187,7 @@ class OnlineBooking extends Controller
         $jump_time = $request->session()->get('jump_time');
         $people = $request->session()->get('people');
         $has_ref = $request->session()->get('ref');
+        Log::info("REF - paymentDo -----> ".$request->session()->get('ref'));
 
         /*
          * OpenPay process
@@ -991,6 +1002,7 @@ class OnlineBooking extends Controller
     }
 
     public function createOrganizer (Request $request, $booking, $jump){
+        Log::info("REF -----> ".$request->session()->get('ref'));
         $has_price = $this->hasPrice(
             $jump,
             $request->session()->get('org_payment'),
@@ -1024,6 +1036,7 @@ class OnlineBooking extends Controller
     public function createGroupCustomers ( Request $request, $booking, $jump, $max){
         if($max>1){
             for($i=2;$i<=$max;$i++){
+                Log::info("REF -----> ".$request->session()->get('ref'));
                 $has_price = $this->hasPrice(
                         $jump,
                         $request->session()->get('paym_pax'.$i),
@@ -1081,9 +1094,19 @@ class OnlineBooking extends Controller
         }
     }
 
+<<<<<<< HEAD
     public function checkParentBookingReferral(Request $request, $booking, $max, $refCode){
         if($refCode!=null){
             $referral = Booking::where('code',$refCode)->first();
+=======
+    public function checkParentBookingReferral(Request $request, $booking, $max, $ref){
+        Log::info("REF - Session - checkPaymentBookingReferral -----> ".$request->session()->get('ref'));
+        Log::info("REF - Reference - checkPaymentBookingReferral -----> ".$ref);
+        if($ref!=null){
+            Log::info("REF!=NULL - Session - checkPaymentBookingReferral -----> ".$request->session()->get('ref'));
+            Log::info("REF!=NULL - Reference - checkPaymentBookingReferral -----> ".$ref);        
+            $referral = Booking::where('code',$ref)->first();
+>>>>>>> master
             if($referral!=null){
                 $newRef = new Referral();
                 $newRef->code = $referral->code.'_'.$booking->code;
@@ -1117,6 +1140,14 @@ class OnlineBooking extends Controller
                             ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
                             ->subject(''.$booking->org_name.' ha aceptado tu Invitación en '.$booking->dropzone->name);
                 });
+<<<<<<< HEAD
+=======
+            
+            } else {
+                Log::info("REF==NULL - Session - checkPaymentBookingReferral -----> ".$request->session()->get('ref'));
+                Log::info("REF==NULL - Reference - checkPaymentBookingReferral -----> ".$ref);
+                Log::error('No Referral Code Found!');
+>>>>>>> master
             }
         }
     }
@@ -1159,6 +1190,10 @@ class OnlineBooking extends Controller
                         $m->attach($files[0][0], ['as' => $files[0][1], 'mime' => $files[0][2]]);
                 }
             });
+    }
+
+    public function codeAlreadyUsed ( $code ){
+        return ( Booking::where('code',$code)->first()!=null ) ? true : false ;
     }
 
 } // END CLASS
