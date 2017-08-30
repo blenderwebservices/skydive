@@ -107,6 +107,11 @@
                             <div class="col-sm-6  col-sm-offset-4">
                                 <a id="pay-button" class="btn btn-flat btn-primary btn-block lead"><i class="fa fa-lock" aria-hidden="true"></i> Pagar <span>
                                     @if(isset($b))
+                                        @if(isset($promo))
+                                            ${{ $b->calculoPagarAhora() }}
+                                        @else
+                                            ${{ $b->getReservationDiff() }}
+                                        @endif
                                     @else
                                         ${{ $sb['total_payment'] }} MXN
                                     @endif

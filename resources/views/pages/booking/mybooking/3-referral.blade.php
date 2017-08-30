@@ -97,22 +97,12 @@
                                 <div class="col-xs-10 col-xs-offset-1">
                                     @if($b->dropzone->getPromoActive()!=null)
                                         La fecha límite para que tus amigos hagan su depósito
-                                        es {{ $b->jump_date->subDays(5)->format('d-m-Y') }}, después de esta fecha
+                                        es {{ $b->jump_date->subDays(1)->format('d-m-Y') }}, después de esta fecha
                                         imprime tu estado de cuenta o guardalo en tu telefono
-                                        para que lo muestres al llegar a la Zona de Salto:<br>
-                                        <!--
-                                        <a target="_blank" href="{{route('my.booking.webcheckin',[$b->code])}}" class="btn btn-flat btn-info">
-                                            Hacer Web Check-In
-                                        </a>
-                                        -->
+                                        para que lo muestres al llegar a la Zona de Salto:<br>  
                                     @else
                                         imprime tu estado de cuenta o guardalo en tu telefono
                                         para que lo muestres al llegar a la Zona de Salto:<br>
-                                        <!--
-                                        <a target="_blank" href="{{route('my.booking.webcheckin',[$b->code])}}" class="btn btn-flat btn-info">
-                                            Hacer Web Check-In
-                                        </a>
-                                        -->
                                     @endif
                                 </div>
                             </div>
@@ -221,7 +211,7 @@
                                         </a>
                                         <p>
                                             <small style="color: forestgreen;">
-                                                Esta promoción estará vigente hasta el {{ $b->jump_date->subDays(5)->format('d-m-Y') }}
+                                                Esta promoción estará vigente hasta el {{ $b->jump_date->subDays(1)->format('d-m-Y') }}
                                             </small>
                                             <br>
                                             @if($b->getReferrals()->count()>0)

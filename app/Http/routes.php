@@ -193,13 +193,7 @@ Route::group([
     Route::get('/referidos/{dropzone}/pago', 'Admin\ReferralsController@selectionPayment')->name('referral.step.six');
     Route::post('/referidos/{dropzone}/pago', 'Admin\ReferralsController@paymentDo')->name('referral.step.six.post');
     Route::get('/referidos/{dropzone}/{booking}/exito', 'Admin\ReferralsController@paymentSuccess')->name('referral.step.seven');
-    /*
-     * My Booking Copy
-     */
-    Route::get('/mi-reserva-test', 'Admin\ReferralsController@myBooking')->name('ref.booking');
-    Route::post('/mi-reserva-test', 'Admin\ReferralsController@myBookingDo')->name('ref.booking.do');
-    Route::get('/mi-reserva-test/{code}', 'Admin\ReferralsController@myBookingInfo')->name('ref.booking.code');
-    Route::post('/mi-reserva-test/{code}/confirmar', 'Admin\ReferralsController@myBookingInfoConfirm')->name('ref.booking.confirm');
+   
     /*
      * My Booking
      */
@@ -422,6 +416,8 @@ Route::group([
         Route::get('/payments/mercado-pago/{verified?}','Admin\Payments@indexMP')->name('admin.payments.mercadopago');
         Route::get('/payments/{payment}/conciliate/verify','Admin\Payments@verify')->name('admin.payments.conciliate.verify');
         Route::get('/payments/{payment}/conciliate/decline','Admin\Payments@decline')->name('admin.payments.conciliate.decline');
+
+        Route::get('/payments/openpay/{verified?}','Admin\Payments@openPayPanel')->name('admin.payments.openpay');
 
 
         /*

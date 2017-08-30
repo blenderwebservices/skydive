@@ -1,20 +1,9 @@
-@if(\Carbon\Carbon::now()<=$b->jump_date->subDays(4))
+@if(\Carbon\Carbon::now()<=$b->jump_date->subDays(1))
     @if($b->getReservationDiff()/400>0)
         <div class="col-xs-12">
             <p class="text-center">
                 Puedes invitar a tus amigos usando cualquiera de los siguientes métodos:
             </p>
-
-            <!--
-                        <form role="form" action="" method="">
-                            <div class="col-xs-8">
-                                <input type="email" name="email" id="email" class="form-control" placeholder="Introduzca el email aquí">
-                            </div>
-                            <div class="col-xs-4">
-                                <button type="submit" class="btn btn-sm btn-flat btn-block btn-info">Enviar Invitación</button>
-                            </div>
-                        </form>
-                -->
         </div>
         <div class="col-xs-12 col-sm-6">
             @if($b->dropzone_id=1)

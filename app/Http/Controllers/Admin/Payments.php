@@ -292,4 +292,25 @@ class Payments extends Controller
         Session::flash('alert-success', 'Email Sent Successfully!');
         return redirect()->route('admin.bookings.info',[$b->id]);
     }
+
+    /**
+     * OPEN PAY METHODS
+     */
+
+    public function openPayPanel ($verified=null) {
+       if($verified==null){
+            $payments = Payment::where('type','LIKE','%OPENPAY%')
+                ->orWhere('type','LIKE','OPENPAY%')
+                ->whereNull('is_conciliated')
+                ->orderBy('created_at','DESC')->get();
+        } else {
+            $condition = ($verified==1) ? true : false;
+            $matchThese = ['type'=>'%OPENPAY%', 'is_conciliated' => $condition ];
+            $orThese = ['type'=>'OPENPAY%', 'is_conciliated' => $condition ];
+            $payments = Payment::where($matchThese)
+                ->orWhere($orThese)
+                ->orderBy('created_at','DESC')->take(100)->get();
+        }
+        return view('pages/admin/payments/index_openpay')->with('payments',$payments)->with('verified',$verified); 
+    }
 }
