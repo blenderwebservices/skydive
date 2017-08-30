@@ -1095,18 +1095,14 @@ class OnlineBooking extends Controller
     }
 
     public function checkParentBookingReferral(Request $request, $booking, $max, $ref){
-        Log::info("REF - Session - checkPaymentBookingReferral -----> ".$request->session()->get('ref'));
-        Log::info("REF - Reference - checkPaymentBookingReferral -----> ".$ref);
         if($ref!=null){
-            Log::info("REF!=NULL - Session - checkPaymentBookingReferral -----> ".$request->session()->get('ref'));
-            Log::info("REF!=NULL - Reference - checkPaymentBookingReferral -----> ".$ref);        
             $referral = Booking::where('code',$ref)->first();
             if($referral!=null){
                 $newRef = new Referral();
                 $newRef->code = $referral->code.'_'.$booking->code;
                 $newRef->referredBy_code = $referral->code;
                 $newRef->referredBy_id = $referral->id;
-                $newRef->taken_flag = ($payment['status']=='completed') ? true : false;
+                $newRef->taken_flag = true;
                 $newRef->taken_booking_code = $booking->code;
                 $newRef->taken_booking_id = $booking->id;
                 $newRef->date = Carbon::now('America/Mexico_City');
@@ -1136,8 +1132,6 @@ class OnlineBooking extends Controller
                 });
             
             } else {
-                Log::info("REF==NULL - Session - checkPaymentBookingReferral -----> ".$request->session()->get('ref'));
-                Log::info("REF==NULL - Reference - checkPaymentBookingReferral -----> ".$ref);
                 Log::error('No Referral Code Found!');
             }
         }
