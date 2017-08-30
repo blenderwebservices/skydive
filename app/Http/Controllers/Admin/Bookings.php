@@ -283,7 +283,7 @@ class Bookings extends Controller
                     });
         }
 
-        $smsMessage = "Tu cita para saltar en {$dz->name} con fecha {$b->jump_date->format('d-m-Y')} a las {$jump_time->toTimeString()} ha sido registrada.";
+        $smsMessage = "Tu cita para saltar en {$dz->name} con fecha {$b->jump_date->format('d-m-Y')} a las {$jump_time->toTimeString()} ha sido registrada. Ve los detalles en: https://skydivecuautla.com/mi-reserva/{$b->code}";
 
         $mobile_phone = SmsService::formatMobilePhone($b->org_phone);
 
@@ -712,7 +712,7 @@ class Bookings extends Controller
             });*/
 
         if($request->get('sms-confirmation')!=null){
-            $smsMessage = "El pago de tu reserva para Salto Tandem en {$dropzone->name} con fecha {$b->jump_date->format('d-m-Y')} a las {$b->jump_time} ha sido confirmado.";
+            $smsMessage = "El pago para tu Salto Tandem en {$dropzone->name} ha sido confirmado. Ve los detalles en: https://skydivecuautla.com/mi-reserva/{$b->code}";
 
             $mobile_phone = SmsService::formatMobilePhone($b->org_phone);
 
