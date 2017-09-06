@@ -260,9 +260,19 @@
                         <div class="col-xs-4 pull-left">
                             <a href="{{ route('admin.bookings.info',[$b->id]) }}" class="btn btn-danger btn-block btn-flat">Go Back to Info</a>
                         </div>
-                        <div class="col-xs-4 pull-right">
-                            <a href="{{ route('admin.bookings.info.payments.send-mail',[$b->id]) }}" class="btn btn-info btn-block btn-flat">Send Payment Confirmation</a>
-                        </div>
+                        <form action="{{ route('admin.bookings.info.payments.send-mail',[$b->id]) }}" method="post">
+                            {{ csrf_field() }}
+                            <div class="col-xs-4">
+                                <div class="checkbox pull-right">
+                                    <label style="background-color: orange; color: navy; font-weight: bold;">
+                                        <input type="checkbox" name="sms-confirmation" value="sms-confirmation">Send a SMS confirmation message
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-4 pull-right">
+                                {{ Form::submit('Send Payment Confirmation', array('class' => 'btn btn-info btn-block btn-flat')) }}
+                            </div>
+                        </form>
                         <!-- /.col -->
                     </div>
                 </div>

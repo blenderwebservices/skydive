@@ -9,6 +9,7 @@ use App\Jump;
 use App\Offer;
 use App\Payment;
 use App\Schedule;
+use App\SmsService;
 use App\User;
 use Carbon\Carbon;
 use Cartalyst\Sentinel\Laravel\Facades\Sentinel;
@@ -215,7 +216,6 @@ class Bookings extends Controller
         if($express){
             $template = "mail/booking_express";
             $subject = 'Confirmación de Reservación Express, '.$b->org_name;
-
         } else {
             $template = $jump->template_mail."/1-reservation";
             $subject = 'Reserva de '.$b->org_name;
@@ -282,6 +282,13 @@ class Bookings extends Controller
                             ->from(Sentinel::getUser()->email, 'Reservaciones ' . $b->dropzone->name);
                     });
         }
+
+        $smsMessage = "Tu cita para saltar en {$dz->name} con fecha {$b->jump_date->format('d-m-Y')} a las {$jump_time->toTimeString()} ha sido registrada. Ve los detalles en: https://skydivecuautla.com/mi-reserva/{$b->code}";
+
+        $mobile_phone = SmsService::formatMobilePhone($b->org_phone);
+
+        SmsService::sendSms($smsMessage, $mobile_phone);
+
         Session::flash('alert-success','Booking #'.$b->code.' Successfully Created');
         return redirect()->route('admin.dz',[$dz->id]);
     }
@@ -620,6 +627,8 @@ class Bookings extends Controller
             return redirect()-back();
         }
 
+        $dropzone=Dropzone::find($b->dropzone_id);
+
         $cl = $b->getLeader();
         $p = $b->getPayments();
         $jump = $b->getJump();
@@ -701,6 +710,14 @@ class Bookings extends Controller
                     ->bcc(Sentinel::getUser()->email)
                     ->from($b->seller->email,'Reservaciones Skydive Cuautla');
             });*/
+
+        if($request->get('sms-confirmation')!=null){
+            $smsMessage = "El pago para tu Salto Tandem en {$dropzone->name} ha sido confirmado. Ve los detalles en: https://skydivecuautla.com/mi-reserva/{$b->code}";
+
+            $mobile_phone = SmsService::formatMobilePhone($b->org_phone);
+
+            SmsService::sendSms($smsMessage, $mobile_phone);
+        }
 
         Session::flash('alert-success', 'Email Sent Successfully!');
         return redirect()->route('admin.bookings.info',[$b->id]);
@@ -1048,7 +1065,7 @@ class Bookings extends Controller
         return redirect()->back();
     }
 
-    public function sendReminder ($idDz,$d) {
+    public function sendReminder ($idDz, $d) {
         $dropzone = Dropzone::find($idDz);
         if ($dropzone==null){
             Session::flash('alert-danger', 'Error. Booking not found!');
@@ -1079,6 +1096,36 @@ class Bookings extends Controller
         }
 
         Session::flash('alert-info', 'Email reminder sent successfully!');
+        return redirect()->route('admin.bookings.view.date',[$idDz,$date->format('Y-m-d')]);
+    }
+
+    public function sendSmsReminder ($idDz, $d) {
+        $dropzone = Dropzone::find($idDz);
+        if ($dropzone==null){
+            Session::flash('alert-danger', 'Error. Booking not found!');
+            return redirect()->route('admin.bookings.view.date',[$idDz,$d]);
+        }
+
+        $date = Carbon::parse($d);
+
+        $bookings = Booking::where('dropzone_id',$idDz)
+            ->where('jump_date',$date->format('Y-m-d'))
+            ->where('is_confirmed',0)
+            ->get();
+
+        if($bookings->count()>0){
+            foreach($bookings as $b) {
+                $jump_time = Carbon::parse($b->jump_time);
+
+                $smsMessage = "Te recordamos realizar el pago por \${$b->getDepositTotal()} correspondiente a tu reserva en {$dropzone->name} con fecha  {$b->jump_date->format('d-m-Y')} a las {$jump_time->toTimeString()}.";
+
+                $mobile_phone = SmsService::formatMobilePhone($b->org_phone);
+
+                SmsService::sendSms($smsMessage, $mobile_phone);
+            }
+        }
+
+        Session::flash('alert-info', 'SMS reminder sent successfully!');
         return redirect()->route('admin.bookings.view.date',[$idDz,$date->format('Y-m-d')]);
     }
 

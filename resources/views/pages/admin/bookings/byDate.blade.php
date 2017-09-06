@@ -15,7 +15,8 @@
                         <a href="{{ route('admin.bookings.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;New Booking</a>
                         <a href="{{ route('admin.bookings.view.date.generate.files',[$dz->id,$date]) }}" class="btn btn-success"><i class="fa fa-download"></i>&nbsp;Generate Dz Files</a>
                         <a href="{{ route('admin.bookings.view.date.generate.csv',[$dz->id,$date]) }}" class="btn btn-info"><i class="fa fa-file-archive-o"></i>&nbsp;Generate CSV File</a>
-                        <a href="{{ route('admin.bookings.mail.reminder',[$dz->id,$date]) }}" class="btn btn-warning"><i class="fa fa-mail-forward"></i>&nbsp;Send Payment Reminder</a>
+                        <a href="{{ route('admin.bookings.mail.reminder',[$dz->id,$date]) }}" class="btn btn-warning"><i class="fa fa-mail-forward"></i>&nbsp;Send Email Payment Reminder</a>
+                        <a href="{{ route('admin.bookings.sms.reminder',[$dz->id,$date]) }}" class="btn btn-danger"><i class="fa fa-mobile"></i>&nbsp;Send SMS Payment Reminder</a>
                     </div>
                 </div>
             </div>

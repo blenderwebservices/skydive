@@ -106,7 +106,7 @@
                                             {{ FormFacade::email('email'.$i, null, array('class'=>'form-control', 'placeholder'=>'Email')) }}
                                         </td>
                                         <td>
-                                            {{ FormFacade::text('phone'.$i, null, array('class'=>'form-control', 'placeholder'=>'Phone')) }}
+                                            {{ FormFacade::text('phone'.$i, null, array('class'=>'form-control', 'placeholder'=>'Phone', 'pattern'=>'\b\d{2}[-. ]?\d{1}[-. ]?\d{3}[-. ]?\d{4}\b', 'title'=>'El número es invalido')) }}
                                         </td>
                                         <td>
                                             <select class="form-control" name="offer{{$i}}" id="offer{{$i}}" onchange="updatePromos('offer{{$i}}',{{$i}})">

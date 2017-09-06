@@ -8,6 +8,7 @@ use App\Dropzone;
 use App\Jump;
 use App\Payment;
 use App\Referral;
+use App\SmsService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -228,7 +229,10 @@ class OnlineBooking extends Controller
 
             $this->openPaySendMails($booking);
 
+            $this->sendOnlineBookingSMS($request->session()->get('org_phone'),$dz,$booking,$jump_date,$jump_time);
+
             $request->session()->flush();
+            
             Session::flash('alert alert-success','Tu Reservación fue Procesada Satisfactoriamente!');
             Session::flash('alert alert-info','Estado del Pago: '.$payment->status);
             return redirect()->route('online.step.seven',[$booking->dropzone->id,$booking->code]);
@@ -1179,6 +1183,12 @@ class OnlineBooking extends Controller
 
     public function codeAlreadyUsed ( $code ){
         return ( Booking::where('code',$code)->first()!=null ) ? true : false ;
+    }
+
+    public function sendOnlineBookingSMS($org_phone,$dz,$booking,$jump_date,$jump_time){
+        $smsMessage = "Tu reserva online en {$dz->name} para el {$jump_date->format('d-m-Y')} a las {$jump_time} ha sido completada. Ve los detalles en: https://skydivecuautla.com/mi-reserva/IMWZPC";
+        $mobile_phone = SmsService::formatMobilePhone($org_phone);    
+        SmsService::sendSms($smsMessage, $mobile_phone);
     }
 
 } // END CLASS
