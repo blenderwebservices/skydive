@@ -473,7 +473,6 @@ class Admin extends BaseController
         $jump_date = Carbon::parse($date);
         $pax = $dz->getBookingsPaxHours($date,$sc->hour);
         $people = $request->get('people');
-        Log::info('Sentinel - inRole: '.Sentinel::inRole('admin'));
         if($people==null || ($people>$sc->capacity-$pax and ( !Sentinel::inRole('admin') and !Sentinel::inRole('moderator') ) )){
             Session::flash('alert-danger','Error. Schedule Full!');
             return redirect()->back();
@@ -639,7 +638,6 @@ class Admin extends BaseController
             Session::flash('alert-danger','Zona de Salto Inválida');
             return redirect()->back();
         }
-        Log::info('SJ MAIN DO - Dropzone OK');
 
         $jump = $dz->jumps()->first();
         if($jump==null){
@@ -721,7 +719,6 @@ class Admin extends BaseController
      * ------------------------ */
     public function partnersMonth($iDz=null,$week=null){
         $currUser = Sentinel::getUser();
-        Log::info('Partners Month -------->'.$week);
         $weekStart;
         if(!$week) {
             if(Carbon::today()->dayOfWeek==Carbon::MONDAY){
@@ -809,7 +806,6 @@ class Admin extends BaseController
         $jump_date = Carbon::parse($date);
         $pax = $dz->getBookingsPaxHours($date,$sc->hour);
         $people = $request->get('people');
-        Log::info('Sentinel - inRole: '.Sentinel::inRole('admin'));
         if($people==null || ($people>$sc->capacity-$pax and ( !Sentinel::inRole('admin') and !Sentinel::inRole('moderator') ) )){
             Session::flash('alert-danger','Error. Schedule Full!');
             return redirect()->back();
@@ -1093,11 +1089,9 @@ class Admin extends BaseController
 
         if($request->hasFile('database')){
             $file = $request->file('database');
-            Log::info($file->getClientOriginalName());
             $file = $request->file('database');
             $file = $file->move(self::UPLOAD_PATH.'/csv-data','Data'.Carbon::now()->format('Ymd-H:i:s').'.'.$file->getClientOriginalExtension());
             Session::flash('alert-success','File Saved in ('.self::UPLOAD_PATH.'/csv-data'.') Directory as ('.$file->getFilename().')');
-            Log::info('File Saved in ('.self::UPLOAD_PATH.'/csv-data');
             $config = new LexerConfig();
             $config
                 ->setDelimiter("\t")
@@ -1131,7 +1125,6 @@ class Admin extends BaseController
             */
             $interpreter->addObserver(function(array $columns) {
 
-                Log::info('Interpreter');
                 if( (Booking::where('code',$columns[0])->first()==null) ){
 
                     $newBook = new Booking();
@@ -1199,10 +1192,6 @@ class Admin extends BaseController
                             'clave_budget'=>'NORMAL']);
 
                 } else {
-                    Log::info('Code: '.$columns[0]);
-                    Log::info('reservation: '.$columns[1]);
-                    Log::info('date: '.$columns[2]);
-                    Log::info('time: '.$columns[3]);
                     $savedBook = Booking::where('code',$columns[0])->first();
 
                     $c = new Customer();
@@ -1253,11 +1242,9 @@ class Admin extends BaseController
 
         if($request->hasFile('database')){
             $file = $request->file('database');
-            Log::info($file->getClientOriginalName());
             $file = $request->file('database');
             //$file = $file->move(self::UPLOAD_PATH.'/csv-data','Data'.Carbon::now()->format('Ymd-H:i:s').'.'.$file->getClientOriginalExtension());
             //Session::flash('alert-success','File Saved in ('.self::UPLOAD_PATH.'/csv-data'.') Directory as ('.$file->getFilename().')');
-            //Log::info('File Saved in ('.self::UPLOAD_PATH.'/csv-data');
             $config = new LexerConfig();
             $config
                 ->setDelimiter("\t")
