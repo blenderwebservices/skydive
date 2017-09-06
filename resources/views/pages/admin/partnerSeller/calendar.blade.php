@@ -42,16 +42,22 @@
                                 $todayNextPrev = Carbon::parse($weekStart);
                                 $tfoot = Carbon::parse($weekStart);
                                 ?>
-
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <input class="form-control" type="text" id="date" placeholder="Ir a Fecha">
+                                    </div>
+                                </div>
                                 <div class="row">
                                     <div class="col-lg-12">
                                         <div class="box">
                                             <div class="box-header text-center text-bold">
                                                 <div class="">
-                                                    <a href="{{ route('partner.month',[$dz->id,$todayNextPrev->subDays(7)->format('Y-m-d')]) }}" class="btn btn-default pull-left">
+                                                    <!--
+                                                        <a href="{{ route('partner.month',[$dz->id,$todayNextPrev->subDays(7)->format('Y-m-d')]) }}" class="btn btn-default pull-left">
                                                         <i class="fa fa-arrow-circle-left"></i>
                                                         Prev. Week
-                                                    </a>
+                                                        </a>
+                                                    -->
                                                     <a href="{{ route('partner.month',[$dz->id,$todayNextPrev->addDays(14)->format('Y-m-d')]) }}" class="btn btn-default pull-right">
                                                         Next Week
                                                         <i class="fa fa-arrow-circle-right"></i>
@@ -77,25 +83,25 @@
                                                             {{ $todayHeader->format('d/m') }}
                                                         </th>
                                                         <th class="warning" colspan="3" >
-                                                            {{ $todayHeader->format('d/m') }}
+                                                            {{ $todayHeader->addDay()->format('d/m') }}
 
                                                         </th>
                                                         <th class="info" colspan="3" >
-                                                            {{ $todayHeader->format('d/m') }}
+                                                            {{ $todayHeader->addDay()->format('d/m') }}
 
                                                         </th>
                                                         <th class="success" colspan="3" >
-                                                            {{ $todayHeader->format('d/m') }}
+                                                            {{ $todayHeader->addDay()->format('d/m') }}
 
                                                         </th>
                                                         <th class="warning" colspan="3" >
-                                                            {{ $todayHeader->format('d/m') }}
+                                                            {{ $todayHeader->addDay()->format('d/m') }}
                                                         </th>
                                                         <th class="info" colspan="3" >
-                                                            {{ $todayHeader->format('d/m') }}
+                                                            {{ $todayHeader->addDay()->format('d/m') }}
                                                         </th>
                                                         <th class="success" colspan="3" >
-                                                            {{ $todayHeader->format('d/m') }}
+                                                            {{ $todayHeader->addDay()->format('d/m') }}
                                                         </th>
                                                     </tr>
                                                     <tr>
@@ -122,7 +128,7 @@
                                                     <tbody>
                                                     <?php
                                                     $weekdays = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
-                                                    $hours = ['08:15','09:15','10:15','11:15','08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];
+                                                    $hours = ['08:15','09:15','10:15','11:15','08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','16:15','17:00'];
                                                     $dates = [];
                                                     ?>
                                                     @foreach($hours as $h)
@@ -224,4 +230,18 @@
 @endsection
 
 @section('page-scripts')
+
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.0/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.0/jquery-ui.js"></script>
+<script>
+    $("#date").datepicker({
+        dateFormat: 'yy-mm-dd',
+        format: 'YYYY-mm-dd',
+        onSelect: function(){
+            var date = new Date($(this).datepicker('getDate'))
+            console.log(date)
+            window.location.href = '/admin/partner/2/' + date.toISOString().slice(0, 10)
+        }
+    });
+</script>
 @endsection
