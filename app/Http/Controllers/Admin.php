@@ -721,7 +721,8 @@ class Admin extends BaseController
      * ------------------------ */
     public function partnersMonth($iDz=null,$week=null){
         $currUser = Sentinel::getUser();
-
+        Log::info('Partners Month -------->'.$week);
+        $weekStart;
         if(!$week) {
             if(Carbon::today()->dayOfWeek==Carbon::MONDAY){
                 $weekStart=Carbon::today();
@@ -729,12 +730,8 @@ class Admin extends BaseController
                 $weekStart = Carbon::parse('last monday');
             }
         } else {
-            $week = Carbon::parse($week);
-            if($week->dayOfWeek==Carbon::MONDAY){
-                $weekStart=$week;
-            } else {
-                $weekStart = Carbon::parse('last monday');
-            }
+            $weekParsed = Carbon::parse($week);
+            $weekStart = $weekParsed->startOfWeek();
         }
 
         if($iDz==null){
