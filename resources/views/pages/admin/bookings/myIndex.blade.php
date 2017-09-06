@@ -20,7 +20,7 @@
                             <td>People</td>
                             <td>Status</td>
                             <td>Created At</td>
-                            @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('partners') and !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agencies'))
+                            @if( !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agencies'))
                                 <td>Actions</td>
                             @endif
                         </tr>
@@ -33,7 +33,7 @@
                             <td>People</td>
                             <td>Status</td>
                             <td>Created At</td>
-                            @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('partners') and !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agencies'))
+                            @if( !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agencies'))
                               <td>Actions</td>
                             @endif
                         </tr>
@@ -47,7 +47,7 @@
                                     {{ $b->jump_time }}
                                 </td>
                                 <td>
-                                    <!-- $b->getJump()->description  -->
+                                    {{ $b->getJump()->description }}
                                 </td>
                                 <td>
                                     <b>{{ $b->customers->count() }} People</b><br>
@@ -82,18 +82,20 @@
                                     @endif
                                 </td>
                                 <td>
-                                    @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('partners') and !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agencies'))
+                                    @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agencies'))
                                     <div class="btn-group-sm">
                                         <a href="{{ route('admin.bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
                                             <i class="fa fa-info-circle"></i>
                                         </a>
-                                        <form style="display: inline;" method="post" action="{{ route('admin.bookings.destroy',[ 'bookings' => $b->id]) }}">
-                                            {{ method_field('DELETE') }}
-                                            {{ csrf_field() }}
-                                            <button type="submit" class="btn btn-sm btn-danger">
-                                                <i class="fa fa-trash"></i>
-                                            </button>
-                                        </form>
+                                        @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('partners'))
+                                            <form style="display: inline;" method="post" action="{{ route('admin.bookings.destroy',[ 'bookings' => $b->id]) }}">
+                                                {{ method_field('DELETE') }}
+                                                {{ csrf_field() }}
+                                                <button type="submit" class="btn btn-sm btn-danger">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        @endif
                                     </div>
                                     @endif
                                 </td>
