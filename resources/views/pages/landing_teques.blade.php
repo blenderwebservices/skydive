@@ -18,14 +18,21 @@
           <div class="container">
             <div class="col-xs-12 col-sm-10 col-md-8 col-lg-8">
               <div class="p-header-tleft text-center">
-                <h2 class="t-white"><strong>¡LLAMA AHORA!</strong></h2>
-                <button 
-                  class="btn btn-primary btn-flat showPhoneButton orange" 
-                  onClick="showPhone()">
-                  Mostrar Numeros Telefonicos
-                </button>
-                <p class="phones">01 800 SKYDIVE / +52(55)55178529</p>
-                <p class="phones"><i class="fa fa-whatsapp"></i> 5534489178</p>
+                <a href="tel://5555178529" 
+                target="_blank" ,="" 
+                class="showPhoneButton" 
+                style="margin-top:50px;background: rgb(233, 84, 36); color: rgb(255, 255, 255); text-decoration: none; font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 16px; line-height: 20px; padding: 10px; display: inline-block; max-width: 300px; border-radius: 7px; text-shadow: rgba(0, 0, 0, 0.25) 0px -1px 1px; box-shadow: rgba(255, 255, 255, 0.5) 0px 2px 3px inset, rgba(0, 0, 0, 0.5) 0px 2px 3px;"
+                data-leadbox="https://mercadotecniaempresarial.lpages.co/leadbox/14bfa7aa3f72a2%3A94460c789/5865627659010048/" 
+                data-leadbox-id="14bfa7aa3f72a2:94460c789">
+                ¡LLÁMANOS AHORA!
+                </a>
+                <script 
+                data-leadbox="14bfa7aa3f72a2:94460c789" 
+                data-url="https://mercadotecniaempresarial.lpages.co/leadbox/14bfa7aa3f72a2%3A94460c789/5865627659010048/" 
+                data-config="%7B%7D" 
+                type="text/javascript" 
+                src="https://mercadotecniaempresarial.lpages.co/leadbox-1498487377.js">
+                </script>
               </div>
             </div>
             <div class="col-sm-2 col-md-4 col-lg-4">
