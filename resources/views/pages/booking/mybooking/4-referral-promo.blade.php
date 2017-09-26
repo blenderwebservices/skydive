@@ -1,4 +1,4 @@
-@if(\Carbon\Carbon::now()<=$b->jump_date->subDays(4))
+@if(\Carbon\Carbon::now()<=$b->jump_date->subDays(1))
     @if($b->getReservationDiff()!=0 OR $b->getReferrals()->count()!=0)
         <h4 style="text-decoration: underline">Promociones Activas</h4>
         <div class="col-xs-12">
@@ -51,7 +51,7 @@
             </p>
             <h5>
                 Te faltan {{ floor($b->getReservationDiff()/$b->promotion->promo_amount) }} amigos para lograr el objetivo.
-                <small style="color: darkred;">(Fecha limite para que ellos hagan su depósito {{ $b->jump_date->subDays(5)->format('d-m-Y') }})
+                <small style="color: darkred;">(Fecha limite para que ellos hagan su depósito {{ $b->jump_date->subDays(1)->format('d-m-Y') }})
                 </small>
             </h5>
             <p class=""  style="color: darkred;">
