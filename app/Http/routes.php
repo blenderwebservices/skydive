@@ -162,10 +162,10 @@ Route::group([
     /*Route::get('/paypal','Admin\PaypalController@getPaymentProcess')->name('paypal.form.do');*/
     /*Route::get('/paypal/status','Admin\PaypalController@getPaymentStatus')->name('paypal.test.2');*/
 
-    Route::get('/reservaciones/{dropzone}/salto-tandem', 'Admin\ReferralsController@tandemReferral')->name('referral.tandem');
+    //Route::get('/reservaciones/{dropzone}/salto-tandem', 'Admin\ReferralsController@tandemReferral')->name('referral.tandem');
     Route::get('/reservaciones/salto-tandem/tabla-altura-peso', 'Admin\ReferralsController@restrictionsHeightWeight')->name('referral.tandem.restrictions.height');
     Route::get('/reservaciones/salto-tandem/restricciones', 'Admin\ReferralsController@restrictions')->name('referral.tandem.restrictions');
-    Route::get('/referidos/{referral?}/invitacion', 'Admin\ReferralsController@inviteReferral')->name('referral.invite');
+    //Route::get('/referidos/{referral?}/invitacion', 'Admin\ReferralsController@inviteReferral')->name('referral.invite');
     Route::get('/reservaciones', 'Admin\OnlineBooking@selectionDropzone')->name('online.step.zero');
     Route::get('/reservaciones/{dropzone}/salto/{referral?}', 'Admin\OnlineBooking@selectionJump')->name('online.step.one');
     Route::get('/reservaciones/{dropzone}/pax/{jump}', 'Admin\OnlineBooking@selectionPax')->name('online.step.two');
@@ -180,6 +180,7 @@ Route::group([
     /*
      * Referrals
      */
+     
     Route::get('/referidos/{referral?}/invitacion', 'Admin\ReferralsController@inviteReferral')->name('referral.invite');
     Route::get('/referidos/salto-tandem/{code?}', 'Admin\ReferralsController@tandemReferral')->name('referral.tandem');
 
@@ -333,7 +334,7 @@ Route::group([
         Route::get('/bookings/{bookings}/info/payments', 'Admin\Bookings@payments')->name('admin.bookings.info.payments');
         Route::post('/bookings/{bookings}/info/payments', 'Admin\Bookings@paymentsDo')->name('admin.bookings.info.payments.do');
         Route::get('/bookings/{bookings}/info/payments/delete/{payments}', 'Admin\Bookings@paymentsDelete')->name('admin.bookings.info.payments.delete');
-        Route::post('/bookings/{bookings}/info/payments/send-mail', 'Admin\Bookings@paymentsSendMail')->name('admin.bookings.info.payments.send-mail');
+        Route::get('/bookings/{bookings}/info/payments/send-mail', 'Admin\Bookings@paymentsSendMail')->name('admin.bookings.info.payments.send-mail');
         Route::post('/bookings/{bookings}/info/payments/confirm', 'Admin\Bookings@onConfirmChange')->name('admin.bookings.info.payments.confirm');
         Route::get('/bookings/{bookings}/info/resend-mail', 'Admin\Bookings@resendMail')->name('admin.bookings.info.send-mail');
         Route::get('/bookings/{bookings}/info/resend-ss-mail', 'Admin\Bookings@sendSecondJumpMail')->name('admin.bookings.info.secondjump.send-mail');
