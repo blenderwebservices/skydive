@@ -223,7 +223,8 @@ class OnlineBooking extends Controller
 
             $this->saveBookingPayment($payment,$booking);
 
-            $this->checkInBookingReferrals($request, $booking, $people);
+            // There is no more benefit for In-Booking Referrals 
+            //$this->checkInBookingReferrals($request, $booking, $people);
 
             $this->checkParentBookingReferral($request, $booking, $people, $has_ref);
 
@@ -1098,35 +1099,43 @@ class OnlineBooking extends Controller
         }
     }
 
+    public function createReferral($booking, $referral){
+        $newRef = new Referral();
+        $newRef->code = $referral->code.'_'.$booking->code;
+        $newRef->referredBy_code = $referral->code;
+        $newRef->referredBy_id = $referral->id;
+        $newRef->taken_flag = true;
+        $newRef->taken_booking_code = $booking->code;
+        $newRef->taken_booking_id = $booking->id;
+        $newRef->date = Carbon::now('America/Mexico_City');
+        $newRef->is_confirmed = true;
+        $newRef->amount = $referral->promotion->promo_amount;
+        $newRef->save();
+    }
+
+    public function giveParentReferralBenefit ($b,$referral){
+        foreach($b->customers as $cus){
+            $cpay = new Payment();
+            $cpay->booking_id = $referral->id;
+            $cpay->created_at = Carbon::now();
+            $cpay->transaction_string = $cus->last_name.' '.$cus->first_name;
+            $cpay->concept = 'Promo INVITA AMIGOS';
+            $cpay->type = 'INVITACION';
+            $cpay->amount = $booking->promotion->promo_amount;
+            $cpay->currency = 'MXN';
+            $cpay->is_verified = true;
+            $cpay->save();
+        }
+    }
     public function checkParentBookingReferral(Request $request, $booking, $max, $ref){
         if($ref!=null){
             $referral = Booking::where('code',$ref)->first();
             if($referral!=null){
-                $newRef = new Referral();
-                $newRef->code = $referral->code.'_'.$booking->code;
-                $newRef->referredBy_code = $referral->code;
-                $newRef->referredBy_id = $referral->id;
-                $newRef->taken_flag = true;
-                $newRef->taken_booking_code = $booking->code;
-                $newRef->taken_booking_id = $booking->id;
-                $newRef->date = Carbon::now('America/Mexico_City');
-                $newRef->is_confirmed = true;
-                $newRef->amount = $referral->promotion->promo_amount;
-                $newRef->save();
-
+                
+                $this->createReferral($booking, $referral);
                 // Referral Benefit
-                $p = new Payment();
-                $p->booking_id = $referral->id;
-                $p->created_at = Carbon::now();
-                $p->transaction_string = $booking->org_name;
-                $p->concept = 'Promo INVITA AMIGOS';
-
-                $p->type = 'INVITACION';
-                $p->amount = $booking->promotion->promo_amount;
-                $p->currency = 'MXN';
-                $p->is_verified = true;
-                $p->save();
-
+                $this->giveParentReferralBenefit($booking, $referral);
+                    
                 Mail::send('mail/referral_addition',
                     array('b' => $booking,'ref' => $referral),
                     function ($m) use($booking,$referral) {
