@@ -5,21 +5,28 @@
                 <a href="/">{{ trans('titles.main_1') }} <span> {{ trans('titles.main_2') }}</span>
                 </a>
             </h1>
-            <a href="tel://5555178529" 
-                target="_blank" ,="" 
-                class="showPhoneButton" 
-                style="text-decoration: none; font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 16px; color:white; line-height: 20px; padding: 10px; display: inline-block; max-width: 300px; border-radius: 7px; text-shadow: rgba(0, 0, 0, 0.25) 0px -1px 1px; box-shadow: rgba(255, 255, 255, 0.5) 0px 2px 3px inset, rgba(0, 0, 0, 0.5) 0px 2px 3px;" 
+            <a 
+                ,=""
+                style="background-color:#0099da; border-color:#0099da;font-family: Alien;" 
+                class="btn btn-primary btn-flat showPhoneButton" 
+                onClick="showPhone()"
                 data-leadbox="https://mercadotecniaempresarial.lpages.co/leadbox/14bfa7aa3f72a2%3A94460c789/5865627659010048/" 
-                data-leadbox-id="14bfa7aa3f72a2:94460c789">
-                ¡LLÁMANOS AHORA!
-                </a>
-                <script 
+                data-leadbox-id="14bfa7aa3f72a2:94460c789"
+                >
+                Mostrar Numeros Telefonicos
+            </a>
+            <p class="animated fadeInRight phones" style="font-family: Alien;">
+                <phone>01-800<span style="color: #0099da;"> SKYDIVE</span></phone>
+                / <a href="tel:+525555178529">+52 (55) 5517<span style="color: #0099da;">.8529</span></a>
+            </p>
+             <script 
                 data-leadbox="14bfa7aa3f72a2:94460c789" 
                 data-url="https://mercadotecniaempresarial.lpages.co/leadbox/14bfa7aa3f72a2%3A94460c789/5865627659010048/" 
                 data-config="%7B%7D" 
                 type="text/javascript" 
                 src="https://mercadotecniaempresarial.lpages.co/leadbox-1498487377.js">
                 </script>
+
         </div>
         <nav class="top-nav">
             <ul class="top-nav-social hidden-sm">

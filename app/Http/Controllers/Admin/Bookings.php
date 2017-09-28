@@ -52,8 +52,7 @@ class Bookings extends Controller
             ->with('bookings', $bookings)
             ->with('date', $actualDate)
             ->with('dateNext', $nextmonth)
-            ->with('dateLast', $lastmonth)
-            ;
+            ->with('dateLast', $lastmonth);
     }
 
     public function getAllBookings () {

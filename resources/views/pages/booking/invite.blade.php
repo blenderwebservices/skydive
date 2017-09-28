@@ -12,7 +12,7 @@
 @section('content')
   <header class="main-header no-margin-bottom" style="background-color: darkgray;">
     <div class="container">
-      <h1 class="page-title">Invitación para saltar en Paracaídas</h1>
+      <h1 class="page-title text-center">Invitación para saltar en Paracaídas</h1>
     </div>
   </header>
 
@@ -24,7 +24,7 @@
             <div class="section_wrapper clearfix">
               <div class="items_group clearfix">
                 <div class="column one">
-                  <h3>{{ $ref->org_name }} te invita a saltar en paracaídas en:</h3>
+                  <h3 class="text-uppercase text-black-ct">{{ $ref->org_name }} te invita a saltar en paracaídas en:</h3>
                   @if($ref->dropzone->id == 1)
                     <img class="center-block img-responsive img-invite" src="{{ asset('img/logos/cuautla/logo_square_cuautla.png') }}" alt="Logo">
                   @elseif($ref->dropzone->id == 2)
@@ -34,34 +34,34 @@
                   @endif
 
                   <h3 class="text-uppercase text-black-ct"><strong>¡Ven a vivir esta gran experiencia!</strong></h3>
-                  <h6 class="text-uppercase text-black-ct " style="margin-top: 40px; margin-bottom: 10px;">
-                    <strong>
-                      <!--Precio Regular <span style="text-decoration: line-through">${{$ref->getJump()->regular_price}} MXN</span>,-->
-                      ¡Aprovecha promoción en pago anticipado de contado
-                      <span>${{$ref->getJump()->referral_price }} MXN</span>!
-                    </strong>
-                  </h6>
+                   <div class="column one column_column">
+                    <iframe width="100%" height="400" src="https://www.youtube.com/embed/T8qhxxVp69w" frameborder="0" allowfullscreen></iframe>
+                  </div>
+                  <div class="column one column_column">
+                    <div class="column_attr ">
+                      <p class="text-uppercase text-black-ct" ><strong>Más información sobre el salto Tándem: <a target="_blank" href="{{ route('referral.tandem',[$ref->code]) }}">Click Aquí</a></strong></p>
+                    </div>
+                  </div>
                   <h3 class="text-uppercase text-blue-ct" style="margin: 0;">
                     <strong>
-                      <a class="btn btn-reserve btn-default btn-lg" href="{{ route('online.step.one',[$ref->dropzone_id, $ref->code]) }}"
+                      <a class="btn btn-danger btn-lg" href="{{ route('online.step.one',[$ref->dropzone_id, $ref->code]) }}"
                          target="_blank">
                         RESERVA AHORA
                       </a>
                     </strong>
                   </h3>
-                  <div class="column one column_column">
-                    <div class="column_attr ">
-                      <p>Más información sobre el salto Tándem: <a target="_blank" href="{{ route('referral.tandem',[$ref->code]) }}">Click Aquí</a></p>
-                    </div>
-                  </div>
-                  <h5 class="text-uppercase text-black-ct" style="margin-top: 40px; margin-bottom: 5px;"><strong>O CONSIGUE TU SALTO EN PARACAIDAS</strong></h5>
-                  <h2 class="text-uppercase text-black-ct" style="margin-top: 0; color: #0099da;">
+                  
+                  @if(false)
+                    <h2 class="text-uppercase text-black-ct" style="margin-top: 0; color: #0099da;">
                     <strong>
                       HASTA POR SOLO ${{$ref->getJump()->online_deposit}} MXN
                     </strong>
-                  </h2>
-                  <p class="text-muted" style=" color: #0099da;">(Promoción "Invita Amigos")</p>
-                  <p class="text-muted">Solo tienes que seguir los siguientes pasos:</p>
+                    </h2>
+                    <p class="text-muted" style=" color: #0099da;">(Promoción "Invita Amigos")</p>
+                    <p class="text-muted">Solo tienes que seguir los siguientes pasos:</p>
+                  @endif
+                 
+                @if(false) 
                 </div>
                 <div class="column one-third column_list">
                   <div class="list_item lists_4 clearfix">
@@ -98,10 +98,12 @@
                     </div>
                   </div>
                 </div>
+                @endif
               </div>
             </div>
           </div>
 
+          @if(false)
           <div class="section center full-width">
             <div class="section_wrapper clearfix">
               <div class="items_group clearfix">
@@ -194,6 +196,7 @@
               </div>
             </div>
           </div>
+          @endif
         </div>
       </div>
     </div>

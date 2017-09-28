@@ -222,43 +222,12 @@
                                     </div>
                                 </div>
                                 <div class="col-xs-12">
-                                    @if(isset($ref))
-                                        <div class="radio">
-                                            <input type="radio" name="InputPaymentOrg" id="InputPaymentOrgD" value="D" CHECKED="CHECKED" >
-                                            <label for="InputPaymentOrgD">
-                                                @if($dz->getPromoActive()!=null)
-                                                    Pago Depósito - $ {{ \App\Jump::find(Session::get('jump'))->online_deposit }}.
-                                                    <small>(Con acceso a promoción "Invita Amigos")</small>
-                                                @else
-                                                    Pago Depósito - $ {{ \App\Jump::find(Session::get('jump'))->online_deposit }}.
-                                                @endif
-                                            </label>
-                                        </div>
-                                        <div class="radio">
-                                            <input type="radio" name="InputPaymentOrg" id="InputPaymentOrgF" value="F" required="required">
-                                            <label for="InputPaymentOrgF">
-                                                @if($dz->getPromoActive()!=null)
-                                                    Pago Anticipado ($ {{ \App\Jump::find(Session::get('jump'))->referral_price }})
-                                                    <small>(Sin acceso a promoción "Invita Amigos")</small>
-                                                @else
-                                                    Pago Anticipado ($ {{ \App\Jump::find(Session::get('jump'))->referral_price }})
-                                                @endif
-                                            </label>
-                                        </div>
-                                    @else
-                                        <div class="radio">
-                                            <input type="radio" name="InputPaymentOrg" id="InputPaymentOrgD" value="D" CHECKED="CHECKED" >
-                                            <label for="InputPaymentOrgD">
-                                                @if($dz->getPromoActive()!=null)
-                                                    Pago Depósito - $ {{ \App\Jump::find(Session::get('jump'))->online_deposit }} MXN.
-                                                    <small>(Con acceso a promoción "Invita Amigos")</small>
-                                                @else
-                                                    Pago Depósito - $ {{ \App\Jump::find(Session::get('jump'))->online_deposit }} MXN.
-                                                @endif
-                                            </label>
-                                        </div>
-                                    @endif
-
+                                    <div class="radio">
+                                        <input type="radio" name="InputPaymentOrg" id="InputPaymentOrgD" value="D" CHECKED="CHECKED" >
+                                        <label for="InputPaymentOrgD">
+                                            Pago Depósito - $ {{ \App\Jump::find(Session::get('jump'))->online_deposit }} MXN.
+                                        </label>
+                                    </div>
                                 </div>
                             </div>
                             @if(Session::get('people')>1)
@@ -282,43 +251,12 @@
                                         </div>
                                     </div>
                                     <div class="col-xs-12">
-                                        @if(isset($ref))
-                                            <div class="radio">
-                                                <input type="radio" name="InputPayment{{$i}}" id="InputPayment{{$i}}D" value="D" checked="checked">
-                                                <label for="InputPayment{{$i}}D">
-                                                    @if($dz->getPromoActive()!=null)
-                                                        Pago Depósito - $ {{ \App\Jump::find(Session::get('jump'))->online_deposit }}.
-                                                        <small>(Con acceso a promoción "Invita Amigos")</small>
-                                                    @else
-                                                        Pago Depósito - $ {{ \App\Jump::find(Session::get('jump'))->online_deposit }}.
-                                                    @endif
-
-                                                </label>
-                                            </div>
-                                            <div class="radio">
-                                                <input type="radio" name="InputPayment{{$i}}" id="InputPayment{{$i}}F" value="F" required="required">
-                                                <label for="InputPayment{{$i}}F">
-                                                    @if($dz->getPromoActive()!=null)
-                                                        Pago Anticipado - $ {{ \App\Jump::find(Session::get('jump'))->referral_price }}.
-                                                        <small>(Sin acceso a promoción "Invita Amigos")</small>
-                                                    @else
-                                                        Pago Anticipado - $ {{ \App\Jump::find(Session::get('jump'))->referral_price }}.
-                                                    @endif
-                                                </label>
-                                            </div>
-                                        @else
-                                            <div class="radio">
-                                                <input type="radio" name="InputPayment{{$i}}" id="InputPayment{{$i}}D" value="D" checked="checked">
-                                                <label for="InputPayment{{$i}}D">
-                                                    @if($dz->getPromoActive()!=null)
-                                                        Pago Depósito - $ {{ \App\Jump::find(Session::get('jump'))->online_deposit }} MXN.
-                                                        <small>(Con acceso a promoción "Invita Amigos")</small>
-                                                    @else
-                                                        Pago Depósito - $ {{ \App\Jump::find(Session::get('jump'))->online_deposit }} MXN.
-                                                    @endif
-                                                </label>
-                                            </div>
-                                        @endif
+                                        <div class="radio">
+                                            <input type="radio" name="InputPayment{{$i}}" id="InputPayment{{$i}}D" value="D" checked="checked">
+                                            <label for="InputPayment{{$i}}D">
+                                                Pago Depósito - $ {{ \App\Jump::find(Session::get('jump'))->online_deposit }}.
+                                            </label>
+                                        </div>
                                     </div>
                                 @endfor
                             </div>
@@ -357,7 +295,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                @if($dz->getPromoActive()!=null)
+                                @if(false)
                                 <div class="col-lg-12 col-sm-12 alert alert-danger" id="showPromo">
                                     <div class="row">
                                         <div class="col-lg-12"  >

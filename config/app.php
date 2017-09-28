@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'env' => 'local',
+    'env' => env('APP_ENV','production'),
 
     /*
     |--------------------------------------------------------------------------
@@ -26,7 +26,7 @@ return [
     |
     */
 
-    'debug' => true,
+    'debug' => env('APP_DEBUG',false),
 
     /*
     |--------------------------------------------------------------------------
@@ -91,7 +91,7 @@ return [
     |
     */
 
-    'key' => env('APP_KEY'),
+    'key' => env('APP_KEY','base64:65Yovk2yOxiHBj6056FZOSenIH7BzCd3Aqqv9UNCmjQ='),
 
     'cipher' => 'AES-256-CBC',
 

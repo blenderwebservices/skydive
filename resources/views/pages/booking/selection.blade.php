@@ -80,14 +80,14 @@
                                         <sub style="font-weight: bolder;">
                                             $ {{ number_format($jump->regular_price,0,'.',',') }} MXN (Promo Invita Amigos)
                                         </sub>
-                                        <br>
+                                        <!--<br>
                                         <sub style="font-weight: bolder; font-size: 0.8em">
                                             o $ {{ number_format($jump->referral_price,0,'.',',') }} MXN
                                             (en pago anticipado)</sub>
-                                        <br>
+                                        <br>-->
                                     </h3>
                                     <h3>
-                                        <span style="font-size: .5em;color: darkred;">Precios de promoción</span>
+                                        <span style="font-size: .5em;color: darkred;">Precio de promoción</span>
                                     </h3>
                                 @else
                                     <h3>
