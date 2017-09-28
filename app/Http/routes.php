@@ -518,7 +518,7 @@ Route::group([
         Route::get('/divers/{code}','Admin@checkDiverInfo')->name('check.diver.check');
         Route::post('/divers/{code}/add-ticket','Admin@checkDiverAdd')->name('check.diver.add');
         Route::post('/divers/{code}/remove-ticket','Admin@checkDiverRemove')->name('check.diver.remove');
-
+        Route::get('/divers/{code}/re-sendMail','Admin@reSendSJMail')->name('check.diver.email.resend');
 
     });
 

@@ -1530,8 +1530,7 @@ class Admin extends BaseController
      */
     public function checkDiverMain () {
         $dz = Dropzone::find(1);
-        $divers = $dz->bookings()
-                    ->where('jump_date','2018-05-07')
+        $divers = Booking::where('jump_date','2018-05-07')
                     ->where('budget','DIVER')
                     ->orWhere('budget','STAFF')
                     ->get();
@@ -1598,5 +1597,27 @@ class Admin extends BaseController
         return redirect()->back();
     }
 
+    public function reSendSJMail (Request $request, $code){
+        
+        $secondJump = Booking::where('code',$code)->first();
+        if($secondJump == null && ($secondJump->budget == 'STAFF' || $secondJump->budget == 'DIVER') ) {
+            Session::flash('alert-danger','No Such Diver');
+            return redirect()->back();
+        }
 
+        $subject = 'Registro de '.$secondJump->org_name.' en '.$secondJump->dropzone->name;
+
+        Mail::send('mail/associate_notification',
+        array('b' => $secondJump),
+        function ($m) use($secondJump,$subject) {
+            $m->to($secondJump->org_email,$secondJump->org_name)
+                ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
+                ->subject($subject);
+        });
+
+        Session::flash('alert-success','Email Re-Sent to '.$secondJump->org_name);
+        return redirect()->back();
+    }
+
+    
 }
