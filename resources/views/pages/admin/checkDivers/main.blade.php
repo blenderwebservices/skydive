@@ -46,6 +46,9 @@
                                         <i class="fa fa-info-circle"></i>
                                         More Info
                                     </a>
+                                    <a href="{{ route('check.diver.email.resend', [$b->code]) }}" class="btn btn-warning btn-sm" onclick="return confirm('Are you sure?');">
+                                        Re-Send Mail
+                                    </a>
                                 </td>
                             </tr>
                         @endforeach
