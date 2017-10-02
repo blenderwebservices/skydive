@@ -24,7 +24,7 @@
             <div class="section_wrapper clearfix">
               <div class="items_group clearfix">
                 <div class="column one">
-                  <h3 class="text-uppercase text-black-ct">{{ $ref->org_name }} te invita a saltar en paracaídas en:</h3>
+                  <h3 class="text-uppercase text-black-ct"><strong>{{ $ref->org_name }} te invita a saltar en paracaídas en:</strong></h3>
                   @if($ref->dropzone->id == 1)
                     <img class="center-block img-responsive img-invite" src="{{ asset('img/logos/cuautla/logo_square_cuautla.png') }}" alt="Logo">
                   @elseif($ref->dropzone->id == 2)
@@ -34,17 +34,31 @@
                   @endif
 
                   <h3 class="text-uppercase text-black-ct"><strong>¡Ven a vivir esta gran experiencia!</strong></h3>
+                  <h3 class="text-uppercase text-blue-ct" style="margin: 0;">
+                    <strong>
+                      <a class="btn btn-success btn-lg" href="{{ route('online.step.one',[$ref->dropzone_id, $ref->code]) }}"
+                         target="_blank">
+                        RESERVA AHORA
+                      </a>
+                    </strong>
+                  </h3>
+                  <br />
                    <div class="column one column_column">
-                    <iframe width="100%" height="400" src="https://www.youtube.com/embed/T8qhxxVp69w" frameborder="0" allowfullscreen></iframe>
+                    <iframe width="80%" height="400" src="https://www.youtube.com/embed/UYmzs3L21Bk?autoplay=1" frameborder="0" allowfullscreen ></iframe>
                   </div>
                   <div class="column one column_column">
                     <div class="column_attr ">
-                      <p class="text-uppercase text-black-ct" ><strong>Más información sobre el salto Tándem: <a target="_blank" href="{{ route('referral.tandem',[$ref->code]) }}">Click Aquí</a></strong></p>
+                      <a  href="{{ route('referral.tandem',[$ref->code]) }}" class="btn btn-primary text-uppercase" ><strong>Más información sobre el salto Tándem</strong></a>
                     </div>
                   </div>
+                  <h4 class="text-uppercase text-black-ct " style="margin-top: 40px; margin-bottom: 10px;">
+                    <strong>
+                      Precio Regular <span style="">${{$ref->getJump()->regular_price}} MXN</span>
+                    </strong>
+                  </h6>
                   <h3 class="text-uppercase text-blue-ct" style="margin: 0;">
                     <strong>
-                      <a class="btn btn-danger btn-lg" href="{{ route('online.step.one',[$ref->dropzone_id, $ref->code]) }}"
+                      <a class="btn btn-success btn-lg" href="{{ route('online.step.one',[$ref->dropzone_id, $ref->code]) }}"
                          target="_blank">
                         RESERVA AHORA
                       </a>

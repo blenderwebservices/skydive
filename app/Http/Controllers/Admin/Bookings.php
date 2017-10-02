@@ -9,7 +9,7 @@ use App\Jump;
 use App\Offer;
 use App\Payment;
 use App\Schedule;
-use App\SmsService;
+//use App\SmsService;
 use App\User;
 use Carbon\Carbon;
 use Cartalyst\Sentinel\Laravel\Facades\Sentinel;
@@ -282,11 +282,9 @@ class Bookings extends Controller
                     });
         }
 
-        $smsMessage = "Tu cita para saltar en {$dz->name} con fecha {$b->jump_date->format('d-m-Y')} a las {$jump_time->toTimeString()} ha sido registrada. Ve los detalles en: https://skydivecuautla.com/mi-reserva/{$b->code}";
-
-        $mobile_phone = SmsService::formatMobilePhone($b->org_phone);
-
-        SmsService::sendSms($smsMessage, $mobile_phone);
+        //$smsMessage = "Tu cita para saltar en {$dz->name} con fecha {$b->jump_date->format('d-m-Y')} a las {$jump_time->toTimeString()} ha sido registrada. Ve los detalles en: https://skydivecuautla.com/mi-reserva/{$b->code}";
+        //$mobile_phone = SmsService::formatMobilePhone($b->org_phone);
+        //SmsService::sendSms($smsMessage, $mobile_phone);
 
         Session::flash('alert-success','Booking #'.$b->code.' Successfully Created');
         return redirect()->route('admin.dz',[$dz->id]);
@@ -710,13 +708,11 @@ class Bookings extends Controller
                     ->from($b->seller->email,'Reservaciones Skydive Cuautla');
             });*/
 
-        if($request->get('sms-confirmation')!=null){
+        /*f($request->get('sms-confirmation')!=null){
             $smsMessage = "El pago para tu Salto Tandem en {$dropzone->name} ha sido confirmado. Ve los detalles en: https://skydivecuautla.com/mi-reserva/{$b->code}";
-
             $mobile_phone = SmsService::formatMobilePhone($b->org_phone);
-
             SmsService::sendSms($smsMessage, $mobile_phone);
-        }
+        }*/
 
         Session::flash('alert-success', 'Email Sent Successfully!');
         return redirect()->route('admin.bookings.info',[$b->id]);
@@ -1115,12 +1111,9 @@ class Bookings extends Controller
         if($bookings->count()>0){
             foreach($bookings as $b) {
                 $jump_time = Carbon::parse($b->jump_time);
-
-                $smsMessage = "Te recordamos realizar el pago por \${$b->getDepositTotal()} correspondiente a tu reserva en {$dropzone->name} con fecha  {$b->jump_date->format('d-m-Y')} a las {$jump_time->toTimeString()}.";
-
-                $mobile_phone = SmsService::formatMobilePhone($b->org_phone);
-
-                SmsService::sendSms($smsMessage, $mobile_phone);
+                //$smsMessage = "Te recordamos realizar el pago por \${$b->getDepositTotal()} correspondiente a tu reserva en {$dropzone->name} con fecha  {$b->jump_date->format('d-m-Y')} a las {$jump_time->toTimeString()}.";
+                //$mobile_phone = SmsService::formatMobilePhone($b->org_phone);
+                //SmsService::sendSms($smsMessage, $mobile_phone);
             }
         }
 
@@ -1177,12 +1170,19 @@ class Bookings extends Controller
             return redirect()->back();
         }
 
+        
         if($request->get('schedule')==null or $request->get('date')==null) {
             Session::flash('alert-warning','You must chose date & time');
             return redirect()->back();
         }
 
         $newDate = Carbon::parse($request->get('date'));
+        
+        if($b->jump_date->lt(Carbon::now())==true && Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning','You do not have permissions to change past bookings');
+            return redirect()->back();
+        }
+
         if($request->get('exception')!=null){
             $schedule = $b->dropzone->exceptions()->where('exception_id',$request->get('schedule'))->first();
             if($schedule==null){
