@@ -25,6 +25,10 @@ class Users extends Controller
      */
     public function index()
     {
+        if(Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning','Unauthorized');
+            return redirect()->back();
+        }
         $users = EloquentUser::whereNull('is_partner')->get();
         return view(USERS.'index')
             ->with('users', $users);
@@ -32,6 +36,10 @@ class Users extends Controller
 
     public function indexPartner()
     {
+        if(Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning','Unauthorized');
+            return redirect()->back();
+        }
         $agenc = EloquentUser::where('is_partner',true)->get();
         return view(USERS.'indexPartner')
             ->with('agenc', $agenc);
@@ -60,6 +68,10 @@ class Users extends Controller
      */
     public function store(Request $request)
     {
+        if(Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning','Unauthorized');
+            return redirect()->back();
+        }
         $this->validate($request, [
             'first_name' => 'required|max:255',
             'last_name' => 'required|max:255',
@@ -89,6 +101,10 @@ class Users extends Controller
     }
 
     public function storePartner(Request $request){
+        if(Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning','Unauthorized');
+            return redirect()->back();
+        }
         $this->validate($request, [
             'first_name' => 'required|max:255',
             'last_name' => 'required|max:255',
@@ -128,6 +144,10 @@ class Users extends Controller
      */
     public function show($id)
     {
+        if(Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning','Unauthorized');
+            return redirect()->back();
+        }
         $user = Sentinel::findById($id);
         if($user!=null){
             return response()->json($user);
@@ -145,6 +165,10 @@ class Users extends Controller
      */
     public function edit($id)
     {
+        if(Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning','Unauthorized');
+            return redirect()->back();
+        }
         $u = Sentinel::findById($id);
         if($u!=null){
             return view(USERS.'edit')
@@ -163,6 +187,10 @@ class Users extends Controller
      */
     public function update(Request $request, $id)
     {
+        if(Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning','Unauthorized');
+            return redirect()->back();
+        }
         $user = Sentinel::findById($id);
         if($user!=null){
             return view(USERS.'edit')
@@ -190,6 +218,10 @@ class Users extends Controller
      */
     public function destroy($id)
     {
+        if(Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning','Unauthorized');
+            return redirect()->back();
+        }
         $user = Sentinel::findById($id);
         $user->delete();
 
@@ -199,6 +231,10 @@ class Users extends Controller
 
     public function activateUser(Request $request)
     {
+        if(Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning','Unauthorized');
+            return redirect()->back();
+        }
         $this->validate($request, [
             'user_id' => 'required',
         ]);
@@ -222,6 +258,10 @@ class Users extends Controller
 
     public function  deactivateUser (Request $request)
     {
+        if(Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning','Unauthorized');
+            return redirect()->back();
+        }
         $this->validate($request, [
             'user_id' => 'required',
         ]);
@@ -254,6 +294,10 @@ class Users extends Controller
      */
     public function roleAdd($id)
     {
+        if(Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning','Unauthorized');
+            return redirect()->back();
+        }
         $u = Sentinel::findById($id);
         return view(USERS.'roleAdd')
             ->with('user',$u)
@@ -261,6 +305,10 @@ class Users extends Controller
     }
     public function roleAddDo(Request $request, $id)
     {
+        if(Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning','Unauthorized');
+            return redirect()->back();
+        }
         $user = Sentinel::findById($id);
 
         if($user==null){
@@ -284,6 +332,10 @@ class Users extends Controller
     }
     public function roleSub($id)
     {
+        if(Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning','Unauthorized');
+            return redirect()->back();
+        }
         $u = Sentinel::findById($id);
         return view(USERS.'roleSub')
             ->with('user',$u)
@@ -291,6 +343,10 @@ class Users extends Controller
     }
     public function roleSubDo(Request $request, $id)
     {
+        if(Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning','Unauthorized');
+            return redirect()->back();
+        }
         $user = Sentinel::findById($id);
         if($user==null){ return redirect()->route('admin.users.roleSub'); }
         $role = Sentinel::findRoleById($request->get('role'));

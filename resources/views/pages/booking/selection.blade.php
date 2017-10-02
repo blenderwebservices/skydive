@@ -77,9 +77,7 @@
                             <div class="pricing-box-price">
                                 @if(isset($ref))
                                     <h3>
-                                        <sub style="font-weight: bolder;">
-                                            $ {{ number_format($jump->regular_price,0,'.',',') }} MXN (Promo Invita Amigos)
-                                        </sub>
+                                        $ {{ number_format($jump->regular_price,0,'.',',') }} MXN
                                         <!--<br>
                                         <sub style="font-weight: bolder; font-size: 0.8em">
                                             o $ {{ number_format($jump->referral_price,0,'.',',') }} MXN
@@ -87,7 +85,7 @@
                                         <br>-->
                                     </h3>
                                     <h3>
-                                        <span style="font-size: .5em;color: darkred;">Precio de promoción</span>
+                                        <span style="font-size: .5em;color: darkred;">(Exclusivo para pago en línea)</span>
                                     </h3>
                                 @else
                                     <h3>
@@ -102,15 +100,15 @@
                             <div class="pricing-box-content">
                                 <ul>
                                     <li><i class="fa fa-plane"></i> Altitud de {{$jump->altitude}} </li>
-                                    <li><i class="fa fa-check"></i> Promo "Invita Amigos" reserva con ${{ number_format($jump->online_deposit,0,'.',',') }} pesos x persona.</li>
+                                    <li><i class="fa fa-dollar"></i> Aparta tu lugar con ${{ number_format($jump->online_deposit,0,'.',',') }} pesos x persona.</li>
                                     @if($dz->id==1)
-                                        <li><i class="fa fa-car"></i> a 1 Hora de la Salida a Cuernacava CDMX (<a href="https://goo.gl/maps/JEANLmKQqk72" target="_blank">ver mapa</a>)</li>
+                                        <li><i class="fa fa-map"></i> a 1 Hora de la Salida a Cuernacava CDMX (<a href="https://goo.gl/maps/JEANLmKQqk72" target="_blank">ver mapa</a>)</li>
                                     @elseif($dz->id==2)
-                                        <li><i class="fa fa-car"></i> a 2 Horas de la Ciudad de Mexico (<a href="https://goo.gl/maps/L242ZZBfgPu" target="_blank">ver mapa</a>)</li>
+                                        <li><i class="fa fa-map"></i> a 2 Horas de la Ciudad de Mexico (<a href="https://goo.gl/maps/L242ZZBfgPu" target="_blank">ver mapa</a>)</li>
                                     @else
-                                        <li><i class="fa fa-car"></i> Ver Ubicación (<a href="https://goo.gl/maps/r7uorZKMEF42" target="_blank">ver mapa</a>)</li>
+                                        <li><i class="fa fa-map"></i> Ver Ubicación (<a href="https://goo.gl/maps/r7uorZKMEF42" target="_blank">ver mapa</a>)</li>
                                     @endif                                    
-                                    <li><i class="fa fa-ban"></i>Reserva mínimo con 1 día de Anticipación</li>
+                                    <li><i class="fa fa-calendar"></i>Reserva mínimo con 1 día de Anticipación</li>
                                     <li><i class="fa fa-ban"></i>(**) No Incluye servicios de fotos o video</li>
                                 </ul>
                             </div>
