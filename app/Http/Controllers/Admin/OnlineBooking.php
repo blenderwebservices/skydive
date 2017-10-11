@@ -8,7 +8,7 @@ use App\Dropzone;
 use App\Jump;
 use App\Payment;
 use App\Referral;
-use App\SmsService;
+//use App\SmsService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -226,11 +226,11 @@ class OnlineBooking extends Controller
             // There is no more benefit for In-Booking Referrals 
             //$this->checkInBookingReferrals($request, $booking, $people);
 
-            $this->checkParentBookingReferral($request, $booking, $people, $has_ref);
+            $this->checkParentBookingReferral($booking, $has_ref);
 
             $this->openPaySendMails($booking);
 
-            $this->sendOnlineBookingSMS($request->session()->get('org_phone'),$dz,$booking,$jump_date,$jump_time);
+            //$this->sendOnlineBookingSMS($request->session()->get('org_phone'),$dz,$booking,$jump_date,$jump_time);
 
             $request->session()->flush();
             
@@ -1113,8 +1113,8 @@ class OnlineBooking extends Controller
         $newRef->save();
     }
 
-    public function giveParentReferralBenefit ($b,$referral){
-        foreach($b->customers as $cus){
+    public function giveParentReferralBenefit ($booking,$referral){
+        foreach($booking->customers as $cus){
             $cpay = new Payment();
             $cpay->booking_id = $referral->id;
             $cpay->created_at = Carbon::now();
@@ -1127,7 +1127,7 @@ class OnlineBooking extends Controller
             $cpay->save();
         }
     }
-    public function checkParentBookingReferral(Request $request, $booking, $max, $ref){
+    public function checkParentBookingReferral($booking, $ref){
         if($ref!=null){
             $referral = Booking::where('code',$ref)->first();
             if($referral!=null){
@@ -1195,9 +1195,9 @@ class OnlineBooking extends Controller
     }
 
     public function sendOnlineBookingSMS($org_phone,$dz,$booking,$jump_date,$jump_time){
-        $smsMessage = "Tu reserva online en {$dz->name} para el {$jump_date->format('d-m-Y')} a las {$jump_time} ha sido completada. Ve los detalles en: https://skydivecuautla.com/mi-reserva/IMWZPC";
-        $mobile_phone = SmsService::formatMobilePhone($org_phone);    
-        SmsService::sendSms($smsMessage, $mobile_phone);
+        //$smsMessage = "Tu reserva online en {$dz->name} para el {$jump_date->format('d-m-Y')} a las {$jump_time} ha sido completada. Ve los detalles en: https://skydivecuautla.com/mi-reserva/IMWZPC";
+        //$mobile_phone = SmsService::formatMobilePhone($org_phone);    
+        //SmsService::sendSms($smsMessage, $mobile_phone);
     }
 
 } // END CLASS
