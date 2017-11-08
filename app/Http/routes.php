@@ -146,7 +146,7 @@ Route::group([
     Route::post('/reservacion/{bookings}/edit','Admin\PaypalController@update')->name('paypal.form.edit.do');
     Route::get('/reservacion/{bookings?}/confirm','Admin\PaypalController@ConfirmPlaceholder')->name('paypal.confirm.placeholder');
     Route::get('/reservacion/{bookings}/confirm','Admin\PaypalController@Confirm')->name('paypal.confirm');
-    Route::get('/reservacion/{bookings?}/payment','Admin\PaypalController@confirmPaymentPlaceholder')->name('paypal.confirm.do.placeholder');
+    Route::post('/reservacion/{bookings?}/payment','Admin\PaypalController@confirmPaymentPlaceholder')->name('paypal.confirm.do.placeholder');
     Route::get('/reservacion/{bookings}/payment','Admin\PaypalController@confirmPayment')->name('paypal.confirm.do');
     Route::get('/reservacion/{bookings}/payment/mercadopago/{desc}/{qty}/{price}','Admin\MpController@sendPaymentRequest')->name('mercadopago.payment.do');
     Route::get('/reservacion/{bookings}/procesar','Admin\PaypalController@getPaymentProcess')->name('paypal.proceed');
@@ -330,6 +330,7 @@ Route::group([
         Route::resource('/bookings', 'Admin\Bookings');
 
         Route::get('/mybookings', 'Admin\Bookings@myIndex')->name('admin.bookings.index.custom');
+        Route::get('/mybookings/{from}/{to}', 'Admin\Bookings@myIndexDate')->name('admin.bookings.index.date');
         Route::get('/bookings/{bookings}/info', 'Admin\Bookings@info')->name('admin.bookings.info');
         Route::get('/bookings/{bookings}/info/payments', 'Admin\Bookings@payments')->name('admin.bookings.info.payments');
         Route::post('/bookings/{bookings}/info/payments', 'Admin\Bookings@paymentsDo')->name('admin.bookings.info.payments.do');
