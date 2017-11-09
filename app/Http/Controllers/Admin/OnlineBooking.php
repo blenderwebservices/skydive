@@ -24,18 +24,26 @@ use Openpay;
 
 class OnlineBooking extends Controller
 {
+    const COMMERCE_ID = 'mk7e0z5xras6v7qblvuo';
+    const PRIVATE_KEY = 'sk_fba3283cafdc43b8be0e024fae43b3d1';
     private $_api_context;
     private $_openpay;
 
     public function __construct()
     {
+        $prod_mode = env('PRODUCTION_MODE',true);
         require_once base_path('vendor/mercadopago/sdk/lib/mercadopago.php');
         $this->_api_context = new \MP(
             'APP_USR-5362752873498941-101315-7cc3466f96c5c19ee1580a39efe0c944__LD_LB__-62988176' //Access Token
         );
-        
+
+        // PRODUCTION MODE CREDENTIALS HARCODED?
         $this->_openpay = \Openpay::getInstance('m2ebhc55gei4camqqsmp','sk_fba3283cafdc43b8be0e024fae43b3d1');
-        \Openpay::setProductionMode(env('PRODUCTION_MODE',true));
+
+        //SANDBOX MODE CREDENTIALS HARCODED?
+        // $this->_openpay = \Openpay::getInstance('mk7e0z5xras6v7qblvuo','sk_dfb8342ae7624e37bb885bab1902d5e1');
+
+        \Openpay::setProductionMode(true);
     }
 
     public function selectionDropzone(){
@@ -77,7 +85,6 @@ class OnlineBooking extends Controller
         }
         return view('pages/booking/selection')->with('dz',$dz);
     }
-
     public function selectionPax(Request $request, $iDz, $iDj){
         $dz = Dropzone::find($iDz);
         if($dz==null){
@@ -95,7 +102,6 @@ class OnlineBooking extends Controller
         $request->session()->put('jump',$iDj);
 
         if($request->session()->get('ref')!=null){
-            Log::info("REF - selectionPax -----> ".$request->session()->get('ref'));
             $b = Booking::where('code',$request->session()->get('ref'))->first();
             return view('pages/booking/pax')
                 ->with('ref',$b)
@@ -108,7 +114,6 @@ class OnlineBooking extends Controller
 
 
     }
-
     public function selectionPaxPost(Request $request, $iDz, $iDj){
         $dz = Dropzone::find($iDz);
         if($dz==null){
@@ -132,7 +137,6 @@ class OnlineBooking extends Controller
         $request->session()->put('people',$pax);
 
         if($request->session()->get('ref')!=null){
-            Log::info("REF - selectionPaxPost -----> ".$request->session()->get('ref'));
             $b = Booking::where('code',$request->session()->get('ref'))->first();
             return view('pages/booking/calendar')
                 ->with('ref',$b)
@@ -145,9 +149,8 @@ class OnlineBooking extends Controller
             ->with('jp',$jp);
 
     }
-
-
     public function paymentDo (Request $request, $iDz) {
+
         // Checks if it's Valid Dropzone
         $dz = Dropzone::find($iDz);
         if($dz==null){
@@ -188,7 +191,7 @@ class OnlineBooking extends Controller
         $jump_time = $request->session()->get('jump_time');
         $people = $request->session()->get('people');
         $has_ref = $request->session()->get('ref');
-        Log::info("REF - paymentDo -----> ".$request->session()->get('ref'));
+        $paymentPlan = ($request->get('paymentPlan')!=null) ? $request->get('paymentPlan') : 1;
 
         /*
          * OpenPay process
@@ -207,12 +210,12 @@ class OnlineBooking extends Controller
             $request,
             $customer,
             $people." x ".$jump->description." (Reserva #".$code.")",
-            intval($request->session()->get('total_payment'))
+            intval($request->session()->get('total_payment')),
+            $paymentPlan
         );
 
         // Check Payment Status
         $payment_is_valid=$this->openPayValidation($payment);
-
         if($payment_is_valid){
 
             $booking = $this->createOnlineBooking($request, $dz, $code, $jump_date, $jump_time);
@@ -230,6 +233,7 @@ class OnlineBooking extends Controller
 
             $this->openPaySendMails($booking);
 
+            // SMS messaging disabled for now
             //$this->sendOnlineBookingSMS($request->session()->get('org_phone'),$dz,$booking,$jump_date,$jump_time);
 
             $request->session()->flush();
@@ -238,7 +242,7 @@ class OnlineBooking extends Controller
             Session::flash('alert alert-info','Estado del Pago: '.$payment->status);
             return redirect()->route('online.step.seven',[$booking->dropzone->id,$booking->code]);
         } else {
-            return redirect()->back();
+            return redirect()->route('paypal.confirm.placeholder',[$code]);
         }
     }
 
@@ -246,7 +250,6 @@ class OnlineBooking extends Controller
     public function selectionNames(){}
     public function selectionTerms(){}
     public function selectionPayment(){}
-
     public function paymentSuccess(Request $request, $iDz, $code){
         $dz = Dropzone::find($iDz);
         if($dz==null){
@@ -265,7 +268,6 @@ class OnlineBooking extends Controller
 
         ChannelLog::write('openpay', $request->getContent());
     }
-
     public function receivePayment(Request $request) {
 
         if($request->get('type')!=null and $request->get('data')!=null){
@@ -408,35 +410,56 @@ class OnlineBooking extends Controller
                                 Request $request,
                                 $customer,
                                 $description,
-                                $amount
+                                $amount,
+                                $payments = 1
                             ){
 
         $token = $request->get('token_id');
         $device_session_id = $request->get('device_session_id');
         $charge = null;
         try {
-            $chargeData = array(
-            'method' => 'card',
-            'source_id' => $token,
-            'amount' => (float)$amount,
-            'description' => $description,
-            'device_session_id' => $device_session_id,
-            'customer' => $customer
-            );
-            
+            if ($payments == 1){
+                $chargeData = array(
+                    'method' => 'card',
+                    'source_id' => $token,
+                    'amount' => (float)$amount,
+                    'description' => $description,
+                    'device_session_id' => $device_session_id,
+                    'customer' => $customer,
+                );
+            } else {
+                $paymentPlan = array(
+                    'payments'=>$payments,
+                );
+                $chargeData = array(
+                    'method' => 'card',
+                    'source_id' => $token,
+                    'amount' => (float)$amount,
+                    'description' => $description,
+                    'device_session_id' => $device_session_id,
+                    'customer' => $customer,
+                    'payment_plan' => $paymentPlan,
+                );
+            }
             $charge = $this->_openpay->charges->create($chargeData);
         } catch (\OpenpayApiTransactionError $e) {
             Session::flash('alert-danger',$e->getdescription());
+            Log::error($e->getdescription());
         } catch (\OpenpayApiRequestError $e) {
             Session::flash('alert-danger',$e->getdescription());
+            Log::error($e->getdescription());
         } catch (\OpenpayApiConnectionError $e) {
             Session::flash('alert-danger',$e->getdescription());
+            Log::error($e->getdescription());
         } catch (\OpenpayApiAuthError $e) {
             Session::flash('alert-danger',$e->getdescription());
+            Log::error($e->getdescription());
         } catch (\OpenpayApiError $e) {
             Session::flash('alert-danger',$e->getdescription());
+            Log::error($e->getdescription());
         } catch (Exception $e) {
             Session::flash('alert-danger',$e->getdescription());
+            Log::error($e->getdescription());
         }
 
         return $charge;
@@ -472,7 +495,6 @@ class OnlineBooking extends Controller
 
         return $this->_api_context->post("/v1/payments",$payment_data);
     }
-
     public function openPayValidation ($payment) {
         if($payment == null) return false;
         if($payment->status=='completed'){
@@ -558,8 +580,18 @@ class OnlineBooking extends Controller
         }
         return $payment_status;
     }
-
     public function saveBookingPayment ($payment, $booking){
+        $paymentConcept = '';
+
+        if( $payment != null ) {
+
+            if( $payment->payment_plan != null ) {
+                $paymentConcept = $payment->transaction_type.' - '.$payment->payment_plan->payments.' MSI - '.$payment->method.' ('.$payment->card->brand.')';
+            } else {
+                $paymentConcept = $payment->transaction_type.' - '.$payment->method.' ('.$payment->card->brand.')';
+            }
+        }
+
         $p = new Payment();
         $p->additional_data = json_encode($payment);
 
@@ -567,7 +599,7 @@ class OnlineBooking extends Controller
         $p->created_at = Carbon::now('America/Mexico_City');
         $p->transaction_string = $payment->status;
         $p->type = 'OPENPAY | '.$payment->authorization;
-        $p->concept = $payment->transaction_type.' - '.$payment->method.' ('.$payment->card->brand.')';
+        $p->concept = $paymentConcept;
         $p->amount = $payment->amount;
         $p->currency = $payment->currency;
         $p->is_verified = true;
@@ -577,7 +609,6 @@ class OnlineBooking extends Controller
         $booking->update();
         $p->save();
     }
-
     public function methodPaymentProcess($payment,$booking){
         $p = new Payment();
         $p->id = $payment["response"]["id"];
@@ -610,7 +641,6 @@ class OnlineBooking extends Controller
 
         $p->save();
     }
-
     public function mercadoPagoSendMails($booking,$payment_status){
 
         $files = [
@@ -655,7 +685,7 @@ class OnlineBooking extends Controller
                     $m->to($booking->org_email,$booking->org_name)
                         ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
                         ->subject('Confirmación de Reservación de '.$booking->org_name.' en '.$booking->dropzone->name);
-                    switch($b->dropzone_id){
+                    switch($booking->dropzone_id){
                         case 2:
                             $m->attach($files[1][0], ['as' => $files[1][1], 'mime' => $files[1][2]]);
                             $m->attach($files[2][0], ['as' => $files[2][1], 'mime' => $files[2][2]]);
@@ -671,7 +701,7 @@ class OnlineBooking extends Controller
                     $m->to($booking->org_email,$booking->org_name)
                         ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
                         ->subject('Confirmación de Reservación de '.$booking->org_name.' en '.$booking->dropzone->name);
-                    switch($b->dropzone_id){
+                    switch($booking->dropzone_id){
                         case 2:
                             $m->attach($files[1][0], ['as' => $files[1][1], 'mime' => $files[1][2]]);
                             $m->attach($files[2][0], ['as' => $files[2][1], 'mime' => $files[2][2]]);
@@ -760,7 +790,6 @@ class OnlineBooking extends Controller
         Session::flash('alert-info','Payment request sent!');
         return redirect()->back();
     }
-
     public function mercadoPagoCheckPaymentMethods($method){
         if($method==null){
             return $this->_api_context->get("/v1/payment_methods");
@@ -826,7 +855,6 @@ class OnlineBooking extends Controller
         }
 
     }
-
     public function myBookingWebCheckIn(Request $request, $code){
         $booking = Booking::where('code',$code)->first();
         if($booking==null) return redirect()->back();
@@ -838,7 +866,6 @@ class OnlineBooking extends Controller
 
         return $pdf->stream('WebCheckIn-#'.$booking->code.'-'.$booking->org_name.'.pdf');
     }
-
     public function myBookingPayment (Request $request, $code,$promo=0){
         $booking = Booking::where('code',$code)->first();
         if($booking==null) {
@@ -851,7 +878,6 @@ class OnlineBooking extends Controller
             return view('pages/booking/booking_payment_existing')->with('b',$booking);
         }
     }
-
     Public function myBookingPaymentDo (Request $request, $idBook,$promo=0)
     {
         $booking = Booking::find($idBook);
@@ -892,7 +918,7 @@ class OnlineBooking extends Controller
             $this->mercadoPagoSendMails($booking,$payment_status);
         }
 
-        return redirect()->route('my.booking.code',[$b->code]);
+        return redirect()->route('my.booking.code',[$booking->code]);
     }
 
     /**
@@ -901,7 +927,6 @@ class OnlineBooking extends Controller
     public function newBookingFrequentClient (){
         return view('pages/admin/associate/form');
     }
-
     public function newBookingFrequentClientDo (Request $request){
 
         $this->validate($request, [
@@ -988,14 +1013,13 @@ class OnlineBooking extends Controller
         Session::flash('alert-success','Booking #'.$booking->code.' Successfully Created');
         return redirect()->route('admin.dz',[$dz->id]);
     }
-
     public function createOnlineBooking(Request $request, $dz, $code, $jump_date, $jump_time) {
         $booking = new Booking();
         $booking->dropzone_id = $dz->id;
         $booking->code = $code;
         $booking->jump_date = $jump_date;
         $booking->jump_time = $jump_time;
-        $booking->budget = $request->session()->get('budget');
+        $booking->budget = ($request->session()->get('paymentType')!=null) ? $request->session()->get('budget').' MSI' :$request->session()->get('budget');
         $booking->follow_date = $request->session()->get('follow_date');
         $booking->comments = $request->session()->get('comments');
         $booking->is_confirmed = 2;
@@ -1006,12 +1030,13 @@ class OnlineBooking extends Controller
         return $booking;
     }
 
+    /**
+     * Utility Methods
+     */
     public function createOrganizer (Request $request, $booking, $jump){
-        Log::info("REF -----> ".$request->session()->get('ref'));
-        $has_price = $this->hasPrice(
+        $has_price = $this->setPrice(
             $jump,
-            $request->session()->get('org_payment'),
-            $request->session()->get('ref')
+            $request->session()->get('paymentType')
         );
 
         $customer = new Customer();
@@ -1037,15 +1062,12 @@ class OnlineBooking extends Controller
         $booking->org_phone = $customer->phone;
         $booking->update();
     }
-
     public function createGroupCustomers ( Request $request, $booking, $jump, $max){
         if($max>1){
             for($i=2;$i<=$max;$i++){
-                Log::info("REF -----> ".$request->session()->get('ref'));
-                $has_price = $this->hasPrice(
+                $has_price = $this->setPrice(
                         $jump,
-                        $request->session()->get('paym_pax'.$i),
-                        $request->session()->get('ref')
+                        $request->session()->get('paymentType')
                         );
 
                 $customer = new Customer();
@@ -1067,7 +1089,6 @@ class OnlineBooking extends Controller
             }
         }
     }
-
     public function hasPrice($jump, $pay_pax, $referral){
         $has_price = $jump->regular_price;
         if( $pay_pax=='F' ){
@@ -1079,7 +1100,19 @@ class OnlineBooking extends Controller
         }
         return $has_price;
     }
-
+    public function setPrice ($jump, $paymentType) {
+        switch ($paymentType){
+            case 'D':
+            case 'F':
+                return $jump->desired_price;
+                break;
+            case 'MSI':
+                return $jump->msi_price;
+                break;
+            default:
+                return $jump->desired_price;
+        }
+    }
     public function checkInBookingReferrals(Request $request, $booking, $max){
         if($booking->promo_id==1 AND  $booking->getReservationDiff()!=0){
             if($booking->customers()->count()>1){
@@ -1098,7 +1131,6 @@ class OnlineBooking extends Controller
             }
         }
     }
-
     public function createReferral($booking, $referral){
         $newRef = new Referral();
         $newRef->code = $referral->code.'_'.$booking->code;
@@ -1112,7 +1144,6 @@ class OnlineBooking extends Controller
         $newRef->amount = $referral->promotion->promo_amount;
         $newRef->save();
     }
-
     public function giveParentReferralBenefit ($booking,$referral){
         foreach($booking->customers as $cus){
             $cpay = new Payment();
@@ -1135,7 +1166,7 @@ class OnlineBooking extends Controller
                 $this->createReferral($booking, $referral);
                 // Referral Benefit
                 $this->giveParentReferralBenefit($booking, $referral);
-                    
+
                 Mail::send('mail/referral_addition',
                     array('b' => $booking,'ref' => $referral),
                     function ($m) use($booking,$referral) {
@@ -1149,7 +1180,6 @@ class OnlineBooking extends Controller
             }
         }
     }
-
     public function openPaySendMails($booking){
 
         $files = [
@@ -1189,15 +1219,103 @@ class OnlineBooking extends Controller
                 }
             });
     }
-
     public function codeAlreadyUsed ( $code ){
         return ( Booking::where('code',$code)->first()!=null ) ? true : false ;
     }
 
+    /**
+     * SMS Messaging
+     */
     public function sendOnlineBookingSMS($org_phone,$dz,$booking,$jump_date,$jump_time){
         //$smsMessage = "Tu reserva online en {$dz->name} para el {$jump_date->format('d-m-Y')} a las {$jump_time} ha sido completada. Ve los detalles en: https://skydivecuautla.com/mi-reserva/IMWZPC";
         //$mobile_phone = SmsService::formatMobilePhone($org_phone);    
         //SmsService::sendSms($smsMessage, $mobile_phone);
+    }
+
+    /**
+     * Open Pay Receipts
+     */
+
+    public function getOpenPayIdsByDate ($date) {
+        $transactionIds = [];
+
+        $bookings = Booking::where('jump_date', $date)->get();
+
+        return $transactionIds;
+    }
+    public function createOpenPayReceipts ($transactionId) {
+        if($transactionId == null ) {
+            return null;
+        }
+        $baseUrl = 'https://sandbox-dashboard.openpay.mx/terminal/print-payment-conditions/';
+        $commerceId = self::COMMERCE_ID;
+
+        $receiptUrl = "$baseUrl/$commerceId/$transactionId";
+
+        // Get the HTML data and save it.
+        $fileUrl = $this->getOpenPayReceipt($transactionId,$receiptUrl);
+        // Obtain the file location and render it to pdf
+
+        $pdf = App::make('dompdf.wrapper');
+
+        $pdf->loadHTML("$fileUrl")
+            ->setPaper('letter','landscape');
+
+        return $pdf->download("$transactionId.pdf");
+    }
+    public function getOpenPayReceipt ($transactionId,$receiptUrl) {
+        $baseFolder = 'pdf/receipts';
+        $fileURL = '';
+        // Create a URL handle.
+        $ch = curl_init();
+
+        // Tell curl what URL we want.
+        curl_setopt($ch, CURLOPT_URL, $receiptUrl);
+
+        // We want to return the web page from curl_exec, not
+        // print it.
+        curl_setopt($ch,CURLOPT_RETURNTRANSFER,1);
+
+        // Set this if you don't want the content header.
+        curl_setopt($ch, CURLOPT_HEADER, 0);
+
+        // Download the HTML from the URL.
+        $content = curl_exec($ch);
+
+        // Check to see if there were errors.
+        if(curl_errno($ch)) {
+            // We have an error. Show the error message.
+            echo curl_error($ch);
+        }
+        else {
+            // No error. Save the page content.
+            $file = "$baseFolder/$transactionId.html";
+            $fileURL = $file;
+            // Open a file for writing.
+            $fh = fopen($file, 'w');
+
+            if(!$fh) {
+                // Couldn't create the file.
+                Log::error("Unable to create $file");
+            }
+            else {
+                // Write the retrieved
+                // html to the file.
+                fwrite($fh, $content);
+
+                // Display a message to say
+                // we've saved the file OK.
+                Log::info("Saved $file");
+
+                // Close the file.
+                fclose($fh);
+            }
+        }
+
+        // Close the curl handle.
+        curl_close($ch);
+
+        return $fileURL;
     }
 
 } // END CLASS
