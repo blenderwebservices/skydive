@@ -1,6 +1,8 @@
 <?php
     use Collective\Html\FormFacade;
     use Illuminate\Support\Facades\Session;
+
+    $jump = \App\Jump::find(Session::get('jump'));
 ?>
 
 @extends('layouts.bookings')
@@ -101,13 +103,15 @@
                                                 disabled="disabled"
                                         >
                                         <input type="text" class="form-control" id="InputJump" name="InputJump" required style="display: none" value="{{ Session::get('jump') }}">
-                                        <input type="text" class="form-control" id="InputJumpDeposit"required style="display: none" value="{{ \App\Jump::find(Session::get('jump'))->online_deposit }}">
-                                        <input type="text" class="form-control" id="InputJumpPrice" required style="display: none" value="{{ \App\Jump::find(Session::get('jump'))->desired_price }}">
-                                        <input type="text" class="form-control" id="InputJumpRegularPrice" required style="display: none" value="{{ \App\Jump::find(Session::get('jump'))->regular_price }}">
-                                        @if(isset($ref))
-                                            <input type="text" class="form-control" id="InputJumpReferralPrice" required style="display: none" value="{{ \App\Jump::find(Session::get('jump'))->referral_price }}">
+                                        <input type="text" class="form-control" id="InputJumpDeposit"required style="display: none" value="{{ $jump->online_deposit }}">
+                                        @if($jump->msi == false)
+                                            <input type="text" class="form-control" id="InputJumpPrice" required style="display: none" value="{{ $jump->desired_price }}">
+                                            <input type="text" class="form-control" id="InputJumpRegularPrice" required style="display: none" value="{{ $jump->regular_price }}">
+                                            <input type="text" class="form-control" id="InputJumpReferralPrice" required style="display: none" value="{{ (isset($ref) ? $jump->msi_price:0 ) }}">
                                         @else
-                                            <input type="text" class="form-control" id="InputJumpReferralPrice" required style="display: none" value="0">
+                                            <input type="text" class="form-control" id="InputJumpPrice" required style="display: none" value="{{ $jump->msi_price }}">
+                                            <input type="text" class="form-control" id="InputJumpRegularPrice" required style="display: none" value="{{ $jump->msi_price }}">
+                                            <input type="text" class="form-control" id="InputJumpReferralPrice" required style="display: none" value="{{ (isset($ref) ? $jump->msi_price:0 ) }}">
                                         @endif
                                     </div>
                                 </div>
@@ -221,13 +225,24 @@
                                                required>
                                     </div>
                                 </div>
-                                <div class="col-xs-12">
-                                    <div class="radio">
-                                        <input type="radio" name="InputPaymentOrg" id="InputPaymentOrgD" value="D" CHECKED="CHECKED" >
-                                        <label for="InputPaymentOrgD">
-                                            Pago Depósito - $ {{ \App\Jump::find(Session::get('jump'))->online_deposit }} MXN.
-                                        </label>
-                                    </div>
+
+                                <!--- DELETE THIS MOTHER FUCKER ---->
+                                <div class="col-xs-12" style="display: none">
+                                    @if( $jump->msi == false )
+                                        <div class="radio">
+                                            <input type="radio" name="InputPaymentOrg" id="InputPaymentOrgD" value="D" checked="checked" required="required" >
+                                            <label for="InputPaymentOrgD">
+                                                Pago Depósito - $ {{ $jump->online_deposit }} MXN.
+                                            </label>
+                                        </div>
+                                    @else
+                                        <div class="radio">
+                                            <input type="radio" name="InputPaymentOrg" id="InputPaymentOrgF" value="F" checked="checked" required="required">
+                                            <label for="InputPaymentOrgF">
+                                                Pago a Meses Sin Intereses - $ {{ $jump->msi_price }} MXN
+                                            </label>
+                                        </div>
+                                    @endif
                                 </div>
                             </div>
                             @if(Session::get('people')>1)
@@ -250,18 +265,29 @@
                                             <input type="text" class="form-control" id="InputLastPax{{$i}}" name="InputLastPax{{$i}}" required="required" value="{{ old('InputLastPax'.$i) }}">
                                         </div>
                                     </div>
-                                    <div class="col-xs-12">
+
+                                    <!--- DELETE THIS MOTHER FUCKER ---->
+                                    <div class="col-xs-12" style="display: none">
+                                        @if($jump->msi == false)
                                         <div class="radio">
-                                            <input type="radio" name="InputPayment{{$i}}" id="InputPayment{{$i}}D" value="D" checked="checked">
+                                            <input type="radio" name="InputPayment{{$i}}" id="InputPayment{{$i}}D" value="D" checked="checked" required="required">
                                             <label for="InputPayment{{$i}}D">
-                                                Pago Depósito - $ {{ \App\Jump::find(Session::get('jump'))->online_deposit }}.
+                                                Pago Depósito - $ {{ $jump->online_deposit }} MXN
                                             </label>
                                         </div>
+                                        @else
+                                        <div class="radio">
+                                            <input type="radio" name="InputPayment{{$i}}" id="InputPayment{{$i}}F" value="F" checked="checked" required="required">
+                                            <label for="InputPayment{{$i}}F">
+                                                    Pago a Meses Sin Intereses - $ {{ $jump->msi_price }} MXN
+                                            </label>
+                                        </div>
+                                        @endif
                                     </div>
                                 @endfor
                             </div>
                             @endif
-                            <div class="row">
+                            <div class="row" style="display: none;" >
                                 <div class="col-lg-12">
                                     <h2>Detalles del Pago</h2>
                                 </div>
@@ -276,7 +302,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row" style="padding-left: 10px;padding-right: 10px;">
+                            <div class="row" style=" display: none ;padding-left: 10px;padding-right: 10px;">
                                 <div class="col-lg-12 col-sm-12 alert alert-success">
                                     <div class="row ">
                                         <div class="col-lg-6">
@@ -385,17 +411,19 @@
                                                 Acepto que debo firmar una carta responsiva al llegar a la zona de salto.
                                             </label>
                                         </div>
+                                        <!--
                                         @if($dz->getPromoActive()!=null)
                                             @if($dz->getPromoActive()->id==1 or $dz->getPromoActive()->id==2)
                                                 <div class="checkbox">
                                                     <input type="checkbox" name="InputTerms" id="IT8" value="IT8" required="required">
                                                     <label for="IT8">
                                                         Entiendo que los invitados de mis amigos NO bonifican a mi cuenta.
-                                                        <!--He leído las politicas de promoción de "Invita Amigos" (<a href="#">ver aquí</a>)-->
+                                                        <!--He leído las politicas de promoción de "Invita Amigos" (<a href="#">ver aquí</a>)-
                                                     </label>
                                                 </div>
                                             @endif
                                         @endif
+                                        -->
                                     </div>
                                 </div>
                             </div>
@@ -417,7 +445,7 @@
                                         </p>
                                         <p class="text-success">
                                             **{{ trans('bookings.videodata') }}
-                                            <a target="_blank" href="{{route('primersalto.multimedia')}}">
+                                            <a target="_blank" href="https://skydivecuautla.com/servicio-de-grabacion/">
                                                 {{ trans('bookings.videolink') }}
                                             </a>
                                         </p>
@@ -677,6 +705,7 @@
                 var deposSalto = $("#InputJumpDeposit").val();
                 var priceSaltoRegular = $("#InputJumpRegularPrice").val();
                 var priceSaltoReferral = $("#InputJumpReferralPrice").val();
+                var priceSaltoMSI = $("#InputJumpMSIPrice").val();
 
                 $('#showPromo').show();
                 if(persons>1) {

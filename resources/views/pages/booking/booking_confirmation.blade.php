@@ -1,4 +1,6 @@
-<?php use Collective\Html\FormFacade; ?>
+<?php use Collective\Html\FormFacade;
+    $jump = \App\Jump::find($sb['jump_id']);
+?>
 
 
 @extends('layouts.bookings')
@@ -46,7 +48,9 @@
         @include('parts.booking.referidopor')
         <div class="row">
             <div class="col-md-8">
-                <form method="GET" action="{{ route('paypal.proceed',['bookings'=>0]) }}">
+                <form method="post" action="{{ route('paypal.confirm.do.placeholder',[$sb['code']]) }}">
+                    <input class="form-control" name="paymentTotal" id="paymentTotal" type="text" value="{{ $sb['total_payment'] }}" style="display: none">
+                    {{ csrf_field() }}
                     <div class="panel panel-primary-dark animated fadeInDown">
                         <div class="panel-body">
                             <h3>Datos de Reservacion</h3>
@@ -105,7 +109,6 @@
                                     @endif
                                 </div>
                             </div>
-                                <h4>Organizador</h4>
                             <div class="row">
                                 <div class="col-lg-6 col-sm-12 text-right">Nombre Completo</div>
                                 <div class="col-lg-6 col-sm-12">
@@ -133,58 +136,57 @@
                                 </div>
                             </div>
                             @if($sb['people']>=1)
-                            <h4>Grupo</h4>
-                            <div class="row">
-                                <div class="col-lg-2 text-right"># 1</div>
-                                <div class="col-lg-4 text-center">{{ $sb['org_firstname']." ".$sb['org_lastname'] }}</div>
-                                <div class="col-lg-6 text-success">
-                                    @if($sb['org_payment']=='D')
-                                        Total $ {{ \App\Jump::find($sb['jump_id'])->regular_price }} Pesos,
-                                        pago en linea de
-                                        $ {{ \App\Jump::find($sb['jump_id'])->online_deposit }} Pesos
-                                    @else
-                                        @if(isset($ref))
-                                            Total $ {{ \App\Jump::find($sb['jump_id'])->referral_price }} Pesos,
-                                            pago en linea de
-                                            $ {{ \App\Jump::find($sb['jump_id'])->referral_price }} Pesos
-                                        @else
-                                            Total $ {{ \App\Jump::find($sb['jump_id'])->regular_price }} Pesos,
-                                            pago en linea de
-                                            $ {{ \App\Jump::find($sb['jump_id'])->regular_price }} Pesos
-                                        @endif
-                                    @endif
-                                </div>
-                                @for($i=2;$i<=$sb['people'];$i++)
-                                <div class="col-lg-2 text-right"># {{ $i }}</div>
-                                <div class="col-lg-4 text-center">{{ $sb['name_pax'.$i]." ".$sb['last_pax'.$i] }}</div>
-                                <div class="col-lg-6 text-success">
-                                    @if($sb['paym_pax'.$i]=='D')
-                                        Total $ {{ \App\Jump::find($sb['jump_id'])->regular_price }} Pesos,
-                                        pago en linea de
-                                        $ {{ \App\Jump::find($sb['jump_id'])->online_deposit }} Pesos
-                                    @else
-                                        @if(isset($ref))
-                                            Total $ {{ \App\Jump::find($sb['jump_id'])->referral_price }} Pesos,
-                                            pago en linea de
-                                            $ {{ \App\Jump::find($sb['jump_id'])->referral_price }} Pesos
-                                        @else
-                                            Total $ {{ \App\Jump::find($sb['jump_id'])->regular_price }} Pesos,
-                                            pago en linea de
-                                            $ {{ \App\Jump::find($sb['jump_id'])->regular_price }} Pesos
-                                        @endif
 
-                                    @endif
-                                </div>
+                            <div class="row">
+                                <div class="col-lg-4 text-right">Pasajero # 1</div>
+                                <div class="col-lg-8 text-center">{{ $sb['org_firstname']." ".$sb['org_lastname'] }}</div>
+
+                                @for($i=2;$i<=$sb['people'];$i++)
+                                <div class="col-lg-4 text-right">Pasajero # {{ $i }}</div>
+                                <div class="col-lg-8 text-center">{{ $sb['name_pax'.$i]." ".$sb['last_pax'.$i] }}</div>
                                 @endfor
                             </div>
                             @endif
+                            <h4>Seleccione Metodo de Pago</h4>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-8 col-sm-offset-2 text-justify">
+                                    <div class="radio">
+                                        <input type="radio" class="form-control" name="paymentType" id="paymentTypeD" value="D" checked="checked" required="required" >
+                                        <label for="paymentTypeD">
+                                            Pagar solo Depósitos - $ {{ $jump->online_deposit * $sb['people'] }} MXN.
+                                            ($ {{ $jump->desired_price }} MXN c/u)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-8 col-sm-offset-2 text-justify">
+                                    <div class="radio">
+                                        <input type="radio" class="form-control" name="paymentType" id="paymentTypeD" value="F" checked="checked" required="required" >
+                                        <label for="paymentTypeD">
+                                            Pagar total de contado - $ {{ $jump->desired_price * $sb['people'] }} MXN.
+                                            ($ {{ $jump->desired_price }} MXN c/u)
+                                        </label>
+                                    </div>
+                                </div>
+                                @if($jump->msi)
+                                    <div class="col-xs-12 col-sm-8 col-sm-offset-2 text-justify">
+                                        <div class="radio">
+                                            <input type="radio" class="form-control" name="paymentType" id="paymentTypeMSI" value="MSI" required="required">
+                                            <label for="paymentTypeF">
+                                                Pagar total a MSI - $ {{ $jump->msi_price * $sb['people'] }} MXN
+                                                ($ {{ $jump->msi_price }} MXN c/u)
+                                            </label>
+                                        </div>
+                                    </div>
+                                @endif
+                            </div>
                             <div class="row " style="margin-top: 20px; padding: 10px;">
-                                <div class="col-sm-12 alert alert-success text-center">
+                                <div class="col-sm-6 col-xs-12 alert alert-success text-center">
                                     Total a Pagar en Línea
-                                    @if(isset($b))
-                                    @else
-                                        <h3>$ {{ $sb['total_payment'] }} MXN</h3>
-                                    @endif
+                                    <h3 id="total_shown">$ - MXN</h3>
+                                </div>
+                                <div class="col-sm-6 col-xs-12 alert alert-warning text-center">
+                                    Total a Pagar en la Zona de Salto
+                                    <h3 id="total_dz">$ - MXN</h3>
                                 </div>
                             </div>
                         </div>
@@ -198,7 +200,7 @@
                                         @if(isset($b))
                                             <a class="btn btn-block btn-success" href="{{ route('paypal.confirm.do.placeholder',[$b->code]) }}"> Continuar con el Pago <i class="fa fa-arrow-circle-right"></i></a>
                                         @else
-                                            <a class="btn btn-block btn-success" href="{{ route('paypal.confirm.do.placeholder',[$sb['code']]) }}"> Continuar con el Pago <i class="fa fa-arrow-circle-right"></i></a>
+                                            <button type="submit" class="btn btn-block btn-success" > Continuar con el Pago <i class="fa fa-arrow-circle-right"></i></button>
                                         @endif
                                     </div>
                                 </form>
@@ -322,6 +324,7 @@
     <script>
         $(function(){
             $("input:submit").attr("disabled",true);
+            updateTotal();
         });
 
 
@@ -392,5 +395,43 @@
         });
 
 
+        function updateTotal(){
+            var paymentType = $('input:radio[name=paymentType]:checked').val();
+            var people = {!! $sb['people'] !!};
+            var deposit = {!! $jump->online_deposit !!};
+            var regPrice = {!! $jump->desired_price !!};
+            var msiPrice = {!! ($jump->msi) ? $jump->msi_price : 0 !!};
+
+            var totalshown = $('#total_shown');
+            var totaldz = $('#total_dz');
+            var paymentTotal = $('#paymentTotal');
+            switch (paymentType) {
+                case 'D':
+                    var online = people*deposit;
+                    var dz = (people*regPrice) - online;
+                    totalshown.html('$ ' + people*deposit + ' MXN');
+                    totaldz.html('$ ' + dz + ' MXN');
+                    paymentTotal.val(people*deposit);
+                    break;
+                case 'F':
+                    var online = people*regPrice;
+                    totalshown.html('$ ' + online + ' MXN');
+                    totaldz.html('$ 0 MXN');
+                    paymentTotal.val(online);
+                    break;
+                case 'MSI':
+                    var online = people*msiPrice;
+                    totalshown.html('$ ' + online + ' MXN');
+                    totaldz.html('$ 0 MXN');
+                    paymentTotal.val(online);
+                    break;
+                default:
+                    console.log('Error...');
+            }
+        }
+
+        $('input:radio[name=paymentType]').on('click', function(){
+            updateTotal();
+        });
     </script>
 @endsection

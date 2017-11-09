@@ -64,62 +64,58 @@
     @endif
 
     <div class="row">
-        <div class="col-md-8">
+        <div class="col-sm-8 col-xs-12">
             <div class="row">
                 @foreach($dz->jumps as $jump)
                     @if($jump->online_deposit!=0)
                     <div class="col-md-8 col-md-offset-2 col-sm-12">
                         <div class="pricign-box pricign-box-pro animated fadeInUp animation-delay-9">
                             <div class="pricing-box-header">
-                                <h2>{{$jump->description}}</h2>
-                                <p>(de {{$jump->min_users}} a {{ $jump->max_users }} Personas)</p>
+                                <h2>
+                                    Salto a {{ $jump->description }}
+                                </h2>
                             </div>
                             <div class="pricing-box-price">
-                                @if(isset($ref))
+
+                                <h3 style="font-weight: bolder">
+                                    $ {{ number_format($jump->regular_price,0,'.',',') }} MXN
+                                </h3>
+                                <h3 style="font-size: 2rem">
+                                    en pago de contado
+                                </h3>
+                                @if($jump->msi==true)
                                     <h3>
-                                        $ {{ number_format($jump->regular_price,0,'.',',') }} MXN
-                                        <!--<br>
-                                        <sub style="font-weight: bolder; font-size: 0.8em">
-                                            o $ {{ number_format($jump->referral_price,0,'.',',') }} MXN
-                                            (en pago anticipado)</sub>
-                                        <br>-->
+                                        ó
                                     </h3>
-                                    <h3>
-                                        <span style="font-size: .5em;color: darkred;">(Exclusivo para pago en línea)</span>
-                                    </h3>
-                                @else
-                                    <h3>
-                                        $ {{ number_format($jump->regular_price,0,'.',',') }} MXN
-                                    </h3>
-                                    <h3>
-                                        <span style="font-size: .5em;color: darkred;">(Exclusivo para pago en línea)</span>
+                                    <h3 style="font-size: 1.5rem">
+                                        12 mensualidades de $ {{ number_format($jump->msi_price/12,2,'.',',') }} MXN
                                     </h3>
                                 @endif
-
                             </div>
                             <div class="pricing-box-content">
                                 <ul>
                                     <li><i class="fa fa-plane"></i> Altitud de {{$jump->altitude}} </li>
-                                    <li><i class="fa fa-dollar"></i> Aparta tu lugar con ${{ number_format($jump->online_deposit,0,'.',',') }} pesos x persona.</li>
+                                    <li><i class="fa fa-dollar"></i> En pago de contado, aparta con ${{ number_format($jump->online_deposit,0,'.',',') }} pesos x persona.</li>
                                     @if($dz->id==1)
                                         <li><i class="fa fa-map"></i> a 1 Hora de la Salida a Cuernacava CDMX (<a href="https://goo.gl/maps/JEANLmKQqk72" target="_blank">ver mapa</a>)</li>
                                     @elseif($dz->id==2)
                                         <li><i class="fa fa-map"></i> a 2 Horas de la Ciudad de Mexico (<a href="https://goo.gl/maps/L242ZZBfgPu" target="_blank">ver mapa</a>)</li>
                                     @else
                                         <li><i class="fa fa-map"></i> Ver Ubicación (<a href="https://goo.gl/maps/r7uorZKMEF42" target="_blank">ver mapa</a>)</li>
-                                    @endif                                    
+                                    @endif
                                     <li><i class="fa fa-calendar"></i>Reserva mínimo con 1 día de Anticipación</li>
                                     <li><i class="fa fa-ban"></i>(**) No Incluye servicios de fotos o video</li>
                                 </ul>
                             </div>
                             <div class="pricing-box-footer">
-                                <a href="{{ route('online.step.two',[$dz->id,$jump->id]) }}" class="btn btn-ar btn-primary">Reservar en Linea</a>
+                                <a href="{{ route('online.step.two',[$dz->id,$jump->id]) }}" class="btn btn-ar btn-primary">
+                                    Reservar en Línea
+                                </a>
                             </div>
                         </div>
                     </div>
                     @endif
                 @endforeach
-
             </div>
             <div class="row">
                 <div class="col-sm-12">
@@ -166,7 +162,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-sm-4 col-xs-12">
             @include('pages.booking.layout.additional_data')
         </div>
     </div>

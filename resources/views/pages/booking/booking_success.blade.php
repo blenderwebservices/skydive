@@ -1,7 +1,7 @@
 <?php use Collective\Html\FormFacade; ?>
 
 
-@extends('layouts.main')
+@extends('layouts.bookings')
 
 @section('meta-tags')
   <title>Reservación en Línea: Estado de la Reserva | Skydive Cuautla</title>
@@ -39,7 +39,7 @@
         </div>
     </header>
 
-    <div class="container">
+    <div class="container content">
         <hr class="dotted">
         <div class="row">
             <div class="col-md-8">
@@ -50,7 +50,6 @@
                                 @if($b->getPayments()->count()>0)
                                     @if($b->getPayments()->count()==1)
                                         @foreach($b->getPayments() as $p)
-                                            {{ $p->transaction_string }}
                                             @if($p->transaction_string == 'completed')
                                                 <div class="alert alert-success text-center">
                                                     <h3>Pago Exitoso</h3>
@@ -94,6 +93,7 @@
                                         <p class="text-muted text-center" style="color:white;text-shadow: -1px 0 black, 0 1px black, 1px 0 black, 0 -1px black;">
                                             * En el panel de reserva se encuentra toda la información referente a tus pagos.
                                         </p>
+                                        <a class="btn btn-block btn-info btn-flat" href="https://skydivecuautla.com/"> Volver a página de inicio</a>
                                     </div>
                                 </div>
                             </div>
@@ -127,6 +127,12 @@
             </div>
         </div>
     </div>
+
+    <style>
+        .content {
+            padding-bottom: 100px;
+        }
+    </style>
 @endsection
 
 @section('customscripts')
