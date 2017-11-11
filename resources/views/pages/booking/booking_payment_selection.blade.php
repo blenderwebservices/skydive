@@ -99,7 +99,13 @@
                             @endif
                         </div>
                     </div>
-
+                    <div class="row">
+                        <div class="col-xs-12 text-center">
+                            <p class="text-muted" style="color: red">
+                                * Es necesario que se presente el titular de la tarjeta el día del salto con identificación oficial y la tarjeta que se será utilizada para el pago *
+                            </p>
+                        </div>
+                    </div>
                     <hr class="payment-separation" />
                     <fieldset>
                         <input type="hidden" name="token_id" id="token_id">
@@ -432,7 +438,7 @@
         $(document).ready(function() {
             // PRODUCTION DATA
             OpenPay.setId('m2ebhc55gei4camqqsmp');
-            OpenPay.setApiKey('pk_b6b39458ae2a47c9b2261723route9668f24d');
+            OpenPay.setApiKey('pk_b6b39458ae2a47c9b22617239668f24d');
 
             // SANDBOX DATA
             // OpenPay.setId('mk7e0z5xras6v7qblvuo');

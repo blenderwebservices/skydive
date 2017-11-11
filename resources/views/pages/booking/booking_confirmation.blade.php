@@ -179,6 +179,13 @@
                                     </div>
                                 @endif
                             </div>
+                            <div class="row">
+                                <div class="col-xs-12 text-center">
+                                    <p class="text-muted" style="color: red">
+                                        * Es necesario que se presente el titular de la tarjeta el día del salto con identificación oficial y la tarjeta que se será utilizada para el pago *
+                                    </p>
+                                </div>
+                            </div>
                             <div class="row " style="margin-top: 20px; padding: 10px;">
                                 <div class="col-sm-6 col-xs-12 alert alert-success text-center">
                                     Total a Pagar en Línea

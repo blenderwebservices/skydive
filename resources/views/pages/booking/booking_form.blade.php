@@ -96,22 +96,22 @@
                                     <div class="form-group">
                                         <label for="InputJump">Tipo de Salto</label>
                                         <input  type="text"
-                                                name=""
+                                                name="InputJump"
                                                 id="InputJump"
                                                 class="form-control"
                                                 value="{{ \App\Jump::find(Session::get('jump'))->description }}"
                                                 disabled="disabled"
                                         >
                                         <input type="text" class="form-control" id="InputJump" name="InputJump" required style="display: none" value="{{ Session::get('jump') }}">
-                                        <input type="text" class="form-control" id="InputJumpDeposit"required style="display: none" value="{{ $jump->online_deposit }}">
+                                        <input type="text" class="form-control" id="InputJumpDeposit" required style="display: none" value="{{ $jump->online_deposit }}">
                                         @if($jump->msi == false)
                                             <input type="text" class="form-control" id="InputJumpPrice" required style="display: none" value="{{ $jump->desired_price }}">
                                             <input type="text" class="form-control" id="InputJumpRegularPrice" required style="display: none" value="{{ $jump->regular_price }}">
-                                            <input type="text" class="form-control" id="InputJumpReferralPrice" required style="display: none" value="{{ (isset($ref) ? $jump->msi_price:0 ) }}">
+                                            <input type="text" class="form-control" id="InputJumpReferralPrice" required style="display: none" value="{{ (isset($ref) ? $jump->referral_price : 0 ) }}">
                                         @else
                                             <input type="text" class="form-control" id="InputJumpPrice" required style="display: none" value="{{ $jump->msi_price }}">
                                             <input type="text" class="form-control" id="InputJumpRegularPrice" required style="display: none" value="{{ $jump->msi_price }}">
-                                            <input type="text" class="form-control" id="InputJumpReferralPrice" required style="display: none" value="{{ (isset($ref) ? $jump->msi_price:0 ) }}">
+                                            <input type="text" class="form-control" id="InputJumpReferralPrice" required style="display: none" value="{{ (isset($ref) ? $jump->msi_price : 0 ) }}">
                                         @endif
                                     </div>
                                 </div>
