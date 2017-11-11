@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
 
 use ChannelLog;
+use Mockery\Exception;
 use Openpay;
 
 class OnlineBooking extends Controller
@@ -582,21 +583,25 @@ class OnlineBooking extends Controller
     }
     public function saveBookingPayment ($payment, $booking){
         $paymentConcept = '';
+        $paymentPlan = null;
 
         if( $payment != null ) {
 
             if( $payment->payment_plan != null ) {
                 $paymentConcept = $payment->transaction_type.' - '.$payment->payment_plan->payments.' MSI - '.$payment->method.' ('.$payment->card->brand.')';
+                $paymentPlan = json_encode($payment->payment_plan);
             } else {
                 $paymentConcept = $payment->transaction_type.' - '.$payment->method.' ('.$payment->card->brand.')';
             }
         }
 
         $p = new Payment();
-        $p->additional_data = json_encode($payment);
 
         $p->booking_id = $booking->id;
-        $p->created_at = Carbon::now('America/Mexico_City');
+        $p->openpay_trans_id = $payment->id;
+        $p->additional_data = json_encode($payment->card);
+        $p->payment_plan = $paymentPlan;
+        $p->created_at = Carbon::parse($payment->creation_date);
         $p->transaction_string = $payment->status;
         $p->type = 'OPENPAY | '.$payment->authorization;
         $p->concept = $paymentConcept;
@@ -1019,7 +1024,7 @@ class OnlineBooking extends Controller
         $booking->code = $code;
         $booking->jump_date = $jump_date;
         $booking->jump_time = $jump_time;
-        $booking->budget = ($request->session()->get('paymentType')!=null) ? $request->session()->get('budget').' MSI' :$request->session()->get('budget');
+        $booking->budget = ($request->session()->get('paymentType')=='MSI') ? $request->session()->get('budget').' MSI' :$request->session()->get('budget');
         $booking->follow_date = $request->session()->get('follow_date');
         $booking->comments = $request->session()->get('comments');
         $booking->is_confirmed = 2;
@@ -1237,11 +1242,19 @@ class OnlineBooking extends Controller
      */
 
     public function getOpenPayIdsByDate ($date) {
-        $transactionIds = [];
+        $openPayPayments = [];
 
         $bookings = Booking::where('jump_date', $date)->get();
 
-        return $transactionIds;
+        // OBTAIN PAYMENTS FROM BOOKINGS
+        foreach ($bookings as $b) {
+            $p = $b->payments()->where('type', 'LIKE', 'OPENPAY%')->first();
+            if($p!=null){
+                array_push($openPayPayments, $p);
+            }
+        }
+
+        return view('pdf/openPayReceipt')->with('payments', $openPayPayments);
     }
     public function createOpenPayReceipts ($transactionId) {
         if($transactionId == null ) {
