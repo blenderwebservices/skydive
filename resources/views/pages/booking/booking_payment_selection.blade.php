@@ -41,7 +41,6 @@
         -->
         <div class="row">
             <div class="col-sm-8 col-sm-offset-2 col-xs-12">
-                <h3 class="text-center">Datos de la tarjeta de crédito o débito</h3>
                 @if(isset($b))
                 <form method="post" id="pay" class="form-horizontal well" name="pay" role="form" action="{{ route('online.step.six.post',[$b->dropzone->id]) }}">
                 @else
@@ -49,15 +48,65 @@
                 @endif
                     {{ csrf_field() }}
                     <div class="row">
-                        <div class="col-sm-4">
-                            <p>Tarjetas de crédito</p>
-                            <img class="img-responsive" src="{{ asset('img/openpay/cards1.png') }}" alt="Tarjetas de crédito img">
-                        </div>
-                        <div class="col-sm-8">
-                            <p>Tarjetas de débito</p>
-                            <img class="img-responsive" src="{{ asset('img/openpay/cards2.png') }}" alt="Tarjetas de crédito img">
+                        <div class="col-xs-6 set-right">Zona de Salto</div>
+                        <div class="col-xs-6 set-left">
+                            @if(isset($b))
+                                {{ $b->dropzone->name }}
+                            @else
+                                {{ \App\Dropzone::find($sb['dropzone'])->name }}
+                            @endif
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-xs-6 set-right">Tipo de Salto</div>
+                        <div class="col-xs-6 set-left">
+                            @if(isset($b))
+                                {{ $b->getJump()->description }}
+                            @else
+                                {{ \App\Jump::find($sb['jump_id'])->description }}
+                            @endif
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-6 set-right"></div>
+                        <div class="col-xs-6 set-left">
+                            @if(isset($b))
+                                {{ $b->customers->count() }}
+                                @if($b->customers->count()==1)
+                                    persona
+                                @else
+                                    personas
+                                @endif
+                            @else
+                                {{ $sb['people'] }}
+                                @if($sb['people']==1)
+                                    persona
+                                @else
+                                    personas
+                                @endif
+                            @endif
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-6 set-right">
+                            A Nombre de
+                        </div>
+                        <div class="col-xs-6 set-left">
+                            @if(isset($b))
+                                {{ $b->getLeader()->first_name.' '.$b->getLeader()->last_name }}
+                            @else
+                                {{ $sb['org_firstname'] }} {{ $sb['org_lastname'] }}
+                            @endif
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 text-center">
+                            <p class="text-muted" style="color: red">
+                                * Es necesario que se presente el titular de la tarjeta el día del salto con identificación oficial y la tarjeta que se será utilizada para el pago *
+                            </p>
+                        </div>
+                    </div>
+                    <hr class="payment-separation" />
                     <fieldset>
                         <input type="hidden" name="token_id" id="token_id">
                         <div class="form-group">
@@ -72,6 +121,26 @@
                                 <input type="text" class="form-control" id="cardNumber" data-checkout="cardNumber" placeholder="4509 9535 6623 3704" data-openpay-card="card_number"/>
                             </div>
                         </div>
+                        @if(\App\Jump::find($sb['jump_id'])->msi == true && Session::get('paymentType')==='MSI' )
+                        <div class="form-group">
+                            <div class="col-sm-8 col-sm-offset-2">
+                                <label for="cardNumber">Mensualidades</label>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <select id="paymentPlan" name="paymentPlan" class="form-control">
+                                            <option value="3">3 Meses sin intereses</option>
+                                            <option value="6">6 Meses sin intereses</option>
+                                            <option value="9">9 Meses sin intereses</option>
+                                            <option value="12">12 Meses sin intereses</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <p id="descMSI" class="text-muted text-center"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @endif
                         <div class="form-group">
                             <div class="col-sm-8 col-sm-offset-2">
                                 <label for="securityCode">Código de seguridad (CVV)</label>
@@ -126,7 +195,7 @@
                                     @else
                                         ${{ $sb['total_payment'] }} MXN
                                     @endif
-                                </span><a/>
+                                </span></a>
                             </div>
                         </div>
                     </fieldset>
@@ -135,6 +204,16 @@
                             <img class="img-responsive" src="{{ asset('img/openpay/security.png') }}" alt="security img">
                             <p>Tus pagos se ejecutan de forma segura con encriptación de 256 bits.</p>
                         </div>    
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <p>Tarjetas de crédito</p>
+                            <img class="img-responsive" src="{{ asset('img/openpay/cards1.png') }}" alt="Tarjetas de crédito img">
+                        </div>
+                        <div class="col-sm-8">
+                            <p>Tarjetas de débito</p>
+                            <img class="img-responsive" src="{{ asset('img/openpay/cards2.png') }}" alt="Tarjetas de crédito img">
+                        </div>
                     </div>
                 </form>
             </div>
@@ -240,6 +319,14 @@
             background-repeat: no-repeat;
             background-position: 98% 50%;
             background-size: 45px;
+        }
+
+        .set-right{
+            text-align: right;
+            font-weight: bolder;
+        }
+        .set-left{
+            text-align: left;
         }
     </style>
 
@@ -349,9 +436,16 @@
         }
 
         $(document).ready(function() {
-
+            // PRODUCTION DATA
             OpenPay.setId('m2ebhc55gei4camqqsmp');
             OpenPay.setApiKey('pk_b6b39458ae2a47c9b22617239668f24d');
+
+            // SANDBOX DATA
+            // OpenPay.setId('mk7e0z5xras6v7qblvuo');
+            // OpenPay.setApiKey('pk_d884a8ace1514b91b05ed0c21c6bae1f');
+
+            OpenPay.setSandboxMode(false);
+
             //Se genera el id de dispositivo
             var deviceSessionId = OpenPay.deviceData.setup("pay", "device_session_id");
 
@@ -369,6 +463,24 @@
             var payButton = document.querySelector("#pay-button")
             addEvent(payButton, 'click', openpayDoPay)
 
+            updateMSI();
+
         });
+
+
+        $('#paymentPlan').on('change', function() {
+            updateMSI();
+        });
+
+        function updateMSI (){
+            total = {!! $sb['total_payment'] !!};
+            months = $('#paymentPlan').val();
+            msi = total/months;
+            $('#descMSI').html("a " + months + " meses sin intereses de $ " + round(msi,2) + " MXN");
+        }
+
+        function round(value, decimals) {
+            return Number(Math.round(value+'e'+decimals)+'e-'+decimals);
+        }
     </script>
 @endsection

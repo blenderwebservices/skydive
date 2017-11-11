@@ -43,16 +43,35 @@ class Bookings extends Controller
 
     public function myIndex (){
 
-        $actualDate = Carbon::now("America/Mexico_City");
-        $nextmonth = Carbon::now("America/Mexico_City");
-        $lastmonth = Carbon::now("America/Mexico_City");
+        return redirect()->route('admin.bookings.index.date', ['from'=>Carbon::now()->format('Y-m-d'), 'to'=>Carbon::now()->addMonth()->format('Y-m-d')]);
+    }
 
-        $bookings = Booking::where('seller_id',Sentinel::getUser()->id)->get();
+    public function myIndexDate (Request $request, $from = null, $to = null){
+
+        $currUserId = Sentinel::getUser()->id;
+        $actualDate = Carbon::now("America/Mexico_City");
+
+        $from_date = null;
+        $to_date = null;
+
+        if($from == null || $to == null){
+            $from_date = $actualDate;
+            $to_date = $actualDate->addMonth();
+        } else {
+            $from_date = Carbon::parse($from);
+            $to_date = Carbon::parse($to);
+        }
+
+        $bookings = Booking::where('seller_id', $currUserId)
+                        ->where('jump_date','>=',$from)
+                        ->where('jump_date','<=',$to)
+                        ->get();
+
         return view(BOOK.'myIndex')
             ->with('bookings', $bookings)
             ->with('date', $actualDate)
-            ->with('dateNext', $nextmonth)
-            ->with('dateLast', $lastmonth);
+            ->with('from', $from_date->format('Y-m-d'))
+            ->with('to', $to_date->format('Y-m-d'));
     }
 
     public function getAllBookings () {

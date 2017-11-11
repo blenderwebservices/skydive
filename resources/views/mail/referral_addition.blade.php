@@ -46,8 +46,16 @@
                                             <tr>
                                                 <td class="panel">
                                                     <p>
-                                                        Debido a esto, se ha añadido un bono de $ {{ $ref->getReferralByParent()->amount }} MXN al saldo de tu reservación.
+                                                        Debido a esto, se ha añadido un bono de $ {{ $b->customers->count() * 400 }} MXN al saldo de tu reservación.
                                                     </p>
+                                                    <table>
+                                                        @foreach($b->customers as $c)
+                                                            <tr>
+                                                                <td>{{ $c->Fullname() }}</td>
+                                                                <td>$ 400 </td>
+                                                            </tr>
+                                                        @endforeach
+                                                    </table>
                                                     <p>
                                                         Si quieres checar el estado de tu reserva, haz click
                                                         <a href="{{route('my.booking.code',[$ref->code])}}">aquí</a>

@@ -21,7 +21,8 @@ class Jump extends Model
         'online_enabled',
         'online_deposit',
         'min_users',
-        'max_users'
+        'max_users',
+        'msi'
     ];
 
     protected $dates = ['deleted_at'];
