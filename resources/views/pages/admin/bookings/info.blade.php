@@ -13,7 +13,7 @@
             <div class="box box-primary">
                 <div class="box-header with-border">
                     <h3 class="box-title">Information Booking <b>#{{ $b->code }}</b>
-                        @if($b->is_pending!=false)
+                        @if($b->is_pending==true)
                             <span class="label label-warning">PENDING</span>
                         @endif
                     </h3>
