@@ -1517,8 +1517,8 @@ class Bookings extends Controller
         $zoneFile = array();
         array_push($zoneFile,array('code','fecha_reserva','fecha_salto','nombre','apellido','email','telefono','enlace_referidos','enlace_invitacion'));
         foreach ($bookings as $b){
-            $link = 'https://www.skydivecuautla.com/mi-reserva/'.$b->code;
-            $invite = 'https://www.skydivecuautla.com/referidos/'.$b->code.'/invitacion';
+            $link = 'https://reservas.skydivecuautla.com/mi-reserva/'.$b->code;
+            $invite = 'https://reservas.skydivecuautla.com/referidos/'.$b->code.'/invitacion';
             array_push(
                 $zoneFile,
                 array(
