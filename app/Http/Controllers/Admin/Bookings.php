@@ -74,6 +74,19 @@ class Bookings extends Controller
             ->with('to', $to_date->format('Y-m-d'));
     }
 
+    public function myIndexUnconfirmedDate (Request $request){
+
+        $actualDate = Carbon::now("America/Mexico_City");
+
+        $bookings = Booking::where('jump_date','>=',Carbon::now()->format('Y-m-d'))
+            ->where('is_confirmed',0)
+            ->get();
+
+        return view(BOOK.'unconfirmed')
+            ->with('bookings', $bookings)
+            ->with('date', $actualDate);
+    }
+
     public function getAllBookings () {
 
         $bookings = Booking::orderBy('jump_date')
@@ -1267,6 +1280,29 @@ class Bookings extends Controller
 
         return view('pages/admin/bookings/byPending')
             ->with('bookings',$bookings);
+    }
+
+    public function viewPendingByDate ($from = null, $to = null) {
+        if($from == null || $to == null){
+            $from = Carbon::now()->subMonth();
+            $to = Carbon::now();
+        } else {
+            $from = Carbon::parse($from);
+            $to = Carbon::parse($to);
+        }
+
+        $bookings = Booking::where('created_at','>=',$from)
+            ->where('created_at', '<=', $to)
+            ->where('budget', 'SS')
+            ->orderBy('created_at','ASC')
+            ->get();
+
+        return view(BOOK.'byPendingDate')
+            ->with('bookings', $bookings)
+            ->with('date', Carbon::now()->format('Y-m-d'))
+            ->with('from', $from->format('Y-m-d'))
+            ->with('to', $to->format('Y-m-d'));
+
     }
 
     public function createSecondJump(){
