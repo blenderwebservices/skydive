@@ -584,9 +584,9 @@ class OnlineBooking extends Controller
     public function saveBookingPayment ($payment, $booking){
         $paymentConcept = '';
         $paymentPlan = null;
+        $cardDetails = $this->getCardData($payment->card);
 
         if( $payment != null ) {
-
             if( $payment->payment_plan != null ) {
                 $paymentConcept = $payment->transaction_type.' - '.$payment->payment_plan->payments.' MSI - '.$payment->method.' ('.$payment->card->brand.')';
                 $paymentPlan = json_encode($payment->payment_plan);
@@ -596,10 +596,9 @@ class OnlineBooking extends Controller
         }
 
         $p = new Payment();
-
         $p->booking_id = $booking->id;
         $p->openpay_trans_id = $payment->id;
-        $p->additional_data = json_encode($payment->card);
+        $p->additional_data = $cardDetails;
         $p->payment_plan = $paymentPlan;
         $p->created_at = Carbon::parse($payment->creation_date);
         $p->transaction_string = $payment->status;
@@ -719,6 +718,21 @@ class OnlineBooking extends Controller
         }
     }
 
+    public function getCardData ($card){
+        return json_encode(
+            array(
+                "type" => $card->type,
+                "brand" => $card->brand,
+                "address" => $card->address,
+                "card_number" => $card->card_number,
+                "holder_name" => $card->holder_name,
+                "expiration_year" => $card->expiration_year,
+                "expiration_month" => $card->expiration_month,
+                "bank_name" => $card->bank_name,
+                "bank_code" => $card->bank_code,
+            )
+        );
+    }
     /**
      * MERCADO PAGO OXXO
      */
@@ -1241,94 +1255,35 @@ class OnlineBooking extends Controller
      * Open Pay Receipts
      */
 
-    public function getOpenPayIdsByDate ($date) {
+    public function generateOpenPayReceiptsByDate ($dropzone, $date) {
         $openPayPayments = [];
 
-        $bookings = Booking::where('jump_date', $date)->get();
+        $queryDate = Carbon::parse($date)->format('Y-m-d');
+        Log::info($queryDate);
+
+        $bookings = Booking::where('dropzone_id',$dropzone)->where('jump_date', $queryDate)->orderBy('jump_time')->get();
+
+        if($bookings->count() == 0) return [];
 
         // OBTAIN PAYMENTS FROM BOOKINGS
         foreach ($bookings as $b) {
             $p = $b->payments()->where('type', 'LIKE', 'OPENPAY%')->first();
             if($p!=null){
+                $cardData = json_decode($p->additional_data,true);
+                $p->cardData = $cardData;
+                $p->bdesc = $b->customers()->count()." x ".$b->getJump()->description." (Reserva #".$b->code.")";
                 array_push($openPayPayments, $p);
             }
         }
 
-        return view('pdf/openPayReceipt')->with('payments', $openPayPayments);
+        if(count($openPayPayments) > 0)
+            return $openPayPayments;
+        else
+            return [];
     }
-    public function createOpenPayReceipts ($transactionId) {
-        if($transactionId == null ) {
-            return null;
-        }
-        $baseUrl = 'https://sandbox-dashboard.openpay.mx/terminal/print-payment-conditions/';
-        $commerceId = self::COMMERCE_ID;
 
-        $receiptUrl = "$baseUrl/$commerceId/$transactionId";
-
-        // Get the HTML data and save it.
-        $fileUrl = $this->getOpenPayReceipt($transactionId,$receiptUrl);
-        // Obtain the file location and render it to pdf
-
-        $pdf = App::make('dompdf.wrapper');
-
-        $pdf->loadHTML("$fileUrl")
-            ->setPaper('letter','landscape');
-
-        return $pdf->download("$transactionId.pdf");
-    }
-    public function getOpenPayReceipt ($transactionId,$receiptUrl) {
-        $baseFolder = 'pdf/receipts';
-        $fileURL = '';
-        // Create a URL handle.
-        $ch = curl_init();
-
-        // Tell curl what URL we want.
-        curl_setopt($ch, CURLOPT_URL, $receiptUrl);
-
-        // We want to return the web page from curl_exec, not
-        // print it.
-        curl_setopt($ch,CURLOPT_RETURNTRANSFER,1);
-
-        // Set this if you don't want the content header.
-        curl_setopt($ch, CURLOPT_HEADER, 0);
-
-        // Download the HTML from the URL.
-        $content = curl_exec($ch);
-
-        // Check to see if there were errors.
-        if(curl_errno($ch)) {
-            // We have an error. Show the error message.
-            echo curl_error($ch);
-        }
-        else {
-            // No error. Save the page content.
-            $file = "$baseFolder/$transactionId.html";
-            $fileURL = $file;
-            // Open a file for writing.
-            $fh = fopen($file, 'w');
-
-            if(!$fh) {
-                // Couldn't create the file.
-                Log::error("Unable to create $file");
-            }
-            else {
-                // Write the retrieved
-                // html to the file.
-                fwrite($fh, $content);
-
-                // Display a message to say
-                // we've saved the file OK.
-                Log::info("Saved $file");
-
-                // Close the file.
-                fclose($fh);
-            }
-        }
-
-        // Close the curl handle.
-        curl_close($ch);
-
-        return $fileURL;
+    public function generatePdfReceipts ( $dropzone, $date) {
+        return view('pdf/openPayReceipt')->with('date',Carbon::parse($date)->format('Y-m-d'))->with('dz',$dropzone);
     }
 
 } // END CLASS
