@@ -32,6 +32,7 @@
                         <tr>
                             <td>Code</td>
                             <td>Date&Hour</td>
+                            <td>Dz</td>
                             <td>Type</td>
                             <td>People</td>
                             <td>Status</td>
@@ -45,6 +46,7 @@
                         <tr>
                             <td>Code</td>
                             <td>Date&Hour</td>
+                            <td>Dz</td>
                             <td>Type</td>
                             <td>People</td>
                             <td>Status</td>
@@ -61,6 +63,18 @@
                                 <td>
                                     {{ $b->jump_date->format('l d-m-Y') }}<br/>
                                     {{ $b->jump_time }}
+                                </td>
+                                <td>
+                                    @if($b->dropzone->id == 1)
+                                        CUA
+                                        <i class="fa fa-circle-o text-aqua"></i>
+                                    @elseif($b->dropzone->id == 2)
+                                        PUE
+                                        <i class="fa fa-circle-o text-red"></i>
+                                    @elseif($b->dropzone->id == 3)
+                                        PTO
+                                        <i class="fa fa-circle-o text-yellow"></i>
+                                    @endif
                                 </td>
                                 <td>
                                     {{ $b->getJump()->description }}
