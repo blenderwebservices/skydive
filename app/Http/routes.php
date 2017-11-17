@@ -20,6 +20,7 @@ Route::get('/402', function () {
 Route::get('/403', function () {
     return view('errors/403');
 });
+
 /*
 |--------------------------------------------------------------------------
 | Website Routes
@@ -30,108 +31,6 @@ Route::group([
     'prefix' => LaravelLocalization::setLocale(),
     'middleware' => ['web','localeSessionRedirect', 'localizationRedirect']
     ], function () {
-
-    Route::get('/', 'BasicRoutes@main')->name('home');
-    Route::get('/landing', 'BasicRoutes@landing')->name('landing');
-
-    Route::get('/primer-salto', 'PrimerSalto@main')->name('primersalto');
-
-    /*
-     * PRIMER SALTO
-     */
-    Route::group([
-        'prefix' => 'primer-salto',
-        'as' => 'primersalto.'
-    ], function () {
-
-        Route::get('/tandem', 'PrimerSalto@tandem')->name('tandem');
-        Route::get('/precios', 'PrimerSalto@precios')->name('precios');
-        Route::get('/multimedia', 'PrimerSalto@multimedia')->name('multimedia');
-        Route::get('/promociones', 'PrimerSalto@promociones')->name('promociones');
-        Route::get('/vip', 'PrimerSalto@vip')->name('vip');
-        Route::get('/seguridad', 'PrimerSalto@seguridad')->name('seguridad');
-        Route::get('/regalos', 'PrimerSalto@regalos')->name('regalos');
-        Route::get('/faqs', 'PrimerSalto@faqs')->name('faqs');
-
-    });
-
-    Route::get('/skydive-university', 'SkyUniversity@main')->name('skydiveuniversity');
-
-    Route::group([
-        'prefix' => 'skydive-university',
-        'as' => 'skydiveuniversity.'
-    ], function () {
-
-        Route::get('/certificaciones', 'SkyUniversity@certificaciones')->name('certificaciones');
-        Route::get('/niveles', 'SkyUniversity@niveles')->name('niveles');
-        Route::get('/seguridad', 'SkyUniversity@seguridad')->name('seguridad');
-        Route::get('/contacto', 'SkyUniversity@contacto')->name('contacto');
-        Route::post('/contacto', 'SkyUniversity@contacto')->name('contactoDo');
-
-    });
-
-    Route::get('/experimentados', 'Experimentados@main')->name('experimentados');
-
-    Route::group([
-        'prefix' => 'experimentados',
-        'as' => 'experimentados.'
-    ], function () {
-
-        Route::get('/licencias', 'Experimentados@licencias')->name('licencias');
-        Route::get('/tramitar-licencia', 'Experimentados@tramitar')->name('tramitar');
-        Route::get('/precios', 'Experimentados@precios')->name('precios');
-        Route::get('/eventos', 'Experimentados@eventos')->name('eventos');
-        Route::get('/synergy', 'Experimentados@synergy')->name('synergy');
-        Route::get('/boletines', 'Experimentados@boletines')->name('boletines');
-
-    });
-
-    Route::get('/boogies', 'Experimentados@boogie')->name('boogies.main');
-
-    Route::group([
-        'prefix' => 'boogies',
-        'as' => 'boogies.'
-    ], function () {
-        Route::get('/año-nuevo-2016', 'Experimentados@boogieNewYear')->name('anuevo');
-        Route::get('/semana-santa-2016', 'Experimentados@boogieHolyWeek')->name('ssanta');
-        Route::get('/semana-santa-2016/payment', 'Experimentados@boogiePayment')->name('payment');
-        Route::get('/semana-santa-2016/register', 'Experimentados@boogieRegister')->name('register');
-        Route::post('/semana-santa-2016/register', 'Experimentados@boogieRegisterDo')->name('register.do');
-
-        Route::get('/new-years-2017', 'Experimentados@boogieNewYears2017')->name('nyear2017');
-        Route::get('/new-years-2017/payment', 'Experimentados@boogiePayment')->name('nyear2017.payment');
-        Route::get('/new-years-2017/register', 'Experimentados@boogieRegister')->name('nyear2017.register');
-        Route::post('/new-years-2017/register', 'Experimentados@boogieRegisterDo')->name('nyear2017.register.do');
-
-        Route::get('/new-years-2018', 'Experimentados@boogieNewYears2018')->name('nyear2018');
-        Route::get('/new-years-2018/payment', 'Experimentados@boogiePayment')->name('nyear2018.payment');
-        Route::get('/new-years-2018/register', 'Experimentados@boogieRegister')->name('nyear2018.register');
-        Route::post('/new-years-2018/register', 'Experimentados@boogieRegisterDo')->name('nyear2018.register.do');
-    });
-
-    Route::get('/instalaciones', 'Instalaciones@main')->name('instalaciones');
-
-    Route::group([
-        'prefix' => 'instalaciones',
-        'as' => 'instalaciones.'
-    ], function () {
-
-        Route::get('/zona-de-salto', 'Instalaciones@dropzone')->name('dropzone');
-        Route::get('/staff', 'Instalaciones@staff')->name('staff');
-        Route::get('/aviones', 'Instalaciones@aviones')->name('aviones');
-
-    });
-
-
-
-    Route::get('/servicios', 'BasicRoutes@servicios')->name('servicios');
-
-    Route::get('/contacto', 'BasicRoutes@contacto')->name('contacto');
-    Route::post('/contacto', 'BasicRoutes@contactoDo')->name('contacto.mail');
-    Route::get('/contacto/gracias', 'BasicRoutes@contactoConfirm')->name('contacto.gracias');
-
-    Route::get('/reservas', 'BasicRoutes@reservas')->name('reservas');
-    Route::post('/reservas', 'BasicRoutes@reservasDo')->name('reservas.mail');
 
     Route::get('/aviso-privacidad', 'BasicRoutes@avisoPrivacidad')->name('avisoPrivacidad');
 
@@ -146,7 +45,7 @@ Route::group([
     Route::post('/reservacion/{bookings}/edit','Admin\PaypalController@update')->name('paypal.form.edit.do');
     Route::get('/reservacion/{bookings?}/confirm','Admin\PaypalController@ConfirmPlaceholder')->name('paypal.confirm.placeholder');
     Route::get('/reservacion/{bookings}/confirm','Admin\PaypalController@Confirm')->name('paypal.confirm');
-    Route::get('/reservacion/{bookings?}/payment','Admin\PaypalController@confirmPaymentPlaceholder')->name('paypal.confirm.do.placeholder');
+    Route::post('/reservacion/{bookings?}/payment','Admin\PaypalController@confirmPaymentPlaceholder')->name('paypal.confirm.do.placeholder');
     Route::get('/reservacion/{bookings}/payment','Admin\PaypalController@confirmPayment')->name('paypal.confirm.do');
     Route::get('/reservacion/{bookings}/payment/mercadopago/{desc}/{qty}/{price}','Admin\MpController@sendPaymentRequest')->name('mercadopago.payment.do');
     Route::get('/reservacion/{bookings}/procesar','Admin\PaypalController@getPaymentProcess')->name('paypal.proceed');
@@ -163,19 +62,19 @@ Route::group([
     /*Route::get('/paypal/status','Admin\PaypalController@getPaymentStatus')->name('paypal.test.2');*/
 
     //Route::get('/reservaciones/{dropzone}/salto-tandem', 'Admin\ReferralsController@tandemReferral')->name('referral.tandem');
-    Route::get('/reservaciones/salto-tandem/tabla-altura-peso', 'Admin\ReferralsController@restrictionsHeightWeight')->name('referral.tandem.restrictions.height');
-    Route::get('/reservaciones/salto-tandem/restricciones', 'Admin\ReferralsController@restrictions')->name('referral.tandem.restrictions');
+    Route::get('/salto-tandem/tabla-altura-peso', 'Admin\ReferralsController@restrictionsHeightWeight')->name('referral.tandem.restrictions.height');
+    Route::get('/salto-tandem/restricciones', 'Admin\ReferralsController@restrictions')->name('referral.tandem.restrictions');
     //Route::get('/referidos/{referral?}/invitacion', 'Admin\ReferralsController@inviteReferral')->name('referral.invite');
-    Route::get('/reservaciones', 'Admin\OnlineBooking@selectionDropzone')->name('online.step.zero');
-    Route::get('/reservaciones/{dropzone}/salto/{referral?}', 'Admin\OnlineBooking@selectionJump')->name('online.step.one');
-    Route::get('/reservaciones/{dropzone}/pax/{jump}', 'Admin\OnlineBooking@selectionPax')->name('online.step.two');
-    Route::post('/reservaciones/{dropzone}/pax/{jump}', 'Admin\OnlineBooking@selectionPaxPost')->name('online.step.two.post');
-    Route::get('/reservaciones/{dropzone}/fecha', 'Admin\OnlineBooking@selectionDate')->name('online.step.three');
-    Route::get('/reservaciones/{dropzone}/nombres', 'Admin\OnlineBooking@selectionNames')->name('online.step.four');
-    Route::get('/reservaciones/{dropzone}/terminos', 'Admin\OnlineBooking@selectionTerms')->name('online.step.five');
-    Route::get('/reservaciones/{dropzone}/pago', 'Admin\OnlineBooking@selectionPayment')->name('online.step.six');
-    Route::post('/reservaciones/{dropzone}/pago', 'Admin\OnlineBooking@paymentDo')->name('online.step.six.post');
-    Route::get('/reservaciones/{dropzone}/{booking}/exito', 'Admin\OnlineBooking@paymentSuccess')->name('online.step.seven');
+    Route::get('/', 'Admin\OnlineBooking@selectionDropzone')->name('online.step.zero');
+    Route::get('/{dropzone}/salto/{referral?}', 'Admin\OnlineBooking@selectionJump')->name('online.step.one');
+    Route::get('/{dropzone}/pax/{jump}', 'Admin\OnlineBooking@selectionPax')->name('online.step.two');
+    Route::post('/{dropzone}/pax/{jump}', 'Admin\OnlineBooking@selectionPaxPost')->name('online.step.two.post');
+    Route::get('/{dropzone}/fecha', 'Admin\OnlineBooking@selectionDate')->name('online.step.three');
+    Route::get('/{dropzone}/nombres', 'Admin\OnlineBooking@selectionNames')->name('online.step.four');
+    Route::get('/{dropzone}/terminos', 'Admin\OnlineBooking@selectionTerms')->name('online.step.five');
+    Route::get('/{dropzone}/pago', 'Admin\OnlineBooking@selectionPayment')->name('online.step.six');
+    Route::post('/{dropzone}/pago', 'Admin\OnlineBooking@paymentDo')->name('online.step.six.post');
+    Route::get('/{dropzone}/{booking}/exito', 'Admin\OnlineBooking@paymentSuccess')->name('online.step.seven');
 
     /*
      * Referrals
@@ -330,6 +229,7 @@ Route::group([
         Route::resource('/bookings', 'Admin\Bookings');
 
         Route::get('/mybookings', 'Admin\Bookings@myIndex')->name('admin.bookings.index.custom');
+        Route::get('/mybookings/{from}/{to}', 'Admin\Bookings@myIndexDate')->name('admin.bookings.index.date');
         Route::get('/bookings/{bookings}/info', 'Admin\Bookings@info')->name('admin.bookings.info');
         Route::get('/bookings/{bookings}/info/payments', 'Admin\Bookings@payments')->name('admin.bookings.info.payments');
         Route::post('/bookings/{bookings}/info/payments', 'Admin\Bookings@paymentsDo')->name('admin.bookings.info.payments.do');
@@ -339,6 +239,10 @@ Route::group([
         Route::get('/bookings/{bookings}/info/resend-mail', 'Admin\Bookings@resendMail')->name('admin.bookings.info.send-mail');
         Route::get('/bookings/{bookings}/info/resend-ss-mail', 'Admin\Bookings@sendSecondJumpMail')->name('admin.bookings.info.secondjump.send-mail');
 
+        /*
+         * Unconfirmed Bookings
+         */
+        Route::get('/unconfirmed', 'Admin\Bookings@myIndexUnconfirmedDate')->name('admin.bookings.unconfirmed.date');
 
         /*
          * MercadoPago Payment
@@ -419,6 +323,7 @@ Route::group([
         Route::get('/payments/{payment}/conciliate/decline','Admin\Payments@decline')->name('admin.payments.conciliate.decline');
 
         Route::get('/payments/openpay/{verified?}','Admin\Payments@openPayPanel')->name('admin.payments.openpay');
+        Route::get('/payments/date/openpay/{from?}/{to?}','Admin\Payments@openPayPanelByDate')->name('admin.payments.openpay.date');
 
 
         /*
@@ -435,6 +340,7 @@ Route::group([
          * Pending
          */
         Route::get('/pending','Admin\Bookings@viewPending')->name('admin.bookings.view.pending');
+        Route::get('/pending/date/{from?}/{to?}','Admin\Bookings@viewPendingByDate')->name('admin.bookings.pending.date');
         Route::get('/pending/create','Admin\Bookings@createSecondJump')->name('admin.bookings.create.pending');
         Route::post('/pending/create','Admin\Bookings@createSecondJumpDo')->name('admin.bookings.create.pending.do');
         Route::get('/pending/get-by-date','Admin\Bookings@getSecondJumpByDate')->name('admin.secondjump.get.form');
@@ -520,6 +426,21 @@ Route::group([
         Route::post('/divers/{code}/remove-ticket','Admin@checkDiverRemove')->name('check.diver.remove');
         Route::get('/divers/{code}/re-sendMail','Admin@reSendSJMail')->name('check.diver.email.resend');
 
+        /*
+         * OpenPay Receipt Generators
+         */
+        Route::get('/openpay/receipts/generate/{dropzone}/{date}','Admin\OnlineBooking@generatePdfReceipts')->name('openpay.receipts.view');
+        Route::get('/openpay/receipts/optain/{dropzone}/{date}','Admin\OnlineBooking@generateOpenPayReceiptsByDate')->name('openpay.receipts.get');
+
+        /*
+         * File Download Users
+         */
+        Route::get('/download-files/{dropzone}/{date}', 'Admin@downloadFilesDate')->name('admin.download.files.date');
+
+        /*
+         * Frequent Client Panel
+         */
+        Route::get('/frequents','Admin@checkFrequentMain')->name('check.frequent.main');
     });
 
 

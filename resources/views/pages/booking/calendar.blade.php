@@ -39,7 +39,7 @@
 
         <div class="col-md-8">
             <div class="panel panel-primary-dark animated fadeInDown">
-                <form action="{{ route('reservas.mail') }}" method="post">
+                <form action="" method="post">
                     <div class="panel-heading">Calendario de Reservacion</div>
                     <div class="panel-body">
                         <div class="row">

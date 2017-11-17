@@ -103,9 +103,9 @@
             <td style="padding: 0 20px 0 20px;">
                 <p>Código de reserva: <strong>{{ $b->code }}</strong></p>
                 <p>Fecha de salto: <strong>{{ $b->jump_date->format('d-m-Y').' a las '.\Carbon\Carbon::parse($b->jump_time)->format('H:i:s') }} hrs.</strong></p>
-                <p style="color: #D0011B;text-align: center;">
-                    (Esta es tu hora de llegada, no tu hora de salto, te recomendamos llegar 20 min antes)
-                </p>
+
+                <p style="color: #D0011B;text-align: center;">(La hora de tu reservación es tu hora de llegada, te recomendamos tomar previsiones, y presentarte 20 minutos antes.)</p>
+
                 <p>A nombre de: <strong>{{ $b->org_name }}</strong> </p>
                 <p>Tipo de salto: <strong>{{ $b->getJump()->description }}</strong></p>
                 <p>Núm. de personas: <strong>{{ $b->customers->count() }} personas</strong></p>
@@ -206,7 +206,7 @@
             <td>
                 <p style="text-align: justify;color:#fff;padding:0 20px 0 20px">
                     Recuerda que si alguno de tus acompañantes se anima a saltar sin tener reservación,
-                    pagara el precio normal, actualmente de ${{ $b->getJump()->regular_price }}.00 MXN.
+                    pagara el precio normal, actualmente de $3,200.00 MXN.
                     El precio de reservación sólo aplica con la ficha de depósito o pago en línea. (Sujeto a Disponibilidad)
                     @if($b->promo_id==1)
                         <br>
@@ -239,8 +239,10 @@
         <tbody>
         <tr>
             <td style="padding: 0 20px 0 20px">
+
                 <p>La hora de tu reservación es tu hora de llegada NO tu hora de salto, te recomendamos llegar al menos con
                 20 minutos de anticipacion</p>
+
                 <p>Para la liquidación del pago (en la zona de salto), aceptamos:</p>
                 <ul class="">
                     <li>Efectivo</li>
@@ -301,7 +303,7 @@
                         durante la caída libre, el instructor la llevará por ti.</li>
                     <li>Servicio Individual</li>
                 </ul>
-                <p>Más información de los servicios multimedia: <a href="">Click aquí</a></p>
+                <p>Más información de los servicios multimedia: <a href="https://skydivecuautla.com/primer-salto/multimedia">Click aquí</a></p>
             </td>
             <td><img src="{{ asset('referrals/tandem/img/mail/camera.jpg') }}" alt="camera"></td>
         </tr>
@@ -318,7 +320,7 @@
         <tbody>
         <tr>
             <td style="padding:0 20px 0 20px">
-                <p>Se aplican las siguientes restricciones a la hora del salto: <a href="">ver aquí</a></p>
+                <p>Se aplican las siguientes restricciones a la hora del salto: <a href="https://skydivecuautla.com/reservaciones/salto-tandem/restricciones">ver aquí</a></p>
             </td>
         </tr>
         </tbody>

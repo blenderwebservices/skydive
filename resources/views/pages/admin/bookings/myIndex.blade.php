@@ -8,6 +8,22 @@
 
 @section('content')
     <div class="row">
+        <div class="col-xs-12 col-md-6 col-md-offset-3">
+            <div class="box text-center">
+                <div class="box-body">
+                    <label for="from">
+                        From:
+                        <input type="text" id="from" class="form-control" value="{{ $from }}">
+                    </label>
+                    <label for="to">
+                        To:
+                        <input type="text" id="to" class="form-control" value="{{ $to }}">
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
         <div class="col-xs-12">
             <div class="box">
                 <div class="box-body">
@@ -16,6 +32,7 @@
                         <tr>
                             <td>Code</td>
                             <td>Date&Hour</td>
+                            <td>Dz</td>
                             <td>Type</td>
                             <td>People</td>
                             <td>Status</td>
@@ -29,6 +46,7 @@
                         <tr>
                             <td>Code</td>
                             <td>Date&Hour</td>
+                            <td>Dz</td>
                             <td>Type</td>
                             <td>People</td>
                             <td>Status</td>
@@ -45,6 +63,18 @@
                                 <td>
                                     {{ $b->jump_date->format('l d-m-Y') }}<br/>
                                     {{ $b->jump_time }}
+                                </td>
+                                <td>
+                                    @if($b->dropzone->id == 1)
+                                        CUA
+                                        <i class="fa fa-circle-o text-aqua"></i>
+                                    @elseif($b->dropzone->id == 2)
+                                        PUE
+                                        <i class="fa fa-circle-o text-red"></i>
+                                    @elseif($b->dropzone->id == 3)
+                                        PTO
+                                        <i class="fa fa-circle-o text-yellow"></i>
+                                    @endif
                                 </td>
                                 <td>
                                     {{ $b->getJump()->description }}
@@ -116,11 +146,32 @@
 
 @section('page-scripts')
 
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.0/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.12.0/jquery-ui.js"></script>
     <link href="{{ asset('bower_components/AdminLTE/plugins/datatables/jquery.dataTables.css') }}" rel="stylesheet" type="text/css">
     <script src="{{ asset('bower_components/AdminLTE/plugins/datatables/jquery.dataTables.js') }}"></script>
     <script>
         $(document).ready(function() {
             $('#table-all').DataTable();
         } );
+
+        $("#from").datepicker({
+            dateFormat: 'yy-mm-dd',
+            format: 'YYYY-mm-dd',
+            onSelect: function(){
+            }
+        });
+
+        $("#to").datepicker({
+            dateFormat: 'yy-mm-dd',
+            format: 'YYYY-mm-dd',
+            onSelect: function(){
+                var from = new Date(document.getElementById('from').value)
+                var to = new Date($(this).datepicker('getDate'))
+                console.log('From: ' + from + ' / To:' + to)
+                window.location.href = '/admin/mybookings/' + from.toISOString().slice(0, 10) + '/' + to.toISOString().slice(0, 10)
+            }
+        });
+
     </script>
 @endsection

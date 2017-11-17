@@ -34,11 +34,16 @@
                   @endif
 
                   <h3 class="text-uppercase text-black-ct"><strong>¡Ven a vivir esta gran experiencia!</strong></h3>
+                  <h6 class="text-uppercase text-black-ct " style="margin-top: 40px; margin-bottom: 10px;">
+                    <strong>
+                      Precio Regular <span style="text-decoration: line-through">$3,200 MXN</span>
+                    </strong>
+                  </h6>
                   <h3 class="text-uppercase text-blue-ct" style="margin: 0;">
                     <strong>
                       <a class="btn btn-success btn-lg" href="{{ route('online.step.one',[$ref->dropzone_id, $ref->code]) }}"
                          target="_blank">
-                        RESERVA AHORA
+                        RESERVA AHORA ($ 2,600 MXN)
                       </a>
                     </strong>
                   </h3>
@@ -51,16 +56,16 @@
                       <a  href="{{ route('referral.tandem',[$ref->code]) }}" class="btn btn-primary text-uppercase" ><strong>Más información sobre el salto Tándem</strong></a>
                     </div>
                   </div>
-                  <h4 class="text-uppercase text-black-ct " style="margin-top: 40px; margin-bottom: 10px;">
+                  <h6 class="text-uppercase text-black-ct " style="margin-top: 40px; margin-bottom: 10px;">
                     <strong>
-                      Precio Regular <span style="">${{$ref->getJump()->regular_price}} MXN</span>
+                      Precio Regular <span style="text-decoration: line-through">$3,200 MXN</span>
                     </strong>
                   </h6>
                   <h3 class="text-uppercase text-blue-ct" style="margin: 0;">
                     <strong>
                       <a class="btn btn-success btn-lg" href="{{ route('online.step.one',[$ref->dropzone_id, $ref->code]) }}"
                          target="_blank">
-                        RESERVA AHORA
+                        RESERVA AHORA ($2,600 MXN)
                       </a>
                     </strong>
                   </h3>

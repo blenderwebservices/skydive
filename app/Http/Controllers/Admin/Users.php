@@ -191,8 +191,9 @@ class Users extends Controller
             Session::flash('alert-warning','Unauthorized');
             return redirect()->back();
         }
-        $user = Sentinel::findById($id);
-        if($user!=null){
+        $user = User::find($id);
+        if($user==null){
+            Session::flash('alert-danger', 'Error Updating!');
             return view(USERS.'edit')
                 ->with('user', $user);
         }
@@ -201,10 +202,12 @@ class Users extends Controller
             'first_name' => 'required|max:255',
             'last_name' => 'required|max:255',
             'email' => 'required|max:255',
+            'dropzone' => 'required',
         ]);
 
         $data = $request->all();
-        $user = Sentinel::update($user,$data);
+        $user->dropzone = $request->get('dropzone');
+        $user->update();
 
         Session::flash('alert-success', 'User Updated Successfully!');
         return  redirect()->route('admin.users.edit',['users'=>$id]);

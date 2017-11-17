@@ -8,6 +8,7 @@ use App\Dropzone;
 use App\Jump;
 use App\Schedule;
 use Carbon\Carbon;
+use function Couchbase\defaultDecoder;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -151,7 +152,7 @@ class PaypalController extends Controller
             'InputHour' => 'required',
             'InputPeople' => 'required',
             'InputPaymentOrg' => 'required',
-            'g-recaptcha-response' => 'required',
+            //'g-recaptcha-response' => 'required',
         ]);
 
         /*
@@ -212,7 +213,7 @@ class PaypalController extends Controller
         $request->session()->put('org_payment',$request->get('InputPaymentOrg'));
         $request->session()->put('people',$max);
         $request->session()->put('jump_id',$j->id);
-        $request->session()->put('jump_price',$j->desired_price);
+        $request->session()->put('jump_price',($j->msi == true) ? $j->msi_price : $j->desired_price);
         $request->session()->put('jump_deposit',$j->desired_deposit);
         $request->session()->put('jump_total',$j->desired_deposit*$max);
 
@@ -220,11 +221,16 @@ class PaypalController extends Controller
         if($request->get('InputPaymentOrg')=='D'){
             $total_pay += $j->online_deposit;
         } else {
-            if(isset($ref)) {
-                $total_pay += $j->referral_price;
-            }else{
-                $total_pay += $j->regular_price;
+            if($j->msi){
+                $total_pay += $j->msi_price;
+            } else {
+                if(isset($ref)) {
+                    $total_pay += $j->referral_price;
+                }else{
+                    $total_pay += $j->regular_price;
+                }
             }
+
         }
 
         if($max>1){
@@ -235,10 +241,14 @@ class PaypalController extends Controller
                 if($request->get('InputPayment'.$i)=='D'){
                     $total_pay += $j->online_deposit;
                 } else {
-                    if(isset($ref)){
-                        $total_pay += $j->referral_price;
-                    }else{
-                        $total_pay += $j->regular_price;
+                    if($j->msi){
+                        $total_pay += $j->msi_price;
+                    } else {
+                        if(isset($ref)){
+                            $total_pay += $j->referral_price;
+                        }else{
+                            $total_pay += $j->regular_price;
+                        }
                     }
                 }
             }
@@ -354,6 +364,34 @@ class PaypalController extends Controller
     }
 
     public function confirmPaymentPlaceholder (Request $request,$id=0){
+
+        $this->validate($request,[
+            'paymentTotal' => 'required',
+            'paymentType' => 'required',
+        ]);
+        $people = $request->session()->get('people');
+        $jump = Jump::find($request->session()->get('jump_id'));
+        $paymentTotal = intval($request->get('paymentTotal'));
+        $paymentType = $request->get('paymentType');
+
+        switch ($paymentType) {
+            case 'D':
+                if ($paymentTotal == $people*$jump->online_deposit)
+                    $request->session()->set('total_payment', $paymentTotal);
+                break;
+            case 'F':
+                if ($paymentTotal == $people*$jump->desired_price)
+                    $request->session()->set('total_payment', $paymentTotal);
+                break;
+            case 'MSI':
+                if ($paymentTotal == $people*$jump->msi_price)
+                    $request->session()->set('total_payment', $paymentTotal);
+                break;
+            default:
+                return redirect()->back();
+        }
+        $request->session()->set('paymentType', $paymentType);
+
         if ($request->session()->get('code')!=null and $id==$request->session()->get('code')) {
             if($request->session()->get('ref')!=null){
                 $ref = Booking::where('code',$request->session()->get('ref'))->first();
@@ -401,6 +439,7 @@ class PaypalController extends Controller
          */
         $this->validate($request,[
             'opt' => 'required',
+            'paymentTotal' => 'required',
         ]);
 
         if ($request->session()->get('code')!=null and $id==$request->session()->get('code')) {

@@ -27,12 +27,12 @@
                     <div class="panel panel-default panel-card wow fadeInRight animation-delay-2" style="visibility: visible; animation-name: fadeInRight;">
                         <div class="panel-heading">
                             <img src="{{ asset('img/thumbnails/pag_cuautla.jpg') }}">
-                            <button class="btn btn-primary btn-ar btn-sm" onclick="window.location.href = '/reservaciones/1/salto';" role="button">Reserva</button>
                         </div>
                         <div class="panel-figure">
                             <img class="img-responsive img-circle" src="{{ asset('img/logos/cuautla/logo_imagotype_cuautla.png') }}">
                         </div>
                         <div class="panel-body text-center">
+                            <button class="btn btn-primary btn-ar btn-sm" onclick="window.location.href = '/1/salto';" role="button">Reserva</button>
                             <h4 class="panel-header"><a href="#">Skydive Cuautla</a></h4>
                             <small>20+ Años / 17,000 pies / Zona Premium</small>
                         </div>
@@ -51,12 +51,12 @@
                     <div class="panel panel-default panel-card wow fadeInRight animation-delay-2" style="visibility: visible; animation-name: fadeInRight;">
                         <div class="panel-heading">
                             <img src="{{ asset('img/thumbnails/pag_puebla.jpg') }}">
-                            <button class="btn btn-danger btn-ar btn-sm" onclick="window.location.href = '/reservaciones/2/salto';" role="button">Reserva</button>
                         </div>
                         <div class="panel-figure">
                             <img class="img-responsive img-circle" src="{{ asset('img/logos/puebla/logo_imagotype_puebla.png') }}">
                         </div>
                         <div class="panel-body text-center">
+                            <button class="btn btn-danger btn-ar btn-sm" onclick="window.location.href = '/2/salto';" role="button">Reserva</button>
                             <h4 class="panel-header"><a href="#" style="color: darkred;">Skydive Puebla</a></h4>
                             <small>Zona Moderna / 15,000 pies / Parque Xtremo </small>
                         </div>
@@ -75,12 +75,14 @@
                     <div class="panel panel-default panel-card wow fadeInRight animation-delay-2" style="visibility: visible; animation-name: fadeInRight;">
                         <div class="panel-heading">
                             <img src="{{ asset('img/thumbnails/pag_puerto.jpg') }}">
-                            <button class="btn btn-warning btn-ar btn-sm" onclick="window.location.href = '/reservaciones/3/salto';" role="button">Reserva</button>
                         </div>
                         <div class="panel-figure">
                             <img class="img-responsive img-circle" src="{{ asset('img/logos/puerto/logo_imagotipe_puerto.png') }}">
                         </div>
+
                         <div class="panel-body text-center">
+                            <button class="btn btn-warning btn-ar btn-sm" onclick="window.location.href = '/3/salto';" role="button">Reserva</button>
+
                             <h4 class="panel-header"><a href="#" style="color: orange;">Skydive Puerto Escondido</a></h4>
                             <small>Zona Vacacional / 13,000 pies / Playa, Sol y Arena</small>
                         </div>

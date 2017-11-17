@@ -30,39 +30,6 @@
 
 <div id="sb-site">
     <div class="boxed">
-
-        <header id="header-full-top" class="hidden-xs header-full  hidden-print">
-            <div class="container">
-                <div class="header-full-title" >
-                    <h1 class="animated fadeInRight">
-                        <a href="#">Centro Deportivo de Paracaidismo Cuautla A.C. </a>
-                        <!--<a href="#">{{ trans('titles.main_1') }} <span> {{ trans('titles.main_2') }}</span>
-                        </a>-->
-                    </h1>
-                    <p class="animated fadeInRight" style="font-family: Alien">
-                        <phone>01-800<span style="color: #0099da;"> SKYDIVE</span></phone>
-                        / <a href="tel:+525555178529">+52 (55) 5517<span style="color: #0099da;">.8529</span></a>
-                    </p>
-                </div>
-
-            </div> <!-- container -->
-        </header> <!-- header-full -->
-
-        <!-- NAVBAR HEADER -->
-
-        <nav class="navbar navbar-default navbar-header-full yamm navbar-static-top  hidden-print" role="navigation" id="header" style="min-height: 0;">
-            <div class="container">
-                <!-- Brand and toggle get grouped for better mobile display -->
-                <div class="navbar-header">
-                    <a id="ar-brand" class="navbar-brand hidden-lg hidden-md hidden-sm" href="/">
-                         <span> </span></a>
-                    <p class="text-muted hidden-lg hidden-md hidden-sm" style="font-family: Alien">
-                        <phone>01-800<span style="color: #0099da"> SKYDIVE</span></phone> <br/> <a href="tel:+525555178529">+52(55)55178529</a> </p>
-                </div> <!-- navbar-header -->
-
-            </div><!-- container -->
-        </nav>
-
                 <!-- CONTENT -->
         <section class="content">
             @if (count($errors) > 0)

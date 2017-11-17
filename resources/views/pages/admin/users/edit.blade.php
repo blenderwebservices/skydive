@@ -31,6 +31,16 @@
                         {{ FormFacade::email('email', $user->email, array('class'=>'form-control') ) }}
                     </div>
 
+                    <div class="form-group">
+                        <label for="dropzone" class="control-label">Drop Zone</label>
+                        <select class="form-control" name="dropzone">
+                            <option value="0">All Drop zones</option>
+                            @foreach(\App\Dropzone::all() as $dz)
+                                <option value="{{ $dz->id }}"> {{ $dz->description }} </option>
+                            @endforeach
+                        </select>
+                    </div>
+
                     <div class="row">
                         <div class="col-xs-4 pull-left">
                             <a href="{{ route('admin.users.index') }}" class="btn btn-danger btn-block btn-flat">Go Back</a>

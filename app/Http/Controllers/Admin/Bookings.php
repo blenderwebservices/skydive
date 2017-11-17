@@ -43,16 +43,48 @@ class Bookings extends Controller
 
     public function myIndex (){
 
-        $actualDate = Carbon::now("America/Mexico_City");
-        $nextmonth = Carbon::now("America/Mexico_City");
-        $lastmonth = Carbon::now("America/Mexico_City");
+        return redirect()->route('admin.bookings.index.date', ['from'=>Carbon::now()->format('Y-m-d'), 'to'=>Carbon::now()->addMonth()->format('Y-m-d')]);
+    }
 
-        $bookings = Booking::where('seller_id',Sentinel::getUser()->id)->get();
+    public function myIndexDate (Request $request, $from = null, $to = null){
+
+        $currUserId = Sentinel::getUser()->id;
+        $actualDate = Carbon::now("America/Mexico_City");
+
+        $from_date = null;
+        $to_date = null;
+
+        if($from == null || $to == null){
+            $from_date = $actualDate;
+            $to_date = $actualDate->addMonth();
+        } else {
+            $from_date = Carbon::parse($from);
+            $to_date = Carbon::parse($to);
+        }
+
+        $bookings = Booking::where('seller_id', $currUserId)
+                        ->where('jump_date','>=',$from)
+                        ->where('jump_date','<=',$to)
+                        ->get();
+
         return view(BOOK.'myIndex')
             ->with('bookings', $bookings)
             ->with('date', $actualDate)
-            ->with('dateNext', $nextmonth)
-            ->with('dateLast', $lastmonth);
+            ->with('from', $from_date->format('Y-m-d'))
+            ->with('to', $to_date->format('Y-m-d'));
+    }
+
+    public function myIndexUnconfirmedDate (Request $request){
+
+        $actualDate = Carbon::now("America/Mexico_City");
+
+        $bookings = Booking::where('jump_date','>=',Carbon::now()->format('Y-m-d'))
+            ->where('is_confirmed',0)
+            ->get();
+
+        return view(BOOK.'unconfirmed')
+            ->with('bookings', $bookings)
+            ->with('date', $actualDate);
     }
 
     public function getAllBookings () {
@@ -1250,6 +1282,29 @@ class Bookings extends Controller
             ->with('bookings',$bookings);
     }
 
+    public function viewPendingByDate ($from = null, $to = null) {
+        if($from == null || $to == null){
+            $from = Carbon::now()->subMonth();
+            $to = Carbon::now();
+        } else {
+            $from = Carbon::parse($from);
+            $to = Carbon::parse($to);
+        }
+
+        $bookings = Booking::where('created_at','>=',$from)
+            ->where('created_at', '<=', $to)
+            ->where('budget', 'SS')
+            ->orderBy('created_at','ASC')
+            ->get();
+
+        return view(BOOK.'byPendingDate')
+            ->with('bookings', $bookings)
+            ->with('date', Carbon::now()->format('Y-m-d'))
+            ->with('from', $from->format('Y-m-d'))
+            ->with('to', $to->format('Y-m-d'));
+
+    }
+
     public function createSecondJump(){
         return view('pages/admin/secondJump/form');
     }
@@ -1462,8 +1517,8 @@ class Bookings extends Controller
         $zoneFile = array();
         array_push($zoneFile,array('code','fecha_reserva','fecha_salto','nombre','apellido','email','telefono','enlace_referidos','enlace_invitacion'));
         foreach ($bookings as $b){
-            $link = 'https://www.skydivecuautla.com/mi-reserva/'.$b->code;
-            $invite = 'https://www.skydivecuautla.com/referidos/'.$b->code.'/invitacion';
+            $link = 'https://reservas.skydivecuautla.com/mi-reserva/'.$b->code;
+            $invite = 'https://reservas.skydivecuautla.com/referidos/'.$b->code.'/invitacion';
             array_push(
                 $zoneFile,
                 array(

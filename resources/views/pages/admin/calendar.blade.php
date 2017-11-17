@@ -18,7 +18,7 @@
             @elseif($dz->id==1)
                 <div class="box box-primary animated fadeInDown">
             @endif
-                    <form action="{{ route('reservas.mail') }}" method="post">
+                    <form action="#" method="post">
                         <div class="box-header with-border">
                             <h3 class="box-title">{{ $dz->name }}</h3>
                             <div class="form-group">
