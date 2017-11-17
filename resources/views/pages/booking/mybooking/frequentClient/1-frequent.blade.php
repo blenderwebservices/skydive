@@ -43,6 +43,7 @@
                                     <table class="table table-responsive" >
                                         <tr>
                                             <th>Fecha</th>
+                                            @if($b->budget == 'FREQUENT')<th>Movimientos</th>@endif
                                             <th>Referencia</th>
                                         </tr>
                                         @if($b->getPayments()==null)
@@ -55,6 +56,7 @@
                                             @foreach($b->getPaymentsInvite() as $p)
                                                 <tr  style="font-size: .8em">
                                                     <td>{{ \Carbon\Carbon::parse($p->created_at)->format('d-M-y')}}</td>
+                                                    @if($b->budget == 'FREQUENT')<td>{{ $p->amount }}</td>@endif
                                                     <td>{{ $p->transaction_string }}</td>
                                                 </tr>
                                             @endforeach
@@ -62,9 +64,9 @@
                                             <tr>
                                                 <th style="text-align: center">Pendientes por Redimir</th>
                                                 @if($b->budget=='STAFF' OR $b->budget=='DIVER')
-                                                    <td>{{$b->getPaymentsInvite()->count() }} TICKET</td>
+                                                    <td colspan="2">{{$b->getPaymentsInvite()->count() }} TICKET</td>
                                                 @else
-                                                    <td>
+                                                    <td colspan="2">
                                                         $ {{$b->getPaymentsInviteTotal() }} MXN
                                                         <small>Solo aplicable a Saltos</small>
                                                     </td>
@@ -78,13 +80,14 @@
                                         </p>
                                     @else
                                         <p>
-                                            Por cada invitación aceptada te abonaremos ${{$b->promotion->promo_amount}}MXN que podrás utilizar cuando programes tu salto, TANDEM o AFF.
-                                            (de acuerdo a nuestra lista de precio regular).
+                                            Por cada invitación aceptada te abonaremos ${{$b->promotion->promo_amount}}MXN que podrás utilizar cuando programes tu salto TANDEM o Curso AFF.
+                                            (de acuerdo a nuestra lista de precios regulares).
                                         </p>
                                     @endif
                                 </div>
                             </div>
 
+                            @if($b->budget=='STAFF' OR $b->budget=='DIVER')
                             <div class="row">
                                 <div class="col-xs-12">
                                     <h4>Invitaciones Redimidas</h4>
@@ -112,7 +115,7 @@
                                     </table>
                                 </div>
                             </div>
-
+                            @endif
                             @if($b->promotion!=null AND $b->is_confirmed==3)
                                 <div class="row">
                                     <div class="col-xs-12">
