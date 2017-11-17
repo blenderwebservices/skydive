@@ -239,7 +239,10 @@
         <tbody>
         <tr>
             <td style="padding: 0 20px 0 20px">
-                <p>Toma las previsiones, es recomendable llegar 20 minutos antes de la hora de tu reservación</p>
+
+                <p>La hora de tu reservación es tu hora de llegada NO tu hora de salto, te recomendamos llegar al menos con
+                20 minutos de anticipacion</p>
+
                 <p>Para la liquidación del pago (en la zona de salto), aceptamos:</p>
                 <ul class="">
                     <li>Efectivo</li>
