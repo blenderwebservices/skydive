@@ -14,6 +14,7 @@ use App\Schedule;
 use App\User;
 use Barryvdh\DomPDF\PDF;
 use Carbon\Carbon;
+use Cartalyst\Sentinel\Laravel\Facades\Activation;
 use Cartalyst\Sentinel\Laravel\Facades\Sentinel;
 use Goodby\CSV\Export\Standard\CsvFileObject;
 use Goodby\CSV\Export\Standard\Exporter;
@@ -65,20 +66,19 @@ class Admin extends BaseController
         ]);
 
         if($user = Sentinel::stateless(Input::all())){
-            if($user){
-
-            }
             if($request->has('remember')){
                 Sentinel::loginAndRemember($user);
             } else {
                 Sentinel::login($user);
             }
+            if (Activation::exists($user)!=false) {
+                Sentinel::logout();
+                Session::flash('alert-danger', 'User not Activated..');
+                return redirect()->route('admin.home');
+            }
             if($user->is_partner){
                 return redirect()->route('agency.month');
             }else {
-                if($user->dropzone!=null){
-                    return redirect()->route('partner.month',[$user->dropzone]);
-                }
                 return redirect()->route('admin.home');
             }
         } else {
@@ -143,14 +143,20 @@ class Admin extends BaseController
 
     public function main(){
         $user = Sentinel::getUser();
-        if($user->is_partner) {
+        Log::info($user->is_partner == true);
+
+        if($user->is_partner == true) {
             return redirect()->route('agency.month', [$user->dropzone]);
-        } elseif($user->inRole('sj-seller')) {
+        }
+
+        if($user->inRole('sj-seller')) {
             return redirect()->route('secondjump.main');
         } elseif($user->inRole('partners')){
             return redirect()->route('partner.month',[$user->dropzone]);
-        } elseif($user->inRole('staff-dz-divers')){
-            return redirect()->route('check.diver.main',[$user->dropzone]);
+        } elseif($user->inRole('staff-dz-divers')) {
+            return redirect()->route('check.diver.main', [$user->dropzone]);
+        } elseif ($user->inRole('staff-file-access')) {
+            return redirect()->route('admin.download.files.date', [ $user->dropzone, Carbon::now()->format('Y-m-d') ]);
         } else {
             $dropzones = Dropzone::all();
             return view('pages/admin/dashboard')
@@ -1619,5 +1625,36 @@ class Admin extends BaseController
         return redirect()->back();
     }
 
+
+    /*
+     * Download File Users
+     */
+    public function downloadFilesDate ($iDz, $date) {
+        if(!$iDz) return redirect()->route('admin.home');
+        if(!$date) return redirect()->route('admin.home');
+
+        $dropzone = Dropzone::find($iDz);
+        if($dropzone==null) return redirect()->route('admin.home');
+
+        $myDate = Carbon::parse($date);
+        $bookings = $dropzone->bookings()->where('jump_date',$myDate)->orderBy('jump_time')->get();
+
+        return view('pages/admin/bookings/byDate')
+            ->with('dz',$dropzone)
+            ->with('bookings',$bookings)
+            ->with('date', $date);
+    }
+
+    /*
+     * Frequent Client Main
+     */
+    public function checkFrequentMain () {
+        $divers = Booking::where('jump_date','2018-05-07')
+            ->where('budget','FREQUENT')
+            ->get();
+
+        return view('pages/admin/checkFrequents/main')
+            ->with('bookings', $divers);
+    }
     
 }
