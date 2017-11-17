@@ -20,6 +20,7 @@ Route::get('/402', function () {
 Route::get('/403', function () {
     return view('errors/403');
 });
+
 /*
 |--------------------------------------------------------------------------
 | Website Routes
@@ -238,6 +239,10 @@ Route::group([
         Route::get('/bookings/{bookings}/info/resend-mail', 'Admin\Bookings@resendMail')->name('admin.bookings.info.send-mail');
         Route::get('/bookings/{bookings}/info/resend-ss-mail', 'Admin\Bookings@sendSecondJumpMail')->name('admin.bookings.info.secondjump.send-mail');
 
+        /*
+         * Unconfirmed Bookings
+         */
+        Route::get('/unconfirmed', 'Admin\Bookings@myIndexUnconfirmedDate')->name('admin.bookings.unconfirmed.date');
 
         /*
          * MercadoPago Payment
@@ -318,6 +323,7 @@ Route::group([
         Route::get('/payments/{payment}/conciliate/decline','Admin\Payments@decline')->name('admin.payments.conciliate.decline');
 
         Route::get('/payments/openpay/{verified?}','Admin\Payments@openPayPanel')->name('admin.payments.openpay');
+        Route::get('/payments/date/openpay/{from?}/{to?}','Admin\Payments@openPayPanelByDate')->name('admin.payments.openpay.date');
 
 
         /*
@@ -334,6 +340,7 @@ Route::group([
          * Pending
          */
         Route::get('/pending','Admin\Bookings@viewPending')->name('admin.bookings.view.pending');
+        Route::get('/pending/date/{from?}/{to?}','Admin\Bookings@viewPendingByDate')->name('admin.bookings.pending.date');
         Route::get('/pending/create','Admin\Bookings@createSecondJump')->name('admin.bookings.create.pending');
         Route::post('/pending/create','Admin\Bookings@createSecondJumpDo')->name('admin.bookings.create.pending.do');
         Route::get('/pending/get-by-date','Admin\Bookings@getSecondJumpByDate')->name('admin.secondjump.get.form');
@@ -419,6 +426,21 @@ Route::group([
         Route::post('/divers/{code}/remove-ticket','Admin@checkDiverRemove')->name('check.diver.remove');
         Route::get('/divers/{code}/re-sendMail','Admin@reSendSJMail')->name('check.diver.email.resend');
 
+        /*
+         * OpenPay Receipt Generators
+         */
+        Route::get('/openpay/receipts/generate/{dropzone}/{date}','Admin\OnlineBooking@generatePdfReceipts')->name('openpay.receipts.view');
+        Route::get('/openpay/receipts/optain/{dropzone}/{date}','Admin\OnlineBooking@generateOpenPayReceiptsByDate')->name('openpay.receipts.get');
+
+        /*
+         * File Download Users
+         */
+        Route::get('/download-files/{dropzone}/{date}', 'Admin@downloadFilesDate')->name('admin.download.files.date');
+
+        /*
+         * Frequent Client Panel
+         */
+        Route::get('/frequents','Admin@checkFrequentMain')->name('check.frequent.main');
     });
 
 
