@@ -42,6 +42,8 @@
         @include('parts.admin.sidebar-partners-seller')
     @elseif(Sentinel::getUser()->inRole('staff-dz-divers'))
         @include('parts.admin.sidebar-divers')
+    @elseif(Sentinel::getUser()->inRole('staff-file-access'))
+        @include('parts.admin.sidebar-download-files')
     @else
         @include('parts.admin.sidebar')
     @endif
