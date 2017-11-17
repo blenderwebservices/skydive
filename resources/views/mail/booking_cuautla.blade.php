@@ -88,7 +88,7 @@
                                             <tr>
                                                 <td>
                                                     <h3 style="color: yellowgreen;">Requerimientos</h3>
-                                                    <p>Te esperamos una hora antes de la hora de tu reservacion en <strong>Aerodromo de Atlixco, Salida de Atlizco hacia Izucar de Matamoros, Puebla.</strong></p>
+                                                    <p>Te recomendamos llegar 20 min antes de la hora de tu reservacion en <strong>Aerodromo de Atlixco, Salida de Atlizco hacia Izucar de Matamoros, Puebla.</strong></p>
                                                     <p>Para la liquidación del pago (en la zona de salto), aceptamos:</p>
 
                                                     <ul>
