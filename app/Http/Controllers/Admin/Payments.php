@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
 
@@ -313,4 +314,24 @@ class Payments extends Controller
         }
         return view('pages/admin/payments/index_openpay')->with('payments',$payments)->with('verified',$verified); 
     }
+
+    public function openPayPanelByDate ($from=null, $to=null) {
+
+        $from = ( isset($from) ) ? Carbon::parse($from) : Carbon::now()->subMonth() ;
+        $to = ( isset($to) ) ? Carbon::parse($to) : Carbon::now();
+
+        Log::info('FROM -> '. $from .' | TO -> '.$to);
+        $payments = Payment::where('type', 'LIKE', 'OPENPAY%')
+            //->whereBetween('created_at',array($from->format('Y-m-d'), $to->format('Y-m-d')))
+            ->where('created_at','>=', $from->format('Y-m-d') )
+            ->Where('created_at', '<=', $to->addDay()->format('Y-m-d') )
+            ->orderBy('created_at','DESC')
+            ->get();
+
+        return view('pages/admin/payments/index_openpay')
+            ->with('from',$from->format('Y-m-d'))
+            ->with('to', $to->subDay()->format('Y-m-d'))
+            ->with('payments',$payments);
+    }
+
 }
