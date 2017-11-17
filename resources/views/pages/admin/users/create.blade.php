@@ -34,6 +34,17 @@
                         <label for="password" class="control-label">Password</label>
                         {{ FormFacade::password('password',array('class'=>'form-control') ) }}
                     </div>
+                    <div class="form-group">
+                        <label for="last_name" class="control-label">Drop Zone Assignment</label>
+                        <select class="form-control" name="dropzone">
+                            <option value="">All drop zones</option>
+                            <optgroup label="Currently Active">
+                                @foreach(\App\Dropzone::all() as $dz)
+                                    <option value="{{$dz->id}}">{{ $dz->name }}</option>
+                                @endforeach
+                            </optgroup>
+                        </select>
+                    </div>
                     <div class="row">
                         <div class="col-xs-4 pull-left">
                             <a href="{{ route('admin.users.index') }}" class="btn btn-danger btn-block btn-flat">Go Back</a>

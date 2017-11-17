@@ -2,9 +2,9 @@
 
 @extends('layouts.admin')
 
-@section('title', 'Divers')
+@section('title', 'Frequents')
 
-@section('subtitle', 'Diver Balance')
+@section('subtitle', 'Frequents Balance')
 
 @section('content')
     <div class="row">
@@ -42,7 +42,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <a href="{{ route('check.diver.check', [ $b->code ]) }}" class="btn btn-info btn-sm">
+                                    <a href="{{ route('admin.bookings.info', [ $b->id ]) }}" class="btn btn-info btn-sm">
                                         <i class="fa fa-info-circle"></i>
                                         More Info
                                     </a>

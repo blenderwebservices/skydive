@@ -45,14 +45,16 @@
                                 <tr>
                                     <td>{{ $r->name }}</td>
                                     <td>{{ $r->slug }}</td>
-                                    <td>
+                                    <td >
                                         <div class="btn-group-sm">
                                             <a class="label label-success add-permission" href="{{ route('admin.roles.addPermission',['roles'=>$r->id]) }}"><i class="fa fa-plus-circle"></i></a>
                                             <a class="label label-danger sub-permission" href="{{ route('admin.roles.subPermission',array('roles'=>$r->id)) }}"><i class="fa fa-minus-circle"></i></a>
                                         </div>
+                                        <div style="max-height: 100px; overflow: hidden;">
                                             @foreach(array_keys($r->permissions) as $key)
                                                 {{ $key }}<br>
                                             @endforeach
+                                        </div>
                                     </td>
                                     <td>
                                         <div class="btn-group-sm">
