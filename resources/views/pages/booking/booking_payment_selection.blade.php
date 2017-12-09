@@ -203,7 +203,7 @@
                         <div class="col-sm-8 col-sm-offset-2">
                             <img class="img-responsive" src="{{ asset('img/openpay/security.png') }}" alt="security img">
                             <p>Tus pagos se ejecutan de forma segura con encriptación de 256 bits.</p>
-                        </div>    
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-4">

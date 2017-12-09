@@ -244,5 +244,12 @@ class Booking extends Model
         }
     }
 
+    public function hasDeposit() {
+        return ($this->getPaymentsTotal() == $this->getDepositTotal()) ? true : false;
+    }
+    public function getDepositOrFullAmount () {
+        return ($this->hasDeposit()) ? $this->getDepositTotal() : $this->getReservationDiff();
+    }
+
 
 }

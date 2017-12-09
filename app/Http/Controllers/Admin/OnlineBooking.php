@@ -892,9 +892,9 @@ class OnlineBooking extends Controller
             return redirect()->back();
         }
         if($promo==1){
-            return view('pages/booking/booking_payment_existing')->with('b',$booking)->with('promo',1);
+            return view('pages/booking/booking_payment_existing')->with('b',$booking)->with('total', $booking->getDepositOrFullAmount())->with('promo',1);
         }else{
-            return view('pages/booking/booking_payment_existing')->with('b',$booking);
+            return view('pages/booking/booking_payment_existing')->with('b',$booking)->with('total', $booking->getDepositOrFullAmount());
         }
     }
     Public function myBookingPaymentDo (Request $request, $idBook,$promo=0)
@@ -911,33 +911,61 @@ class OnlineBooking extends Controller
             return redirect()->back();
         }
 
-        if($promo==1 AND $booking->promo_id != null){
-            $payment = $this->mercadoPagoProcess(
-                $request,
-                $booking->code . ' Complemento de Pago',
-                $booking->calculoPagarAhora(),
-                $request->get('token')
-            );
-            $payment_status = $this->mercadoPagoValidation($payment);
-            $this->methodPaymentProcess($payment,$booking);
+        // Validate Token & Device Session ID
+        $this->validate($request, [
+            'device_session_id'=>'required',
+            'token_id'=>'required',
+            'cardholderName'=>'required',
+            'total'=>'required',
+        ]);
 
-            if($payment['response']['status']=='approved'){
-                $booking->deleteReferrals();
-                $booking->updateCustomersPrice($booking->getJump()->desired_price);
-            }
-        } else {
-            $payment = $this->mercadoPagoProcess(
-                $request,
-                $booking->code . ' Pago en Línea',
-                $booking->getReservationDiff(),
-                $request->get('token')
-            );
-            $payment_status = $this->mercadoPagoValidation($payment);
-            $this->methodPaymentProcess($payment,$booking);
-            $this->mercadoPagoSendMails($booking,$payment_status);
+        $total = $request->get('total');
+        if ($total == $booking->getDepositOrFullAmount()) {
+            Session::flash('alert-danger', 'Monto Inválido');
+            return redirect()->back();
         }
 
-        return redirect()->route('my.booking.code',[$booking->code]);
+        // Obtain Payment Plan
+
+        $jump_date = $booking->jump_date;
+        $jump_time = $booking->jump_time;
+        $people = $booking->customers->count();
+        $paymentPlan = ($request->get('paymentPlan')!=null) ? $request->get('paymentPlan') : 1;
+        $has_ref = $booking->getParentBooking();
+
+        /*
+         * OpenPay process
+         */
+
+        // Creates Customer for the Transaction
+        $customer = $this->createOpenpayCustomer(
+            $booking->getLeader()->first_name,
+            $booking->getLeader()->first_name,
+            $booking->org_phone,
+            $booking->org_email
+        );
+
+        // Process the payment with openpay API
+        $payment = $this->openPayProcess(
+            $request,
+            $customer,
+            $people." x ".$jump->description." (Reserva #".$booking->code.")",
+            $booking->getDepositTotal(),
+            $paymentPlan
+        );
+
+        // Check Payment Status
+        $payment_is_valid=$this->openPayValidation($payment);
+        if(!$payment_is_valid) {
+            return redirect()->route('my.booking.payment',[$booking->code]);
+        }
+
+        $this->saveBookingPayment($payment, $booking);
+        $this->checkParentBookingReferral($booking, $has_ref);
+        $this->openPaySendMails($booking);
+
+        $request->session()->flush();
+        return redirect()->route('my.booking.payment',[$booking->code]);
     }
 
     /**
@@ -982,7 +1010,7 @@ class OnlineBooking extends Controller
         $booking->comments = 'N/A';
         $booking->is_confirmed = 3; // Crear usuario onlinebooking
         $booking->seller_id = 1;
-        $booking->promo_id = $dz->getPromoActive()->id;
+        $booking->promo_id = ($dz->getPromoActive() != null) ? $dz->getPromoActive()->id : null;
 
         $booking->org_name = $request->get('first_name').' '.$request->get('last_name');
         $booking->org_email = $request->get('email');
