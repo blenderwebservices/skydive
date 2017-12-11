@@ -1,6 +1,7 @@
 /.idea
 /vendor
 /public
+/node_modules
 skydive_cuautla_system.sql
 .DS_Store
 .env
