@@ -188,12 +188,15 @@ Route::group([
         * Users
         */
         Route::get('/partner', 'Admin\Users@indexPartner')->name('admin.users.partner');
+        Route::get('/partner/password/{password}', 'Admin\Users@resetPartnersPassword')->name('admin.partner.reset.passwords');
         Route::get('/users/partner', 'Admin\Users@createPartner')->name('admin.users.partner.new');
         Route::post('/users/partner', 'Admin\Users@storePartner')->name('admin.users.partner.do');
         Route::resource('/users', 'Admin\Users');
         Route::post('/users/activate', 'Admin\Users@activateUser')->name('admin.users.activateDo');
         Route::post('/users/deactivate', 'Admin\Users@deactivateUser')->name('admin.users.deactivateDo');
         Route::get('/users/print-list', 'Admin\Users@printList')->name('admin.users.printList');
+        Route::get('/users/email/compose','Admin\Users@emailComposerForm')->name('admin.users.email.form');
+        Route::post('/users/email/compose','Admin\Users@sendUsersMailNotice')->name('admin.users.email.form.do');
         Route::get('/users/{users}/attach-role', 'Admin\Users@roleAdd')->name('admin.users.roleAdd');
         Route::post('/users/{users}/attach-role', 'Admin\Users@roleAddDo')->name('admin.users.roleAddDo');
         Route::get('/users/{users}/detach-role', 'Admin\Users@roleSub')->name('admin.users.roleSub');

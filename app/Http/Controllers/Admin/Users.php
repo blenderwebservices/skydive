@@ -360,4 +360,82 @@ class Users extends Controller
         return redirect()->route('admin.users.roleSub',array('users'=>$id));
     }
 
+    public function resetPartnersPassword($password)
+    {
+        if(Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning','Unauthorized');
+            return redirect()->back();
+        }
+
+        if(strlen($password) <= 0 || strlen($password) > 16) {
+            Session::flash('alert-danger','Wrong Password Length');
+            return redirect()->back();
+        }
+
+        $hasher = Sentinel::getHasher();
+        User::where('is_partner', true)
+            ->update(['password' => $hasher->hash('12345')]);
+
+        Session::flash('alert-info', 'Partners Password Updated Successfully');
+        return redirect()->back();
+    }
+
+    public function emailComposerForm (Request $request) {
+        if(!Sentinel::getUser()->inRole('admin')){
+            Session::flash('alert-warning', 'Unauthorized');
+            return redirect()->back();
+        }
+        return view('pages.admin.users.mail_composer');
+    }
+
+    public function emailComposerDo (Request $request) {
+        $this->validate($request, [
+            'dropzone' => 'required|numeric',
+            'userType' => 'required',
+            'subject' => 'required',
+            'message' => 'required',
+        ]);
+
+        //
+        $dz = $request->get('dropzone');
+        $ut = $request->get('userType');
+        $sj = $request->get('subject');
+        $mj = $request->get('message');
+        //
+
+        $users = null;
+        $emailAddressesArray = [];
+        $success = false;
+        switch ($ut) {
+            case 'partners':
+                User::where('is_partner', true)->where('dropzone', $dz)->get();
+                break;
+            default:
+                null;
+        }
+
+        foreach($users as $u){
+            array_push($emailAddressesArray,$u->email);
+        }
+
+        if (!$success) {
+            Session::flash('alert-danger', 'There was an error');
+            return redirect()->back();
+        }
+        Session::flash('alert-success','Message Sent Successfully');
+        return redirect()->route('admin.users.index');
+    }
+
+    public function sendUsersMailNotice($emailAddressesArray, $subject, $message, $dropzone){
+        if ($emailAddressesArray == null) return false;
+        Mail::send(
+            'mail/mail_success_approved',
+            array('message' => $message, 'dz_id' => $dropzone, 'subject' => $subject),
+            function ($m) use ($emailAddressesArray, $subject, $message) {
+                $m->to()
+                    ->bcc($emailAddressesArray)
+                    ->subject($subject);
+            });
+        return true;
+    }
 }

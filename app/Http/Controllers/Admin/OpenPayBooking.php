@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
 
-class OnlineBooking extends Controller
+class OpenPayBooking extends Controller
 {
     private $_api_context;
 
