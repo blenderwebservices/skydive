@@ -11,7 +11,7 @@
                 <div class="panel-body">
                     <div class="btn-group block">
                         <a href="{{ route('admin.users.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Add User</a>
-                        <a href="{{ route('admin.users.printList') }}" class="btn btn-primary"><i class="fa fa-print"></i>&nbsp;Print List</a>
+                        <a href="{{ route('admin.users.email.form') }}" class="btn btn-primary"><i class="fa fa-mail"></i>&nbsp;Email Notice To Users</a>
                     </div>
                 </div>
             </div>
