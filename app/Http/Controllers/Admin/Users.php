@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
 
 const USERS = 'pages/admin/users/';
@@ -402,13 +403,14 @@ class Users extends Controller
         $sj = $request->get('subject');
         $mj = $request->get('message');
         //
+        Log::info('DZ: '.$dz .'UT: '.$ut .'SJ: '.$sj .'MJ: '.$mj);
 
         $users = null;
-        $emailAddressesArray = [];
+        $emailAddressesArray = array();
         $success = false;
         switch ($ut) {
             case 'partners':
-                User::where('is_partner', true)->where('dropzone', $dz)->get();
+                $users = User::where('is_partner', true)->where('dropzone', $dz)->get();
                 break;
             default:
                 null;
@@ -418,6 +420,8 @@ class Users extends Controller
             array_push($emailAddressesArray,$u->email);
         }
 
+        Log::info('Emails -> '.implode(' | ',$emailAddressesArray));
+        $success = $this->sendUsersMailNotice($emailAddressesArray, $sj, $mj, $dz);
         if (!$success) {
             Session::flash('alert-danger', 'There was an error');
             return redirect()->back();
@@ -429,10 +433,11 @@ class Users extends Controller
     public function sendUsersMailNotice($emailAddressesArray, $subject, $message, $dropzone){
         if ($emailAddressesArray == null) return false;
         Mail::send(
-            'mail/mail_success_approved',
-            array('message' => $message, 'dz_id' => $dropzone, 'subject' => $subject),
+            'mail/mail_partners_notice',
+            array('bodyMessage' => $message, 'dz_id' => $dropzone, 'subject' => $subject),
             function ($m) use ($emailAddressesArray, $subject, $message) {
-                $m->to()
+                $m->to('info@skydivepuertoescondido.com')
+                    ->from('info@skydivecuautla.com','Paracaidismo Cuautla, Puebla & Puerto Escondido')
                     ->bcc($emailAddressesArray)
                     ->subject($subject);
             });

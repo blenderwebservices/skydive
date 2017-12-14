@@ -34,7 +34,7 @@ Route::group([
 
     Route::get('/aviso-privacidad', 'BasicRoutes@avisoPrivacidad')->name('avisoPrivacidad');
 
-    Route::get('/reservacion','Admin\PaypalController@select')->name('paypal.calendar');
+    Route::get('/reservaçcion','Admin\PaypalController@select')->name('paypal.calendar');
     Route::get('/reservacion/seleccionar-fechas','Admin\PaypalController@index')->name('paypal.calendar');
     Route::get('/reservacion/{bookings?}/estado','Admin\PaypalController@getPaymentProcessDo')->name('paypal.status');
 
@@ -196,7 +196,7 @@ Route::group([
         Route::post('/users/deactivate', 'Admin\Users@deactivateUser')->name('admin.users.deactivateDo');
         Route::get('/users/print-list', 'Admin\Users@printList')->name('admin.users.printList');
         Route::get('/users/email/compose','Admin\Users@emailComposerForm')->name('admin.users.email.form');
-        Route::post('/users/email/compose','Admin\Users@sendUsersMailNotice')->name('admin.users.email.form.do');
+        Route::post('/users/email/compose','Admin\Users@emailComposerDo')->name('admin.users.email.form.do');
         Route::get('/users/{users}/attach-role', 'Admin\Users@roleAdd')->name('admin.users.roleAdd');
         Route::post('/users/{users}/attach-role', 'Admin\Users@roleAddDo')->name('admin.users.roleAddDo');
         Route::get('/users/{users}/detach-role', 'Admin\Users@roleSub')->name('admin.users.roleSub');

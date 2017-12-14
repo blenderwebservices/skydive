@@ -101,9 +101,9 @@
         <tbody>
         <tr>
             <td style="padding: 0 20px 0 20px;">
-                <p>
-                    {{ $message }}
-                </p>
+                <h3>
+                    {{ $bodyMessage }}
+                </h3>
             </td>
         </tr>
         </tbody>

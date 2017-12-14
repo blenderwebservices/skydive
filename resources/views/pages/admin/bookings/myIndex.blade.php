@@ -117,7 +117,7 @@
                                         <a href="{{ route('admin.bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
                                             <i class="fa fa-info-circle"></i>
                                         </a>
-                                        @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('partners'))
+                                        @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole(['partners','agencies']))
                                             <form style="display: inline;" method="post" action="{{ route('admin.bookings.destroy',[ 'bookings' => $b->id]) }}">
                                                 {{ method_field('DELETE') }}
                                                 {{ csrf_field() }}
