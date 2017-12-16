@@ -29,47 +29,28 @@
 
         <div class="row">
             <div class="col-sm-8 col-sm-offset-2 col-xs-12">
-                @if(isset($b))
-                    <form method="post" id="pay" class="form-horizontal well" name="pay" role="form" action="{{ route('my.booking.payment.do',[$b->id]) }}">
-                @endif
+                <form method="post" id="pay" class="form-horizontal well" name="pay" role="form" action="{{ route('my.booking.payment.do',[$b->id]) }}">
                     {{ csrf_field() }}
                     <div class="row">
                         <div class="col-xs-6 set-right">Zona de Salto</div>
                         <div class="col-xs-6 set-left">
-                            @if(isset($b))
                                 {{ $b->dropzone->name }}
-                            @else
-                                {{ \App\Dropzone::find($sb['dropzone'])->name }}
-                            @endif
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-xs-6 set-right">Tipo de Salto</div>
                         <div class="col-xs-6 set-left">
-                            @if(isset($b))
                                 {{ $b->getJump()->description }}
-                            @else
-                                {{ \App\Jump::find($sb['jump_id'])->description }}
-                            @endif
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-xs-6 set-right"></div>
                         <div class="col-xs-6 set-left">
-                            @if(isset($b))
-                                {{ $b->customers->count() }}
-                                @if($b->customers->count()==1)
-                                    persona
-                                @else
-                                    personas
-                                @endif
+                            {{ $b->customers->count() }}
+                            @if($b->customers->count()==1)
+                                persona
                             @else
-                                {{ $sb['people'] }}
-                                @if($sb['people']==1)
-                                    persona
-                                @else
-                                    personas
-                                @endif
+                                personas
                             @endif
                         </div>
                     </div>
@@ -78,26 +59,42 @@
                             A Nombre de
                         </div>
                         <div class="col-xs-6 set-left">
-                            @if(isset($b))
-                                {{ $b->getLeader()->first_name.' '.$b->getLeader()->last_name }}
-                            @else
-                                {{ $sb['org_firstname'] }} {{ $sb['org_lastname'] }}
-                            @endif
+                            {{ $b->getLeader()->first_name.' '.$b->getLeader()->last_name }}
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-xs-6 set-right">
-                            <h3>
-                                @if($b->hasDeposit())
-                                    Usted pagará un depósito de:
-                                @else
-                                    Usted liquidará un monto de:
-                                @endif
-                            </h3>
+                        <div class="col-xs-12">
+                            <h3>Seleccione una opción de pago:</h3>
                         </div>
-                        <div class="col-xs-6 set-left">
-                            <h3>
-                                $ {{ $total }} MXN
+                        <div class="col-xs-12">
+                            <div class="row">
+                                @if($b->hasDeposit())
+                                    <div class="col-xs-12">
+                                        <label>
+                                            {{ $b->getReservationDiff() }}
+                                            <input type="checkbox" name="paymentType" value="TOTAL" checked>
+                                        </label>
+                                    </div>
+                                @else
+                                    <div class="col-xs-6">
+                                        <label>
+                                            {{ $b->getDepositTotal() }}
+                                            <input type="checkbox" name="paymentType" value="DEPOSIT" checked>
+                                        </label>
+                                    </div>
+
+                                    <div class="col-xs-6">
+                                        <label>
+                                            {{ $b->getReservationDiff() }}
+                                            <input type="checkbox" name="paymentType" value="TOTAL">
+                                        </label>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="col-xs-6 set-right">
+                            <h3 id="paymentText">
+
                             </h3>
                         </div>
                     </div>
@@ -193,11 +190,7 @@
                             </div>
                             <div class="col-sm-6  col-sm-offset-4">
                                 <a id="pay-button" class="btn btn-flat btn-primary btn-block lead"><i class="fa fa-lock" aria-hidden="true"></i> Pagar <span>
-                                    @if(isset($b))
-                                        $ {{ $total }} MXN
-                                    @else
-                                        ${{ $sb['total_payment'] }} MXN
-                                    @endif
+                                    $ {{ $total }} MXN
                                 </span></a>
                             </div>
                         </div>
@@ -486,6 +479,17 @@
 
         function round(value, decimals) {
             return Number(Math.round(value+'e'+decimals)+'e-'+decimals);
+        }
+
+        $( "input[type=checkbox]" ).on( "click", updatePaymentText() );
+        function updatePaymentText() {
+            deposit = {!! $b->getDepositTotal() !!};
+            total = {!! $b->getReservationDiff() !!};
+            if ($("input:checked").val() == "TOTAL") {
+                $("#paymentText").html("Usted pagará un total de $ " + total + " MXN");
+            } else {
+                $("#paymentText").html("Usted pagará un total de $ " + deposit + " MXN");
+            }
         }
     </script>
 @endsection
