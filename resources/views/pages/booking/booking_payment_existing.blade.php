@@ -63,46 +63,64 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-xs-12">
+                        <div class="col-xs-12 text-center">
                             <h3>Seleccione una opción de pago:</h3>
+                            @if($b->getJump()->type == 'T-JUMP')
+                                <h6 class="text-muted text-center" style="color: darkred;">
+                                    Existe un recargo de 5% para pago en linea de T-JUMP.
+                                </h6>
+                            @endif
                         </div>
                         <div class="col-xs-12">
                             <div class="row">
                                 @if($b->hasDeposit())
                                     <div class="col-xs-12">
-                                        <label>
-                                            {{ $b->getReservationDiff() }}
-                                            <input type="checkbox" name="paymentType" value="TOTAL" checked>
-                                        </label>
+                                        <div class="form-check text-center">
+                                            <label class="form-check-label">
+                                                <input class="form-check-input" type="radio" name="paymentSelection" value="TOTAL" checked>
+                                                $ {{ $b->getReservationDiffExisting() }}.00 MXN
+                                                <br>
+                                                <span class="text-muted" style="font-size: 1rem">
+                                                    Completar pago total de la reserva
+                                                </span>
+                                            </label>
+                                        </div>
                                     </div>
                                 @else
                                     <div class="col-xs-6">
-                                        <label>
-                                            {{ $b->getDepositTotal() }}
-                                            <input type="checkbox" name="paymentType" value="DEPOSIT" checked>
-                                        </label>
+                                        <div class="form-check text-center">
+                                            <label class="form-check-label">
+                                                <input class="form-check-input" type="radio" name="paymentSelection" value="DEPOSIT" checked>
+                                                $ {{ $b->getDepositTotalExisting() }}.00 MXN
+                                                <br>
+                                                <span class="text-muted" style="font-size: 1rem">
+                                                    Pago de Anticipo
+                                                </span>
+                                            </label>
+                                        </div>
                                     </div>
 
                                     <div class="col-xs-6">
-                                        <label>
-                                            {{ $b->getReservationDiff() }}
-                                            <input type="checkbox" name="paymentType" value="TOTAL">
-                                        </label>
+                                        <div class="form-check text-center">
+                                            <label class="form-check-label">
+                                                <input class="form-check-input" type="radio" name="paymentSelection" value="TOTAL">
+                                                $ {{ $b->getReservationTotalExisting() }}.00 MXN
+                                                <br>
+                                                <span class="text-muted" style="font-size: 1rem">
+                                                    Pago total de la Reserva
+                                                </span>
+                                            </label>
+                                        </div>
                                     </div>
                                 @endif
                             </div>
                         </div>
-                        <div class="col-xs-6 set-right">
-                            <h3 id="paymentText">
-
-                            </h3>
-                        </div>
                     </div>
                     <div class="row">
                         <div class="col-xs-12 text-center">
-                            <p class="text-muted" style="color: red">
-                                * Es necesario que se presente el titular de la tarjeta el día del salto con identificación oficial y la tarjeta que se será utilizada para el pago *
-                            </p>
+                            <h6 class="text-muted text-center" style="color: darkred">
+                                Es necesario que se presente el titular de la tarjeta el día del salto con identificación oficial y la tarjeta que se será utilizada para el pago *
+                            </h6>
                         </div>
                     </div>
                     <hr class="payment-separation" />
@@ -189,9 +207,10 @@
                                 <img class="img-responsive" src="{{ asset('img/openpay/openpay.png') }}" alt="openpay logo img">
                             </div>
                             <div class="col-sm-6  col-sm-offset-4">
-                                <a id="pay-button" class="btn btn-flat btn-primary btn-block lead"><i class="fa fa-lock" aria-hidden="true"></i> Pagar <span>
-                                    $ {{ $total }} MXN
-                                </span></a>
+                                <a id="pay-button" class="btn btn-flat btn-primary btn-block lead">
+                                    <i class="fa fa-lock" aria-hidden="true"></i>
+                                     Pagar
+                                </a>
                             </div>
                         </div>
                     </fieldset>
@@ -323,6 +342,13 @@
         }
         .set-left{
             text-align: left;
+        }
+
+        .form-check-label {
+            font-size: 2rem;
+            text-align: center;
+            color: #0099da;
+            font-weight: bold;
         }
     </style>
 
@@ -481,10 +507,11 @@
             return Number(Math.round(value+'e'+decimals)+'e-'+decimals);
         }
 
-        $( "input[type=checkbox]" ).on( "click", updatePaymentText() );
+        $( "input[type=radio]" ).on( "click", updatePaymentText() );
         function updatePaymentText() {
-            deposit = {!! $b->getDepositTotal() !!};
-            total = {!! $b->getReservationDiff() !!};
+            var deposit = {!! $b->getDepositTotal() !!};
+            var total = {!! $b->getReservationDiff() !!};
+            console.log('Changed to ' + $("input:checked").val());
             if ($("input:checked").val() == "TOTAL") {
                 $("#paymentText").html("Usted pagará un total de $ " + total + " MXN");
             } else {

@@ -916,13 +916,22 @@ class OnlineBooking extends Controller
             'device_session_id'=>'required',
             'token_id'=>'required',
             'cardholderName'=>'required',
-            'total'=>'required',
+            'paymentSelection'=>'required',
         ]);
 
-        $total = $request->get('total');
-        if ($total == $booking->getDepositOrFullAmount()) {
-            Session::flash('alert-danger', 'Monto Inválido');
-            return redirect()->back();
+        $total = 0;
+        $selection = $request->get('paymentSelection');
+
+        switch ($selection) {
+            case 'DEPOSIT':
+                $total = $booking->getDepositTotalExisting();
+                break;
+            case 'TOTAL':
+                $total = $booking->getReservationDiffExisting();
+                break;
+            default:
+                Session::flash('alert-danger', 'Monto Inválido');
+                return redirect()->back();
         }
 
         // Obtain Payment Plan

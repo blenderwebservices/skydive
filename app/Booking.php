@@ -245,11 +245,49 @@ class Booking extends Model
     }
 
     public function hasDeposit() {
-        return ($this->getPaymentsTotal() == $this->getDepositTotal()) ? true : false;
+        return ($this->getPaymentsTotal() != 0) ? true : false;
     }
     public function getDepositOrFullAmount () {
         return ($this->hasDeposit()) ? $this->getDepositTotal() : $this->getReservationDiff();
     }
 
+    public function getDepositTotalExisting () {
+        $jump = $this->getJump();
+        $qty = $this->customers->count();
+        $online_deposit = ($jump->online_deposit != 0) ? $jump->online_deposit : 1000;
 
+        switch ($jump->type) {
+            case 'T-JUMP':
+                return intval(($qty * $online_deposit) * 1.05);
+                break;
+            default:
+                return intval($qty * $online_deposit);
+        }
+    }
+
+    public function getReservationTotalExisting () {
+        $jump = $this->getJump();
+        $qty = $this->customers->count();
+        $price = $jump->desired_price;
+
+        $total = 0;
+        foreach ($this->customers as $c){
+            if($c->pivot->has_price){
+                $total += intval($c->pivot->has_price);
+            } else {
+                $total += $price;
+            }
+        }
+        switch ($jump->type) {
+            case 'T-JUMP':
+                return intval(round(($total) * 1.05));
+                break;
+            default:
+                return $total;
+        }
+    }
+
+    public function getReservationDiffExisting () {
+        return intval(round(($this->getReservationTotal()-$this->getPaymentsTotal()) * 1.05));
+    }
 }
