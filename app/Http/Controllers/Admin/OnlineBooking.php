@@ -959,7 +959,7 @@ class OnlineBooking extends Controller
             $request,
             $customer,
             $people." x ".$jump->description." (Reserva #".$booking->code.")",
-            $booking->getDepositTotal(),
+            $total,
             $paymentPlan
         );
 
