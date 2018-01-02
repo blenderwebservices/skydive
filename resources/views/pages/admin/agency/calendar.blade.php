@@ -116,7 +116,7 @@
             maxDate: "+3m",
             minDate: {{ $minDate }},
             onSelect: function(date){
-                $.ajax({url: "/api/v1/bookings/availability/{{ $dz->id }}/"+date,
+                $.ajax({url: "/api/v1/bookings/availability/{{ $dz->id }}/"+ date + "/1",
                     success: function(result){
 
                         if(result.length>0){
