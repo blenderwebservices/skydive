@@ -49,7 +49,7 @@
                                                 <td class="panel">
                                                     <p>¡Para nosotros es muy importante tu asistencia!</p>
                                                     <p>Así que no olvides realizar tu depósito lo más pronto posible, de esta manera garantizarás tu lugar.</p>
-                                                    <p>Te recordamos que hay dos maneras de hacerlo, ya sea por medio de un depósito bancario o por una transferencia electronica.</p>
+                                                    <p>Te recordamos que hay tres maneras de hacerlo, ya sea por medio de un depósito bancario, transferencia electrónica, o pago en línea a través de la siguiente liga: <a href="https://reservas.skydivecuautla.com/mi-reserva/{{$b->code}}/pagos">ir a pago en línea </a></p>
                                                     <p>Elige la que te sea mas práctica, y si tienes alguna duda comunícate con nosotros.</p>
 
                                                     <h6 style="color: royalblue;">Información de Reserva:</h6>
@@ -75,7 +75,7 @@
                                                     <p  style="font-weight: bold;color: red;">Evita la cancelación de tu reservación depositando lo antes posible. Si llegaras a tener cambios
                                                         en tu reservación (horario, fecha o número de personas), llama a nuestra oficina para revisar disponibilidad.</p>
                                                     <p></p>
-                                                    <h3 style="color: royalblue;">Te recordamos que tienes 2 formas de realizar el pago.</h3>
+                                                    <h3 style="color: royalblue;">Te recordamos que tienes 3 formas de realizar el pago.</h3>
                                                     <p>Deposito en efectivo o transferencias Bancomer:</p>
                                                     <ul>
                                                         <li>01-9237-3750</li>
@@ -91,6 +91,12 @@
                                                         <li>A Nombre de: "Centro Deportivo de Paracaidismo Cuautla A.C."</li>
                                                         <li>En el Campo de referencia favor de poner tu nombre y nuestro correo en la casilla del correo de terceros.</li>
                                                         <li>Después de realizar la transferencia te pedimos envíes la confirmación a: "{{ \App\User::find($b->seller_id)->email }}"</li>
+                                                    </ul>
+                                                    <p>Pago en línea con tarjeta de crédito o débito:</p>
+                                                    <ul>
+                                                        <li>
+                                                            <a href="https://reservas.skydivecuautla.com/mi-reserva/{{$b->code}}/pagos">ir a pago en línea </a>
+                                                        </li>
                                                     </ul>
                                                 </td>
                                                 <td class="expander"></td>

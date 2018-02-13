@@ -125,7 +125,9 @@
             <td style="padding: 0 20px 0 20px;">
                 <p>Código de reserva: <strong>{{ $b->code }}</strong></p>
                 <p>Fecha de salto: <strong>{{ $b->jump_date->format('d-m-Y').' a las '.\Carbon\Carbon::parse($b->jump_time)->format('H:i:s') }} hrs.</strong></p>
-                <p style="color: #D0011B;text-align: center;">(Favor de presentarse una hora antes *{{ \Carbon\Carbon::parse($b->jump_time)->subHour()->format('H:i:s') }}*)</p>
+                <p style="color: #D0011B;text-align: center;">
+                    (Favor de presentarse 20 minutos antes)
+                </p>
                 <p>A nombre de: <strong>{{ $b->org_name }}</strong> </p>
                 <p>Tipo de salto: <strong>{{ $b->getJump()->description }}</strong></p>
                 <p>Núm. de personas: <strong>{{ $b->customers->count() }} personas</strong></p>
@@ -145,10 +147,10 @@
     <table style="background-color: #F8E71C; width: 100%; max-width: 600px;">
         <tbody>
         <tr>
-            <td><p style="color: #D0011B;text-align: center;">Indispensable presentar el día del salto original y copia de identificación oficial</p></td>
+            <td><p style="color: #D0011B;text-align: center;">Indispensable presentar el día del salto original y copia de identificación oficial.</p></td>
         </tr>
         <tr>
-            <td><p style="color: #D0011B;text-align: center;">Te recomendamos llegar una hora antes de la hora programada de tu salto para agilizar el registro y comiences a integrarte a la acción.</p></td>
+            <td><p style="color: #D0011B;text-align: center;">Te recomendamos llegar 20 minutos antes de la hora programada de tu salto para agilizar el registro y comiences a integrarte a la acción.</p></td>
         </tr>
 
         </tbody>
@@ -238,31 +240,18 @@
         <tr>
             <td>
                 <p style="text-align: justify;">
-                    Recuerda llevar tu ficha de depósito o impresión de tu comprobante de transferencia el día de tu
-                    salto, ya que es tu comprobante de pago y es indispensable lo presentes a la hora del registro,
-                    en caso contrario deberás pagar el importe completo del salto.
+                    Recuerda llevar tu ficha de depósito o impresión de tu comprobante de transferencia el día de tu salto, ya que es tu comprobante de pago y es indispensable lo presentes a la hora del registro, en caso contrario deberás pagar el importe completo del salto.
                 </p>
                 <p style="color: #D0011B;text-align: justify;">
-                    Si alguno de tus acompañantes quiere saltar sin tener reservación solo estará disponible el
-                    Tándem Premium, actualmente de $3,200.00 a 17 mil pies snm.
-                    El precio de reservación solo aplica con comprobante de pago.
-                    Sujeto a disponibilidad
-
+                    Si alguno de tus acompañantes quiere saltar sin tener reservación solo estará disponible el Tándem Premium, actualmente de $3,200.00 a 17 mil pies snm. El precio de reservación solo aplica con comprobante de pago. Sujeto a disponibilidad.
                 </p>
 
                 <p style="color: #D0011B;text-align: justify;">
-                    La experiencia T-JUMP solo está disponible con reservación y tiene cupo limitado.
-                    Si alguno de tus acompañantes quiere saltar sin tener reservación solo estará disponible
-                    el Tándem Premium, actualmente de $3,200.00 a 17 mil pies snm.
+                    La experiencia T-JUMP solo está disponible con reservación y tiene cupo limitado. Si alguno de tus acompañantes quiere saltar sin tener reservación solo estará disponible el Tándem Premium, actualmente de $3,200.00 a 17 mil pies snm.
                 </p>
                 <p style="color: #D0011B;text-align: justify;">
-                    Los depósitos no son reembolsables, podemos hacer modificaciones en cuanto a la fecha y horario
-                    siempre y cuando sea con una anticipación mínima de 48 horas. En el único caso que podemos reembolsar
-                    los depósitos es debido a una cancelación por nuestra parte.
+                    Los depósitos no son reembolsables, podemos hacer modificaciones en cuanto a la fecha y horario siempre y cuando sea con una anticipación mínima de 48 horas. En el único caso que podemos reembolsar los depósitos es debido a una cancelación por nuestra parte.
                 </p>
-
-
-
             </td>
         </tr>
 
@@ -289,9 +278,7 @@
                     </li>
                 </ul>
                 <p style="color: red">
-                    Los depósitos no son reembolsables, podemos hacer modificaciones en cuanto a la fecha y
-                    horario siempre y cuando sea con una anticipación mínima de 48 horas. En el único caso
-                    que podemos reembolsar los depósitos es debido a una cancelación por nuestra parte.
+                    Los depósitos no son reembolsables, podemos hacer modificaciones en cuanto a la fecha y horario siempre y cuando sea con una anticipación mínima de 48 horas. En el único caso que podemos reembolsar los depósitos es debido a una cancelación por nuestra parte.
                 </p>
             </td>
         </tr>
@@ -354,22 +341,35 @@
     <table style="margin: 0 auto;margin-top:20px;">
         <tbody>
         <tr>
-            <td style="padding: 0 20px 0 20px">
-
-                <<h3>Video de Mano:</h3>
+        <td style="padding: 0 20px 0 20px">
+                <h3>Video de Mano:</h3>
                 <ul>
                     <li>$1,000.00</li>
                     <li>Un video de aproximadamente 5 min desde el momento de tu preparación hasta el momento de tu aterrizaje, con hermosas tomas de tu vuelo sobre la zona ya con tu paracaídas abierto.</li>
                     <li>5 min de grabación desde el momento de tu preparación hasta el momento del aterrizaje.</li>
                     <li>Servicio Individual.</li>
                 </ul>
+                <h3>Foto y video - Camarógrafo Profesional:</h3>
+                <ul class="">
+                    <li>$1,400.00 MXN</li>
+                    <li>60 fotos aproximadamente.</li>
+                    <li>5 min de grabación desde el momento de tu preparación hasta el momento del aterrizaje.</li>
+                    <li>Servicio Individual.</li>
+                    <li>Sujeto a disponibilidad en salto T-Jump.</li>
+                </ul>
 
+                <h3>Servicio Gold (Los dos anteriores):</h3>
+                <ul>
+                    <li>$1,900.00</li>
+                    <li>Combinación de ambas tomas (video de mano y del camarógrafo) en un solo video, además de las fotos que te tomará en camarógrafo.</li>
+                    <li>Servicio Individual.</li>
+                    <li>Sujeto a disponibilidad en salto T-Jump.</li>
+                </ul>
                 <h3>¿Tienes tu GO PRO?</h3>
                 <ul>
                     <li>$ 500.00 pesos. (Solo pago en efectivo)</li>
-                    <li>La podemos llevar, Por seguridad ningún estudiante puede llevar nada en las manos durante
-                        la caída libre, el instructor la puede llevar por ti.</li>
-                    <li>Servicio <strong>Individual</strong>.</li>
+                    <li>La podemos llevar, Por seguridad ningún estudiante puede llevar nada en las manos durante la caída libre, el instructor la puede llevar por ti.</li>
+                    <li>Servicio Individual.</li>
                 </ul>
             </td>
         </tr>
@@ -477,12 +477,24 @@
     <table style="margin: 0 auto;margin-top:30px; text-align: center;">
         <tbody style="color:#59a3e8;padding:0 20px 0 20px;font-size: 1.5em">
         <tr>
-            <td>+52(55)5517.8529</td>
+            @if($b->dropzone_id==1)
+                <td>+52(55)5517.8529</td>
+            @elseif($b->dropzone_id==2)
+                <td>+52(244) 445.1096</td>
+            @elseif($b->dropzone_id==3)
+                <td>+52(55)5517.8529</td>
+            @endif
             <td>01-800-SKYDIVE</td>
         </tr>
         <tr>
             <td>Whatsapp</td>
-            <td>+52(55)4236.4655</td>
+            @if($b->dropzone_id==1)
+                <td>+52(55)4236.4655</td>
+            @elseif($b->dropzone_id==2)
+                <td>+52(55)3448.9178</td>
+            @elseif($b->dropzone_id==3)
+                <td>+52(55)4236.4655</td>
+            @endif
         </tr>
         <tr>
             <td colspan="2">

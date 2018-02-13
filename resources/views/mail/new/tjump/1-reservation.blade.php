@@ -105,21 +105,13 @@
         </tr>
         </tbody>
     </table>
-    <table style="background-color: rgba(139, 137, 133, 0.47); width: 100%; max-width: 600px;">
+    <table style="background-color: rgba(255, 50, 0, 0.47); color:white; width: 100%; max-width: 600px;">
         <tbody>
         <tr>
             <td>
                 <p style="text-align: justify;">
-                    Gracias por ser parte de nuestro Club, para que tu registro quede asegurado,
-                    solicitamos un <strong>anticipo</strong> de $ 1,000.00 por persona; en caso de registrar un grupo
-                    tu pago puede ser en  una sola exhibición (Aplican restricciones).
+                    Gracias por elegirnos, para que tu registro quede asegurado, solicitamos <strong> un anticipo de $ 1,000.00 por persona </strong>; en caso de registrar un grupo tu pago puede ser en una sola exhibición.
                 </p>
-                <p style="text-align: justify;">
-                    Te recordamos que es muy importante proporcionarnos los nombres completos de las personas
-                    que van a saltar, su peso en kg. y sus correos electrónicos. Esto nos ayudará a acelerar
-                    el proceso de registro
-                </p>
-
             </td>
         </tr>
         </tbody>
@@ -130,7 +122,7 @@
             <td style="padding: 0 20px 0 20px;">
                 <p>Código de reserva: <strong>{{ $b->code }}</strong></p>
                 <p>Fecha de salto: <strong>{{ $b->jump_date->format('d-m-Y').' a las '.\Carbon\Carbon::parse($b->jump_time)->format('H:i:s') }} hrs.</strong></p>
-                <p style="color: #D0011B;text-align: center;">(Favor de presentarse una hora antes *{{ \Carbon\Carbon::parse($b->jump_time)->subHour()->format('H:i:s') }}*)</p>
+                <p style="color: #D0011B;text-align: center;">(Favor de presentarse 20 minutos antes)</p>
                 <p>A nombre de: <strong>{{ $b->org_name }}</strong> </p>
                 <p>Tipo de salto: <strong>{{ $b->getJump()->description }}</strong></p>
                 <p>Núm. de personas: <strong>{{ $b->customers->count() }} personas</strong></p>
@@ -149,7 +141,7 @@
     <table style="background-color: #F8E71C; width: 100%; max-width: 600px;">
         <tbody>
         <tr>
-            <td><p style="color: #D0011B;text-align: center;">Indispensable presentar el día del salto original y copia de identificación oficial</p></td>
+            <td><p style="color: #D0011B;text-align: center;">Indispensable presentar el día del salto original y copia de identificación oficial y comprobante de pago en físico o electrónico.</p></td>
         </tr>
         <tr>
             <td><p style="color: #D0011B;text-align: center;">Por favor, responde a este correo anexando tu ficha de depósito.</p></td>
@@ -199,7 +191,7 @@
             </tr>
         @endforeach
         <tr>
-            <th style="border-spacing: 0;border: 1px solid #ddd;padding: 10px;text-align: center">Total de la Reserva</th>
+            <th colspan="2" style="border-spacing: 0;border: 1px solid #ddd;padding: 10px;text-align: center">Total de la Reserva</th>
             <th style="border-spacing: 0;border: 1px solid #ddd;padding: 10px">$ {{ $b->getReservationTotal() }} MXN</th>
         </tr>
         </tbody>
@@ -216,12 +208,14 @@
         <tbody>
         <tr>
             <td style="padding: 0 20px 0 20px">
-                <li>Al menos con 2 semanas de anticipación.</li>
-                <li>Si tu grupo reduce el número de integrantes puede alterar el precio del salto.</li>
+                <li>
+                    Lo más pronto posible (mínimo dos días de anticipación sino se cancelará la reservación).
+                </li>
+                <li>
+                    Si tu grupo reduce el número de integrantes puede alterar el precio del salto (aplica en grupos mayores a 4 personas en Salto Tándem Premium a 17mil pies).
+                </li>
                 <p style="color: red">
-                    Evita la cancelación de tu reservación depositando lo antes posible.
-                    Si llegaras a tener cambios en tu reservación (horario, fecha o número de personas),
-                    llama a nuestra oficina para revisar disponibilidad.
+                    Evita la cancelación de tu reservación depositando lo antes posible. Si llegaras a tener cambios en tu reservación (horario, fecha o número de personas), llama a nuestra oficina para revisar disponibilidad con mínimo 48 hrs de anticipación.
                 </p>
             </td>
         </tr>
@@ -230,7 +224,7 @@
     <table style="margin: 0 auto;margin-top:30px;">
         <tbody>
         <tr>
-            <td class="title-slogan" style=""><h3>Te recordamos que tienes 2 formas de realizar el pago:</h3></td>
+            <td class="title-slogan" style=""><h3>Te recordamos que tienes 3 formas de realizar el pago:</h3></td>
         </tr>
         </tbody>
     </table>
@@ -259,9 +253,13 @@
                         "<a href="mailto:{{$b->seller->email}}">{{$b->seller->email}}</a>"</li>
                 </ul>
 
+                <p>Pago en línea con Tarjeta de Crédito (MasterCard, Visa o American Express):</p>
+
+                <ul>
+                    <li><a href="https://reservas.skydivecuautla.com/mi-reserva/{{ $b->code }}/pagos">Ir al pago en línea.</a></li>
+                </ul>
                 <p style="color: red;">
-                    En cuanto tu correo sea recibido y revisado te enviaremos la confirmación
-                    (24 horas para depósito, 48 horas para transferencia), además del mapa para llegar a nuestras instalaciones.
+                    En cuanto tu correo con el comprobante de pago sea recibido y revisado te enviaremos la confirmación (24 horas para depósito, 48 horas para transferencia), además del mapa para llegar a nuestras instalaciones.
                 </p>
             </td>
         </tr>
@@ -279,19 +277,19 @@
         <tbody>
         <tr>
             <td style="padding: 0 20px 0 20px">
-                <p>Te esperamos una hora antes de la hora de tu reservación</p>
+                <p>Te esperamos 20 minutos antes de la hora de tu reservación.</p>
                 <p>Para la liquidación del pago (en la zona de salto), aceptamos:</p>
                 <ul class="">
-                    <li>Efectivo</li>
-                    <li>Tarjeta de crédito y débito
-                        (Visa, Visa Electrón, Master Card y American Express
-                        <strong><ins>"con cargo de 5% adicional"</ins></strong>)
+                    <li>
+                        Efectivo
+                    </li>
+                    <li>
+                        Tarjeta de crédito y débito (Visa, Visa Electrón, Master Card y American Express)*
                     </li>
                 </ul>
+                <p>* Saltos T-Jump (13,000 ft.) aplica un 5% de comisión.</p>
                 <p style="color: red">
-                    Los depósitos no son reembolsables, podemos hacer modificaciones en cuanto a la fecha y
-                    horario siempre y cuando sea con una anticipación mínima de 48 horas. En el único caso
-                    que podemos reembolsar los depósitos es debido a una cancelación por nuestra parte.
+                    Los depósitos no son reembolsables, podemos hacer modificaciones en cuanto a la fecha y horario siempre y cuando sea con una anticipación mínima de 48 horas. En el único caso que podemos reembolsar los depósitos es debido a una cancelación por nuestra parte (cuestiones climatológicas que impidan los vuelos o alguna situación con nuestros aviones).
                 </p>
             </td>
         </tr>
@@ -315,13 +313,13 @@
                     <li>Puedes desayunar o comer como acostumbras ya que el salto no produce vértigo ni mareo.</li>
                 </ul>
                 <p  style="color: red">
-                    La experiencia T-JUMP solo está disponible con reservación y tiene cupo limitado.
-                    Si alguno de tus acompañantes quiere saltar sin tener reservación solo estará
-                    disponible el Tándem Premium, actualmente de $3,200.00 a 17 mil pies snm.
+                    Si alguno de tus acompañantes quiere saltar sin tener reservación pagará el precio sin reservación:
                 <br>
-                    El precio de reservación solo aplica con comprobante de pago.
+                    Tandem 17,000 pies en $3,200
                 <br>
-                    Sujeto a disponibilidad
+                    T-Jump 13,000 pies en $2,200
+                <br>
+                    Ambos sujetos a disponibilidad.
                 </p>
             </td>
         </tr>
@@ -338,15 +336,14 @@
         <tbody>
         <tr>
             <td style="padding: 0 20px 0 20px">
-
                 <p>
-                    Se aplican las siguientes restricciones a la hora del salto:
+                Se aplican las siguientes restricciones a la hora del salto:
                 </p>
                 <ul>
-                    <li style="font-weight: bold">Los lugares se asignaran conforme a tu llegada y la disponibilidad en el avión.</li>
+                    <li>Los lugares se asignaran conforme a tu llegada y la disponibilidad en el avión.</li>
                     <li>El salto es individual, si vienes con amigos no siempre podrán ir en el mismo vuelo.</li>
                     <li>Durante la caída libre por tu seguridad se prohíbe llevar cualquier objeto en tus manos, solamente el instructor podrá hacerlo.</li>
-                    <li>Peso Máximo para respetar precio de reservación 90 kg.</li>
+                    <li><strong>Peso Máximo para respetar precio de reservación 90 kg.*</strong></li>
                     <li>Salud:</li>
                     <ul>
                         <li>Problemas de cuello o espalda.</li>
@@ -357,12 +354,23 @@
                         <li>No ingerir bebidas alcohólicas antes del salto.</li>
                     </ul>
                     <li>No es permitido el acceso con alimentos o bebidas de cualquier tipo.</li>
+                    <li>Prohibido el acceso con mascotas</li>
                 </ul>
             </td>
         </tr>
         </tbody>
     </table>
-
+    <table style="background-color: rgba(255, 50, 0, 0.47); color:white; width: 100%; max-width: 600px;">
+        <tbody>
+        <tr>
+            <td>
+                <p style="text-align: justify;">
+                    * En caso de exceder los 90 kg, en salto T-Jump (13,000 ft.) el tabulador de precio se modificará en automático a $1,850 más el costo adicional por peso extra (éste se determinará en la zona de salto, una vez que tu instructor te evalúa y pesa). En salto tándem Premium (17,000 ft.) solo se aplicará el costo adicional por peso extra.  Si rebasas los 105 kg no podrás realizar la actividad por cuestiones de seguridad. 
+                </p>
+            </td>
+        </tr>
+        </tbody>
+    </table>
     <table style="margin: 0 auto;margin-top:30px;">
         <tbody>
         <tr>
@@ -389,12 +397,24 @@
     <table style="margin: 0 auto;margin-top:30px; text-align: center;">
         <tbody style="color:#59a3e8;padding:0 20px 0 20px;font-size: 1.5em">
         <tr>
-            <td>+52(55)5517.8529</td>
+            @if($b->dropzone_id==1)
+                <td>+52(55)5517.8529</td>
+            @elseif($b->dropzone_id==2)
+                <td>+52(244) 445.1096</td>
+            @elseif($b->dropzone_id==3)
+                <td>+52(55)5517.8529</td>
+            @endif
             <td>01-800-SKYDIVE</td>
         </tr>
         <tr>
             <td>Whatsapp</td>
-            <td>+52(55)4236.4655</td>
+            @if($b->dropzone_id==1)
+                <td>+52(55)4236.4655</td>
+            @elseif($b->dropzone_id==2)
+                <td>+52(55)3448.9178</td>
+            @elseif($b->dropzone_id==3)
+                <td>+52(55)4236.4655</td>
+            @endif
         </tr>
         <tr>
             <td colspan="2">

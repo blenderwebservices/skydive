@@ -206,7 +206,7 @@
             <td>
                 <p style="text-align: justify;color:#fff;padding:0 20px 0 20px">
                     Recuerda que si alguno de tus acompañantes se anima a saltar sin tener reservación,
-                    pagara el precio normal, actualmente de $3,200.00 MXN.
+                    pagara el precio regular.
                     El precio de reservación sólo aplica con la ficha de depósito o pago en línea. (Sujeto a Disponibilidad)
                     @if($b->promo_id==1)
                         <br>
