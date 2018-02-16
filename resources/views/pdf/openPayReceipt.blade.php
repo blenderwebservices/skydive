@@ -77,7 +77,7 @@
         }
 
         function generateReceipts (paymentData, cardData, index) {
-
+            var receiptAmount = (paymentData.receipt_amount !== null) ? paymentData.receipt_amount : paymentData.amount;
             var body = $(document.body);
 
             body.append("<table id=\"receipt" + index + "\" width=\"500px\" align=\"center\" style=\"margin:0 auto;\" cellpadding=\"0\" cellspacing=\"0\" ></table>");
@@ -143,7 +143,7 @@
                 "                        </tr>\n" +
                 "                        <tr>\n" +
                 "                            <td></td>\n" +
-                "                            <td style=\"font-size:50px; font-weight:normal; line-height:60px; \"> $ " + paymentData.amount + ".00 </td>\n" +
+                "                            <td style=\"font-size:50px; font-weight:normal; line-height:60px; \"> $ " + receiptAmount + ".00 </td>\n" +
                 "                            <td></td>\n" +
                 "                        </tr>\n" +
                 "                        <tr>\n" +

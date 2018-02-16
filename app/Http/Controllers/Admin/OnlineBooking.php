@@ -43,7 +43,6 @@ class OnlineBooking extends Controller
 
         //SANDBOX MODE CREDENTIALS HARCODED?
         // $this->_openpay = \Openpay::getInstance('mk7e0z5xras6v7qblvuo','sk_dfb8342ae7624e37bb885bab1902d5e1');
-
         \Openpay::setProductionMode(true);
     }
 
@@ -581,7 +580,7 @@ class OnlineBooking extends Controller
         }
         return $payment_status;
     }
-    public function saveBookingPayment ($payment, $booking){
+    public function saveBookingPayment ($payment, $booking, $selection = null){
         $paymentConcept = '';
         $paymentPlan = null;
         $cardDetails = $this->getCardData($payment->card);
@@ -595,6 +594,11 @@ class OnlineBooking extends Controller
             }
         }
 
+        $amount = $payment->amount;
+        if ($selection != null) {
+            $amount = ($selection == 'TOTAL') ? $booking->getReservationDiff() : $booking->getReservationTotal() ;
+        }
+
         $p = new Payment();
         $p->booking_id = $booking->id;
         $p->openpay_trans_id = $payment->id;
@@ -604,7 +608,8 @@ class OnlineBooking extends Controller
         $p->transaction_string = $payment->status;
         $p->type = 'OPENPAY | '.$payment->authorization;
         $p->concept = $paymentConcept;
-        $p->amount = $payment->amount;
+        $p->amount = $amount;
+        $p->receipt_amount = $payment->amount;
         $p->currency = $payment->currency;
         $p->is_verified = true;
         $p->is_conciliated = false;
@@ -969,12 +974,12 @@ class OnlineBooking extends Controller
             return redirect()->route('my.booking.payment',[$booking->code]);
         }
 
-        $this->saveBookingPayment($payment, $booking);
+        $this->saveBookingPayment($payment, $booking, $selection);
         $this->checkParentBookingReferral($booking, $has_ref);
         $this->openPaySendMails($booking);
 
         $request->session()->flush();
-        return redirect()->route('my.booking.payment',[$booking->code]);
+        return redirect()->route('my.booking.myBookingInfo',[$booking->code]);
     }
 
     /**
