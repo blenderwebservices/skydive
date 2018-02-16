@@ -663,7 +663,7 @@ class Bookings extends Controller
         $jump = $b->getJump();
 
         $template = $jump->template_mail."/2-payment";
-        $subject = 'Reserva de '.$b->org_name;
+        $subject = 'Confirmación de '.$b->org_name.' en '.$b->dropzone->name;
 
         Log::info("The Dropzone is: ".$b->dropzone_id);
         switch ( $b->dropzone_id ) {

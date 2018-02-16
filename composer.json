@@ -16,7 +16,7 @@
         "ignited/laravel-omnipay": "2.*",
         "omnipay/paypal": "*",
         "intervention/image": "^2.3",
-        "barryvdh/laravel-dompdf": "0.6.*",
+        "barryvdh/laravel-dompdf": "0.*.*",
         "goodby/csv": "*",
         "google/recaptcha": "~1.1",
         "mercadopago/sdk": "0.5.2",

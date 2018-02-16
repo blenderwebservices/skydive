@@ -79,9 +79,6 @@
                                     @if($b->org_phone)
                                         <br>{{ $b->org_phone }}
                                     @endif
-                                    @if($b->pending==true)
-                                        <br><span class="label label-warning" >PENDING</span>
-                                    @endif
                                 </td>
                                 <td>
                                     @if($b->is_confirmed==3)
@@ -92,6 +89,9 @@
                                         <span class="label label-warning">Confirmed</span>
                                     @else
                                         <span class="label label-danger">Unconfirmed</span>
+                                    @endif
+                                    @if($b->is_pending==true)
+                                        <br><span class="label label-warning" >SS Pending</span>
                                     @endif
                                 </td>
                                 <td>{{ with($b->created_at)->format('d M Y') }}

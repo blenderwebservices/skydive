@@ -16,27 +16,27 @@ class ScsModelsV2Bookings extends Migration
             $table->increments('id');
             $table->integer('dropzone_id')->nullable()->unsigned();
             $table->integer('seller_id')->nullable()->unsigned();
+            
+            $table->integer('promo_id')->nullable()->unsigned();
 
             $table->string('code');
             $table->date('jump_date');
             $table->time('jump_time');
             $table->string('budget');
             $table->date('follow_date');
-            $table->boolean('flag_change_date');
-
+            
             $table->string('comments');
             $table->string('comments_usr');
-
-            $table->integer('is_confirmed');
-
+            
             $table->integer('is_pending');
             $table->datetime('is_pending_date');
+            $table->boolean('flag_change_date');
 
             $table->string('org_name');
             $table->string('org_phone');
             $table->string('org_email');
 
-            $table->integer('promo_id')->nullable()->unsigned();
+            $table->integer('is_confirmed');
 
             $table->timestamps();
             $table->softDeletes();
@@ -92,12 +92,18 @@ class ScsModelsV2Bookings extends Migration
 
             $table->integer('user_id')->unsigned()->nullable();
 
+            $table->string('openpay_trans_id')->nullable();
+            $table->string('payment_plan')->nullable();
+
             $table->string('type')->nullable();
             $table->string('concept')->nullable();
             $table->string('transaction_string')->nullable();
             $table->string('currency')->nullable();
             $table->string('additional_data')->nullable();
+
             $table->double('amount')->nullable();
+            $table->double('receipt_amount')->nullable();
+            
             $table->boolean('is_verified')->nullable();
             $table->boolean('is_conciliated')->nullable();
             $table->integer('is_conciliated_by')->unsigned()->nullable();
