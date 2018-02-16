@@ -131,12 +131,12 @@
                                             <tr>
                                                 <td>
                                                     <h3 style="color: royalblue;">Para liquidar tu Salto:</h3>
-                                                    <p>Te esperamos una hora antes de la hora de tu reservación</p>
+                                                    <p>Te esperamos 20 min antes de la hora de tu reservación</p>
                                                     <p>Para la liquidación del pago (en la zona de salto), aceptamos:</p>
 
                                                     <ul>
                                                         <li>Efectivo.</li>
-                                                        <li>Tarjetas de crédito y debito ( Visa, Visa Electron, Master Card y American Express <b>*sin cargo adicional*</b>).</li>
+                                                        <li>Tarjetas de crédito y debito ( Visa, Visa Electron, Master Card y American Express).</li>
                                                     </ul>
                                                     <p style="color:red;">
                                                         Los depósitos no son reembolsables, podemos hacer modificaciones en cuanto a la fecha y horario siempre y cuando sea con una anticipación minima de 48 horas.

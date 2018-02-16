@@ -105,7 +105,7 @@
         </tr>
         </tbody>
     </table>
-    <table style="background-color: rgba(255, 50, 0, 0.47); color:white; width: 100%; max-width: 600px;">
+    <table style="background-color: rgba(214, 60, 60, 0.8); color:white; width: 100%; max-width: 600px;">
         <tbody>
         <tr>
             <td>
@@ -209,7 +209,11 @@
         <tr>
             <td style="padding: 0 20px 0 20px">
                 <li>
-                    Lo más pronto posible (mínimo dos días de anticipación sino se cancelará la reservación).
+                    @if(\Carbon\Carbon::now()->diffInDays($b->jump_date) >= 3)
+                        Dentro de las siguientes 48 Horas para respetar el precio de reservación.
+                    @else
+                        Lo más pronto posible para respetar el precio de reservación.
+                    @endif
                 </li>
                 <li>
                     Si tu grupo reduce el número de integrantes puede alterar el precio del salto (aplica en grupos mayores a 4 personas en Salto Tándem Premium a 17mil pies).

@@ -1,4 +1,4 @@
-{{ \Carbon\Carbon::setLocale('es') }}
+<div style="display:none">{{ \Carbon\Carbon::setLocale('es') }}</div>
 <!DOCTYPE html>
 <html>
 <head>
@@ -93,7 +93,7 @@
             </td>
         </tr>
         <tr>
-            <td style="color: #D0011B;text-align: center;"><h1>¡Vive una caída libre espectacular!</h1></td>
+            <td style="color: #D0011B;text-align: center;"><h1>¡Tu reservación ha sido confirmada!</h1></td>
         </tr>
         </tbody>
     </table>
@@ -101,7 +101,7 @@
     <table style="margin:0 auto;border-spacing: 0;border-collapse: collapse;">
         <tbody>
         <tr>
-            <td style="text-align: center;"><h3>¡El mejor y más grande avión que existe para saltar en paracaídas!</h3></td>
+            <td style="text-align: center;"><h3>¡Hemos verificado tu pago y ya está todo listo para que vivas la experiencia!</h3></td>
         </tr>
         </tbody>
     </table>
@@ -110,9 +110,7 @@
         <tr>
             <td>
                 <p style="text-align: justify;">
-                    Te recordamos que es muy importante proporcionarnos los nombres completos de las personas
-                    que van a saltar, su peso en kg. y sus correos electrónicos. Esto nos ayudará a acelerar
-                    el proceso de registro
+                    Estás a punto de vivir esta aventura en la única empresa certificada en México para realizar paracaidismo: Grupo Centro Deportivo de Paracaidismo A.C. (Skydive Cuautla / Skydive Puebla / Skydive Puerto Escondido).
                 </p>
 
             </td>
@@ -269,7 +267,7 @@
         <tbody>
         <tr>
             <td style="padding: 0 20px 0 20px">
-                <p>Te esperamos una hora antes de la hora de tu reservación</p>
+                <p>Te esperamos 20 minutos antes de la hora de tu reservación</p>
                 <p>Para la liquidación del pago (en la zona de salto), aceptamos:</p>
                 <ul class="">
                     <li>Efectivo.</li>
@@ -300,7 +298,7 @@
                     <li>Llevar ropa cómoda, jeans, pants playera cuello redondo(no tipo polo) tenis (no zapatos, zapatillas ni botas)</li>
                     <li>No consumir bebidas alcohólicas 1 día antes de tu salto</li>
                     <li>Puedes desayunar o comer como acostumbras ya que el salto no produce vértigo ni mareo.</li>
-                    <li>Llegar 1 hora antes de tu hora programada.</li>
+                    <li>Llegar 20 minutos antes de tu hora programada.</li>
                 </ul>
             </td>
         </tr>
