@@ -595,8 +595,9 @@ class OnlineBooking extends Controller
         }
 
         $amount = $payment->amount;
-        if ($selection != null) {
-            $amount = ($selection == 'TOTAL') ? $booking->getReservationDiff() : $booking->getReservationTotal() ;
+        if ($selection != null) { // Meaning it is coming from the Reservation Email Link or After-Booking payment link
+            // Either if it is T-JUMP or TANDEM doesn't matter, get the normal reservation diff or the deposit total.
+            $amount = ($selection == 'TOTAL') ? $booking->getReservationDiff() : $booking->getDepositTotal() ;
         }
 
         $p = new Payment();
