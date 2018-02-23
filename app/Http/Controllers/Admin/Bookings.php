@@ -177,6 +177,7 @@ class Bookings extends Controller
         $b->follow_date = $jump_date->addWeek();
         $b->comments = ($request->get('comments')==null)? 'No Comments' : $request->get('comments');
         $b->is_confirmed = 0;
+        $b->is_pending = false;
         $b->seller_id = Sentinel::getUser()->id;
 
         $dz->bookings()->save($b);

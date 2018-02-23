@@ -176,8 +176,9 @@ class Dropzone extends Model
         $count = DB::table('booking')
             ->select('booking.id','booking.code,booking_customer.customer_id')
             ->join('booking_customer', 'booking.id', '=', 'booking_customer.booking_id')
-            ->where('jump_date','=', $date->format('Y-m-d'))
-            ->where('dropzone_id',$this->id)
+            ->where('booking.jump_date','=', $date->format('Y-m-d'))
+            ->where('booking.dropzone_id',$this->id)
+            ->where('booking.is_pending', false)
             ->whereNull('booking.deleted_at')
             ->count();
 
@@ -194,6 +195,7 @@ class Dropzone extends Model
             ->where('jump_date', $date->format('Y-m-d'))
             ->where('dropzone_id',$this->id)
             ->where('jump_time',$hour)
+            ->where('is_pending',false)
             ->whereNull('booking.deleted_at')
             ->count();
 
@@ -218,9 +220,10 @@ class Dropzone extends Model
         $count = DB::table('booking')
             ->select('booking.id','booking.code,booking_customer.customer_id')
             ->join('booking_customer', 'booking.id', '=', 'booking_customer.booking_id')
-            ->where('jump_date','=', $date->format('Y-m-d'))
-            ->where('jump_time','=',$hour)
-            ->where('dropzone_id',$this->id)
+            ->where('booking.jump_date','=', $date->format('Y-m-d'))
+            ->where('booking.jump_time','=',$hour)
+            ->where('booking.dropzone_id',$this->id)
+            ->where('booking.is_pending', false)
             ->whereNull('booking.deleted_at')
             ->count();
 

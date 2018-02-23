@@ -1023,6 +1023,7 @@ class OnlineBooking extends Controller
         $booking->follow_date = $jump_date->addWeek();
         $booking->comments = 'N/A';
         $booking->is_confirmed = 3; // Crear usuario onlinebooking
+        $booking->is_pending = false;
         $booking->seller_id = 1;
         $booking->promo_id = ($dz->getPromoActive() != null) ? $dz->getPromoActive()->id : null;
 
@@ -1085,6 +1086,7 @@ class OnlineBooking extends Controller
         $booking->comments = $request->session()->get('comments');
         $booking->is_confirmed = 2;
         $booking->seller_id = 3;
+        $booking->is_pending = false;
         $booking->promo_id = ($dz->getPromoActive()!=null) ? $dz->getPromoActive()->id : null;
         
         $booking->save();
