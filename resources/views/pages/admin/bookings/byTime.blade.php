@@ -9,17 +9,6 @@
 @section('content')
     <div class="row">
         <div class="col-xs-12">
-            <div class="panel">
-                <div class="panel-body">
-                    <div class="btn-group block">
-                        <a href="{{ route('admin.bookings.new',[$dz->id , $schedule, $date->format('Y-m-d')]) }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;New Booking</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-xs-12">
             <div class="box">
                 <div class="box-body">
                     <table id="table-all" class="display compact" cellspacing="0" width="100%" >
