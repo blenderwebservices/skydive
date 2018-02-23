@@ -1105,6 +1105,7 @@ class Bookings extends Controller
         $bookings = Booking::where('dropzone_id',$idDz)
             ->where('jump_date',$date->format('Y-m-d'))
             ->where('is_confirmed',0)
+            ->where('is_pending',false)
             ->get();
 
         if($bookings->count()>0){
@@ -1139,6 +1140,7 @@ class Bookings extends Controller
         $bookings = Booking::where('dropzone_id',$idDz)
             ->where('jump_date',$date->format('Y-m-d'))
             ->where('is_confirmed',0)
+            ->where('is_pending',false)
             ->get();
 
         if($bookings->count()>0){

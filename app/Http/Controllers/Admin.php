@@ -257,7 +257,12 @@ class Admin extends BaseController
         if($dropzone==null) return redirect()->back();
 
         $myDate = Carbon::parse($date);
-        $bookings = $dropzone->bookings()->where('jump_date',$myDate)->orderBy('jump_time')->get();
+        $bookings = $dropzone
+                        ->bookings()
+                        ->where('jump_date',$myDate)
+                        ->where('is_pending',false)
+                        ->orderBy('jump_time')
+                        ->get();
 
         $pdf = App::make('dompdf.wrapper');
 
@@ -293,7 +298,12 @@ class Admin extends BaseController
         $exporter = new Exporter($csvconfig);
 
         $myDate = Carbon::parse($date);
-        $bookings = $dropzone->bookings()->where('jump_date',$myDate)->orderBy('jump_time')->get();
+        $bookings = $dropzone
+                        ->bookings()
+                        ->where('jump_date',$myDate)
+                        ->where('is_pending',false)
+                        ->orderBy('jump_time')
+                        ->get();
 
         $zoneFile = array();
         array_push($zoneFile,array(

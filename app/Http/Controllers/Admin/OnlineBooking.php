@@ -1305,7 +1305,10 @@ class OnlineBooking extends Controller
         $queryDate = Carbon::parse($date)->format('Y-m-d');
         Log::info($queryDate);
 
-        $bookings = Booking::where('dropzone_id',$dropzone)->where('jump_date', $queryDate)->orderBy('jump_time')->get();
+        $bookings = Booking::where('dropzone_id',$dropzone)
+                    ->where('jump_date', $queryDate)
+                    ->where('is_pending', false)
+                    ->orderBy('jump_time')->get();
 
         if($bookings->count() == 0) return [];
 
