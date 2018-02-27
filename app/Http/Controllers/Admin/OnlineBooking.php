@@ -1334,5 +1334,49 @@ class OnlineBooking extends Controller
         return view('pdf/openPayReceipt')->with('date',Carbon::parse($date)->format('Y-m-d'))->with('dz',$dropzone);
     }
 
+    /*
+     * Verify OpenPay  Amounts
+     */
+    public function verifyAmountsWithOpenPay ($from = null, $to = null) {
+
+        $from = ( isset($from) ) ? Carbon::parse($from) : Carbon::now()->subMonth() ;
+        $to = ( isset($to) ) ? Carbon::parse($to) : Carbon::now();
+        $results = [];
+        $payments = Payment::where('type', 'LIKE', 'OPENPAY%')
+                            ->whereNotNull('openpay_trans_id')
+                            ->whereBetween('created_at', [$from, $to])
+                            ->get();
+        
+        foreach ($payments as $pay) {
+            $remoteCharge = null;
+            try {
+                $remoteCharge = $this->_openpay->charges->get($pay->openpay_trans_id);               
+            } catch (\OpenpayApiTransactionError $e) {
+                Log::error($e->getdescription());
+            } catch (\OpenpayApiRequestError $e) {
+                Log::error($e->getdescription());
+            } catch (\OpenpayApiConnectionError $e) {
+                Log::error($e->getdescription());
+            } catch (\OpenpayApiAuthError $e) {
+                Log::error($e->getdescription());
+            } catch (\OpenpayApiError $e) {
+                Log::error($e->getdescription());
+            } catch (Exception $e) {
+                Log::error($e->getdescription());
+            }
+
+            if ($remoteCharge!= null) {
+                array_push(
+                    $results,
+                    'TRANSACTION ID (' . $pay->openpay_trans_id . ' / ' . $remoteCharge->id . ')'
+                    . ' | LOCAL DB AMOUNT: ' . $pay->amount
+                    . ' | OPENPAY AMOUNT: ' . $remoteCharge->amount
+                    . ' -----> ' . (($pay->amount===$remoteCharge->amount) ? 'MATCH' : 'NO MATCH')
+                );
+            }
+        }
+        return $results;
+    }
+
 } // END CLASS
 

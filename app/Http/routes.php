@@ -326,6 +326,7 @@ Route::group([
         Route::get('/payments/{payment}/conciliate/decline','Admin\Payments@decline')->name('admin.payments.conciliate.decline');
 
         Route::get('/payments/openpay/{verified?}','Admin\Payments@openPayPanel')->name('admin.payments.openpay');
+        Route::get('/payments/conciliate/openpay/{from?}/{to?}','Admin\OnlineBooking@verifyAmountsWithOpenPay')->name('admin.payments.conciliate.openpay.date');
         Route::get('/payments/date/openpay/{from?}/{to?}','Admin\Payments@openPayPanelByDate')->name('admin.payments.openpay.date');
 
 
