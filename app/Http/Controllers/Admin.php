@@ -203,7 +203,12 @@ class Admin extends BaseController
         if($dropzone==null) return redirect()->back();
 
         $myDate = Carbon::parse($date);
-        $bookings = $dropzone->bookings()->where('jump_date',$myDate)->orderBy('jump_time')->get();
+        $bookings = $dropzone
+                        ->bookings()
+                        ->where('jump_date',$myDate)
+                        ->where('is_pending',false)
+                        ->orderBy('jump_time')
+                        ->get();
 
         return view('pages/admin/bookings/byDate')
             ->with('dz',$dropzone)
