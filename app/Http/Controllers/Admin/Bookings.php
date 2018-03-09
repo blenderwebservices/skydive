@@ -1416,8 +1416,9 @@ class Bookings extends Controller
         if($dropzone==null) return redirect()->back();
 
         $bookings = Booking::where('is_pending',true)
-            ->where('created_at','>=',$dSta)
-            ->where('created_at','<=',$dEnd)
+            ->whereBetween('created_at', [$dSta, $dEnd->addDay()])
+            // ->where('created_at','>=',$dSta)
+            // ->where('created_at','<=',$dEnd)
             ->where('dropzone_id','=',$dz)
             ->orderBy('jump_date')
             ->get();
