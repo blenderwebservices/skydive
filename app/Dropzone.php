@@ -74,6 +74,7 @@ class Dropzone extends Model
             ->whereBetween('booking.jump_date',array($monday,$sunday))
             ->where('dropzone_id',$this->id)
             ->whereNull('booking.deleted_at')
+            ->where('booking.is_pending', false)
             ->count();
         return $count;
     }
@@ -279,6 +280,7 @@ class Dropzone extends Model
         return $this
                 ->bookings()
                 ->whereBetween('jump_date',array($monday,$sunday))
+                ->where('is_pending', false)
                 ->count();
     }
 

@@ -40,10 +40,13 @@ class OnlineBooking extends Controller
 
         // PRODUCTION MODE CREDENTIALS HARCODED?
         $this->_openpay = \Openpay::getInstance('m2ebhc55gei4camqqsmp','sk_fba3283cafdc43b8be0e024fae43b3d1');
+        $prodMode = true;
 
-        //SANDBOX MODE CREDENTIALS HARCODED?
+        // // SANDBOX MODE CREDENTIALS HARCODED?
         // $this->_openpay = \Openpay::getInstance('mk7e0z5xras6v7qblvuo','sk_dfb8342ae7624e37bb885bab1902d5e1');
-        \Openpay::setProductionMode(true);
+        // $prodMode = false;
+        
+        \Openpay::setProductionMode($prodMode);
     }
 
     public function selectionDropzone(){
@@ -980,7 +983,7 @@ class OnlineBooking extends Controller
         $this->openPaySendMails($booking);
 
         $request->session()->flush();
-        return redirect()->route('my.booking.myBookingInfo',[$booking->code]);
+        return redirect()->route('my.booking.code',[$booking->code]);
     }
 
     /**
@@ -1315,19 +1318,18 @@ class OnlineBooking extends Controller
 
         // OBTAIN PAYMENTS FROM BOOKINGS
         foreach ($bookings as $b) {
-            $p = $b->payments()->where('type', 'LIKE', 'OPENPAY%')->first();
-            if($p!=null){
-                $cardData = json_decode($p->additional_data,true);
-                $p->cardData = $cardData;
-                $p->bdesc = $b->customers()->count()." x ".$b->getJump()->description." (Reserva #".$b->code.")";
-                array_push($openPayPayments, $p);
+            $p = $b->payments()->where('type', 'LIKE', 'OPENPAY%')->get();
+
+            if (count($p) > 0)
+            foreach ($p as $pay) {   
+                $cardData = json_decode($pay->additional_data,true);
+                $pay->cardData = $cardData;
+                $pay->bdesc = $b->customers()->count()." x ".$b->getJump()->description." (Reserva #".$b->code.")";
+                array_push($openPayPayments, $pay);
             }
         }
 
-        if(count($openPayPayments) > 0)
-            return $openPayPayments;
-        else
-            return [];
+        return (count($openPayPayments) > 0) ? $openPayPayments : [];
     }
 
     public function generatePdfReceipts ( $dropzone, $date) {
@@ -1368,6 +1370,10 @@ class OnlineBooking extends Controller
             if ($remoteCharge!= null) {
                 array_push(
                     $results,
+                    'DATE '.$pay->created_at->format('Y-m-d')
+                    .' | BOOKING ('. $pay->booking->code
+                    .') | CUSTOMER ('. $pay->booking->org_name
+                    .') | '.
                     'TRANSACTION ID (' . $pay->openpay_trans_id . ' / ' . $remoteCharge->id . ')'
                     . ' | LOCAL DB AMOUNT: ' . $pay->amount
                     . ' | OPENPAY AMOUNT: ' . $remoteCharge->amount

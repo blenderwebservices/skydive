@@ -116,7 +116,8 @@ class Booking extends Model
     }
 
     public function getDepositTotal () {
-        $deposit = $this->getJump()->desired_deposit;
+        // Adds default deposit of $1000
+        $deposit = ($this->getJump()->desired_deposit != 0) ? $this->getJump()->desired_deposit : 1000 ;
         $qty = $this->customers->count();
 
         if($qty>1){
@@ -288,6 +289,14 @@ class Booking extends Model
     }
 
     public function getReservationDiffExisting () {
-        return intval(round(($this->getReservationTotal()-$this->getPaymentsTotal()) * 1.05));
+        $jump = $this->getJump();
+
+        switch ($jump->type) {
+            case 'T-JUMP':
+                intval(round(($this->getReservationTotal()-$this->getPaymentsTotal()) * 1.05));
+                break;
+            default:
+                intval(round($this->getReservationTotal()-$this->getPaymentsTotal()));
+        }
     }
 }
