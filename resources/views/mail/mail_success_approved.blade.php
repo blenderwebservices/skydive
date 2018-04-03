@@ -281,7 +281,9 @@
     <table style="margin-top: 10px;margin-bottom:20px;padding: 0 20px 0 20px">
         <tbody>
         <tr>
-            <td>Entrega en USB para cualquiera de las tres opciones (editado y musicalizado)</td>
+            <td>
+                Entrega sin costo en digital para cualquiera de las tres opciones (editado y musicalizado), en Smartphone, tablet, pc o con costo adicional en USB
+            </td>
         </tr>
         </tbody>
     </table>

@@ -170,7 +170,14 @@
                                                         <li>5 min de grabación desde el momento de tu preparación hasta el momento del aterrizaje.</li>
                                                         <li>Servicio <strong>Individual</strong></li>
                                                     </ul>
-                                                    <p>Entrega en USB para cualquiera de las dos opciones editado y musicalizado</p>
+                                                    <h3>Servicio Gold (Los dos anteriores):</h3>
+                                                    <ul>
+                                                        <li>$1,900.00</li>
+                                                        <li>Combinación de ambas tomas (video de mano y del camarógrafo) en un solo video, además de las fotos que te tomará en camarógrafo.</li>
+                                                        <li>Servicio Individual.</li>
+                                                        <li>Sujeto a disponibilidad en salto T-Jump.</li>
+                                                    </ul>
+                                                    <p>Entrega sin costo en digital para cualquiera de las tres opciones (editado y musicalizado), en Smartphone, tablet, pc o con costo adicional en USB</p>
                                                     <p style="color:red;">
                                                         Este servicio es opcional y el costo es aparte del precio del salto tandem.
                                                     </p>

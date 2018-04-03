@@ -355,7 +355,6 @@
                     <li>Servicio Individual.</li>
                     <li>Sujeto a disponibilidad en salto T-Jump.</li>
                 </ul>
-
                 <h3>Servicio Gold (Los dos anteriores):</h3>
                 <ul>
                     <li>$1,900.00</li>
@@ -363,6 +362,12 @@
                     <li>Servicio Individual.</li>
                     <li>Sujeto a disponibilidad en salto T-Jump.</li>
                 </ul>
+                <p>
+                    Entrega sin costo en digital para cualquiera de las tres opciones (editado y musicalizado), en Smartphone, tablet, pc o con costo adicional en USB
+                </p>
+                <p style="color:red;">
+                    Este servicio es opcional y el costo es aparte del precio del salto tandem.
+                </p>
                 <h3>¿Tienes tu GO PRO?</h3>
                 <ul>
                     <li>$ 500.00 pesos. (Solo pago en efectivo)</li>

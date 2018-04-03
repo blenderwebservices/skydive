@@ -459,14 +459,14 @@
 
         $(document).ready(function() {
             // PRODUCTION DATA
-            OpenPay.setId('m2ebhc55gei4camqqsmp');
-            OpenPay.setApiKey('pk_b6b39458ae2a47c9b22617239668f24d');
-            var sandbox = false;
+            // OpenPay.setId('m2ebhc55gei4camqqsmp');
+            // OpenPay.setApiKey('pk_b6b39458ae2a47c9b22617239668f24d');
+            // var sandbox = false;
 
             // SANDBOX DATA
-            // OpenPay.setId('mk7e0z5xras6v7qblvuo');
-            // OpenPay.setApiKey('pk_d884a8ace1514b91b05ed0c21c6bae1f');
-            // var sandbox = true;
+            OpenPay.setId('mk7e0z5xras6v7qblvuo');
+            OpenPay.setApiKey('pk_d884a8ace1514b91b05ed0c21c6bae1f');
+            var sandbox = true;
 
             OpenPay.setSandboxMode(sandbox);
 
