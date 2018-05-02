@@ -45,44 +45,44 @@ return [
     */
 
     'connections' => [
-
-        'sqlite' => [
-            'driver'   => 'sqlite',
-            'database' => database_path('database.sqlite'),
-            'prefix'   => '',
-        ],
-
+        /*
         'mysql' => [
             'driver'    => 'mysql',
-            'host'      => env('DB_HOST','localhost'),
-            'database'  => env('DB_DATABASE','skydive_reservations'),
-            'username'  => env('DB_USERNAME','skydive_rsvt'),
-            'password'  => env('DB_PASSWORD','Y2EuumOzHH%g'),
+            'host'      => 'skd-prod.co2qlrtpeysw.us-east-2.rds.amazonaws.com',
+            'database'  => 'skydive_cuautla',
+            'username'  => 'araque',
+            'password'  => '1q2w3e4rAraque',
             'charset'   => 'utf8',
             'collation' => 'utf8_unicode_ci',
+            'port'      => '3306',
             'prefix'    => '',
             'strict'    => false,
         ],
-
-        'pgsql' => [
-            'driver'   => 'pgsql',
-            'host'     => env('DB_HOST', 'localhost'),
-            'database' => env('DB_DATABASE', 'forge'),
-            'username' => env('DB_USERNAME', 'forge'),
-            'password' => env('DB_PASSWORD', ''),
-            'charset'  => 'utf8',
-            'prefix'   => '',
-            'schema'   => 'public',
+        
+        'mysql' => [
+            'driver'    => 'mysql',
+            'host'      => '35.226.205.234',
+            'database'  => 'skydive_cuautla',
+            'username'  => 'skd_user',
+            'password'  => 'oMm3IJI7FDr70fML',
+            'charset'   => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+            'port'      => '3306',
+            'prefix'    => '',
+            'strict'    => false,
         ],
-
-        'sqlsrv' => [
-            'driver'   => 'sqlsrv',
-            'host'     => env('DB_HOST', 'localhost'),
-            'database' => env('DB_DATABASE', 'forge'),
-            'username' => env('DB_USERNAME', 'forge'),
-            'password' => env('DB_PASSWORD', ''),
-            'charset'  => 'utf8',
-            'prefix'   => '',
+        */
+        'mysql' => [
+            'driver'    => 'mysql',
+            'host'      => 'localhost',
+            'database'  => 'skydive_cuautla',
+            'username'  => 'root',
+            'password'  => '@araque',
+            'charset'   => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+            'port'      => '3306',
+            'prefix'    => '',
+            'strict'    => false,
         ],
 
     ],

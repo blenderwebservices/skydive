@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'env' => env('APP_ENV','production'),
+    'env' => env('APP_ENV','development'),
 
     /*
     |--------------------------------------------------------------------------
@@ -91,7 +91,7 @@ return [
     |
     */
 
-    'key' => env('APP_KEY','base64:65Yovk2yOxiHBj6056FZOSenIH7BzCd3Aqqv9UNCmjQ='),
+    'key' => env('APP_KEY','base64:EzQJGdPdk8y/yDerpGa3hE9SnMAVaBYKGJFCXoZBO2Q='),
 
     'cipher' => 'AES-256-CBC',
 
@@ -108,7 +108,7 @@ return [
     |
     */
 
-    'log' => env('APP_LOG', 'single'),
+    'log' => env('APP_LOG', 'daily'),
 
     /*
     |--------------------------------------------------------------------------

@@ -134,6 +134,13 @@ Route::group([
     Route::get('/landing/vete-de-pinta', 'BasicRoutes@landingPromoUnam')->name('landing.unam');
     Route::post('/landing/vete-de-pinta', 'BasicRoutes@landingPromoUnamDo')->name('landing.unam.do');
 
+    /**
+     * Management Charts Routes
+     */
+    Route::get('/api/v1/seller-types', 'Admin\ApiService@apiGetSellerTypes')->name('api.get.sellerTypes');
+    Route::get('/api/v1/sellers', 'Admin\ApiService@apiGetSellers')->name('api.get.sellers');
+    Route::get('/api/v1/dropzones', 'Admin\ApiService@apiGetDropzones')->name('api.get.dropzones');
+    Route::get('/api/v1/metrics', 'Admin\ApiService@apiGetCharts')->name('api.get.metrics');
 });
 
 /*
