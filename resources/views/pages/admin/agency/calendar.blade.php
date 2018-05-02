@@ -9,72 +9,72 @@
 
 @section('content')
 
-        <div class="row">
-            <div class="col-md-8 col-xs-12">
-            @if($dz->id==2)
-                <div class="box box-danger animated fadeInDown">
-            @elseif($dz->id==3)
-                <div class="box box-warning animated fadeInDown">
-            @elseif($dz->id==1)
-                <div class="box box-primary animated fadeInDown">
-            @endif
-                    <form action="" method="post">
-                        <div class="box-header with-border">
-                            <h3 class="box-title">{{ $dz->name }}</h3>
-                            <div class="form-group">
-                                <label class="col-sm-2 control-label" for="dz">Change Dropzone</label>
-                                <select class="col-sm-10" name="dz" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
-                                    @foreach($dzs as $d)
-                                        @if($d->id == $dz->id)
-                                            <option selected value="{{ route('agency.month',['dropzone'=>$d->id]) }}">{{ $d->name }}</option>
-                                        @else
-                                            <option value="{{ route('agency.month',['dropzone'=>$d->id]) }}">{{ $d->name }}</option>
-                                        @endif
-                                    @endforeach
-                                </select>
+<div class="row">
+    <div class="col-md-8 col-xs-12">
+    @if($dz->id==2)
+        <div class="box box-danger animated fadeInDown">
+    @elseif($dz->id==3)
+        <div class="box box-warning animated fadeInDown">
+    @elseif($dz->id==1)
+        <div class="box box-primary animated fadeInDown">
+    @endif
+            <form action="" method="post">
+                <div class="box-header with-border">
+                    <h3 class="box-title">{{ $dz->name }}</h3>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label" for="dz">Change Dropzone</label>
+                        <select class="col-sm-10" name="dz" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
+                            @foreach($dzs as $d)
+                                @if($d->id == $dz->id)
+                                    <option selected value="{{ route('agency.month',['dropzone'=>$d->id]) }}">{{ $d->name }}</option>
+                                @else
+                                    <option value="{{ route('agency.month',['dropzone'=>$d->id]) }}">{{ $d->name }}</option>
+                                @endif
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div id="calendar">
+
                             </div>
                         </div>
-                        <div class="box-body">
-                            <div class="row">
-                                <div class="col-lg-12">
-                                    <div id="calendar">
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
 
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
+    <div class="col-md-4 col-xs-12">
+        @if($dz->id==2)
+        <div class="box box-danger animated fadeInDown">
+        @elseif($dz->id==3)
+        <div class="box box-warning animated fadeInDown">
+        @elseif($dz->id==1)
+        <div class="box box-primary animated fadeInDown">
+        @endif
+            <div class="box-header with-border">
+                <div id="div1-title">
+                    <h4 class="box-title" id="title">Reserva con Agencia | {{ $dz->name }}</h4>
                 </div>
             </div>
-            <div class="col-md-4 col-xs-12">
-                @if($dz->id==2)
-                    <div class="box box-danger animated fadeInDown">
-                @elseif($dz->id==3)
-                    <div class="box box-warning animated fadeInDown">
-                @elseif($dz->id==1)
-                    <div class="box box-primary animated fadeInDown">
-                @endif
-                    <div class="box-header with-border">
-                        <div id="div1-title">
-                            <h4 class="box-title" id="title">Availability in {{ $dz->name }}</h4>
-                        </div>
-                    </div>
-                    <div class="box-footer">
-                        <h3>Agency Commission</h3>
-                        <h4>
-                            @if(\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->is_partner_commission!=0)
-                                $ {{ \Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->is_partner_commission }} MXN
-                            @else
-                                N/A ($ 0.00 MXN)
-                            @endif
-                        </h4>
-                    </div>
-                    <div class="box-body" id="div1">
-                            <p>Select a Date</p>
-                    </div>
-
-                </div>
+            <div class="box-body" id="div1" style="text-align: center;">
+                    <p>Select a Date</p>
             </div>
+            <div class="box-footer">
+                <h4 style="text-align: center;">
+                    @if(\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->is_partner_commission!=0)
+                        $ {{ \Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->is_partner_commission }} MXN
+                    @else
+                        N/A ($ 0.00 MXN)
+                    @endif
+                </h4>
+            </div>
+        </div>
+    </div>
+</div>  
 
 
 @endsection
@@ -126,7 +126,7 @@
                             $("#div1").html("<h4>"+date+"</h4>");
                             for(i=0;i<result.length;i++){
 
-                                $("#div1").append("<a style='width: 40%' href='/admin/agency/new/"+{{ $dz->id }}+"/"+String(result[i].hour)+"/"+date
+                                $("#div1").append("<a href='/admin/agency/new/"+{{ $dz->id }}+"/"+String(result[i].hour)+"/"+date
                                         +"' class='btn btn-primary btn-flat'>"+String(result[i].hour)+" | Available <a><br>");
 
                             }
@@ -136,6 +136,7 @@
                             $("#div1").html("<h4>"+date+"</h4>");
                             $("#div1").append("<p>No Availability</p>");
                         }
+                        scrollTop();
                     },
                     error: function(result){
                         $("#div1").html("<h4>"+date+"</h4>");
@@ -144,6 +145,13 @@
                 });
             }
         });
+
+        function scrollTop() {
+            
+            $('html, body').animate({
+                scrollTop: $("#title").offset().top
+            }, 1000);
+        }
 
     </script>
 

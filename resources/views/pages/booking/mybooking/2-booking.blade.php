@@ -39,11 +39,11 @@
                                             </tr>
                                         @elseif($b->is_confirmed==1)
                                             <tr>
-                                                <td colspan="2" class="warning text-center" style="color: darkorange; font-weight: bold">Reservación No Confirmada</td>
+                                                <td colspan="2" class="warning text-center" style="color: darkorange; font-weight: bold">Reservación por confirmar</td>
                                             </tr>
                                         @else
                                             <tr>
-                                                <td colspan="2" class="danger text-center" style="color: darkred; font-weight: bold">Reservación NO Confirmada</td>
+                                                <td colspan="2" class="danger text-center" style="color: darkred; font-weight: bold">Reservación por Confirmar</td>
                                             </tr>
                                         @endif
                                     </table>
@@ -128,7 +128,7 @@
                                 <div class="row">
                                 <div class="col-md-12">
                                     <p class="text-muted text-center">
-                                        Por favor, indique que usted <span style="color: darkred;">ENTIENDE Y ESTA DE ACUERDO</span> con las siguientes condiciones.
+                                        Por favor, tenga en consideración que todos aquellos que se propongan a realizar un el salto deben <span style="color: darkred;">ENTIENDER Y ESTAR DE ACUERDO</span> con las siguientes condiciones.
                                     </p>
                                     <div class="form-group">
                                         <div class="checkbox">

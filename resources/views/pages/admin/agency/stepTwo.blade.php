@@ -89,60 +89,51 @@
                         <hr class="dotted">
                         <h3 class="">Jumpers</h3>
                         @for($i=1; $i<=$qty; $i++)
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <table class="table table-responsive">
-                                        @if($i==1)
-                                            <tr>
-                                                <td>#{{ $i }}</td>
-                                                <td>
-                                                    {{ FormFacade::text('first_name'.$i, null, array('required'=>'required', 'class'=>'form-control', 'placeholder'=>'Org. Name')) }}
-                                                </td>
-                                                <td>
-                                                    {{ FormFacade::text('last_name'.$i, null, array('required'=>'required', 'class'=>'form-control', 'placeholder'=>'Org. Lastname')) }}
-                                                </td>
-                                                <td>
-                                                    {{ FormFacade::email('email'.$i, null, array('required'=>'required', 'class'=>'form-control', 'placeholder'=>'Org. Email')) }}
-                                                </td>
-                                                <td>
-                                                    {{ FormFacade::text('phone'.$i, null, array('required'=>'required', 'class'=>'form-control', 'placeholder'=>'Org. Phone')) }}
-                                                </td>
-                                                <td>
-                                                    {{ FormFacade::text('price'.$i, null, array('class'=>'form-control','disabled'=>'disabled', 'placeholder'=>'Price', 'id'=>'price'.$i)) }}
-                                                    {{ FormFacade::text('price'.$i, null, array('class'=>'form-control', 'style'=>'display:none', 'placeholder'=>'Price', 'id'=>'price'.$i)) }}
-                                                </td>
-                                                <td style="display: none">
-                                                    <div class="form-group">
-                                                        {{ FormFacade::radio('is_leader', $i, true) }}
-                                                        <label for="leader" class="control-label">Leader</label>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        @else
-                                            <tr>
-                                                <td>#{{ $i }}</td>
-                                                <td>
-                                                    {{ FormFacade::text('first_name'.$i, null, array('class'=>'form-control', 'placeholder'=>'First Name')) }}
-                                                </td>
-                                                <td>
-                                                    {{ FormFacade::text('last_name'.$i, null, array('class'=>'form-control', 'placeholder'=>'Last Name')) }}
-                                                </td>
-                                                <td>
-                                                    {{ FormFacade::email('email'.$i, null, array('class'=>'form-control','disabled'=>'disabled', 'placeholder'=>'Email')) }}
-                                                </td>
-                                                <td>
-                                                    {{ FormFacade::text('phone'.$i, null, array('class'=>'form-control','disabled'=>'disabled', 'placeholder'=>'Phone')) }}
-                                                </td>
-                                                <td>
-                                                    {{ FormFacade::text('price'.$i, null, array('class'=>'form-control','disabled'=>'disabled', 'placeholder'=>'Price', 'id'=>'price'.$i)) }}
-                                                    {{ FormFacade::text('price'.$i, null, array('class'=>'form-control', 'style'=>'display:none', 'placeholder'=>'Price', 'id'=>'price'.$i)) }}
-                                                </td>
-                                            </tr>
-                                        @endif
-
-                                    </table>
+                        @if($i==1)
+                            <div class="row" style="margin: 0">
+                                <div class="col-md-2 col-xs-12" style="padding: 0">
+                                    <h4>Organizer</h4>
+                                </div>
+                                <div class="col-md-2 col-xs-12" style="padding: 0">
+                                    {{ FormFacade::text('first_name'.$i, null, array('required'=>'required', 'class'=>'form-control', 'placeholder'=>'First Name')) }}
+                                </div>
+                                <div class="col-md-2 col-xs-12" style="padding: 0">
+                                    {{ FormFacade::text('last_name'.$i, null, array('required'=>'required', 'class'=>'form-control', 'placeholder'=>'Last Name')) }}
+                                </div>
+                                <div class="col-md-2 col-xs-12" style="padding: 0">
+                                    {{ FormFacade::email('email'.$i, null, array('required'=>'required', 'class'=>'form-control', 'placeholder'=>'Email')) }}
+                                </div>
+                                <div class="col-md-2 col-xs-12" style="padding: 0">
+                                    {{ FormFacade::text('phone'.$i, null, array('required'=>'required', 'class'=>'form-control', 'placeholder'=>'Phone')) }}
+                                </div>
+                                <div class="col-md-2 col-xs-12" style="padding: 0">
+                                    {{ FormFacade::text('price'.$i, null, array('class'=>'form-control','disabled'=>'disabled', 'placeholder'=>'Price', 'id'=>'price'.$i)) }}
+                                    {{ FormFacade::text('price'.$i, null, array('class'=>'form-control', 'style'=>'display:none', 'placeholder'=>'Price', 'id'=>'price'.$i)) }}
+                                </div>
+                                <div style="display: none">
+                                    <div class="form-group">
+                                        {{ FormFacade::radio('is_leader', $i, true) }}
+                                        <label for="leader" class="control-label">Leader</label>
+                                    </div>
                                 </div>
                             </div>
+                        @else
+                            <div class="row" style="margin: 0">
+                                <div class="col-md-2 col-xs-12" style="padding: 0">
+                                <h4>Pax #{{ $i }}</h4>
+                                </div>
+                                <div class="col-md-3 col-xs-12" style="padding: 0">
+                                    {{ FormFacade::text('first_name'.$i, null, array('class'=>'form-control', 'placeholder'=>'First Name')) }}
+                                </div>
+                                <div class="col-md-3 col-xs-12" style="padding: 0">
+                                    {{ FormFacade::text('last_name'.$i, null, array('class'=>'form-control', 'placeholder'=>'Last Name')) }}
+                                </div>
+                                <div class="col-md-4 col-xs-12" style="padding: 0">
+                                    {{ FormFacade::text('price'.$i, null, array('class'=>'form-control','disabled'=>'disabled', 'placeholder'=>'Price', 'id'=>'price'.$i)) }}
+                                    {{ FormFacade::text('price'.$i, null, array('class'=>'form-control', 'style'=>'display:none', 'placeholder'=>'Price', 'id'=>'price'.$i)) }}
+                                </div>
+                            </div>
+                        @endif
                         @endfor
 
                         <hr class="dotted">

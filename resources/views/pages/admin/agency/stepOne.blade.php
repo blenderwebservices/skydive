@@ -52,11 +52,25 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-xs-6 col-sm-3">
+                        <div class="col-xs-12 col-sm-3">
                             <div class="form-group">
-                                <label for="people" class="control-label" >People Quantity <span style="color: red;">( Max. {{ $sc->capacity-$dz->getBookingsPaxHours($date,$sc->hour) }} )</span></label>
-
+                                <label for="people" class="control-label" >People Quantity
+                                    <br>
+                                    <span style="color: red;">( Max. {{ $sc->capacity-$dz->getBookingsPaxHours($date,$sc->hour) }} )</span></label>
+                                    <select name="people" class="form-control" required="required">
+                                        <?php 
+                                        $max = $sc->capacity-$dz->getBookingsPaxHours($date,$sc->hour);
+                                        $limit = ($max >= 4) ? 4 : $max;
+                                        ?>
+                                        @for($i = 1; $i <= $limit ; $i++ )
+                                        <option value="{{$i}}">
+                                            {{$i}} pax
+                                        </option>
+                                        @endfor
+                                    </select>
+                                    <!--
                                     {{ FormFacade::number('people',null, array('class'=>'form-control', 'required'=>'required', 'placeholder'=>'1','min'=>'1' , 'id'=>'people', 'title'=>'Max '.($sc->capacity-$dz->getBookingsPaxHours($date,$sc->hour)) ) ) }}
+                                    -->
                                 </div>
                             </div>
                         </div>

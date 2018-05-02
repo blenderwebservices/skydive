@@ -52,7 +52,7 @@
                         <div class="col-xs-4 pull-left">
                             <a href="{{ route('admin.users.index') }}" class="btn btn-danger btn-block btn-flat">Go Back</a>
                             <div class="form-group">
-                                <input type="checkbox" class="checkbox-inline" value="activate" name="activate">
+                                <input type="checkbox" class="checkbox-inline" value="activate" name="activate" checked>
                                 <label for="activate" class="control-label"> Also Activate</label>
                                 <p class="text-muted">Mark this to Activate the User on Registration</p>
                             </div>
