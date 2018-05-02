@@ -620,7 +620,7 @@ class Admin extends BaseController
                     ->from('info@skydivecuautla.com','Reservaciones '.$b->dropzone->name);
             });
 
-        Session::flash('alert-success','Booking #'.$b->code.' Successfully Created');
+        Session::flash('alert-success','Booking #'.$b->code.' of '.$b->org_name.' ('.$b->org_email.') Successfully Created');
         return redirect()->route('agency.month',[$dz->id]);
     }
 
@@ -1553,7 +1553,7 @@ class Admin extends BaseController
      */
     public function checkDiverMain () {
         $dz = Dropzone::find(1);
-        $divers = Booking::where('jump_date','2018-05-07')
+        $divers = Booking::where('jump_date','2030-05-07')
                     ->where('budget','DIVER')
                     ->orWhere('budget','STAFF')
                     ->get();
@@ -1666,7 +1666,7 @@ class Admin extends BaseController
      * Frequent Client Main
      */
     public function checkFrequentMain () {
-        $divers = Booking::where('jump_date','2018-05-07')
+        $divers = Booking::where('jump_date','2030-05-07')
             ->where('budget','FREQUENT')
             ->get();
 

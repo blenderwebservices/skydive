@@ -1346,7 +1346,7 @@ class Bookings extends Controller
         $b->follow_date = $jump_date->addWeek();
         $b->comments = 'N/A';
         $b->is_confirmed = 3; // Crear usuario onlinebooking
-        $b->seller_id = 1;
+        $b->seller_id = Sentinel::getUser()->id;
         if($dz->getPromoActive()!=null){
             $b->promo_id = $dz->getPromoActive()->id;
         }

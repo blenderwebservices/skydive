@@ -852,7 +852,7 @@ class OnlineBooking extends Controller
                 Session::flash('alert-danger','Código Expirado');
                 return redirect()->route('my.booking');
             }
-            if($booking->promo_id!=null AND $booking->jump_date->format('d-m-Y')=='07-05-2018'){
+            if($booking->promo_id!=null AND $booking->jump_date->format('d-m-Y')=='07-05-2030'){
                 return view('pages/booking/mybooking/frequentClient/1-frequent')->with('b',$booking)->with('dz',$booking->dropzone);
             }
             if($booking->is_pending){
@@ -1015,7 +1015,7 @@ class OnlineBooking extends Controller
             return redirect()->back();
         }
 
-        $jump_date = Carbon::parse('2018-05-07');
+        $jump_date = Carbon::parse('2030-05-07');
         $jump_time = '10:00:00';
 
         // INICIO New Booking
@@ -1028,7 +1028,7 @@ class OnlineBooking extends Controller
         $booking->comments = 'N/A';
         $booking->is_confirmed = 3; // Crear usuario onlinebooking
         $booking->is_pending = false;
-        $booking->seller_id = 1;
+        $booking->seller_id = Sentinel::getUser()->id;
         $booking->promo_id = ($dz->getPromoActive() != null) ? $dz->getPromoActive()->id : null;
 
         $booking->org_name = $request->get('first_name').' '.$request->get('last_name');
@@ -1050,7 +1050,7 @@ class OnlineBooking extends Controller
                 'multimedia_id'=>null,
                 'is_leader'=>true,
                 'has_jumped'=>false,
-                'has_price'=>5000,
+                'has_price'=>50000,
                 'clave_budget'=>'ASSOCIATE BOOKING',
             ]
         );
@@ -1089,7 +1089,7 @@ class OnlineBooking extends Controller
         $booking->follow_date = $request->session()->get('follow_date');
         $booking->comments = $request->session()->get('comments');
         $booking->is_confirmed = 2;
-        $booking->seller_id = 3;
+        $booking->seller_id = 2; // hector@skydivecuautla.com
         $booking->is_pending = false;
         $booking->promo_id = ($dz->getPromoActive()!=null) ? $dz->getPromoActive()->id : null;
         
