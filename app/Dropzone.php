@@ -61,12 +61,31 @@ class Dropzone extends Model
             ->first();
     }
     
-    public function bookingsPax(){
-        $monday = Carbon::today();
-        if($monday->dayOfWeek!=Carbon::MONDAY){
-            $monday = new Carbon('last monday');
+    public function bookingsPax($week=null){
+        $monday = null;
+        $sunday = null;
+
+        if ($week == null) {
+            $monday = Carbon::today();
+            if($monday->dayOfWeek!=Carbon::MONDAY){
+                $monday = new Carbon('last monday');
+            }
+            $sunday = $monday->copy()->addDays(7);
+
+        } else {
+            $week = Carbon::parse($week);
+            $monday = null;
+            if($week->dayOfWeek==Carbon::MONDAY){
+                $monday = $week;
+            } else {
+                $monday = Carbon::parse('last monday');
+            }
+
+            $sunday = $monday->copy()->addDays(7);
         }
-        $sunday = $monday->copy()->addDays(7);
+
+        $monday->setTime(0,0,0);
+        $sunday->setTime(23,59,59);
 
         $count = DB::table('booking')
             ->select('booking.id','booking.code,booking_customer.customer_id')
@@ -270,13 +289,28 @@ class Dropzone extends Model
                  ->first();
     }
 
-    public function getThisWeekBookingCount () {
-        $monday = Carbon::today();
-        if($monday->dayOfWeek!=Carbon::MONDAY){
-            $monday = new Carbon('last monday');
-        }
-        $sunday = $monday->copy()->addDays(7);
+    public function getThisWeekBookingCount ($week = null) {
+        $monday = null;
+        $sunday = null;
 
+        if ($week == null) {
+            $monday = Carbon::today();
+            if($monday->dayOfWeek!=Carbon::MONDAY){
+                $monday = new Carbon('last monday');
+            }
+            $sunday = $monday->copy()->addDays(7);
+        } else {
+            $week = Carbon::parse($week);
+            if($week->dayOfWeek==Carbon::MONDAY){
+                $monday = $week;
+            } else {
+                $monday = Carbon::parse('last monday');
+            }
+            $sunday = $monday->copy()->addDays(7);
+        }
+
+        $monday->setTime(0,0,0);
+        $sunday->setTime(23,59,59);
         return $this
                 ->bookings()
                 ->whereBetween('jump_date',array($monday,$sunday))
