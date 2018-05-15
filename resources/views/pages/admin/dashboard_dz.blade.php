@@ -24,7 +24,7 @@
                 <div class="small-box bg-aqua">
             @endif
                 <div class="inner">
-                        <h3>{{ $d->bookingsPax() }} PAX<small style="color: whitesmoke;"> / {{ $d->getThisWeekBookingCount() }} Bookings</small></h3>
+                        <h3>{{ $d->bookingsPax($weekStart) }} PAX<small style="color: whitesmoke;"> / {{ $d->getThisWeekBookingCount($weekStart) }} Bookings</small></h3>
                         <a href="{{ route('admin.dz',['dropzone'=>$d->id]) }}" style="text-decoration: none; color: white">{{ title_case($d->name) }} <small>Week of: {{ $weekStart->format('l d \o\f M, Y') }}</small></a>
                     </div>
                     <div class="icon">
