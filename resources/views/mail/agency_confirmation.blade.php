@@ -202,39 +202,40 @@
                                     <td class="wrapper last">
                                         <table class="twelve columns">
                                             <tr>
-                                                <td>
-                                                    <h3 style="color: royalblue;">Paquetes de Foto o Video</h3>
-                                                    <h4>Foto y video - Camarógrafo Profesional</h4>
-                                                    <ul>
-                                                        <li>$1,400.00</li>
-                                                        <li>60 fotos aproximadamente.</li>
-                                                        <li>5 min de grabación desde el momento de tu preparación hasta el momento del aterrizaje.</li>
-                                                        <li>Servicio <strong>Individual</strong>.</li>
-                                                    </ul>
-                                                    <h4>Video de Mano</h4>
+                                                <td style="padding: 0 20px 0 20px">
+                                                    <h3>Video de Mano:</h3>
                                                     <ul>
                                                         <li>$1,000.00</li>
                                                         <li>Un video de aproximadamente 5 min desde el momento de tu preparación hasta el momento de tu aterrizaje, con hermosas tomas de tu vuelo sobre la zona ya con tu paracaídas abierto.</li>
                                                         <li>5 min de grabación desde el momento de tu preparación hasta el momento del aterrizaje.</li>
-                                                        <li>Servicio <strong>Individual</strong></li>
+                                                        <li>Servicio Individual.</li>
                                                     </ul>
-                                                    <h4>Si te interesan ambos servicios: </h4>
+                                                    <h3>Foto y video - Camarógrafo Profesional:</h3>
+                                                    <ul class="">
+                                                        <li>$1,400.00 MXN</li>
+                                                        <li>60 fotos aproximadamente.</li>
+                                                        <li>5 min de grabación desde el momento de tu preparación hasta el momento del aterrizaje.</li>
+                                                        <li>Servicio Individual.</li>
+                                                        <li>Sujeto a disponibilidad en salto T-Jump.</li>
+                                                    </ul>
+                                                    <h3>Servicio Gold (Los dos anteriores):</h3>
                                                     <ul>
                                                         <li>$1,900.00</li>
-                                                        <li>
-                                                            servicio de Foyo&Video con Camarografo Profesional y además el servicio de video de Mano.
-                                                        </li>
-                                                        <li>Servicio <strong>Individual</strong></li>
+                                                        <li>Combinación de ambas tomas (video de mano y del camarógrafo) en un solo video, además de las fotos que te tomará en camarógrafo.</li>
+                                                        <li>Servicio Individual.</li>
+                                                        <li>Sujeto a disponibilidad en salto T-Jump.</li>
                                                     </ul>
-                                                    <p>Entrega en USB para cualquiera de las dos opciones editado y musicalizado</p>
+                                                    <p>
+                                                        Entrega sin costo en digital para cualquiera de las tres opciones (editado y musicalizado), en Smartphone, tablet o pc. O con costo adicional en USB.
+                                                    </p>
                                                     <p style="color:red;">
                                                         Este servicio es opcional y el costo es aparte del precio del salto tandem.
                                                     </p>
-                                                    <h4>Tienes tu GO PRO?</h4>
+                                                    <h3>¿Tienes tu GO PRO?</h3>
                                                     <ul>
-                                                        <li>$500.00 pesos. (Solo pago en efectivo)</li>
+                                                        <li>$ 500.00 pesos. (Solo pago en efectivo)</li>
                                                         <li>La podemos llevar, Por seguridad ningún estudiante puede llevar nada en las manos durante la caída libre, el instructor la puede llevar por ti.</li>
-                                                        <li>Servicio <strong>Individual</strong>.</li>
+                                                        <li>Servicio Individual.</li>
                                                     </ul>
                                                 </td>
                                                 <td class="expander"></td>

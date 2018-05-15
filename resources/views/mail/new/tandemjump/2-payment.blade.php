@@ -339,7 +339,7 @@
     <table style="margin: 0 auto;margin-top:20px;">
         <tbody>
         <tr>
-        <td style="padding: 0 20px 0 20px">
+            <td style="padding: 0 20px 0 20px">
                 <h3>Video de Mano:</h3>
                 <ul>
                     <li>$1,000.00</li>
