@@ -19,6 +19,7 @@
                         To:
                         <input type="text" id="to" class="form-control" value="{{ $to }}">
                     </label>
+                    <p id="warning-text" style="color: darkred;" class="text-muted"></p>
                 </div>
             </div>
         </div>
@@ -37,7 +38,7 @@
                             <td>People</td>
                             <td>Status</td>
                             <td>Created At</td>
-                            @if( !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agencies'))
+                            @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('partners') AND !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agency'))
                                 <td>Actions</td>
                             @endif
                         </tr>
@@ -51,8 +52,8 @@
                             <td>People</td>
                             <td>Status</td>
                             <td>Created At</td>
-                            @if( !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agencies'))
-                              <td>Actions</td>
+                            @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('partners') AND !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agency'))
+                                <td>Actions</td>
                             @endif
                         </tr>
                         </tfoot>
@@ -81,15 +82,9 @@
                                 </td>
                                 <td>
                                     <b>{{ $b->customers->count() }} People</b><br>
-                                    @if($b->getLeader()!=null)
-                                        {{ $b->getLeader()->first_name.' '.$b->getLeader()->last_name}}<br>
-                                    @else
-                                        <?php
-                                        foreach($b->customers as $cus){
-                                            echo ''.$cus->first_name.' '.$cus->last_name;
-                                        }
-                                        ?>
-                                    @endif
+                                    {{ $b->org_name }} <br>
+                                    {{ $b->org_phone }} <br>
+                                    {{ $b->org_email }}
                                 </td>
                                 <td>
                                     @if($b->is_confirmed==3)
@@ -103,21 +98,14 @@
                                     @endif
                                 </td>
                                 <td>{{ with($b->created_at)->format('d M Y') }}
-                                    @if($b->seller!=null)
-                                        <br> by
-                                        <b>{{ $b->seller->email }}</b>
-                                    @else
-                                        <br>
-                                        <b>{{ $b->budget }}</b>
-                                    @endif
                                 </td>
+                                @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('partners') AND !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agency'))
                                 <td>
-                                    @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agencies'))
                                     <div class="btn-group-sm">
                                         <a href="{{ route('admin.bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
                                             <i class="fa fa-info-circle"></i>
                                         </a>
-                                        @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole(['partners','agencies']))
+                                        @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('partners') AND !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agency'))
                                             <form style="display: inline;" method="post" action="{{ route('admin.bookings.destroy',[ 'bookings' => $b->id]) }}">
                                                 {{ method_field('DELETE') }}
                                                 {{ csrf_field() }}
@@ -127,8 +115,8 @@
                                             </form>
                                         @endif
                                     </div>
-                                    @endif
                                 </td>
+                                @endif
                             </tr>
                         @endforeach
                         </tbody>
@@ -159,6 +147,7 @@
             dateFormat: 'yy-mm-dd',
             format: 'YYYY-mm-dd',
             onSelect: function(){
+                goToDate()
             }
         });
 
@@ -166,12 +155,21 @@
             dateFormat: 'yy-mm-dd',
             format: 'YYYY-mm-dd',
             onSelect: function(){
-                var from = new Date(document.getElementById('from').value)
-                var to = new Date($(this).datepicker('getDate'))
-                console.log('From: ' + from + ' / To:' + to)
-                window.location.href = '/admin/mybookings/' + from.toISOString().slice(0, 10) + '/' + to.toISOString().slice(0, 10)
+                goToDate()
             }
         });
 
+        function goToDate() {
+            var from = new Date(document.getElementById('from').value)
+            var to = new Date(document.getElementById('to').value)
+            if (to < from ) {
+                $("#warning-text").html('The date range is Incorrect...');
+                return;
+            } else {
+                $("#warning-text").html('');
+            }
+            console.log('From: ' + from + ' / To:' + to)
+            window.location.href = '/admin/mybookings/' + from.toISOString().slice(0, 10) + '/' + to.toISOString().slice(0, 10)
+        }
     </script>
 @endsection
