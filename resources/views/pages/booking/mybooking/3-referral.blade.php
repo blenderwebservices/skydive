@@ -92,6 +92,7 @@
                                     </table>
                                 </div>
                             </div>
+                            @if(false)
                             <div class="row">
                                 <div class="col-xs-10 col-xs-offset-1">
                                     @if($b->dropzone->getPromoActive()!=null)
@@ -105,6 +106,7 @@
                                     @endif
                                 </div>
                             </div>
+                            @endif
                             <div class="row">
                                 <div class="col-xs-12">
                                     <form method="post" action="{{ route('my.booking.confirm',[$b->code]) }}" role="form">
@@ -122,7 +124,7 @@
                                         @foreach($b->customers as $c)
                                             <tr>
                                                 <td>
-                                                    {{$c->Fullname() }}
+                                                    {{ $c->Fullname() }}
                                                 </td>
                                                 <td>
                                                     $ {{ $c->pivot->has_price }} MXN
@@ -202,8 +204,13 @@
                                         </tr>
                                     </table>
                                 </div>
+                                <div class="col-xs-12">
+                                    <a href="{{ route('my.booking.payment',[$b->code,1]) }}" class="btn btn-block btn-sm btn-flat btn-success">
+                                        Realizar Pago en Línea
+                                    </a>
+                                </div>
 
-                                @if($b->calculoPagarAhora()>0 and $b->getReservationDiff()!=0)
+                                @if(false)
                                     <div class="col-sm-8 col-sm-offset-2 col-xs-12 text-center">
                                         <a target="_blank" href="{{ route('my.booking.payment',[$b->code,1]) }}" class="btn btn-flat btn-block btn-success">
                                             Promoción, Paga Ahora en Línea $ {{ $b->calculoPagarAhora() }}
@@ -235,54 +242,62 @@
                                 </div>
                             @endif
 
-                            @if($b->is_confirmed==1 or $b->is_confirmed==0)
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <p class="text-muted text-center">
-                                            Por favor, tenga en consideración que todos aquellos que se propongan a realizar un el salto deben <span style="color: darkred;">ENTIENDER Y ESTAR DE ACUERDO</span> con las siguientes condiciones.
-                                        </p>
-                                        <div class="form-group">
-                                            <div class="checkbox">
-                                                <input type="checkbox" name="InputTerms" id="IT1" value="IT1" required="required">
-                                                <label for="IT1">
-                                                    Entiendo que el depósito no es reembolsable ni transferible.
-                                                </label>
-                                            </div>
-                                            <div class="checkbox">
-                                                <input type="checkbox" name="InputTerms" id="IT2" value="IT2" required="required">
-                                                <label for="IT2">
-                                                    Entiendo que cada persona de la reservación debe ser mayor de 18 años, en caso de no serlo,
-                                                    deberá ir acompañado de su tutor legal.
-                                                </label>
-                                            </div>
-                                            <div class="checkbox">
-                                                <input type="checkbox" name="InputTerms" id="IT3" value="IT3" required="required">
-                                                <label for="IT3">
-                                                    Entiendo que el peso límite es de 90 kg. (En caso de superar este limite comunícate directamente a nuestras oficinas).
-                                                </label>
-                                            </div>
-                                            <div class="checkbox">
-                                                <input type="checkbox" name="InputTerms" id="IT4" value="IT4" required="required">
-                                                <label for="IT4">
-                                                    Entiendo que el paracaidismo es una actividad al aire libre que depende del clima, y debido a esto,
-                                                    es posible que deba estar en la zona de salto de 2 a 6 horas.
-                                                </label>
-                                            </div>
-                                            <div class="checkbox">
-                                                <input type="checkbox" name="InputTerms" id="IT5" value="IT5" required="required">
-                                                <label for="IT5">
-                                                    Entiendo que solo se admiten cambios en la reserva hasta 48 Horas antes de la fecha indicada del salto.
-                                                </label>
-                                            </div>
-                                            <div class="checkbox">
-                                                <input type="checkbox" name="InputTerms" id="IT6" value="IT6" required="required">
-                                                <label for="IT6">
-                                                    Acepto que debo firmar una carta responsiva al llegar a la zona de salto.
-                                                </label>
+                            @if($b->is_confirmed==1 OR $b->is_confirmed==0)
+                                <form action="{{ route('my.booking.confirm', ["code"=>$b->code]) }}" method="POST">
+                                    {{ csrf_field() }}
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <p class="text-muted text-center">
+                                                Por favor, tenga en consideración que todos aquellos que se propongan a realizar un el salto deben <span style="color: darkred;">ENTIENDER Y ESTAR DE ACUERDO</span> con las siguientes condiciones.
+                                            </p>
+                                            <div class="form-group">
+                                                <div class="checkbox">
+                                                    <input type="checkbox" name="InputTerms" id="IT1" value="IT1" required="required">
+                                                    <label for="IT1">
+                                                        Entiendo que el depósito no es reembolsable ni transferible.
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox">
+                                                    <input type="checkbox" name="InputTerms" id="IT2" value="IT2" required="required">
+                                                    <label for="IT2">
+                                                        Entiendo que cada persona de la reservación debe ser mayor de 18 años, en caso de no serlo,
+                                                        deberá ir acompañado de su tutor legal.
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox">
+                                                    <input type="checkbox" name="InputTerms" id="IT3" value="IT3" required="required">
+                                                    <label for="IT3">
+                                                        Entiendo que el peso límite es de 90 kg. (En caso de superar este limite comunícate directamente a nuestras oficinas).
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox">
+                                                    <input type="checkbox" name="InputTerms" id="IT4" value="IT4" required="required">
+                                                    <label for="IT4">
+                                                        Entiendo que el paracaidismo es una actividad al aire libre que depende del clima, y debido a esto,
+                                                        es posible que deba estar en la zona de salto de 2 a 6 horas.
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox">
+                                                    <input type="checkbox" name="InputTerms" id="IT5" value="IT5" required="required">
+                                                    <label for="IT5">
+                                                        Entiendo que solo se admiten cambios en la reserva hasta 48 Horas antes de la fecha indicada del salto.
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox">
+                                                    <input type="checkbox" name="InputTerms" id="IT6" value="IT6" required="required">
+                                                    <label for="IT6">
+                                                        Acepto que debo firmar una carta responsiva al llegar a la zona de salto.
+                                                    </label>
+                                                </div>
                                             </div>
                                         </div>
+                                        <div class="col-md-12 text-center">
+                                            <button type="submit" class="btn-success btn-sm btn-flat">
+                                                Confirmar
+                                            </button>
+                                        </div>
                                     </div>
-                                </div>
+                                </form>
                             @endif
                         </div>
                         <div class="panel-footer">
@@ -290,7 +305,6 @@
                                &nbsp;
                             </div>
                         </div>
-
                 </div>
             </div>
             <div class="col-md-4">
