@@ -143,7 +143,6 @@ class Admin extends BaseController
 
     public function main(){
         $user = Sentinel::getUser();
-        Log::info($user->is_partner == true);
 
         if($user->is_partner == true) {
             return redirect()->route('agency.month', [$user->dropzone]);
@@ -198,6 +197,8 @@ class Admin extends BaseController
     public function viewDate ($iDz, $date) {
         if(!$iDz) return redirect()->route('admin.home');
         if(!$date) return redirect()->route('admin.home');
+        if(Sentinel::inRole('agency')) return redirect()->route('admin.home');
+        if(Sentinel::inRole('partner')) return redirect()->route('admin.home');
 
         $dropzone = Dropzone::find($iDz);
         if($dropzone==null) return redirect()->back();
@@ -381,8 +382,7 @@ class Admin extends BaseController
     public function searchName (Request $request){
         if($request->get('name')==null) return redirect()->route('admin.home');
         $name = $request->get('name');
-        $b = DB::table('booking')
-            ->where('booking.org_name', 'LIKE', '%'.$name.'%')
+        $b = Booking::where('booking.org_name', 'LIKE', '%'.$name.'%')
             ->whereNull('booking.deleted_at')
             ->get();
 
@@ -577,7 +577,6 @@ class Admin extends BaseController
 
             $has_price = $jump->desired_price;
             $clave_promo = 0;
-
             $b->customers()->save(
                 $c,
                 [
@@ -620,7 +619,7 @@ class Admin extends BaseController
                     ->from('info@skydivecuautla.com','Reservaciones '.$b->dropzone->name);
             });
 
-        Session::flash('alert-success','Booking #'.$b->code.' of '.$b->org_name.' ('.$b->org_email.') Successfully Created');
+        Session::flash('alert-success','Booking #<a href="/admin/bookings/'.$b->code.'/info">'.$b->code.'</a> of '.$b->org_name.' ('.$b->org_email.') Successfully Created');
         return redirect()->route('agency.month',[$dz->id]);
     }
 
