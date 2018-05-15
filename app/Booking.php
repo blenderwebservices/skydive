@@ -293,10 +293,9 @@ class Booking extends Model
 
         switch ($jump->type) {
             case 'T-JUMP':
-                intval(round(($this->getReservationTotal()-$this->getPaymentsTotal()) * 1.05));
-                break;
+                return intval(round(($this->getReservationTotal()-$this->getPaymentsTotal()) * 1.05));
             default:
-                intval(round($this->getReservationTotal()-$this->getPaymentsTotal()));
+                return intval(round($this->getReservationTotal()-$this->getPaymentsTotal()));
         }
     }
 }
