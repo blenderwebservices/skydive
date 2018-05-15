@@ -81,7 +81,7 @@
                                     {{ Carbon\Carbon::parse($b->created_at)->format('d-m-Y') }} <br>
                                     <b>
                                         @if($b->seller_id!=null)
-                                            {{ \App\User::find($b->seller_id)->email }}
+                                            {{ $b->seller->email }}
                                         @else
                                             ONLINE BOOKING
                                         @endif
