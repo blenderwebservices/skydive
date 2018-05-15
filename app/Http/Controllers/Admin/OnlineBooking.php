@@ -10,6 +10,7 @@ use App\Payment;
 use App\Referral;
 //use App\SmsService;
 use Carbon\Carbon;
+use Cartalyst\Sentinel\Laravel\Facades\Sentinel;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -868,13 +869,7 @@ class OnlineBooking extends Controller
     public function myBookingInfoConfirm (Request $request, $code){
         $b = Booking::where('code','LIKE',$code)->first();
         if($b!=null){
-            foreach($b->customers as $c){
-                $c->first_name = ($request->get('first_name'.$c->id)!=$c->first_name) ? $request->get('first_name'.$c->id) : $c->first_name;
-                $c->last_name = ($request->get('last_name'.$c->id)!=$c->last_name) ? $request->get('last_name'.$c->id) : $c->last_name;
-                $c->update();
-            }
             if($b->is_confirmed==1 or $b->is_confirmed==0) $b->is_confirmed=2;
-
             $b->update();
             return redirect()->route('my.booking.code',[$b->code]);
         } else {
@@ -900,6 +895,7 @@ class OnlineBooking extends Controller
             Session::flash('alert-danger','Error. Reservación no encontrada');
             return redirect()->back();
         }
+        Log::info('Booking Amount: '. $booking->getDepositOrFullAmount());
         if($promo==1){
             return view('pages/booking/booking_payment_existing')->with('b',$booking)->with('total', $booking->getDepositOrFullAmount())->with('promo',1);
         }else{
@@ -1076,7 +1072,7 @@ class OnlineBooking extends Controller
                     ->subject($subject);
             });
 
-        Session::flash('alert-success','Booking #'.$booking->code.' Successfully Created');
+        Session::flash('alert-success','Associate #'.$booking->code.' '.$booking->org_name.'Successfully Created');
         return redirect()->route('admin.dz',[$dz->id]);
     }
     public function createOnlineBooking(Request $request, $dz, $code, $jump_date, $jump_time) {
