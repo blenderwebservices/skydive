@@ -31,19 +31,33 @@ class ApiService extends Controller
 {
   public function apiGetSellerTypes(Request $request) {
     return [
-      'OFFICE',
+      'ALL-STAFF',
+      'STAFF-SELLER',
       'PARTNER',
     ];
   }
 
   public function apiGetSellers(Request $request) {
-    $type = $request->query('userType', 'INTERNAL');
+    $type = $request->query('sellerType');
     switch ($type) {
       case 'PARTNER':
-      return User::whereNotNull('is_partner')->get(['id', 'first_name', 'last_name']);
-      case 'OFFICE':
+        return User::whereNotNull('is_partner')->get(['id', 'first_name', 'last_name']);
+      case 'ALL-STAFF':
+      return User::whereNull('is_partner')->get(['id', 'first_name', 'last_name']);
+      case 'STAFF-SELLER':
+        $users =  User::whereNull('is_partner')->get(['id', 'first_name', 'last_name']);
+        
+        $users = $users->filter(function ($value, $key) {
+          $sentinelUser = Sentinel::findById($value->id);
+          if ($sentinelUser->inRole('staff-seller')) {
+            return true;
+          } else {
+            return false;
+          }
+        });
+        return $users->flatten();
       default:
-        return User::whereNull('is_partner')->get(['id', 'first_name', 'last_name']);
+        return User::whereNull('deleted_at')->get(['id', 'first_name', 'last_name']);
     }
   }
   
@@ -51,5 +65,337 @@ class ApiService extends Controller
     return Dropzone::all(['id', 'name', 'description']);
   }
 
-  public function apiGetCharts() {}
+  public function apiBookingData(Request $request) {
+      $from = $request->query('fromDate', Carbon::now()->subDays(7)->format('Y-m-d'));
+      $to = $request->query('toDate', Carbon::now()->format('Y-m-d'));
+
+      $from = Carbon::parse($from)->setTime(0,0,0);
+      $to = Carbon::parse($to)->setTime(23, 59, 59);
+
+      $dropzone = $request->query('dropzone', null);
+      $seller = $request->query('seller', null);
+      $userType = $request->query('sellerType', null);
+
+      Log::info('From: '. $from);
+      Log::info('To: '. $to);
+      Log::info('Dropzone: '. $dropzone);
+
+      $bookings = Booking::whereBetween('created_at', [$from, $to])->get();
+
+      $results = $bookings->filter(function ($value, $key) use ($dropzone) {
+          if ($dropzone != null) {
+              return $value->dropzone_id == $dropzone;
+          }
+          return true;
+      });
+
+      $results = $results->filter(function ($value, $key) use ($seller) {
+          if ($seller != null) {
+            return $value->seller_id == $seller;
+          }
+          return true;
+      });
+
+      $results = $results->filter(function ($value, $key) use ($sellerType) {
+        $type = $this->obtainSellerType($value->seller_id);
+        if ($type == $sellerType) {
+          return true;
+        } else {
+          return false;
+        }
+      });
+
+      return ["total" => $results->count(), "bookings" => $results];
+  }
+
+  public function apiGetGeneralMetrics(Request $request) {
+    $from = $request->query('fromDate', Carbon::now()->subDays(7)->format('Y-m-d'));
+    $to = $request->query('toDate', Carbon::now()->format('Y-m-d'));
+
+    $from = Carbon::parse($from)->setTime(0,0,0);
+    $to = Carbon::parse($to)->setTime(23, 59, 59);
+
+    $dropzone = $request->query('dropzone', null);
+    $seller = $request->query('seller', null);
+    $sellerType = $request->query('sellerType', null);
+
+    $bookingsTable = Booking::whereNull('deleted_at')
+          ->where('budget', '<>', 'ONLINE BOOKING')
+          ->where('budget', '<>', 'SS')
+          ->whereBetween('created_at', [$from, $to]);
+
+    if ($dropzone) {
+      $bookingsTable->where('dropzone_id', $dropzone);
+    }
+    if ($seller) {
+      $bookingsTable->where('seller_id', $seller);
+    }
+
+    $bookings = $bookingsTable->get();
+
+    /**
+     * [
+     *  consolidated: {
+     *    dropzones,
+     *    sellers,
+     *    bookings,
+     *    pax,
+     *    confirmed0,
+     *    confirmed1,
+     *    confirmed2,
+     *    confirmed3,
+     *  },
+     *  statsPerDropzone: {
+     *  },
+     *  statsPerSeller: {
+     *    sellerId,
+     *    sellerEmail,
+     *    sellerName,
+     *    totalBookings,
+     *    totalPax,
+     *    confirmed0,
+     *    confirmed1,
+     *    confirmed2,
+     *    confirmed3,
+     *  }
+     * ]
+     */
+    $results = [];
+    $totals = [
+      'dropzones' => ($dropzone == null) ? 3 : 1 ,
+      'sellers' => 0,
+      'bookings' => $bookings->count(),
+      'pax' => 0,
+      'confirmed0' => 0,
+      'confirmed1' => 0,
+      'confirmed2' => 0,
+      'confirmed3' => 0,
+    ];
+
+    foreach($bookings as $booking) {
+      $userExistsInArray = $this->customArraySearch($results, $booking->seller->id);
+      $userIsCorrectSellerType = $this->correctSellerType($sellerType, $booking->seller_id);
+      if (!$userIsCorrectSellerType) continue;
+      
+      switch ($booking->is_confirmed) {
+        case 0:
+          $totals["confirmed0"] += 1;
+          break;
+        
+        case 1:
+          $totals["confirmed1"] += 1;
+          break;
+        
+        case 2:
+          $totals["confirmed2"] += 1;
+          break;
+        
+        case 3:
+          $totals["confirmed3"] += 1;
+          break;
+      }
+      
+      // TODO $totals["dropzones"] += 1;
+      $totals["pax"] += $booking->customers->count();
+      
+      if ($userExistsInArray != null) {
+        Log::info('Exists in array: '.$userExistsInArray["sellerId"]);
+        for($i=0; $i < count($results); $i++) {
+          if ($results[$i]["sellerId"] == $userExistsInArray["sellerId"]) {
+            $results[$i]["totalBookings"]++;
+            $results[$i]["totalPax"] += $booking->customers->count();
+            $results[$i]["confirmed0"] += ($booking->is_confirmed == 0) ? 1 : 0;
+            $results[$i]["confirmed1"] += ($booking->is_confirmed == 1) ? 1 : 0;
+            $results[$i]["confirmed2"] += ($booking->is_confirmed == 2) ? 1 : 0;
+            $results[$i]["confirmed3"] += ($booking->is_confirmed == 3) ? 1 : 0;
+          }
+        }
+      } else {
+        $data = [
+          'sellerId' => $booking->seller->id,
+          'sellerEmail' => $booking->seller->email,
+          'sellerName' => $booking->seller->first_name.' '.$booking->seller->last_name,
+          'sellerType' => $this->obtainSellerType($booking->seller_id),
+          'totalBookings' => 1,
+          'totalPax' => $booking->customers->count(),
+          'confirmed0' => ($booking->is_confirmed == 0) ? 1 : 0,
+          'confirmed1' => ($booking->is_confirmed == 1) ? 1 : 0,
+          'confirmed2' => ($booking->is_confirmed == 2) ? 1 : 0,
+          'confirmed3' => ($booking->is_confirmed == 3) ? 1 : 0,
+        ];
+
+        $totals["sellers"] += 1;
+        array_push($results, $data);
+      }
+    }
+
+    return [ 'consolidated' => $totals, 'statsPerDropzone' => [] , 'statsPerSeller' => $results];
+  }
+
+  public function apiMetricsForCharts(Request $request) {
+    $from = $request->query('fromDate', Carbon::now()->subDays(7)->format('Y-m-d'));
+    $to = $request->query('toDate', Carbon::now()->format('Y-m-d'));
+
+    $from = Carbon::parse($from)->setTime(0,0,0);
+    $to = Carbon::parse($to)->setTime(23, 59, 59);
+
+    $dropzone = $request->query('dropzone', null);
+    $seller = $request->query('seller', null);
+    $sellerType = $request->query('sellerType', null);
+
+    $bookingsTable = Booking::whereNull('deleted_at')
+          ->where('budget', '<>', 'ONLINE BOOKING')
+          ->where('budget', '<>', 'SS')
+          ->whereBetween('created_at', [$from, $to]);
+
+    if ($dropzone) {
+      $bookingsTable->where('dropzone_id', $dropzone);
+    }
+    if ($seller) {
+      $bookingsTable->where('seller_id', $seller);
+    }
+
+    $bookings = $bookingsTable->orderBy('created_at')->get();
+
+    /**
+     *    {
+     *      labels: [
+     *        'dates', 'for', 'the', 'data', 'sets',
+     *      ],
+     *      datasets: [ // Array of Seller bookings per day
+     *        {
+     *          sellerId: '',
+     *          label: '',
+     *          bookingCount: 0,
+     *          data: [0, 10, 8, 7, 9, 2, 1],
+     *        }
+     *      ]
+     *    },
+     */
+    $results = [];
+
+    $labels = [];
+    $datasets = [];
+
+    /**
+     * Fill Date Labels
+     */
+    foreach($bookings as $booking) {
+      $dateExistsInLabelsArray = $this->customDateArraySearch($labels, $booking->created_at->format('Y-m-d'));
+      if ($dateExistsInLabelsArray == null) {
+        array_push($labels, $booking->created_at->format('Y-m-d'));
+      }
+    }
+
+    /** Fill Data Sets */
+    foreach($bookings as $booking) {
+      $userExistsInArray = $this->customArraySearch($datasets, $booking->seller->id);
+      $userIsCorrectSellerType = $this->correctSellerType($sellerType, $booking->seller_id);
+      if (!$userIsCorrectSellerType) continue;
+      
+      if ($userExistsInArray == null) {
+        $sellerId = $booking->seller_id;
+        $newSeller = [
+          'sellerId' => $booking->seller_id,
+          'sellerType' => $this->obtainSellerType($booking->seller_id),
+          'label' => $booking->seller->email,
+          'bookingCount' => 0,
+          'data' => [],
+        ];
+        foreach($labels as $label) {
+          $countForTheDay = $bookings->filter(function ($item, $key) use ($label, $sellerId) {
+            if ($item->created_at->format('Y-m-d') == $label && $item->seller_id == $sellerId) {
+              return true;
+            }
+            return false;
+          })->count();
+          array_push($newSeller['data'], $countForTheDay);
+          $newSeller['bookingCount'] += $countForTheDay;
+        }
+        array_push($datasets, $newSeller);
+      }
+    }
+
+    return [ 'labels' => $labels , 'datasets' => $datasets];
+  }
+
+  public function customArraySearch($array, $idToFind) {
+    for($i = 0; $i < count($array); $i++) {
+      if ($array[$i]["sellerId"] == $idToFind){
+        return $array[$i];
+      }
+    }
+    return null;
+  }
+
+  public function customDateArraySearch($array, $dateToFind) {
+    for($i = 0; $i < count($array); $i++) {
+      if ($array[$i] == $dateToFind) {
+        return $array[$i];
+      }
+    }
+    return null;
+  }
+
+  public function correctSellerType($sellerType, $IdOfSellerToValidate) {
+    
+    $user = Sentinel::findById($IdOfSellerToValidate);
+    if (!$user) return false;
+
+    switch ($sellerType) {
+
+      case 'STAFF-SELLER':    
+        if ($user->is_partner) return false;
+        if ($user->inRole('staff-seller')){
+          return true;
+        } else {
+          return false;
+        }
+
+      case 'PARTNER':
+        if ($user->is_partner) {
+          return true;
+        } else {
+          return false;
+        }
+
+      case 'ALL-STAFF':
+        if ($user->is_partner == null or $user->is_partner == false) {
+          return true;
+        } else {
+          return false;
+        }
+
+      default:
+        return true;
+    }
+  }
+
+  public function obtainSellerType($sellerId) {
+    /**
+     * Partner
+     * 
+     * Not Partner
+     *  Get Role
+     */
+
+    $user = Sentinel::findById($sellerId);
+
+    if (!$user) return 'UNKNOWN';
+    if ($user->is_partner) return 'PARTNER';
+
+    $types = ' ';
+    foreach ($user->roles()->get() as $role) {
+      Log::info($role);
+      $types .= ' '.$role->slug;
+    }
+    return trim(strtoupper($types));
+  }
+  
+  public function obtainSellerLabel($booking) {
+    if ($booking->budget == 'ONLINE') return 'ONLINE';
+    if ($booking->budget == 'SS') return 'SECOND JUMP';
+
+    return $booking->seller->first_name.' '.$booking->seller->last_name;
+  }
 }

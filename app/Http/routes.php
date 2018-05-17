@@ -140,7 +140,8 @@ Route::group([
     Route::get('/api/v1/seller-types', 'Admin\ApiService@apiGetSellerTypes')->name('api.get.sellerTypes');
     Route::get('/api/v1/sellers', 'Admin\ApiService@apiGetSellers')->name('api.get.sellers');
     Route::get('/api/v1/dropzones', 'Admin\ApiService@apiGetDropzones')->name('api.get.dropzones');
-    Route::get('/api/v1/metrics', 'Admin\ApiService@apiGetCharts')->name('api.get.metrics');
+    Route::get('/api/v1/metrics', 'Admin\ApiService@apiGetGeneralMetrics')->name('api.get.metrics');
+    Route::get('/api/v1/metrics-chart', 'Admin\ApiService@apiMetricsForCharts')->name('api.get.metrics');
 });
 
 /*
