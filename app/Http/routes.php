@@ -29,7 +29,7 @@ Route::get('/403', function () {
 
 Route::group([
     'prefix' => LaravelLocalization::setLocale(),
-    'middleware' => ['web','localeSessionRedirect', 'localizationRedirect']
+    'middleware' => ['web','localeSessionRedirect', 'localizationRedirect', 'cors']
     ], function () {
 
     Route::get('/aviso-privacidad', 'BasicRoutes@avisoPrivacidad')->name('avisoPrivacidad');
@@ -453,6 +453,13 @@ Route::group([
          * Frequent Client Panel
          */
         Route::get('/frequents','Admin@checkFrequentMain')->name('check.frequent.main');
+
+        /**
+         * Management
+         */
+        Route::get('/management', 'Admin\Management@index')->name('management.portal');
+        Route::get('/management/mybookings', 'Admin\Management@myBookingIndex')->name('management.portal.mybooking.main');
+        Route::get('/management/mybookings/{seller}/{from}/{to}', 'Admin\Management@myBookingIndexDate')->name('management.portal.mybooking.filtered');
     });
 
 
