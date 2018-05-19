@@ -33,6 +33,13 @@
 
             <li class="header">Options</li>
             <li>
+                <a href="{{ route('management.portal') }}">
+                    <i class="fa fa-bar-chart"></i>
+                    Seller Management
+                </a>
+            </li>
+
+            <li>
                 <a href="{{ route('admin.bookings.index.custom') }}">
                     <i class="fa fa-list"></i>
                     My Bookings
@@ -44,13 +51,14 @@
                     Unconfirmed
                 </a>
             </li>
-
+            <!--
             <li>
                 <a href="{{ route('admin.payments.mercadopago') }}">
                     <i class="fa fa-list"></i>
                     Mercado Pago Payments
                 </a>
             </li>
+            -->
             <li>
                 <a href="{{ route('admin.payments.openpay.date') }}">
                     <i class="fa fa-money"></i>

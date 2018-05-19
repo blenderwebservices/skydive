@@ -27,14 +27,18 @@ use Openpay;
 class Management extends Controller
 {
   public function index () {
-    return 'Hello';
+    if (!Sentinel::getUser()->inRole('admin')) return redirect()->route('admin.home');
+    return view('pages/admin/management/index');
   }
 
   public function myBookingIndex (){
+    if (!Sentinel::getUser()->inRole('admin')) return redirect()->route('admin.home');
+
     return redirect()->route('management.portal.mybooking.filtered', ['from'=>Carbon::now()->format('Y-m-d'), 'to'=>Carbon::now()->addMonth()->format('Y-m-d'), 'seller'=>Sentinel::getUser()->id]);
   }
 
   public function myBookingIndexDate (Request $request,$seller = null, $from = null, $to = null){
+    if (!Sentinel::getUser()->inRole('admin')) return redirect()->route('admin.home');
 
     $currUserId = Sentinel::getUser()->id;
     $actualDate = Carbon::now("America/Mexico_City");

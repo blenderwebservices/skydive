@@ -66,36 +66,31 @@ class ApiService extends Controller
   }
 
   public function apiBookingData(Request $request) {
+      
+    // Date Handling
+    $dateType = $request->query('dateType', null);
       $from = $request->query('fromDate', Carbon::now()->subDays(7)->format('Y-m-d'));
       $to = $request->query('toDate', Carbon::now()->format('Y-m-d'));
-
       $from = Carbon::parse($from)->setTime(0,0,0);
       $to = Carbon::parse($to)->setTime(23, 59, 59);
 
+    // Query Parse
       $dropzone = $request->query('dropzone', null);
       $seller = $request->query('seller', null);
       $userType = $request->query('sellerType', null);
 
-      Log::info('From: '. $from);
-      Log::info('To: '. $to);
-      Log::info('Dropzone: '. $dropzone);
+    // Compose Query
+    $bookingsTable = Booking::where('budget', '<>', 'ONLINE BOOKING')
+        ->where('budget', '<>', 'SS');
 
-      $bookings = Booking::whereBetween('created_at', [$from, $to])->get();
+    if ($dateType) $bookingsTable->whereBetween($dateType,[$from, $to]);
+    if ($dropzone != null ) $bookingsTable->where('dropzone_id', $dropzone);
+    if ($seller != null) $bookingsTable->where('seller_id', $seller);
 
-      $results = $bookings->filter(function ($value, $key) use ($dropzone) {
-          if ($dropzone != null) {
-              return $value->dropzone_id == $dropzone;
-          }
-          return true;
-      });
+    // Retrive Data
+    $bookings = $bookingsTable->get();
 
-      $results = $results->filter(function ($value, $key) use ($seller) {
-          if ($seller != null) {
-            return $value->seller_id == $seller;
-          }
-          return true;
-      });
-
+    // Filter Per Seller Type
       $results = $results->filter(function ($value, $key) use ($sellerType) {
         $type = $this->obtainSellerType($value->seller_id);
         if ($type == $sellerType) {
@@ -109,28 +104,29 @@ class ApiService extends Controller
   }
 
   public function apiGetGeneralMetrics(Request $request) {
-    $from = $request->query('fromDate', Carbon::now()->subDays(7)->format('Y-m-d'));
-    $to = $request->query('toDate', Carbon::now()->format('Y-m-d'));
 
+    // Date Handling
+    $dateType = $request->query('dateType', 'created_at');
+    $from = $request->query('fromDate', Carbon::now()->subDays(7));
+    $to = $request->query('toDate', Carbon::now());
     $from = Carbon::parse($from)->setTime(0,0,0);
     $to = Carbon::parse($to)->setTime(23, 59, 59);
 
+    // Fetch Query Parameters
     $dropzone = $request->query('dropzone', null);
     $seller = $request->query('seller', null);
     $sellerType = $request->query('sellerType', null);
+    $dataType = $request->query('dataType', 'PAX');
 
-    $bookingsTable = Booking::whereNull('deleted_at')
-          ->where('budget', '<>', 'ONLINE BOOKING')
-          ->where('budget', '<>', 'SS')
-          ->whereBetween('created_at', [$from, $to]);
+    // Build DB Query
+    $bookingsTable = Booking::whereNull('deleted_at');
+    $bookingsTable->where('budget', '<>', 'SS');
 
-    if ($dropzone) {
-      $bookingsTable->where('dropzone_id', $dropzone);
-    }
-    if ($seller) {
-      $bookingsTable->where('seller_id', $seller);
-    }
+    if ($dateType != null) $bookingsTable->whereBetween($dateType,[$from, $to]);
+    if ($dropzone != null) $bookingsTable->where('dropzone_id', $dropzone);
+    if ($seller != null ) $bookingsTable->where('seller_id', $seller);
 
+    // Fetch Eloquent Data
     $bookings = $bookingsTable->get();
 
     /**
@@ -160,6 +156,8 @@ class ApiService extends Controller
      *  }
      * ]
      */
+
+    // Base Response Elements
     $results = [];
     $totals = [
       'dropzones' => ($dropzone == null) ? 3 : 1 ,
@@ -172,42 +170,33 @@ class ApiService extends Controller
       'confirmed3' => 0,
     ];
 
+    // Filling Response
     foreach($bookings as $booking) {
       $userExistsInArray = $this->customArraySearch($results, $booking->seller->id);
       $userIsCorrectSellerType = $this->correctSellerType($sellerType, $booking->seller_id);
       if (!$userIsCorrectSellerType) continue;
       
-      switch ($booking->is_confirmed) {
-        case 0:
-          $totals["confirmed0"] += 1;
-          break;
+      $paxCount = $booking->customers->count();
+      $amountOfBookingOrPax = ($dataType == 'BOOKINGS') ? 1 : $paxCount;
         
-        case 1:
-          $totals["confirmed1"] += 1;
-          break;
+      $totals["confirmed0"] += ($booking->is_confirmed == 0) ? $amountOfBookingOrPax : 0;
+      $totals["confirmed1"] += ($booking->is_confirmed == 1) ? $amountOfBookingOrPax : 0;
+      $totals["confirmed2"] += ($booking->is_confirmed == 2) ? $amountOfBookingOrPax : 0;
+      $totals["confirmed3"] += ($booking->is_confirmed == 3) ? $amountOfBookingOrPax : 0;
         
-        case 2:
-          $totals["confirmed2"] += 1;
-          break;
-        
-        case 3:
-          $totals["confirmed3"] += 1;
-          break;
-      }
-      
       // TODO $totals["dropzones"] += 1;
-      $totals["pax"] += $booking->customers->count();
+      $totals["pax"] += $paxCount;
       
       if ($userExistsInArray != null) {
-        Log::info('Exists in array: '.$userExistsInArray["sellerId"]);
+        
         for($i=0; $i < count($results); $i++) {
           if ($results[$i]["sellerId"] == $userExistsInArray["sellerId"]) {
             $results[$i]["totalBookings"]++;
             $results[$i]["totalPax"] += $booking->customers->count();
-            $results[$i]["confirmed0"] += ($booking->is_confirmed == 0) ? 1 : 0;
-            $results[$i]["confirmed1"] += ($booking->is_confirmed == 1) ? 1 : 0;
-            $results[$i]["confirmed2"] += ($booking->is_confirmed == 2) ? 1 : 0;
-            $results[$i]["confirmed3"] += ($booking->is_confirmed == 3) ? 1 : 0;
+            $results[$i]["confirmed0"] += ($booking->is_confirmed == 0) ? $amountOfBookingOrPax : 0;
+            $results[$i]["confirmed1"] += ($booking->is_confirmed == 1) ? $amountOfBookingOrPax : 0;
+            $results[$i]["confirmed2"] += ($booking->is_confirmed == 2) ? $amountOfBookingOrPax : 0;
+            $results[$i]["confirmed3"] += ($booking->is_confirmed == 3) ? $amountOfBookingOrPax : 0;
           }
         }
       } else {
@@ -218,10 +207,10 @@ class ApiService extends Controller
           'sellerType' => $this->obtainSellerType($booking->seller_id),
           'totalBookings' => 1,
           'totalPax' => $booking->customers->count(),
-          'confirmed0' => ($booking->is_confirmed == 0) ? 1 : 0,
-          'confirmed1' => ($booking->is_confirmed == 1) ? 1 : 0,
-          'confirmed2' => ($booking->is_confirmed == 2) ? 1 : 0,
-          'confirmed3' => ($booking->is_confirmed == 3) ? 1 : 0,
+          'confirmed0' => ($booking->is_confirmed == 0) ? $amountOfBookingOrPax : 0,
+          'confirmed1' => ($booking->is_confirmed == 1) ? $amountOfBookingOrPax : 0,
+          'confirmed2' => ($booking->is_confirmed == 2) ? $amountOfBookingOrPax : 0,
+          'confirmed3' => ($booking->is_confirmed == 3) ? $amountOfBookingOrPax : 0,
         ];
 
         $totals["sellers"] += 1;
@@ -233,29 +222,32 @@ class ApiService extends Controller
   }
 
   public function apiMetricsForCharts(Request $request) {
-    $from = $request->query('fromDate', Carbon::now()->subDays(7)->format('Y-m-d'));
-    $to = $request->query('toDate', Carbon::now()->format('Y-m-d'));
 
+    // Date Handling
+    $dateType = strtolower($request->query('dateType', 'created_at'));
+    $from = $request->query('fromDate', Carbon::now()->subDays(7));
+    $to = $request->query('toDate', Carbon::now());
     $from = Carbon::parse($from)->setTime(0,0,0);
     $to = Carbon::parse($to)->setTime(23, 59, 59);
 
+    // Fetch Query Parameters
     $dropzone = $request->query('dropzone', null);
     $seller = $request->query('seller', null);
     $sellerType = $request->query('sellerType', null);
+    $dataType = $request->query('dataType', 'PAX');
 
-    $bookingsTable = Booking::whereNull('deleted_at')
-          ->where('budget', '<>', 'ONLINE BOOKING')
-          ->where('budget', '<>', 'SS')
-          ->whereBetween('created_at', [$from, $to]);
+    /*
+     * Build DB Query
+     */
+    $bookingsTable = Booking::whereNull('deleted_at');
+    $bookingsTable->where('budget', '<>', 'SS');
 
-    if ($dropzone) {
-      $bookingsTable->where('dropzone_id', $dropzone);
-    }
-    if ($seller) {
-      $bookingsTable->where('seller_id', $seller);
-    }
+    if ($dateType != null) $bookingsTable->whereBetween($dateType,[$from,$to]);
+    if ($dropzone != null) $bookingsTable->where('dropzone_id', $dropzone);
+    if ($seller !=null) $bookingsTable->where('seller_id', $seller);
 
-    $bookings = $bookingsTable->orderBy('created_at')->get();
+    // Fetch Eloquent Data
+    $bookings = $bookingsTable->get();
 
     /**
      *    {
@@ -266,52 +258,65 @@ class ApiService extends Controller
      *        {
      *          sellerId: '',
      *          label: '',
-     *          bookingCount: 0,
+     *          totalCount: 0,
      *          data: [0, 10, 8, 7, 9, 2, 1],
      *        }
      *      ]
      *    },
      */
+    
+    // Base Response Elements
     $results = [];
-
     $labels = [];
     $datasets = [];
 
     /**
      * Fill Date Labels
      */
-    foreach($bookings as $booking) {
-      $dateExistsInLabelsArray = $this->customDateArraySearch($labels, $booking->created_at->format('Y-m-d'));
-      if ($dateExistsInLabelsArray == null) {
-        array_push($labels, $booking->created_at->format('Y-m-d'));
-      }
+    
+    $tempDate = $from->copy();
+    for ($i = 0; $i <= $from->diffInDays($to); $i++) {
+      array_push($labels, $tempDate->toDateString());
+      $tempDate->addDay();
     }
-
+    
+    // foreach($bookings as $booking) {
+    //   $dateTypeSelected = ($dateType == 'created_at') ? $booking->created_at->format('Y-m-d') : $booking->jump_date->format('Y-m-d');
+    //   $dateExistsInLabelsArray = $this->customDateArraySearch($labels, $dateTypeSelected);
+    //   if ($dateExistsInLabelsArray == null || count($labels) == 0) {
+    //     array_push($labels, $dateTypeSelected);
+    //   }
+    // }
     /** Fill Data Sets */
     foreach($bookings as $booking) {
-      $userExistsInArray = $this->customArraySearch($datasets, $booking->seller->id);
+
+      // Validate if User is Correct Seller Type Depeding on Query
       $userIsCorrectSellerType = $this->correctSellerType($sellerType, $booking->seller_id);
       if (!$userIsCorrectSellerType) continue;
       
+      // Validate if User is already in the datasets array
+      $userExistsInArray = $this->customArraySearch($datasets, $booking->seller_id);
+      
+      // If it doesn't exist on array
       if ($userExistsInArray == null) {
+        
+        // Create a new Dataset
         $sellerId = $booking->seller_id;
         $newSeller = [
           'sellerId' => $booking->seller_id,
           'sellerType' => $this->obtainSellerType($booking->seller_id),
           'label' => $booking->seller->email,
-          'bookingCount' => 0,
+          'totalCount' => 0,
           'data' => [],
         ];
+
         foreach($labels as $label) {
-          $countForTheDay = $bookings->filter(function ($item, $key) use ($label, $sellerId) {
-            if ($item->created_at->format('Y-m-d') == $label && $item->seller_id == $sellerId) {
-              return true;
-            }
-            return false;
-          })->count();
+          $countForTheDay = $this->obtainBookingsOrPaxCount($bookings, $label, $sellerId, $dataType, $dateType);
           array_push($newSeller['data'], $countForTheDay);
-          $newSeller['bookingCount'] += $countForTheDay;
+          $newSeller['totalCount'] += $countForTheDay;
         }
+
+        // Add it to the array
         array_push($datasets, $newSeller);
       }
     }
@@ -386,7 +391,6 @@ class ApiService extends Controller
 
     $types = ' ';
     foreach ($user->roles()->get() as $role) {
-      Log::info($role);
       $types .= ' '.$role->slug;
     }
     return trim(strtoupper($types));
@@ -397,5 +401,24 @@ class ApiService extends Controller
     if ($booking->budget == 'SS') return 'SECOND JUMP';
 
     return $booking->seller->first_name.' '.$booking->seller->last_name;
+  }
+
+  public function obtainBookingsOrPaxCount($bookingsCollection, $currentDateLabel, $sellerId, $dataTypeQuery, $dateOption) {
+
+    Log::info('DateLabel: '.$currentDateLabel.' | Seller Id: '.$sellerId.' | Data Type: '.$dataTypeQuery);
+    $filteredBookings = $bookingsCollection->filter(function ($item, $key) use ($currentDateLabel, $sellerId, $dateOption) {
+      if ($item[$dateOption]->format('Y-m-d') == $currentDateLabel && $item['seller_id'] == $sellerId) {
+        return true;
+      }
+      return false;
+    });
+
+    if ($dataTypeQuery == 'BOOKINGS') {
+      return $filteredBookings->count();
+    } else {
+      return $filteredBookings->reduce(function ($carry, $item) {
+        return $carry + $item->customers->count();
+      }, 0);
+    }
   }
 }
