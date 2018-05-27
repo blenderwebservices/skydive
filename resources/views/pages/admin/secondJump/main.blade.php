@@ -11,7 +11,7 @@
         <div class="col-xs-12">
             <div class="box">
                 <div class="box-body">
-                    {!! FormFacade::open(array('route' => 'secondjump.main.do','onsubmit'=>'return confirm("Verifiy the data of the Form, $300MXN Received?");'), ['role'=> 'form']) !!}
+                    {!! FormFacade::open(array('route' => 'secondjump.main.do','onsubmit'=>'return confirm("Verifiy the data of the Form, $200MXN Received?");'), ['role'=> 'form']) !!}
                     <div class="form-group">
                         <label for="first_name" class="control-label">First name</label>
                         {{ FormFacade::text('first_name',null, array('class'=>'form-control') ) }}

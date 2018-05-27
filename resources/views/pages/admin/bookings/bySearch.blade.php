@@ -88,11 +88,22 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <div class="btn-group-sm">
-                                        <a href="{{ route('admin.bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
-                                            <i class="fa fa-info-circle"></i>
-                                        </a>
-                                    </div>
+                                     @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('staff-file-access'))
+                                        <div class="btn-group-sm">
+                                            <a href="{{ route('admin.bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </div>
+                                    @endif
+                                    @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('staff-seller') or !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('admin'))
+                                        <form style="display: inline;" method="post" action="{{ route('admin.bookings.destroy',[ 'bookings' => $b->id]) }}">
+                                                {{ method_field('DELETE') }}
+                                                {{ csrf_field() }}
+                                                <button type="submit" class="btn btn-sm btn-danger">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </form>
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach
