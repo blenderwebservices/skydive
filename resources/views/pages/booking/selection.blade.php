@@ -1,11 +1,45 @@
 @extends('layouts.bookings')
 
 @section('meta-tags')
-  <title>Reservación en Línea: Zonas de Salto | Skydive Cuautla</title>
+  <title>Reservación en Línea: Zonas de Salto | {{ $dz->name}}</title>
   <meta name="description" content="Contamos con 3 zonas de salto a nivel nacional, elige la que más te convenga.">
+  @if($dz->id == 1) 
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-M5JDPQQ');</script>
+    <!-- End Google Tag Manager -->
+  @endif
+  
+  @if($dz->id == 2) 
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-T4TLH3K');</script>
+    <!-- End Google Tag Manager -->
+  @endif
+
 @stop
 
 @section('content')
+
+@if($dz->id == 1)
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDPQQ"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+@endif
+
+@if($dz->id == 2)
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4TLH3K"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+@endif
 
 <header class="main-header no-margin-bottom">
     <div class="container">

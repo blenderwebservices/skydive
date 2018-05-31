@@ -23,9 +23,6 @@
     <meta property="og:locale" content="es_LA"/>
     <meta property="og:locale:alternate" content="en_US"/>
 
-    @include('parts.google.analytics_script')
-
-
     <!-- CSS -->
     <link href="{{ asset('css/preload.min.css') }}" rel="stylesheet">
 

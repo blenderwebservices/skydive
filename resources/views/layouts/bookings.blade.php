@@ -3,11 +3,6 @@
 
 @include('parts.main.head')
 
-<!-- Preloader --
-<div id="preloader">
-    <div id="status">&nbsp;</div>
-</div> -->
-
 <body>
 <script>
     window.fbAsyncInit = function() {
