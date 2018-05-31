@@ -449,6 +449,11 @@ class Bookings extends Controller
             Session::flash('alert-danger', 'Booking or Customer Not Found');
             return redirect()-back();
         }
+        if(!Sentinel::inRole('payment-access')){
+            Session::flash('alert-warning', 'Unauthorized Access');
+            return redirect()->back();
+        }
+
         return view(BOOK.'payment')->with('b',$b);
     }
 
@@ -456,7 +461,11 @@ class Bookings extends Controller
         $b = Booking::find($id);
         if($b==null){
             Session::flash('alert-danger', 'Booking or Customer Not Found');
-            return redirect()-back();
+            return redirect()->back();
+        }
+        if(!Sentinel::inRole('payment-access')){
+            Session::flash('alert-warning', 'Unauthorized Access');
+            return redirect()->back();
         }
 
         $this->validate($request, [
