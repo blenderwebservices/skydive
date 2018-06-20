@@ -38,6 +38,12 @@
                     Seller Management
                 </a>
             </li>
+            <li>
+                <a href="{{ route('management.jump.consolidation') }}">
+                    <i class="fa fa-umbrella"></i>
+                    Jump Consolidation
+                </a>
+            </li>
 
             <li>
                 <a href="{{ route('admin.bookings.index.custom') }}">

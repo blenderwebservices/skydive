@@ -81,7 +81,7 @@ class ApiService extends Controller
 
     // Compose Query
     $bookingsTable = Booking::where('budget', '<>', 'ONLINE BOOKING')
-        ->where('budget', '<>', 'SS');
+        ->where('is_pending',false);
 
     if ($dateType) $bookingsTable->whereBetween($dateType,[$from, $to]);
     if ($dropzone != null ) $bookingsTable->where('dropzone_id', $dropzone);
@@ -120,7 +120,7 @@ class ApiService extends Controller
 
     // Build DB Query
     $bookingsTable = Booking::whereNull('deleted_at');
-    $bookingsTable->where('budget', '<>', 'SS');
+    $bookingsTable->where('is_pending', false);
 
     if ($dateType != null) $bookingsTable->whereBetween($dateType,[$from, $to]);
     if ($dropzone != null) $bookingsTable->where('dropzone_id', $dropzone);
@@ -240,7 +240,7 @@ class ApiService extends Controller
      * Build DB Query
      */
     $bookingsTable = Booking::whereNull('deleted_at');
-    $bookingsTable->where('budget', '<>', 'SS');
+    $bookingsTable->where('is_pending', false);
 
     if ($dateType != null) $bookingsTable->whereBetween($dateType,[$from,$to]);
     if ($dropzone != null) $bookingsTable->where('dropzone_id', $dropzone);
@@ -322,6 +322,65 @@ class ApiService extends Controller
     }
 
     return [ 'labels' => $labels , 'datasets' => $datasets];
+  }
+
+  public function apiGetBookingsList(Request $request, $iDz, $date = null) {
+    // Date Handling
+    $dateType = 'jump_date';
+    $date = ($date==null) ? Carbon::now()->format('Y-M-D') : $date;
+  
+    // Fetch Query Parameters
+    $dropzone = $request->query('dropzone', $iDz);
+
+    /*
+    * Build DB Query
+    */
+    $bookingsTable = Booking::whereNull('deleted_at');
+    $bookingsTable->where('is_pending', false);
+    $bookingsTable->where('jump_date', $date);
+    $bookingsTable->whereNull('customers_jumped');
+
+    if ($dropzone != 0) {
+      $bookingsTable->where('dropzone_id', $dropzone);
+    }
+
+    // Fetch Eloquent Data
+    $bookings = 
+      $bookingsTable
+      ->with(['customers','seller','dropzone','payments'])
+      ->orderBy('booking.jump_time')
+      ->get();
+
+    return $bookings;
+
+  }
+
+  public function apiPostUpdateCustomerStatus(Request $request) {
+    $jsonArray = $request->json()->all();
+    
+    $notUpdated = [];
+    $errors = [];
+    $updated = [];
+    foreach($jsonArray as $booking) {
+      $found = Booking::find($booking["id"]);
+      
+      if ($found == null) {
+        array_push($notUpdated, $booking);
+      };
+
+      try{
+        Log::info(json_encode($found));
+        $found->customers_jumped = $booking["customers_jumped"];
+        $found->update();  
+      } catch(Exception $e) {
+        console.log($e);
+        array_push($notUpdated, $booking);
+        continue;
+      }
+      array_push($updated, array("id" => $found->id, "code" => $found->code, "customers_jumped" => $found->customers_jumped));
+    }
+
+    return json_encode(array("errors" => $errors, "notUpdated" => $notUpdated, "updated" => $updated));
   }
 
   public function customArraySearch($array, $idToFind) {
