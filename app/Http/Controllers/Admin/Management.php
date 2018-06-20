@@ -66,5 +66,11 @@ class Management extends Controller
         ->with('from', $from_date->format('Y-m-d'))
         ->with('to', $to_date->format('Y-m-d'));
   }
+
+  public function reactJumpConsolidation () {
+    // if (!Sentinel::getUser()->inRole('admin')) return redirect()->route('admin.home');
+    return view('pages/admin/management/reactJumpConsolidation');
+  }
+
 } 
 
