@@ -114,7 +114,7 @@
             showOtherMonths: false,
             format: 'YYYY-mm-dd',
             maxDate: "+3m",
-            minDate: {{ $minDate }},
+            minDate: 1,
             onSelect: function(date){
                 $.ajax({url: "/api/v1/bookings/availability/{{ $dz->id }}/"+ date + "/1",
                     success: function(result){

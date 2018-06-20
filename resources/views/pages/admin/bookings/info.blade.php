@@ -239,7 +239,12 @@
                         <div class="col-xs-4">
                             @if($b->is_pending==true)
                                 @if($b->budget=='SS')
-                                    <a href="{{ route('admin.bookings.info.secondjump.send-mail',[$b->id]) }}" class="btn btn-info btn-block btn-flat">Re-Send SS Mail</a>
+                                    <div style="padding:0;" class="col-xs-12 col-md-6">
+                                        <a href="{{ route('admin.bookings.info.secondjump.send-mail',[$b->id]) }}" class="btn btn-info btn-block btn-flat">Send SS Mail</a>
+                                    </div>
+                                    <div style="padding:0;" class="col-xs-12 col-md-6">
+                                            <a href="{{ route('admin.bookings.info.secondjump.send-mail',[$b->id]) }}" class="btn btn-info btn-block btn-flat">Send Payment Conf.</a>
+                                    </div>
                                 @endif
                             @else
                                 <a href="{{ route('admin.bookings.info.send-mail',[$b->id]) }}" class="btn btn-info btn-block btn-flat">Re-Send Reservation Email</a>

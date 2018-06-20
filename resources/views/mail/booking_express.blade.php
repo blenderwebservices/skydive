@@ -170,7 +170,9 @@
                                                         <li>5 min de grabación desde el momento de tu preparación hasta el momento del aterrizaje.</li>
                                                         <li>Servicio <strong>Individual</strong></li>
                                                     </ul>
-                                                    <p>Entrega en USB para cualquiera de las dos opciones editado y musicalizado</p>
+                                                    <p> 
+                                                        Entrega sin costo en digital para cualquiera de las tres opciones (editado y musicalizado), en Smartphone, tablet o pc. O con costo adicional en USB.
+                                                    </p>
                                                     <p style="color:red;">
                                                         Este servicio es opcional y el costo es aparte del precio del salto tandem.
                                                     </p>
