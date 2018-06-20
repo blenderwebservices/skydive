@@ -460,7 +460,15 @@ Route::group([
         Route::get('/management', 'Admin\Management@index')->name('management.portal');
         Route::get('/management/mybookings', 'Admin\Management@myBookingIndex')->name('management.portal.mybooking.main');
         Route::get('/management/mybookings/{seller}/{from}/{to}', 'Admin\Management@myBookingIndexDate')->name('management.portal.mybooking.filtered');
-    });
+        Route::get('/jump-consolidation', 'Admin\Management@reactJumpConsolidation')->name('management.jump.consolidation');
 
+        /**
+         * Admin API
+         */
+        
+        Route::post('/api/v1/booking-customers', 'Admin\ApiService@apiPostUpdateCustomerStatus')->name('api.post.update.bookings.list');
+        Route::get('/api/v1/booking-customers/{dropzone?}/{date?}', 'Admin\ApiService@apiGetBookingsList')->name('api.get.bookings.list');
+        
+    });
 
 });

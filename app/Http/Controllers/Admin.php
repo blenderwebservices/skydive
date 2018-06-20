@@ -757,7 +757,7 @@ class Admin extends BaseController
             return redirect()->route('partner.month',[$currUser->dropzone]);
         }
 
-        if($iDz==$currUser->dropzone){
+        if($iDz==$currUser->dropzone or $currUser->dropzone==0){
             $dropzone = Dropzone::find($currUser->dropzone);
             return view('pages/admin/partnerSeller/calendar')
                 ->with('dz',$dropzone)
