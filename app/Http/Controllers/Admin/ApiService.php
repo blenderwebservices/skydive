@@ -371,6 +371,7 @@ class ApiService extends Controller
       try{
         Log::info(json_encode($found));
         $found->customers_jumped = $booking["customers_jumped"];
+        $found->customers_qty = $booking["customers_qty"];
         $found->update();  
       } catch(Exception $e) {
         console.log($e);
