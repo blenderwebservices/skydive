@@ -17,7 +17,7 @@
                     {{ $bookings->count() }}
                 </span>
                 <div class="info-box-content">
-                    <span class="info-box-text">Sencond Jumps </span> <span class="text-muted">For the period</span>
+                    <span class="info-box-text">Second Jumps </span> <span class="text-muted">For the period</span>
                 </div>
                 <!-- /.info-box-content -->
             </div>

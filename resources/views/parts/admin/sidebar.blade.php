@@ -81,7 +81,7 @@
             <li>
                 <a href="{{ route('admin.bookings.pending.date') }}">
                     <i class="fa fa-certificate"></i>
-                    Sencond Jumps
+                    Second Jumps
                 </a>
             </li>
             <li>
