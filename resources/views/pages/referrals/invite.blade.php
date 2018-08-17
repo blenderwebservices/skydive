@@ -103,7 +103,7 @@
                   <div class="column_attr text-notes">
                     <p>1. Tu salto puede ser programado hasta @{{Y-m-d}} como fecha límite.</p>
                     <p>2. Promoción válida hasta el 30/04/2017</p>
-                    <p>3. El precio del salto es $3,800.00 MXN, la diferencia deberá ser pagada el día del salto; por cada amigo que reserve y deposite antes de la fecha límite, te abonaremos $400.00 MXN a lo restante por pagar, es decir, si 7 amigos reservan y depositan, ya no tendrás que pagar nada el día de tu salto. </p>
+                    <p>3. El precio del salto es $3,200.00 MXN, la diferencia deberá ser pagada el día del salto; por cada amigo que reserve y deposite antes de la fecha límite, te abonaremos $400.00 MXN a lo restante por pagar, es decir, si 7 amigos reservan y depositan, ya no tendrás que pagar nada el día de tu salto. </p>
                   </div>
                   <div class="column_attr ">
                     <p class="text-danger">Promoción válida al 30/04/2017 y/o hasta agotar disponibilidad.</p>
