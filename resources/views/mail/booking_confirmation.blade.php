@@ -209,8 +209,8 @@
                                                     </ul>
                                                     <p style="color: red;">
                                                         Recuerda que si alguno de tus acompañantes se anima a saltar sin tener reservacion,
-                                                        pagara el precio normal, actualmente, En Cuautla de $3,200.00 a 13 mil pies snm y de $3,800.00 a
-                                                        17 mil pies snm, y en Puebla $3,800.00 a 15 mil pies snm. El precio de reservacion solo aplica con la ficha de deposito.
+                                                        pagara el precio normal, actualmente, En Cuautla de $3,200.00 a 13 mil pies snm y de $3,200.00 a
+                                                        17 mil pies snm, y en Puebla $3,200.00 a 15 mil pies snm. El precio de reservacion solo aplica con la ficha de deposito.
                                                     </p>
                                                 </td>
                                                 <td class="expander"></td>

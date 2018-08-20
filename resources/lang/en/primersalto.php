@@ -211,7 +211,7 @@ return [
     'vip_det2_cont' => 'Cuauhtémoc Monument (Mexico City), at 7:00 AM',
     'vip_det2_how' => '¿How do i get there?',
     'vip_det3' => 'Cost:',
-    'vip_det3_cont' => '$ 3,800 (Mexican Pesos)',
+    'vip_det3_cont' => '$ 3,200 (Mexican Pesos)',
     'vip_det4' => 'Jump Altitude:',
     'vip_det4_cont' => '$ 17,000 feet asl',
 ];
