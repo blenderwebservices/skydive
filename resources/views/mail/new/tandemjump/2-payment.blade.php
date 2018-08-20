@@ -124,7 +124,7 @@
                 <p>Código de reserva: <strong>{{ $b->code }}</strong></p>
                 <p>Fecha de salto: <strong>{{ $b->jump_date->format('d-m-Y').' a las '.\Carbon\Carbon::parse($b->jump_time)->format('H:i:s') }} hrs.</strong></p>
                 <p style="color: #D0011B;text-align: center;">
-                    (Favor de presentarse 20 minutos antes)
+                    (Favor de presentarse 30 minutos antes)
                 </p>
                 <p>A nombre de: <strong>{{ $b->org_name }}</strong> </p>
                 <p>Tipo de salto: <strong>{{ $b->getJump()->description }}</strong></p>
@@ -148,7 +148,7 @@
             <td><p style="color: #D0011B;text-align: center;">Indispensable presentar el día del salto original y copia de identificación oficial.</p></td>
         </tr>
         <tr>
-            <td><p style="color: #D0011B;text-align: center;">Te recomendamos llegar 20 minutos antes de la hora programada de tu salto para agilizar el registro y comiences a integrarte a la acción.</p></td>
+            <td><p style="color: #D0011B;text-align: center;">Te recomendamos llegar 30 minutos antes de la hora programada de tu salto para agilizar el registro y comiences a integrarte a la acción.</p></td>
         </tr>
 
         </tbody>
@@ -267,7 +267,7 @@
         <tbody>
         <tr>
             <td style="padding: 0 20px 0 20px">
-                <p>Te esperamos 20 minutos antes de la hora de tu reservación</p>
+                <p>Te esperamos 30 minutos antes de la hora de tu reservación</p>
                 <p>Para la liquidación del pago (en la zona de salto), aceptamos:</p>
                 <ul class="">
                     <li>Efectivo.</li>
@@ -298,7 +298,7 @@
                     <li>Llevar ropa cómoda, jeans, pants playera cuello redondo(no tipo polo) tenis (no zapatos, zapatillas ni botas)</li>
                     <li>No consumir bebidas alcohólicas 1 día antes de tu salto</li>
                     <li>Puedes desayunar o comer como acostumbras ya que el salto no produce vértigo ni mareo.</li>
-                    <li>Llegar 20 minutos antes de tu hora programada.</li>
+                    <li>Llegar 30 minutos antes de tu hora programada.</li>
                 </ul>
             </td>
         </tr>
