@@ -5,9 +5,10 @@
 skydive_cuautla_system.sql
 .DS_Store
 .env
-aaamarketinable/skydivepruebas.rar
-aaamarketinable/skyd-rutas.txt
+<<<<<<< HEAD
 aaamarketinable/skyd-bitacora.txt
 aaamarketinable/skyd-debug.php
 aaamarketinable/skyd-flujo de ejecucion.txt
 .gitignore
+
+>>>>>>> 63df3b51820f07ae205d7ed3c911d550b27e4990
