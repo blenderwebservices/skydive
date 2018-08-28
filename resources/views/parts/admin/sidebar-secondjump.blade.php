@@ -21,7 +21,7 @@
 
             <li class="header">Main</li>
             <!-- Optionally, you can add icons to the links -->
-            <li><a href="{{ route('secondjump.main') }}">Sencond Jumps</a></li>
+            <li><a href="{{ route('secondjump.main') }}">Second Jumps</a></li>
 
         </ul>
         <!-- /.sidebar-menu -->

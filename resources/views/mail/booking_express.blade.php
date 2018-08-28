@@ -113,7 +113,7 @@
                                         <table class="twelve columns">
                                             <tr>
                                                 <td class="">
-                                                    <p>Recuerda que si alguno de tus acompañantes se anima a saltar sin tener reservacion, pagara el precio normal, actualmente es de $3,200.00 a 13 mil pies snm y de $3,800.00 a 17 mil pies snm. El precio de reservacion solo aplica con la ficha de deposito.</p>
+                                                    <p>Recuerda que si alguno de tus acompañantes se anima a saltar sin tener reservacion, pagara el precio normal, actualmente es de $3,200.00 a 13 mil pies snm y de $3,200.00 a 17 mil pies snm. El precio de reservacion solo aplica con la ficha de deposito.</p>
                                                     <p style="font-weight: bold;">Los depósitos no son reembolsables, podemos hacer modificaciones en cuanto a la fecha y horario siempre y cuando sea con una anticipación minima de 48 horas. En el único caso que podemos reembolsar los depósitos es debido a una cancelación por nuestra parte.</p>
 
                                                 </td>

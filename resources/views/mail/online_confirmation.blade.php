@@ -180,7 +180,7 @@
     <table class="bg-red margin-top-10">
         <tbody>
         <tr>
-            <td><p class="t-white t-center t-justify padding-lr20">Recuerda que si alguno de tus acompañantes se anima a saltar sin tener reservación, pagara el precio normal, actualmente de $3,800 MXN. El precio de reservación sólo aplica con la ficha de depósito o pago en línea.</p></td>
+            <td><p class="t-white t-center t-justify padding-lr20">Recuerda que si alguno de tus acompañantes se anima a saltar sin tener reservación, pagara el precio normal, actualmente de $3,200 MXN. El precio de reservación sólo aplica con la ficha de depósito o pago en línea.</p></td>
         </tr>
         <tr>
             <td><p class="t-white t-center t-justify padding-lr20">Los depósitos no son reembolsables, podemos hacer modificaciones en cuanto fecha y horario siempre y cuando sea con una anticipación mínima de 48 hrs. En el único caso que podemos reembolsar los depósitos será debido a una cancelación de nuestra parte.</p></td>

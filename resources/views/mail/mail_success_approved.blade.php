@@ -104,7 +104,7 @@
                 <p>Código de reserva: <strong>{{ $b->code }}</strong></p>
                 <p>Fecha de salto: <strong>{{ $b->jump_date->format('d-m-Y').' a las '.\Carbon\Carbon::parse($b->jump_time)->format('H:i:s') }} hrs.</strong></p>
 
-                <p style="color: #D0011B;text-align: center;">(La hora de tu reservación es tu hora de llegada, te recomendamos tomar previsiones, y presentarte 20 minutos antes.)</p>
+                <p style="color: #D0011B;text-align: center;">(La hora de tu reservación es tu hora de llegada, te recomendamos tomar previsiones, y presentarte 30 minutos antes.)</p>
 
                 <p>A nombre de: <strong>{{ $b->org_name }}</strong> </p>
                 <p>Tipo de salto: <strong>{{ $b->getJump()->description }}</strong></p>
@@ -241,7 +241,7 @@
             <td style="padding: 0 20px 0 20px">
 
                 <p>La hora de tu reservación es tu hora de llegada NO tu hora de salto, te recomendamos llegar al menos con
-                20 minutos de anticipacion</p>
+                30 minutos de anticipacion</p>
 
                 <p>Para la liquidación del pago (en la zona de salto), aceptamos:</p>
                 <ul class="">

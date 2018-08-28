@@ -238,7 +238,7 @@ return [
     'vip_det2_cont' => 'Monumento a Cuauhtémoc (Ciudad de México), a las 7:00 AM',
     'vip_det2_how' => '¿Cómo llegar?',
     'vip_det3' => 'Costo:',
-    'vip_det3_cont' => '$ 3,800',
+    'vip_det3_cont' => '$ 3,200',
     'vip_det4' => 'Altura de Salto:',
     'vip_det4_cont' => '$ 17.000 pies snm',
 

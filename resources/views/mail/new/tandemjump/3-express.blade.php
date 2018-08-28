@@ -131,7 +131,7 @@
                                             <tr>
                                                 <td>
                                                     <h3 style="color: royalblue;">Para liquidar tu Salto:</h3>
-                                                    <p>Te esperamos 20 min antes de la hora de tu reservación</p>
+                                                    <p>Te esperamos 30 min antes de la hora de tu reservación</p>
                                                     <p>Para la liquidación del pago (en la zona de salto), aceptamos:</p>
 
                                                     <ul>

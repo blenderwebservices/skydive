@@ -122,7 +122,7 @@
             <td style="padding: 0 20px 0 20px;">
                 <p>Código de reserva: <strong>{{ $b->code }}</strong></p>
                 <p>Fecha de salto: <strong>{{ $b->jump_date->format('d-m-Y').' a las '.\Carbon\Carbon::parse($b->jump_time)->format('H:i:s') }} hrs.</strong></p>
-                <p style="color: #D0011B;text-align: center;">(Favor de presentarse 20 minutos antes)</p>
+                <p style="color: #D0011B;text-align: center;">(Favor de presentarse 30 minutos antes)</p>
                 <p>A nombre de: <strong>{{ $b->org_name }}</strong> </p>
                 <p>Tipo de salto: <strong>{{ $b->getJump()->description }}</strong></p>
                 <p>Núm. de personas: <strong>{{ $b->customers->count() }} personas</strong></p>
@@ -281,7 +281,7 @@
         <tbody>
         <tr>
             <td style="padding: 0 20px 0 20px">
-                <p>Te esperamos 20 minutos antes de la hora de tu reservación.</p>
+                <p>Te esperamos 30 minutos antes de la hora de tu reservación.</p>
                 <p>Para la liquidación del pago (en la zona de salto), aceptamos:</p>
                 <ul class="">
                     <li>
