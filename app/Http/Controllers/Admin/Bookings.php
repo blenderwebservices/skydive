@@ -1271,11 +1271,13 @@ class Bookings extends Controller
             return redirect()->back();
         }
 
-        if($b->getPayments()->count()>0){
-            Session::flash('alert-warning','Error. This Booking has Payment Attached!');
-            return redirect()->back();
-        }
-
+        //if($b->getPayments()->count()>0){
+        //    Session::flash('alert-warning','Error. This Booking has Payment Attached!');
+        //    return redirect()->back();
+        //}
+        // Borrar los pagos asociados
+        $b->payments()->delete();
+        // borrar la reservacion
         $b->delete();
         Session::flash('alert-success','Booking deleted Successfully!');
         return redirect()->back();

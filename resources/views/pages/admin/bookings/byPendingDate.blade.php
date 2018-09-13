@@ -136,6 +136,9 @@
                                         <a href="{{ route('admin.bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
                                             <i class="fa fa-info-circle"></i>
                                         </a>
+                                        <a href="{{ route('admin.bookings.destroy',['bookings'=>$b->id]) }}" class="btn btn-sm btn-warning">
+                                            <i class="glyphicon glyphicon-remove"></i>
+                                        </a>
                                     </div>
                                     @endif
                                 </td>
