@@ -1,23 +1,9 @@
-/.idea
-/vendor
-/public
-/node_modules
+.idea
+node_modules
 skydive_cuautla_system.sql
 .DS_Store
 .env
-<<<<<<< HEAD
-<<<<<<< HEAD
-aaamarketinable/skyd-bitacora.txt
-aaamarketinable/skyd-debug.php
-aaamarketinable/skyd-flujo de ejecucion.txt
-.gitignore
-
->>>>>>> 63df3b51820f07ae205d7ed3c911d550b27e4990
-=======
-aaamarketinable/skydivepruebas.rar
-aaamarketinable/skyd-rutas.txt
-aaamarketinable/skyd-flujo de ejecucion.txt
-aaamarketinable/skyd-debug.php
-aaamarketinable/skyd-bitacora.txt
-aaamarketinable/skyd-bitacora.txt
->>>>>>> 02cdaaed69f4b68cb19563a7e7640e2498e3eaa3
+aaamarketinable
+public
+public_html
+.vscode
