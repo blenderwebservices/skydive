@@ -1,4 +1,4 @@
-@if(\Carbon\Carbon::now()<=$b->jump_date->subDays(1))
+@if(\Carbon\Carbon::now()->lt($b->jump_date->setTime(0,0,0)))
     @if($b->getReservationDiff()!=0 OR $b->getReferrals()->count()!=0)
         <h4 style="text-decoration: underline">Promociones Activas</h4>
         <div class="col-xs-12">
