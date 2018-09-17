@@ -80,10 +80,10 @@
                                 <td>
                                     {{ Carbon\Carbon::parse($b->created_at)->format('d-m-Y') }} <br>
                                     <b>
-                                        @if($b->seller_id!=null)
+                                        @if($b->seller!=null)
                                             {{ $b->seller->email }}
                                         @else
-                                            ONLINE BOOKING
+                                            N/A
                                         @endif
                                     </b>
                                 </td>

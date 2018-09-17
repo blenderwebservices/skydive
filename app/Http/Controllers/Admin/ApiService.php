@@ -338,7 +338,9 @@ class ApiService extends Controller
     $bookingsTable = Booking::whereNull('deleted_at');
     $bookingsTable->where('is_pending', false);
     $bookingsTable->where('jump_date', $date);
-    $bookingsTable->whereNull('customers_jumped');
+    $bookingsTable->where(function ($query) {
+      $query->where('customers_jumped', false)->orWhereNull('customers_jumped');
+    });
 
     if ($dropzone != 0) {
       $bookingsTable->where('dropzone_id', $dropzone);
