@@ -1243,8 +1243,14 @@ class Bookings extends Controller
 
         $b->jump_date = ($b->jump_date!=$newDate) ? $newDate : $b->jump_date;
         $b->jump_time = ($b->jump_time!=$schedule->hour)? $schedule->hour : $b->jump_time;
+
+        if ($b->is_pending==true and $b->budget=='SS') {
+            $b->seller_id = Sentinel::getUser()->id;
+        }
+
         $b->is_pending = false;
         $b->update();
+
 
         Session::flash('alert-info','Booking rescheduled Succesfully');
         return redirect()->route('admin.bookings.edit',[$b->id]);

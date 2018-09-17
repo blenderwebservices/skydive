@@ -62,10 +62,10 @@
                                                     <p><strong>Tipo de Salto:</strong> {{ $b->getJump()->description }}</p>
                                                     <p><strong>Cant. Personas:</strong> {{ $b->customers->count() }} personas</p>
                                                     <p style="font-weight: bold;color: red; background-color: yellow;">
-                                                        Por favor, confirme su reservación haciendo click ><a href="https://reservas.skydivecuautla.com/mi-reserva/{{$b->code}}">AQUI</a><
+                                                        Por favor, confirme su reservación haciendo click ><a href="https://reservaparacaidismo.com/mi-reserva/{{$b->code}}">AQUI</a><
                                                     </p>
                                                     <p style="font-weight: bold;color: red; background-color: yellow;">
-                                                        Please, confirm your reservation by clicking ><a href="https://reservas.skydivecuautla.com/mi-reserva/{{$b->code}}">HERE</a><
+                                                        Please, confirm your reservation by clicking ><a href="https://reservaparacaidismo.com/mi-reserva/{{$b->code}}">HERE</a><
                                                     </p>
                                                 </td>
 

@@ -260,7 +260,7 @@
                 <p>Pago en línea con Tarjeta de Crédito (MasterCard, Visa o American Express):</p>
 
                 <ul>
-                    <li><a href="https://reservas.skydivecuautla.com/mi-reserva/{{ $b->code }}/pagos">Ir al pago en línea.</a></li>
+                    <li><a href="https://reservaparacaidismo.com/mi-reserva/{{ $b->code }}/pagos">Ir al pago en línea.</a></li>
                 </ul>
                 <p style="color: red;">
                     En cuanto tu correo con el comprobante de pago sea recibido y revisado te enviaremos la confirmación (24 horas para depósito, 48 horas para transferencia), además del mapa para llegar a nuestras instalaciones.

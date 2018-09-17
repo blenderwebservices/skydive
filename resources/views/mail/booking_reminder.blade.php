@@ -49,7 +49,7 @@
                                                 <td class="panel">
                                                     <p>¡Para nosotros es muy importante tu asistencia!</p>
                                                     <p>Así que no olvides realizar tu depósito lo más pronto posible, de esta manera garantizarás tu lugar.</p>
-                                                    <p>Te recordamos que hay tres maneras de hacerlo, ya sea por medio de un depósito bancario, transferencia electrónica, o pago en línea a través de la siguiente liga: <a href="https://reservas.skydivecuautla.com/mi-reserva/{{$b->code}}/pagos">ir a pago en línea </a></p>
+                                                    <p>Te recordamos que hay tres maneras de hacerlo, ya sea por medio de un depósito bancario, transferencia electrónica, o pago en línea a través de la siguiente liga: <a href="https://reservaparacaidismo.com/mi-reserva/{{$b->code}}/pagos">ir a pago en línea </a></p>
                                                     <p>Elige la que te sea mas práctica, y si tienes alguna duda comunícate con nosotros.</p>
 
                                                     <h6 style="color: royalblue;">Información de Reserva:</h6>
@@ -95,7 +95,7 @@
                                                     <p>Pago en línea con tarjeta de crédito o débito:</p>
                                                     <ul>
                                                         <li>
-                                                            <a href="https://reservas.skydivecuautla.com/mi-reserva/{{$b->code}}/pagos">ir a pago en línea </a>
+                                                            <a href="https://reservaparacaidismo.com/mi-reserva/{{$b->code}}/pagos">ir a pago en línea </a>
                                                         </li>
                                                     </ul>
                                                 </td>
