@@ -136,6 +136,9 @@
                                         <a href="{{ route('admin.bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
                                             <i class="fa fa-info-circle"></i>
                                         </a>
+                                        <a href="{{ route('admin.bookings.destroy',['bookings'=>$b->id]) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete the booking ?');">
+                                            <i class="fa fa-trash"></i>
+                                        </a>
                                     </div>
                                     @endif
                                 </td>

@@ -257,7 +257,7 @@ Route::group([
         Route::post('/bookings/{bookings}/info/payments/confirm', 'Admin\Bookings@onConfirmChange')->name('admin.bookings.info.payments.confirm');
         Route::get('/bookings/{bookings}/info/resend-mail', 'Admin\Bookings@resendMail')->name('admin.bookings.info.send-mail');
         Route::get('/bookings/{bookings}/info/resend-ss-mail', 'Admin\Bookings@sendSecondJumpMail')->name('admin.bookings.info.secondjump.send-mail');
-
+        Route::get('/bookings/{bookings}/destroy', 'Admin\Bookings@destroy')->name('admin.bookings.destroy');
         /*
          * Unconfirmed Bookings
          */
