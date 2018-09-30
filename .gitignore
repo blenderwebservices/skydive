@@ -1,9 +1,19 @@
+# Editor Config
 .idea
-node_modules
-skydive_cuautla_system.sql
+.vscode
+
+# MacOS Config File
 .DS_Store
-.env
+
+# NodeJS Modules
+node_modules
+
+# Marketinable ???
 aaamarketinable
+
+# Public Assets
 public
 public_html
-.vscode
+
+# Laravel Modules
+vendor
