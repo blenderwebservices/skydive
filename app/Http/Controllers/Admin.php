@@ -66,7 +66,7 @@ class Admin extends BaseController
         ]);
 
         if($user = Sentinel::stateless(Input::all())){
-            if($request->has('remember')){
+            if($request->filled('remember')){
                 Sentinel::loginAndRemember($user);
             } else {
                 Sentinel::login($user);
