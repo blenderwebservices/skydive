@@ -9,7 +9,7 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Session;
 
-const VIEW = 'pages/admin/promotions/';
+const VIEW_PATH = 'pages/admin/promotions/';
 
 class PromotionController extends Controller
 {
@@ -20,7 +20,7 @@ class PromotionController extends Controller
      */
     public function index()
     {
-        return view(VIEW.'index')->with('promos',Promotion::all());
+        return view(VIEW_PATH.'index')->with('promos',Promotion::all());
     }
 
     /**
@@ -30,7 +30,7 @@ class PromotionController extends Controller
      */
     public function create()
     {
-        return view(VIEW.'create');
+        return view(VIEW_PATH.'create');
     }
 
     /**
@@ -56,10 +56,10 @@ class PromotionController extends Controller
 
         if($promo==null){
             Session::flash('alert-warning', 'Error: Could Not Create Role');
-            return  redirect()->route('admin.roles.create');
+            return  redirect()->route('roles.create');
         }
         Session::flash('alert-success', 'Role Registered Successfully');
-        return  redirect()->route('admin.roles.index');
+        return  redirect()->route('roles.index');
     }
 
     /**
@@ -84,10 +84,10 @@ class PromotionController extends Controller
         $role = Promotion::find($id);
         if($role==null){
             Session::flash('alert-warning', 'Error: Could Not Find Promotion');
-            return redirect()->route('admin.promotions.index');
+            return redirect()->route('promotions.index');
         }
 
-        return view(VIEW.'edit')
+        return view(VIEW_PATH.'edit')
             ->with('r', $role);
     }
 
@@ -103,7 +103,7 @@ class PromotionController extends Controller
         $pro = Promotion::find($id);
         if($pro==null){
             Session::flash('alert-warning', 'Error: Could Not Find Promotion');
-            return redirect()->route('admin.promotions.index');
+            return redirect()->route('promotions.index');
         }
 
         $this->validate($request, [
@@ -126,7 +126,7 @@ class PromotionController extends Controller
         $pro->update();
 
         Session::flash('alert-success', 'Role Updated Successfully');
-        return  redirect()->route('admin.promotions.edit',[$id]);
+        return  redirect()->route('promotions.edit',[$id]);
     }
 
     /**
@@ -144,20 +144,20 @@ class PromotionController extends Controller
         $pro = Promotion::find($id);
         if($pro==null){
             Session::flash('alert-warning', 'Error: Could Not Find Promotion');
-            return redirect()->route('admin.promotions.index');
+            return redirect()->route('promotions.index');
         }
         $pro->is_active = true;
         $pro->update();
-        return redirect()->route('admin.promotions.index');
+        return redirect()->route('promotions.index');
     }
     public function deactivate (Request $request, $id){
         $pro = Promotion::find($id);
         if($pro==null){
             Session::flash('alert-warning', 'Error: Could Not Find Promotion');
-            return redirect()->route('admin.promotions.index');
+            return redirect()->route('promotions.index');
         }
         $pro->is_active = false;
         $pro->update();
-        return redirect()->route('admin.promotions.index');
+        return redirect()->route('promotions.index');
     }
 }

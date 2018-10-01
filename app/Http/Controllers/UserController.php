@@ -57,7 +57,7 @@ class UserController extends BaseController
 
         if($user){
             Sentinel::login($user);
-            return redirect()->route('admin.home');
+            return redirect()->route('home');
         } else {
             return redirect()->back();
         }

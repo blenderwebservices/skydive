@@ -57,7 +57,7 @@ class Schedules extends Controller
         $s->save();
 
         Session::flash('alert-success', 'Schedule Created Successfully');
-        return redirect()->route('admin.schedules.index');
+        return redirect()->route('schedules.index');
 
     }
 
@@ -83,7 +83,7 @@ class Schedules extends Controller
         $s = Schedule::find($id);
         if($s==null){
             Session::flash('alert-warning', 'Schedule ID not found');
-            return redirect()->route('admin.schedules.index');
+            return redirect()->route('schedules.index');
         }
         return view(SCHE.'edit')
             ->with('s',$s);
@@ -101,7 +101,7 @@ class Schedules extends Controller
         $s = Schedule::find($id);
         if($s==null){
             Session::flash('alert-warning', 'Schedule ID not found');
-            return redirect()->route('admin.schedules.index');
+            return redirect()->route('schedules.index');
         }
         $this->validate($request,[
             'description' => 'max:255',
@@ -118,7 +118,7 @@ class Schedules extends Controller
         $s->update();
 
         Session::flash('alert-success', 'Schedule Updated Successfully');
-        return redirect()->route('admin.schedules.edit',[$s->id]);
+        return redirect()->route('schedules.edit',[$s->id]);
     }
 
     /**
@@ -132,15 +132,15 @@ class Schedules extends Controller
         $s = Schedule::find($id);
         if($s == null){
             Session::flash('alert-warning', 'Schedule ID not found');
-            return redirect()->route('admin.schedules.index');
+            return redirect()->route('schedules.index');
         }
 
         if($s->dropzones->count()>0){
             Session::flash('alert-danger', 'Error. Schedule Associated to one or more dropzones');
-            return redirect()->route('admin.schedules.index');
+            return redirect()->route('schedules.index');
         }
         $s->delete();
         Session::flash('alert-success', 'Schedule Deleted Successfully');
-        return redirect()->route('admin.schedules.index');
+        return redirect()->route('schedules.index');
     }
 }

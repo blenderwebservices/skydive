@@ -33,10 +33,10 @@ class SentinelAuth
             } else {
                 Log::info('USER: ('.$user->id.') '.$user->email.'| '.$user->first_name.' '.$user->last_name.' | ACTION: '.$request->decodedPath().' | PATH NAME: '.$currRoute.' | ACCESS DENIED');
                 Session::flash('alert-danger','Permission Denied. You role has no access to this area!');
-                return redirect()->route('admin.home');
+                return redirect()->route('home');
             }
         } else {
-            return redirect()->route('admin.login');
+            return redirect()->route('login');
         }
     }
 }

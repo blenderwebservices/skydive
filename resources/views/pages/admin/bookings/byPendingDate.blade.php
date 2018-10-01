@@ -39,8 +39,8 @@
         <div class="col-xs-12 col-sm-3">
             <div class="box text-center">
                 <div class="box-body">
-                    <a href="{{ route('admin.bookings.create.pending') }}" class="btn btn-flat btn-sm btn-success">Register 2ND JUMP</a>
-                    <a href="{{ route('admin.secondjump.get.form') }}" class="btn btn-flat btn-sm btn-info">Download List</a>
+                    <a href="{{ route('bookings.create.pending') }}" class="btn btn-flat btn-sm btn-success">Register 2ND JUMP</a>
+                    <a href="{{ route('secondjump.get.form') }}" class="btn btn-flat btn-sm btn-info">Download List</a>
                 </div>
             </div>
         </div>
@@ -133,10 +133,10 @@
                                 <td>
                                     @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agencies'))
                                     <div class="btn-group-sm">
-                                        <a href="{{ route('admin.bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
+                                        <a href="{{ route('bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
                                             <i class="fa fa-info-circle"></i>
                                         </a>
-                                        <a href="{{ route('admin.bookings.destroy',['bookings'=>$b->id]) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete the booking ?');">
+                                        <a href="{{ route('bookings.destroy',['bookings'=>$b->id]) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete the booking ?');">
                                             <i class="fa fa-trash"></i>
                                         </a>
                                     </div>

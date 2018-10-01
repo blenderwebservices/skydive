@@ -11,8 +11,8 @@
             <div class="panel">
                 <div class="panel-body">
                     <div class="btn-group block">
-                        <a href="{{ route('admin.exceptions.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Add New Exception</a>
-                        <a href="{{ route('admin.setException.get') }}" class="btn btn-success"><i class="fa fa-check"></i>&nbsp;Set Exceptions</a>
+                        <a href="{{ route('exceptions.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Add New Exception</a>
+                        <a href="{{ route('setException.get') }}" class="btn btn-success"><i class="fa fa-check"></i>&nbsp;Set Exceptions</a>
                     </div>
                 </div>
             </div>
@@ -56,10 +56,10 @@
                                 </td>
                                 <td>
                                     <div class="btn-group-sm">
-                                        <a href="{{ route('admin.exceptions.edit',['exceptions'=>$s->id]) }}" class="btn btn-sm btn-warning">
+                                        <a href="{{ route('exceptions.edit',['exceptions'=>$s->id]) }}" class="btn btn-sm btn-warning">
                                             <i class="fa fa-pencil"></i>
                                         </a>
-                                        <form style="display: inline;" method="post" action="{{ route('admin.exceptions.destroy',[ 'exceptions' => $s->id]) }}">
+                                        <form style="display: inline;" method="post" action="{{ route('exceptions.destroy',[ 'exceptions' => $s->id]) }}">
                                             {{ method_field('DELETE') }}
                                             {{ csrf_field() }}
                                             <button type="submit" class="btn btn-sm btn-danger">

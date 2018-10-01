@@ -36,7 +36,7 @@
                         @foreach($bookings as $b)
                             <tr>
                                 <td>
-                                    <a href="{{ route('admin.bookings.info', [$b->id]) }}">{{ $b->code }}</a>
+                                    <a href="{{ route('bookings.info', [$b->id]) }}">{{ $b->code }}</a>
                                 </td>
                                 <td>
                                     {{ $b->jump_date->format('Y-m-d') }}<br/>

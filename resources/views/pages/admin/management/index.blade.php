@@ -38,20 +38,20 @@
 <body class="hold-transition skin-black sidebar-mini fixed">
 <div class="wrapper">
     <!-- Main Header -->
-    @include('parts.admin.header')
+    @include('parts.header')
             <!-- Left side column. contains the logo and sidebar -->
     @if(Sentinel::getUser()->is_partner)
-        @include('parts.admin.sidebar-partners')
+        @include('parts.sidebar-partners')
     @elseif(Sentinel::getUser()->inRole('sj-seller'))
-        @include('parts.admin.sidebar-secondjump')
+        @include('parts.sidebar-secondjump')
     @elseif(Sentinel::getUser()->inRole('partners'))
-        @include('parts.admin.sidebar-partners-seller')
+        @include('parts.sidebar-partners-seller')
     @elseif(Sentinel::getUser()->inRole('staff-dz-divers'))
-        @include('parts.admin.sidebar-divers')
+        @include('parts.sidebar-divers')
     @elseif(Sentinel::getUser()->inRole('staff-file-access'))
-        @include('parts.admin.sidebar-download-files')
+        @include('parts.sidebar-download-files')
     @else
-        @include('parts.admin.sidebar')
+        @include('parts.sidebar')
     @endif
     <!-- Content Wrapper. Contains page content -->
     <div class="content-wrapper">

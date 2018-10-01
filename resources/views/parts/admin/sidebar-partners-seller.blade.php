@@ -28,7 +28,7 @@
              <li><a href="/dashboard/bookings/create">New Reservation</a></li> -->
 
             <li class="header">Bookings</li>
-            <li><a href="{{ route('admin.bookings.index.custom') }}">My Bookings</a></li>
+            <li><a href="{{ route('bookings.index.custom') }}">My Bookings</a></li>
 
         </ul>
         <!-- /.sidebar-menu -->

@@ -18,7 +18,7 @@
             <div class="box box-primary">
 
                 <div class="box-body">
-                    {{ Form::open(array('route' => array('admin.reset.do'),'role'=>'form')) }}
+                    {{ Form::open(array('route' => array('reset.do'),'role'=>'form')) }}
                     <div class="form-group">
                         {{ Form::password('old_password', array('placeholder'=>'Current Password','class'=>'form-control', 'required'=>'required')) }}
                     </div>

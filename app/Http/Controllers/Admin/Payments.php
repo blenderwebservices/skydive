@@ -291,7 +291,7 @@ class Payments extends Controller
             });
 
         Session::flash('alert-success', 'Email Sent Successfully!');
-        return redirect()->route('admin.bookings.info',[$b->id]);
+        return redirect()->route('bookings.info',[$b->id]);
     }
 
     /**

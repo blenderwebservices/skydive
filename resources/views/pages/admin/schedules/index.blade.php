@@ -11,8 +11,8 @@
             <div class="panel">
                 <div class="panel-body">
                     <div class="btn-group block">
-                        <a href="{{ route('admin.schedules.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Add New Schedule</a>
-                        <a href="{{ route('admin.setSchedule.get') }}" class="btn btn-success"><i class="fa fa-check"></i>&nbsp;Set Schedules</a>
+                        <a href="{{ route('schedules.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Add New Schedule</a>
+                        <a href="{{ route('setSchedule.get') }}" class="btn btn-success"><i class="fa fa-check"></i>&nbsp;Set Schedules</a>
                     </div>
                 </div>
             </div>
@@ -56,10 +56,10 @@
                                 </td>
                                 <td>
                                     <div class="btn-group-sm">
-                                        <a href="{{ route('admin.schedules.edit',['schedules'=>$s->id]) }}" class="btn btn-sm btn-warning">
+                                        <a href="{{ route('schedules.edit',['schedules'=>$s->id]) }}" class="btn btn-sm btn-warning">
                                             <i class="fa fa-pencil"></i>
                                         </a>
-                                        <form style="display: inline;" method="post" action="{{ route('admin.schedules.destroy',[ 'schedules' => $s->id]) }}">
+                                        <form style="display: inline;" method="post" action="{{ route('schedules.destroy',[ 'schedules' => $s->id]) }}">
                                             {{ method_field('DELETE') }}
                                             {{ csrf_field() }}
                                             <button type="submit" class="btn btn-sm btn-danger">

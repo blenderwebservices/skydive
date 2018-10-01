@@ -15,7 +15,7 @@
                     <h3 class="box-title">Second Jump Form</h3>
                 </div>
                 <div class="box-body">
-                    {!! FormFacade::open(array('route' => 'admin.secondjump.get.form'), ['role'=> 'form']) !!}
+                    {!! FormFacade::open(array('route' => 'secondjump.get.form'), ['role'=> 'form']) !!}
                     {{ csrf_field() }}
 
                     <div class="form-group">

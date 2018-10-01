@@ -15,7 +15,7 @@
                 <h3 class="box-title">Main Notification Form</h3>
             </div>
             <div class="box-body">
-                {!! FormFacade::open(array('route' => 'admin.users.email.form.do'), ['role'=> 'form']) !!}
+                {!! FormFacade::open(array('route' => 'users.email.form.do'), ['role'=> 'form']) !!}
                 {{ csrf_field() }}
                 <div class="form-group">
                     <label for="last_name" class="control-label">Drop Zone</label>
@@ -61,7 +61,7 @@
                 </div>
                 <div class="row">
                     <div class="col-xs-4 pull-left">
-                        <a href="{{ route('admin.users.index') }}" class="btn btn-danger btn-block btn-flat">Go Back</a>
+                        <a href="{{ route('users.index') }}" class="btn btn-danger btn-block btn-flat">Go Back</a>
                     </div>
                     <div class="col-xs-4 pull-right">
                         {{ Form::submit('Send Email', array('class' => 'btn btn-primary btn-block btn-flat','id'=>'submit-btn')) }}

@@ -48,7 +48,7 @@
                                     @if($c->bookings->count())
                                         <b>{{ $c->bookings->count() }} Bookings</b><br>
                                         @foreach($c->bookings as $b)
-                                            <a href="{{ route('admin.bookings.show',$b->id) }}" style="text-decoration: none;">ID #{{ $b->id }}</a>
+                                            <a href="{{ route('bookings.show',$b->id) }}" style="text-decoration: none;">ID #{{ $b->id }}</a>
                                         @endforeach
                                     @else
                                         No Bookings
@@ -56,7 +56,7 @@
                                 </td>
                                 <td>
                                     @if($c->user != null)
-                                        <a href="{{ route('admin.users.index') }}" style="text-decoration: none;">ID #{{ $c->user->id }}</a>
+                                        <a href="{{ route('users.index') }}" style="text-decoration: none;">ID #{{ $c->user->id }}</a>
                                     @else
                                         No User
                                     @endif
@@ -64,10 +64,10 @@
                                 </td>
                                 <td>
                                     <div class="btn-group-sm">
-                                        <a href="{{ route('admin.customers.edit',['customers'=>$c->id]) }}" class="btn btn-sm btn-warning">
+                                        <a href="{{ route('customers.edit',['customers'=>$c->id]) }}" class="btn btn-sm btn-warning">
                                             <i class="fa fa-pencil"></i>
                                         </a>
-                                        <form style="display: inline;" method="post" action="{{ route('admin.customers.destroy',[ 'customers' => $c->id]) }}">
+                                        <form style="display: inline;" method="post" action="{{ route('customers.destroy',[ 'customers' => $c->id]) }}">
                                             {{ method_field('DELETE') }}
                                             {{ csrf_field() }}
                                             <button type="submit" class="btn btn-sm btn-danger">

@@ -12,7 +12,7 @@
             <div class="panel">
                 <div class="panel-body">
                     <div class="btn-group block">
-                        <a href="{{ route('admin.dropzones.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Create New Dropzone</a>
+                        <a href="{{ route('dropzones.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Create New Dropzone</a>
                     </div>
                 </div>
             </div>
@@ -48,13 +48,13 @@
 
                                 <td>
                                     <div class="btn-group-sm">
-                                        <a href="{{ route('admin.dropzones.show',['dropzones'=>$d->id]) }}" class="btn btn-sm btn-info">
+                                        <a href="{{ route('dropzones.show',['dropzones'=>$d->id]) }}" class="btn btn-sm btn-info">
                                             <i class="fa fa-info"></i>
                                         </a>
-                                        <a href="{{ route('admin.dropzones.edit',['dropzones'=>$d->id]) }}" class="btn btn-sm btn-warning">
+                                        <a href="{{ route('dropzones.edit',['dropzones'=>$d->id]) }}" class="btn btn-sm btn-warning">
                                             <i class="fa fa-pencil"></i>
                                         </a>
-                                        <form style="display: inline;" method="post" action="{{ route('admin.dropzones.destroy',[ 'dropzones' => $d->id]) }}">
+                                        <form style="display: inline;" method="post" action="{{ route('dropzones.destroy',[ 'dropzones' => $d->id]) }}">
                                             {{ method_field('DELETE') }}
                                             {{ csrf_field() }}
                                             <button type="submit" class="btn btn-sm btn-danger">

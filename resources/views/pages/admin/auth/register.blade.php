@@ -17,7 +17,7 @@
             </div>
         @endif
 
-        {!! FormFacade::open(array('route' => 'admin.register.do')) !!}
+        {!! FormFacade::open(array('route' => 'register.do')) !!}
         {{ csrf_field() }}
 
         <div class="form-group has-feedback">
@@ -56,7 +56,7 @@
         </div>
         <div class="row">
             <div class="col-lg-12">
-                <a href="{{ route('admin.home') }}">Go Back</a>
+                <a href="{{ route('home') }}">Go Back</a>
             </div>
         </div>
         {!! FormFacade::close() !!}

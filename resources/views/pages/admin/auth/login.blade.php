@@ -18,7 +18,7 @@
             </div>
         @endif
 
-        {!! Form::open(array('route' => 'admin.login.do')) !!}
+        {!! Form::open(array('route' => 'login.do')) !!}
              {{ csrf_field() }}
             <div class="form-group has-feedback">
                 {{ Form::email('email',null, array('class' => 'form-control', 'placeholder' => 'Email')) }}

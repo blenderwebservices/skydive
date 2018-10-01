@@ -12,7 +12,7 @@
             <div class="panel">
                 <div class="panel-body">
                     <div class="btn-group block">
-                        <a href="{{ route('admin.bookings.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;New Booking</a>
+                        <a href="{{ route('bookings.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;New Booking</a>
                     </div>
                 </div>
             </div>
@@ -22,7 +22,7 @@
         <div class="col-xs-12">
             <div class="box">
                 <div class="box-body">
-                    {!! FormFacade::open(array('route' => 'admin.bookings.search.results'), ['role'=> 'form']) !!}
+                    {!! FormFacade::open(array('route' => 'bookings.search.results'), ['role'=> 'form']) !!}
                     {{ csrf_field() }}
                     <div class="row">
                         <div class="col-xs-12 col-sm-6">

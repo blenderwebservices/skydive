@@ -12,7 +12,7 @@
             <div class="panel">
                 <div class="panel-body">
                     <div class="btn-group block">
-                        <a href="{{ route('admin.offers.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Add New Offer</a>
+                        <a href="{{ route('offers.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Add New Offer</a>
                     </div>
                 </div>
             </div>
@@ -50,10 +50,10 @@
                                 <td>{{ $o->price }}</td>
                                 <td>
                                     <div class="btn-group-sm">
-                                        <a href="{{ route('admin.offers.edit',['offers'=>$o->id]) }}" class="btn btn-sm btn-warning">
+                                        <a href="{{ route('offers.edit',['offers'=>$o->id]) }}" class="btn btn-sm btn-warning">
                                             <i class="fa fa-pencil"></i>
                                         </a>
-                                        <form style="display: inline;" method="post" action="{{ route('admin.offers.destroy',[ 'offers' => $o->id]) }}">
+                                        <form style="display: inline;" method="post" action="{{ route('offers.destroy',[ 'offers' => $o->id]) }}">
                                             {{ method_field('DELETE') }}
                                             {{ csrf_field() }}
                                             <button type="submit" class="btn btn-sm btn-danger">

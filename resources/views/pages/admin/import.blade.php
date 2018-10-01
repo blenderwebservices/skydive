@@ -15,7 +15,7 @@
                 <div class="box-header text-center text-bold">
                 </div>
                 <div class="box-body text-center">
-                    {!! Form::open(array('route'=>'admin.import.post','method'=>'post','role'=>'form','files'=>true)) !!}
+                    {!! Form::open(array('route'=>'import.post','method'=>'post','role'=>'form','files'=>true)) !!}
                         <div class="form-control margin-bottom">
                             {{ FormFacade::file('database',null , array('id'=>'database') ) }}
                         </div>

@@ -43,7 +43,7 @@ class Bookings extends Controller
 
     public function myIndex (){
 
-        return redirect()->route('admin.bookings.index.date', ['from'=>Carbon::now()->format('Y-m-d'), 'to'=>Carbon::now()->addMonth()->format('Y-m-d')]);
+        return redirect()->route('bookings.index.date', ['from'=>Carbon::now()->format('Y-m-d'), 'to'=>Carbon::now()->addMonth()->format('Y-m-d')]);
     }
 
     public function myIndexDate (Request $request, $from = null, $to = null){
@@ -320,7 +320,7 @@ class Bookings extends Controller
         //SmsService::sendSms($smsMessage, $mobile_phone);
 
         Session::flash('alert-success','Booking #'.$b->code.' Successfully Created');
-        return redirect()->route('admin.dz',[$dz->id]);
+        return redirect()->route('dz',[$dz->id]);
     }
 
     public function newBooking($d, $h, $date){
@@ -416,7 +416,7 @@ class Bookings extends Controller
         $booking = Booking::find($id);
         if($booking==null){
             Session::flash('alert-warning','Error. Dropzone not Found');
-            return redirect()->route('admin.bookings.index');
+            return redirect()->route('bookings.index');
         }
         return view(BOOK.'info')->with('b',$booking);
     }
@@ -426,7 +426,7 @@ class Bookings extends Controller
         $booking = Booking::find($id);
         if($booking==null){
             Session::flash('alert-warning','Error. Dropzone not Found');
-            return redirect()->route('admin.bookings.index');
+            return redirect()->route('bookings.index');
         }
         return view(BOOK.'edit')->with('b',$booking);
     }
@@ -757,7 +757,7 @@ class Bookings extends Controller
         }*/
 
         Session::flash('alert-success', 'Email Sent Successfully!');
-        return redirect()->route('admin.bookings.info',[$b->id]);
+        return redirect()->route('bookings.info',[$b->id]);
     }
 
     public function resendMail (Request $request, $id){
@@ -848,7 +848,7 @@ class Bookings extends Controller
             });*/
 
         Session::flash('alert-success', 'Email Sent Successfully!');
-        return redirect()->route('admin.bookings.info',[$b->id]);
+        return redirect()->route('bookings.info',[$b->id]);
     }
 
     public function certify(Request $request, $id)
@@ -994,7 +994,7 @@ class Bookings extends Controller
         $booking = Booking::find($bId);
         if($booking==null){
             Session::flash('alert-warning','Error. Dropzone not Found');
-            return redirect()->route('admin.bookings.index');
+            return redirect()->route('bookings.index');
         }
         foreach ($booking->customers as $c){
             $c->pivot->clave_budget = $request->get('budget');
@@ -1011,7 +1011,7 @@ class Bookings extends Controller
         $booking = Booking::find($bId);
         if($booking==null){
             Session::flash('alert-warning','Error. Dropzone not Found');
-            return redirect()->route('admin.bookings.index');
+            return redirect()->route('bookings.index');
         }
         foreach ($booking->customers as $c){
             $c->pivot->clave_promo = $request->get('promo');
@@ -1026,7 +1026,7 @@ class Bookings extends Controller
         $booking = Booking::find($bId);
         if($booking==null){
             Session::flash('alert-warning','Error. Dropzone not Found');
-            return redirect()->route('admin.bookings.index');
+            return redirect()->route('bookings.index');
         }
 
         $c = $request->get('comments');
@@ -1046,18 +1046,18 @@ class Bookings extends Controller
         $booking = Booking::find($bId);
         if($booking==null){
             Session::flash('alert-warning','Error. Booking not Found');
-            return redirect()->route('admin.bookings.index');
+            return redirect()->route('bookings.index');
         }
 
         $dzId = $request->get('dz');
         if($dzId==$booking->dropzone->id){
-            return redirect()->route('admin.bookings.index');
+            return redirect()->route('bookings.index');
         }
 
         $dz = Dropzone::find($dzId);
         if($dz==null){
             Session::flash('alert-warning','Error. Dropzone not Found');
-            return redirect()->route('admin.bookings.index');
+            return redirect()->route('bookings.index');
         }
 
         $booking->dropzone_id = $dz->id;
@@ -1071,18 +1071,18 @@ class Bookings extends Controller
         $booking = Booking::find($bId);
         if($booking==null){
             Session::flash('alert-warning','Error. Booking not Found');
-            return redirect()->route('admin.bookings.index');
+            return redirect()->route('bookings.index');
         }
 
         $jumpId = $request->get('jump');
         if($jumpId==$booking->getJump()->id){
-            return redirect()->route('admin.bookings.index');
+            return redirect()->route('bookings.index');
         }
 
         $jump = $booking->dropzone->jumps()->where('id',$jumpId)->first();
         if($jump==null){
             Session::flash('alert-warning','Error. Jump not Found');
-            return redirect()->route('admin.bookings.index');
+            return redirect()->route('bookings.index');
         }
 
         foreach ($booking->customers as $c){
@@ -1106,7 +1106,7 @@ class Bookings extends Controller
         $dropzone = Dropzone::find($idDz);
         if ($dropzone==null){
             Session::flash('alert-danger', 'Error. Booking not found!');
-            return redirect()->route('admin.bookings.view.date',[$idDz,$d]);
+            return redirect()->route('bookings.view.date',[$idDz,$d]);
         }
 
         $date = Carbon::parse($d);
@@ -1134,14 +1134,14 @@ class Bookings extends Controller
         }
 
         Session::flash('alert-info', 'Email reminder sent successfully!');
-        return redirect()->route('admin.bookings.view.date',[$idDz,$date->format('Y-m-d')]);
+        return redirect()->route('bookings.view.date',[$idDz,$date->format('Y-m-d')]);
     }
 
     public function sendSmsReminder ($idDz, $d) {
         $dropzone = Dropzone::find($idDz);
         if ($dropzone==null){
             Session::flash('alert-danger', 'Error. Booking not found!');
-            return redirect()->route('admin.bookings.view.date',[$idDz,$d]);
+            return redirect()->route('bookings.view.date',[$idDz,$d]);
         }
 
         $date = Carbon::parse($d);
@@ -1162,19 +1162,19 @@ class Bookings extends Controller
         }
 
         Session::flash('alert-info', 'SMS reminder sent successfully!');
-        return redirect()->route('admin.bookings.view.date',[$idDz,$date->format('Y-m-d')]);
+        return redirect()->route('bookings.view.date',[$idDz,$date->format('Y-m-d')]);
     }
 
     public function changeOrganizer(Request $request, $bId){
         $booking = Booking::find($bId);
         if($booking==null){
             Session::flash('alert-warning','Error. Dropzone not Found');
-            return redirect()->route('admin.bookings.index');
+            return redirect()->route('bookings.index');
         }
 
         if($request->get('org_name')==null || $request->get('org_email')==null || $request->get('org_phone')==null ){
             Session::flash('alert-warning','Error. No Data');
-            return redirect()->route('admin.bookings.edit',[$bId]);
+            return redirect()->route('bookings.edit',[$bId]);
         }
 
         $booking->org_name = ($request->get('org_name')!=$booking->org_name) ? $request->get('org_name') : $booking->org_name;
@@ -1253,7 +1253,7 @@ class Bookings extends Controller
 
 
         Session::flash('alert-info','Booking rescheduled Succesfully');
-        return redirect()->route('admin.bookings.edit',[$b->id]);
+        return redirect()->route('bookings.edit',[$b->id]);
     }
     /**
      * Remove the specified resource from storage.
@@ -1416,7 +1416,7 @@ class Bookings extends Controller
             });
 
         Session::flash('alert-success','Booking #'.$b->code.' Successfully Created');
-        return redirect()->route('admin.dz',[$dz->id]);
+        return redirect()->route('dz',[$dz->id]);
 
     }
 

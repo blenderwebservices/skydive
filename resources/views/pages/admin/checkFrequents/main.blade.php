@@ -42,7 +42,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <a href="{{ route('admin.bookings.info', [ $b->id ]) }}" class="btn btn-info btn-sm">
+                                    <a href="{{ route('bookings.info', [ $b->id ]) }}" class="btn btn-info btn-sm">
                                         <i class="fa fa-info-circle"></i>
                                         More Info
                                     </a>

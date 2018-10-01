@@ -25,7 +25,7 @@
             @endif
                     <div class="inner">
                         <h3>{{ $d->bookingsPax() }} PAX<small style="color: whitesmoke;"> / {{ $d->getThisWeekBookingCount() }} Bookings</small></h3>
-                        <a href="{{ route('admin.dz',['dropzone'=>$d->id]) }}" style="text-decoration: none; color: white">{{ title_case($d->name) }}</a>
+                        <a href="{{ route('dz',['dropzone'=>$d->id]) }}" style="text-decoration: none; color: white">{{ title_case($d->name) }}</a>
                     </div>
                     <div class="icon">
                         <i class="ion ion-paper-airplane"></i>
@@ -36,7 +36,7 @@
     </div>
     <div class="row">
         <div class="col-xs-12 col-sm-6">
-            <form role="form" action="{{ route('admin.search.booking.code') }}" method="POST">
+            <form role="form" action="{{ route('search.booking.code') }}" method="POST">
                 {{ csrf_field() }}
                 <div class="row">
                     <div class="col-xs-8">
@@ -49,7 +49,7 @@
                     </div>
                 </div>
             </form>
-            <form role="form" action="{{ route('admin.search.booking.name') }}" method="GET">
+            <form role="form" action="{{ route('search.booking.name') }}" method="GET">
                 {{ csrf_field() }}
                 <div class="row">
                     <div class="col-xs-8">

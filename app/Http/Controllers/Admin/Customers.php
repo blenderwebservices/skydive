@@ -67,7 +67,7 @@ class Customers extends Controller
         $cus = Customer::find($id);
         if($cus==null){
             Session::flash('alert-warning', 'Customer ID not found');
-            return redirect()->route('admin.customers.index');
+            return redirect()->route('customers.index');
         }
         return view(CUS.'edit')->with('cus',$cus);
     }
@@ -84,7 +84,7 @@ class Customers extends Controller
         $cus = Customer::find($id);
         if($cus==null){
             Session::flash('alert-warning', 'Customer ID not found');
-            return redirect()->route('admin.customers.index');
+            return redirect()->route('customers.index');
         }
 
         $this->validate($request,[
@@ -111,7 +111,7 @@ class Customers extends Controller
 
 
         Session::flash('alert-success', 'Customer Edited Successfully');
-        return redirect()->route('admin.customers.edit',$id);
+        return redirect()->route('customers.edit',$id);
     }
 
     /**
@@ -125,11 +125,11 @@ class Customers extends Controller
         $cus = Customer::find($id);
         if($cus==null){
             Session::flash('alert-warning', 'Customer ID not found');
-            return redirect()->route('admin.customers.index');
+            return redirect()->route('customers.index');
         }
         $cus->delete();
 
         Session::flash('alert-success', 'Customer Deleted Successfully');
-        return redirect()->route('admin.customers.index');
+        return redirect()->route('customers.index');
     }
 }

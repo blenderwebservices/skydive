@@ -59,10 +59,10 @@ class Dropzones extends Controller
         $dz = Dropzone::create($request->all());
         if($dz==null){
             Session::flash('alert-warning', 'Error: Could Not Register Dropzone');
-            return redirect()->route('admin.dropzones.index');
+            return redirect()->route('dropzones.index');
         }
         Session::flash('alert-success', 'Dropzone Registered Successfully');
-        return redirect()->route('admin.dropzones.index');
+        return redirect()->route('dropzones.index');
     }
 
     /**
@@ -91,7 +91,7 @@ class Dropzones extends Controller
         $dz = Dropzone::find($id);
         if($dz==null){
             Session::flash('alert-success', 'Error, Dropzone not Found');
-            return redirect()->route('admin.dropzones.index');
+            return redirect()->route('dropzones.index');
         }
 
         if($request->get('jump')!=null) {
@@ -125,14 +125,14 @@ class Dropzones extends Controller
                 $dz->schedules()->attach($schedule);
             }
         }
-        return redirect()->route('admin.dropzones.show',[$id]);
+        return redirect()->route('dropzones.show',[$id]);
     }
 
     public function detachProperty (Request $request, $id){
         $dz = Dropzone::find($id);
         if($dz==null){
             Session::flash('alert-success', 'Error, Dropzone not Found');
-            return redirect()->route('admin.dropzones.index');
+            return redirect()->route('dropzones.index');
         }
 
         if($request->get('jump')!=null) {
@@ -166,7 +166,7 @@ class Dropzones extends Controller
                 $dz->schedules()->detach($schedule);
             }
         }
-        return redirect()->route('admin.dropzones.show',[$id]);
+        return redirect()->route('dropzones.show',[$id]);
     }
 
     /**
@@ -182,7 +182,7 @@ class Dropzones extends Controller
         if($dz == null){
             Log::info('edit NULL ID:'.$id);
             Session::flash('alert-warning', 'Error: Dropzone Not Found');
-            return redirect()->route('admin.dropzones.index');
+            return redirect()->route('dropzones.index');
         }
         Log::info('edit ID:'.$id);
         return view(DZ.'edit')
@@ -201,7 +201,7 @@ class Dropzones extends Controller
         $dz = Dropzone::find($id);
         if($dz == null){
             Session::flash('alert-warning', 'Error: Dropzone Not Found');
-            return redirect()->route('admin.dropzones.index');
+            return redirect()->route('dropzones.index');
         }
 
         $this->validate($request,[
@@ -214,7 +214,7 @@ class Dropzones extends Controller
         $dz->update();
 
         Session::flash('alert-success', 'Updated Successfully');
-        return redirect()->route('admin.dropzones.edit',[$id]);
+        return redirect()->route('dropzones.edit',[$id]);
 
     }
 
@@ -229,15 +229,15 @@ class Dropzones extends Controller
         $dz = Dropzone::find($id);
         if($dz == null){
             Session::flash('alert-warning', 'Error: Dropzone Not Found');
-            return redirect()->route('admin.dropzones.index');
+            return redirect()->route('dropzones.index');
         }
         if($dz->bookings->count()>0 || $dz->jumps->count()>0 || $dz->multimedia->count()>0 || $dz->bookings->count()>0){
             Session::flash('alert-warning', 'Error: Can NOT delete dropzone in Use');
-            return redirect()->route('admin.dropzones.index');
+            return redirect()->route('dropzones.index');
         }
         $dz->delete();
         Session::flash('alert-success', 'Dropzone Deleted Successfully');
-        return redirect()->route('admin.dropzones.index');
+        return redirect()->route('dropzones.index');
     }
 
     /**

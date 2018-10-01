@@ -31,7 +31,7 @@
                     </div>
 
                     <h4 class="text-blue text-bold">Select new Schedule</h4>
-                    <form role="form" action="{{ route('admin.bookings.changes.schedule.do',[$b->id]) }}" method="POST">
+                    <form role="form" action="{{ route('bookings.changes.schedule.do',[$b->id]) }}" method="POST">
                         {{ csrf_field() }}
                         <div class="row">
                             <div class="col-xs-6 col-sm-2">
@@ -52,7 +52,7 @@
 
                     <div class="row">
                         <div class="col-xs-4 pull-left">
-                            <a href="{{ route('admin.bookings.info',[$b->id]) }}" class="btn btn-danger btn-block btn-flat">Go Back to Info</a>
+                            <a href="{{ route('bookings.info',[$b->id]) }}" class="btn btn-danger btn-block btn-flat">Go Back to Info</a>
                         </div>
                         <div class="col-xs-4 pull-right">
                             <button type="submit" class="btn btn-warning btn-block btn-flat">Update</button>

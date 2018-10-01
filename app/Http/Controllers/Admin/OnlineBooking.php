@@ -1073,7 +1073,7 @@ class OnlineBooking extends Controller
             });
 
         Session::flash('alert-success','Associate #'.$booking->code.' '.$booking->org_name.'Successfully Created');
-        return redirect()->route('admin.dz',[$dz->id]);
+        return redirect()->route('dz',[$dz->id]);
     }
     public function createOnlineBooking(Request $request, $dz, $code, $jump_date, $jump_time) {
         $booking = new Booking();

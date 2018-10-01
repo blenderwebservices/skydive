@@ -15,7 +15,7 @@
                 <div class="box-header text-center text-bold">
                 </div>
                 <div class="box-body text-center">
-                    {!! Form::open(array('route'=>'admin.setSchedule.post','method'=>'post','role'=>'form','files'=>true)) !!}
+                    {!! Form::open(array('route'=>'setSchedule.post','method'=>'post','role'=>'form','files'=>true)) !!}
                         <div class="row">
                             <div class="col-lg-12">
                                 <div class="form-group">

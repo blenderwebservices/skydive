@@ -21,7 +21,7 @@
 
             <li class="header">Main</li>
             <!-- Optionally, you can add icons to the links -->
-            <li><a href="{{ route('admin.home') }}"><i class="fa fa-home"></i> <span>Home</span></a></li>
+            <li><a href="{{ route('home') }}"><i class="fa fa-home"></i> <span>Home</span></a></li>
 
             <!--<li class="header">Reservations</li>
             <li><a href="/dashboard/bookings">Booking List</a></li>

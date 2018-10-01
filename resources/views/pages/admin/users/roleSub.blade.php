@@ -12,7 +12,7 @@
         <div class="col-xs-12">
             <div class="box">
                 <div class="box-body">
-                    {!! FormFacade::open(array('route' => array('admin.users.roleSubDo',$user->id)), ['role'=> 'form']) !!}
+                    {!! FormFacade::open(array('route' => array('users.roleSubDo',$user->id)), ['role'=> 'form']) !!}
                     {{ csrf_field() }}
                     <div class="col-lg-12">
                         <h2>{{ $user->first_name.' '.$user->last_name }}</h2>
@@ -42,7 +42,7 @@
                 </div>
                 <div class="box-footer">
                     <div class="col-md-4 pull-left">
-                        <a href="{{ route('admin.users.index') }}" class="btn btn-danger btn-block btn-flat">Go Back</a>
+                        <a href="{{ route('users.index') }}" class="btn btn-danger btn-block btn-flat">Go Back</a>
                     </div>
                 </div>
             </div>
