@@ -38,27 +38,27 @@
 <body class="hold-transition skin-black sidebar-mini fixed">
 <div class="wrapper">
     <!-- Main Header -->
-    @include('parts.header')
+    @include('parts.admin.header')
             <!-- Left side column. contains the logo and sidebar -->
     @if(Sentinel::getUser()->is_partner)
-        @include('parts.sidebar-partners')
+        @include('parts.admin.sidebar-partners')
     @elseif(Sentinel::getUser()->inRole('sj-seller'))
-        @include('parts.sidebar-secondjump')
+        @include('parts.admin.sidebar-secondjump')
     @elseif(Sentinel::getUser()->inRole('partners'))
-        @include('parts.sidebar-partners-seller')
+        @include('parts.admin.sidebar-partners-seller')
     @elseif(Sentinel::getUser()->inRole('staff-dz-divers'))
-        @include('parts.sidebar-divers')
+        @include('parts.admin.sidebar-divers')
     @elseif(Sentinel::getUser()->inRole('staff-file-access'))
-        @include('parts.sidebar-download-files')
+        @include('parts.admin.sidebar-download-files')
     @else
-        @include('parts.sidebar')
+        @include('parts.admin.sidebar')
     @endif
     <!-- Content Wrapper. Contains page content -->
     <div class="content-wrapper">
       <app-root></app-root>
       <script type="text/javascript" src="{{ asset('ngapp/inline.318b50c57b4eba3d437b.bundle.js') }}"></script>
       <script type="text/javascript" src="{{ asset('ngapp/polyfills.194f3db5c95bb635c66b.bundle.js') }}"></script>
-      <script type="text/javascript" src="{{ asset('ngapp/main.29ed078451d344c7e148.bundle.js') }}"></script>
+      <script type="text/javascript" src="{{ asset('ngapp/main.6c824cd03f2132abf335.bundle.js') }}"></script>
     </div>
     <!-- /.content-wrapper -->
 </div>
