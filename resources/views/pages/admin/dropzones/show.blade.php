@@ -73,7 +73,7 @@
                                     <div class="box-body">
                                         <div class="col-sm-6 col-xs-12">
                                             <h4>Available</h4>
-                                            <form role="form" method="post"  action="{{ route('admin.dropzones.attach',[$dz->id]) }}">
+                                            <form role="form" method="post"  action="{{ route('dropzones.attach',[$dz->id]) }}">
                                                 {{ csrf_field() }}
                                                 <select class="form-control" size="5" name="jump">
                                                     @foreach($jumps as $j)
@@ -85,7 +85,7 @@
                                         </div>
                                         <div class="col-sm-6 col-xs-12">
                                             <h4>Currently in {{ $dz->name }}</h4>
-                                            <form role="form" method="post"  action="{{ route('admin.dropzones.detach',[$dz->id]) }}">
+                                            <form role="form" method="post"  action="{{ route('dropzones.detach',[$dz->id]) }}">
                                                 {{ csrf_field() }}
                                                 <select class="form-control" size="5" name="jump">
                                                     @if($dz->jumps->count() >0 )
@@ -114,7 +114,7 @@
                                     <div class="box-body">
                                         <div class="col-sm-6 col-xs-12">
                                             <h4>Available</h4>
-                                            <form role="form" method="post"  action="{{ route('admin.dropzones.attach',[$dz->id]) }}">
+                                            <form role="form" method="post"  action="{{ route('dropzones.attach',[$dz->id]) }}">
                                                 {{ csrf_field() }}
                                                 <select class="form-control" size="5" name="offer">
                                                     @foreach($offers as $o)
@@ -126,7 +126,7 @@
                                         </div>
                                         <div class="col-sm-6 col-xs-12">
                                             <h4>Currently in {{ $dz->name }}</h4>
-                                            <form role="form" method="post"  action="{{ route('admin.dropzones.detach',[$dz->id]) }}">
+                                            <form role="form" method="post"  action="{{ route('dropzones.detach',[$dz->id]) }}">
                                                 {{ csrf_field() }}
                                                 <select class="form-control" size="5" name="offer">
                                                     @if($dz->offers->count() >0 )
@@ -155,7 +155,7 @@
                                     <div class="box-body">
                                         <div class="col-sm-6 col-xs-12">
                                             <h4>Available</h4>
-                                            <form role="form" method="post"  action="{{ route('admin.dropzones.attach',[$dz->id]) }}">
+                                            <form role="form" method="post"  action="{{ route('dropzones.attach',[$dz->id]) }}">
                                                 {{ csrf_field() }}
                                                 <select class="form-control" size="5" name="multimedia">
                                                     @foreach($multimedia as $m)
@@ -167,7 +167,7 @@
                                         </div>
                                         <div class="col-sm-6 col-xs-12">
                                             <h4>Currently in {{ $dz->name }}</h4>
-                                            <form role="form" method="post"  action="{{ route('admin.dropzones.detach',[$dz->id]) }}">
+                                            <form role="form" method="post"  action="{{ route('dropzones.detach',[$dz->id]) }}">
                                                 {{ csrf_field() }}
                                                 <select class="form-control" size="5" name="multimedia">
                                                     @if($dz->multimedia->count() >0 )
@@ -196,7 +196,7 @@
                                     <div class="box-body">
                                         <div class="col-sm-4 col-xs-12">
                                             <h4>Available</h4>
-                                            <form role="form" method="post"  action="{{ route('admin.dropzones.attach',[$dz->id]) }}">
+                                            <form role="form" method="post"  action="{{ route('dropzones.attach',[$dz->id]) }}">
                                                 {{ csrf_field() }}
                                                 <select class="form-control" size="10" name="schedule">
                                                     @foreach($schedules as $s)
@@ -208,7 +208,7 @@
                                         </div>
                                         <div class="col-sm-4 col-xs-12" >
                                             <h4>Currently in {{ $dz->name }}</h4>
-                                            <form role="form" method="post"  action="{{ route('admin.dropzones.detach',[$dz->id]) }}">
+                                            <form role="form" method="post"  action="{{ route('dropzones.detach',[$dz->id]) }}">
                                                 {{ csrf_field() }}
                                                 <select class="form-control" size="10" name="schedule">
                                                     @if($dz->schedules->count() >0 )
@@ -223,7 +223,7 @@
                                             </form>
                                         </div>
                                         <div class="col-sm-4 col-xs-12" style="max-height: 300px; overflow: scroll;">
-                                            <form action="{{ route('admin.dropzones.schedule.update',['dropzones'=>$dz->id]) }}" method="post">
+                                            <form action="{{ route('dropzones.schedule.update',['dropzones'=>$dz->id]) }}" method="post">
                                                 {{ csrf_field() }}
                                             <h4>Enabled in {{ $dz->name }} <input type="submit" value="Update" class="btn btn-sm btn-flat btn-warning"/></h4>
                                             <div class="row">

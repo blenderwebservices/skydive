@@ -27,8 +27,8 @@
 <body class="hold-transition login-page">
 <div class="login-box">
     <div class="login-logo">
-        <a href="{{ route('admin.home') }}" class="hidden-xs">Skydive<b>Control</b>System</a>
-        <a href="{{ route('admin.home') }}" class="hidden-sm hidden-md hidden-lg">S<b>C</b>S</a>
+        <a href="{{ route('home') }}" class="hidden-xs">Skydive<b>Control</b>System</a>
+        <a href="{{ route('home') }}" class="hidden-sm hidden-md hidden-lg">S<b>C</b>S</a>
         <div class="flash-message">
             @foreach (['danger', 'warning', 'success', 'info'] as $msg)
                 @if(Session::has('alert-' . $msg))

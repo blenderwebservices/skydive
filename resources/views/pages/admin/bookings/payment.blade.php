@@ -122,7 +122,7 @@
                         </div>
                         <div class="col-xs-12 col-sm-6">
                             <h5 class="text-blue text-bold">Change Booking Status</h5>
-                            <form method="post" action="{{ route('admin.bookings.info.payments.confirm',[$b->id]) }}">
+                            <form method="post" action="{{ route('bookings.info.payments.confirm',[$b->id]) }}">
                                 {{ csrf_field() }}
                                 <table class="table table-responsive ">
                                     <tr>
@@ -227,7 +227,7 @@
                                             <td>{{ $p->amount }}</td>
                                             <td>{{ $p->currency }}</td>
                                             <td>
-                                                <a href="{{ route('admin.bookings.info.payments.delete',[$b->id,$p->id])}}" class="btn btn-sm btn-flat btn-block btn-danger">
+                                                <a href="{{ route('bookings.info.payments.delete',[$b->id,$p->id])}}" class="btn btn-sm btn-flat btn-block btn-danger">
                                                     <i class="fa fa-trash"></i>
                                                 </a>
                                             </td>
@@ -236,7 +236,7 @@
                                 @endif
                                 <tr></tr>
                                 <tr>
-                                    <form method="post" action="{{ route('admin.bookings.info.payments.do', [$b->id]) }}">
+                                    <form method="post" action="{{ route('bookings.info.payments.do', [$b->id]) }}">
                                         {{ csrf_field() }}
                                         <td><input type="text" class="form-control" placeholder="Date" name="date" id="date"></td>
                                         <td><input type="text" class="form-control" placeholder="Reference" name="reference" id="reference"></td>
@@ -258,9 +258,9 @@
 
                     <div class="row">
                         <div class="col-xs-4 pull-left">
-                            <a href="{{ route('admin.bookings.info',[$b->id]) }}" class="btn btn-danger btn-block btn-flat">Go Back to Info</a>
+                            <a href="{{ route('bookings.info',[$b->id]) }}" class="btn btn-danger btn-block btn-flat">Go Back to Info</a>
                         </div>
-                        <form action="{{ route('admin.bookings.info.payments.send-mail',[$b->id]) }}" method="post">
+                        <form action="{{ route('bookings.info.payments.send-mail',[$b->id]) }}" method="post">
                             {{ csrf_field() }}
                             <div class="col-xs-4">
                                 <div class="checkbox pull-right">

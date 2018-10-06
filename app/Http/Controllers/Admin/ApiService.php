@@ -371,12 +371,10 @@ class ApiService extends Controller
       };
 
       try{
-        Log::info(json_encode($found));
         $found->customers_jumped = $booking["customers_jumped"];
         $found->customers_qty = $booking["customers_qty"];
         $found->update();  
       } catch(Exception $e) {
-        console.log($e);
         array_push($notUpdated, $booking);
         continue;
       }
@@ -467,7 +465,6 @@ class ApiService extends Controller
 
   public function obtainBookingsOrPaxCount($bookingsCollection, $currentDateLabel, $sellerId, $dataTypeQuery, $dateOption) {
 
-    Log::info('DateLabel: '.$currentDateLabel.' | Seller Id: '.$sellerId.' | Data Type: '.$dataTypeQuery);
     $filteredBookings = $bookingsCollection->filter(function ($item, $key) use ($currentDateLabel, $sellerId, $dateOption) {
       if ($item[$dateOption]->format('Y-m-d') == $currentDateLabel && $item['seller_id'] == $sellerId) {
         return true;

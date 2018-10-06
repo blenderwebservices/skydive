@@ -26,9 +26,9 @@
                                 <select class="col-sm-10" name="dz" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
                                     @foreach($dzs as $d)
                                         @if($d->id == $dz->id)
-                                            <option selected value="{{ route('admin.month',['dropzone'=>$d->id]) }}">{{ $d->name }}</option>
+                                            <option selected value="{{ route('month',['dropzone'=>$d->id]) }}">{{ $d->name }}</option>
                                         @else
-                                            <option value="{{ route('admin.month',['dropzone'=>$d->id]) }}">{{ $d->name }}</option>
+                                            <option value="{{ route('month',['dropzone'=>$d->id]) }}">{{ $d->name }}</option>
                                         @endif
                                     @endforeach
                                 </select>

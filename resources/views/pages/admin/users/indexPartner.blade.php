@@ -10,8 +10,8 @@
             <div class="panel">
                 <div class="panel-body">
                     <div class="btn-group block">
-                        <a href="{{ route('admin.users.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Add User</a>
-                        <a href="{{ route('admin.users.printList') }}" class="btn btn-primary"><i class="fa fa-print"></i>&nbsp;Print List</a>
+                        <a href="{{ route('users.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Add User</a>
+                        <a href="{{ route('users.printList') }}" class="btn btn-primary"><i class="fa fa-print"></i>&nbsp;Print List</a>
                     </div>
                 </div>
             </div>
@@ -48,8 +48,8 @@
                                 <td>{{ $u->email }}</td>
                                 <td>
                                     <div class="btn-group-sm">
-                                        <a class="label label-success " href="{{ route('admin.users.roleAdd',['users'=>$u->id]) }}"><i class="fa fa-plus-circle"></i></a>
-                                        <a class="label label-danger " href="{{ route('admin.users.roleSub',array('users'=>$u->id)) }}"><i class="fa fa-minus-circle"></i></a>
+                                        <a class="label label-success " href="{{ route('users.roleAdd',['users'=>$u->id]) }}"><i class="fa fa-plus-circle"></i></a>
+                                        <a class="label label-danger " href="{{ route('users.roleSub',array('users'=>$u->id)) }}"><i class="fa fa-minus-circle"></i></a>
                                     </div>
                                     @foreach($u->getRoles() as $r)
                                         {{ $r->slug.' - '.$r->name }}
@@ -58,7 +58,7 @@
                                 <td>
                                     @if(\Cartalyst\Sentinel\Laravel\Facades\Activation::completed(\Cartalyst\Sentinel\Laravel\Facades\Sentinel::findById($u->id)))
                                         <span class="label label-success">Active</span>
-                                        <form style="display: inline;" method="post" action="{{ route('admin.users.deactivateDo') }}">
+                                        <form style="display: inline;" method="post" action="{{ route('users.deactivateDo') }}">
                                             {{ csrf_field() }}
                                             <input class="hide" type="text" value="{{ $u->id }}" name="user_id">
                                             <button type="submit" class="btn btn-polygon btn-sm btn-warning">
@@ -67,7 +67,7 @@
                                         </form>
                                     @else
                                         <span class="label label-warning">Inactive</span>
-                                        <form style="display: inline;" method="post" action="{{ route('admin.users.activateDo') }}">
+                                        <form style="display: inline;" method="post" action="{{ route('users.activateDo') }}">
                                             {{ csrf_field() }}
                                             <input class="hide" type="text" value="{{ $u->id }}" name="user_id">
                                             <button type="submit" class="btn btn-sm  btn-flat btn-success">
@@ -82,10 +82,10 @@
                                         <button id="{{ $u->id }}" class="btn btn-sm btn-info btn-user-info" data-toggle="modal" data-target="#modal-user-info">
                                             <i class="fa fa-info-circle"></i>
                                         </button>
-                                        <a href="{{ route('admin.users.edit',['users'=>$u->id]) }}" class="btn btn-sm btn-warning">
+                                        <a href="{{ route('users.edit',['users'=>$u->id]) }}" class="btn btn-sm btn-warning">
                                             <i class="fa fa-pencil"></i>
                                         </a>
-                                        <form style="display: inline;" method="post" action="{{ route('admin.users.destroy',[ 'users' => $u->id]) }}">
+                                        <form style="display: inline;" method="post" action="{{ route('users.destroy',[ 'users' => $u->id]) }}">
                                             {{ method_field('DELETE') }}
                                             {{ csrf_field() }}
                                             <button type="submit" class="btn btn-sm btn-danger">

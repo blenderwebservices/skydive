@@ -52,10 +52,10 @@ class MultimediaController extends Controller
 
         if($mul==null){
             Session::flash('alert-danger', 'Error: Could not Create Multimedia');
-            return redirect()->route('admin.multimedia.create');
+            return redirect()->route('multimedia.create');
         }
         Session::flash('alert-success', 'Multimedia Package Created Successfully');
-        return redirect()->route('admin.multimedia.index');
+        return redirect()->route('multimedia.index');
     }
 
     /**
@@ -80,7 +80,7 @@ class MultimediaController extends Controller
         $m = Multimedia::find($id);
         if($m==null){
             Session::flash('alert-warning', 'Error: Multimedia Package not Found');
-            return redirect()->route('admin.multimedia.index');
+            return redirect()->route('multimedia.index');
         }
         return view(MUL.'edit')->with('m',$m);
     }
@@ -97,7 +97,7 @@ class MultimediaController extends Controller
         $m = Multimedia::find($id);
         if($m==null){
             Session::flash('alert-warning', 'Error: Multimedia Package not Found');
-            return redirect()->route('admin.multimedia.index');
+            return redirect()->route('multimedia.index');
         }
 
         $this->validate($request,[
@@ -114,10 +114,10 @@ class MultimediaController extends Controller
 
         if($m==null){
             Session::flash('alert-danger', 'Error: Could not Update Multimedia Package');
-            return redirect()->route('admin.multimedia.create');
+            return redirect()->route('multimedia.create');
         }
         Session::flash('alert-success', 'Multimedia Package Updated Successfully');
-        return redirect()->route('admin.multimedia.edit',[$m->id]);
+        return redirect()->route('multimedia.edit',[$m->id]);
 
     }
 
@@ -132,11 +132,11 @@ class MultimediaController extends Controller
         $m = Multimedia::find($id);
         if($m==null){
             Session::flash('alert-warning', 'Error: Multimedia Package not Found');
-            return redirect()->route('admin.multimedia.index');
+            return redirect()->route('multimedia.index');
         }
 
         $m->delete();
         Session::flash('alert-success', 'Multimedia Package Deleted Successfully');
-        return redirect()->route('admin.multimedia.index');
+        return redirect()->route('multimedia.index');
     }
 }

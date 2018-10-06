@@ -11,7 +11,7 @@
             <div class="panel">
                 <div class="panel-body">
                     <div class="btn-group block">
-                        <a href="{{ route('admin.multimedia.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Add New Package</a>
+                        <a href="{{ route('multimedia.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Add New Package</a>
                     </div>
                 </div>
             </div>
@@ -46,10 +46,10 @@
                                 <td>{{ $m->price }}</td>
                                 <td>
                                     <div class="btn-group-sm">
-                                        <a href="{{ route('admin.multimedia.edit',['multimedia'=>$m->id]) }}" class="btn btn-sm btn-warning">
+                                        <a href="{{ route('multimedia.edit',['multimedia'=>$m->id]) }}" class="btn btn-sm btn-warning">
                                             <i class="fa fa-pencil"></i>
                                         </a>
-                                        <form style="display: inline;" method="post" action="{{ route('admin.multimedia.destroy',[ 'multimedia' => $m->id]) }}">
+                                        <form style="display: inline;" method="post" action="{{ route('multimedia.destroy',[ 'multimedia' => $m->id]) }}">
                                             {{ method_field('DELETE') }}
                                             {{ csrf_field() }}
                                             <button type="submit" class="btn btn-sm btn-danger">

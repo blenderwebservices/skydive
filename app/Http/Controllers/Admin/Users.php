@@ -94,11 +94,11 @@ class Users extends Controller
 
         if($user==null){
             Session::flash('alert-warning', 'Error: Could Not Register User');
-            return  redirect()->route('admin.users.create');
+            return  redirect()->route('users.create');
         }
 
         Session::flash('alert-success', 'User Registered Successfully');
-        return  redirect()->route('admin.users.index');
+        return  redirect()->route('users.index');
     }
 
     public function storePartner(Request $request){
@@ -130,11 +130,11 @@ class Users extends Controller
 
         if($user==null){
             Session::flash('alert-warning', 'Error: Could Not Register User');
-            return  redirect()->route('admin.users.create');
+            return  redirect()->route('users.create');
         }
 
         Session::flash('alert-success', 'User Registered Successfully');
-        return  redirect()->route('admin.users.index');
+        return  redirect()->route('users.index');
     }
 
     /**
@@ -176,7 +176,7 @@ class Users extends Controller
                 ->with('user', $u);
         }
         Session::flash('alert-danger', 'Error. User Does Not Exist!');
-        return redirect()->route('admin.users.index');
+        return redirect()->route('users.index');
     }
 
     /**
@@ -211,7 +211,7 @@ class Users extends Controller
         $user->update();
 
         Session::flash('alert-success', 'User Updated Successfully!');
-        return  redirect()->route('admin.users.edit',['users'=>$id]);
+        return  redirect()->route('users.edit',['users'=>$id]);
     }
 
     /**
@@ -230,7 +230,7 @@ class Users extends Controller
         $user->delete();
 
         Session::flash('alert-success', 'User Deleted Successfully!');
-        return redirect()->route('admin.users.index');
+        return redirect()->route('users.index');
     }
 
     public function activateUser(Request $request)
@@ -284,7 +284,7 @@ class Users extends Controller
         } else {
             Session::flash('alert-danger', 'Error. User Does Not Exist!');
         }
-        return redirect()->route('admin.users.index');
+        return redirect()->route('users.index');
 
     }
 
@@ -317,22 +317,22 @@ class Users extends Controller
 
         if($user==null){
             Session::flash('alert-danger', 'Error. User Does Not Exist!');
-            return redirect()->route('admin.users.roleAdd',['users'=>$id]);
+            return redirect()->route('users.roleAdd',['users'=>$id]);
         }
         $role = Sentinel::findRoleById($request->get('role'));
         if($role==null){
             Session::flash('alert-danger', 'Error. Role Does Not Exist!');
-            return redirect()->route('admin.users.roleAdd',['users'=>$id]);
+            return redirect()->route('users.roleAdd',['users'=>$id]);
         }
 
         if($user->inRole($role)){
             Session::flash('alert-warning', 'Error. User Already in Role!');
-            return redirect()->route('admin.users.roleAdd',['users'=>$id]);
+            return redirect()->route('users.roleAdd',['users'=>$id]);
         }
 
         $role->users()->attach($user);
         $role->save();
-        return redirect()->route('admin.users.roleAdd',array('users'=>$id));
+        return redirect()->route('users.roleAdd',array('users'=>$id));
     }
     public function roleSub($id)
     {
@@ -352,13 +352,13 @@ class Users extends Controller
             return redirect()->back();
         }
         $user = Sentinel::findById($id);
-        if($user==null){ return redirect()->route('admin.users.roleSub'); }
+        if($user==null){ return redirect()->route('users.roleSub'); }
         $role = Sentinel::findRoleById($request->get('role'));
-        if($role==null){ return redirect()->route('admin.users.roleSub'); }
+        if($role==null){ return redirect()->route('users.roleSub'); }
 
         $role->users()->detach($user);
         $role->save();
-        return redirect()->route('admin.users.roleSub',array('users'=>$id));
+        return redirect()->route('users.roleSub',array('users'=>$id));
     }
 
     public function resetPartnersPassword($password)
@@ -386,7 +386,7 @@ class Users extends Controller
             Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
-        return view('pages.admin.users.mail_composer');
+        return view('pages.users.mail_composer');
     }
 
     public function emailComposerDo (Request $request) {
@@ -427,7 +427,7 @@ class Users extends Controller
             return redirect()->back();
         }
         Session::flash('alert-success','Message Sent Successfully');
-        return redirect()->route('admin.users.index');
+        return redirect()->route('users.index');
     }
 
     public function sendUsersMailNotice($emailAddressesArray, $subject, $message, $dropzone){

@@ -12,7 +12,7 @@
             <div class="panel">
                 <div class="panel-body">
                     <div class="btn-group block">
-                        <a href="{{ route('admin.promotions.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Add Promotion</a>
+                        <a href="{{ route('promotions.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Add Promotion</a>
                     </div>
                 </div>
             </div>
@@ -60,12 +60,12 @@
                                 <td>
                                     @if($r->is_active)
                                         <p class="label label-success">Active</p>
-                                        <a href="{{ route('admin.promotions.deactivate',[$r->id]) }}" class="btn btn-sm btn-flat btn-warning" >
+                                        <a href="{{ route('promotions.deactivate',[$r->id]) }}" class="btn btn-sm btn-flat btn-warning" >
                                             <i class="fa fa-times-circle-o"></i>
                                         </a>
                                     @else
                                         <p class="label label-warning">Inactive</p>
-                                        <a href="{{ route('admin.promotions.activate',[$r->id]) }}" class="btn btn-sm btn-flat btn-success" >
+                                        <a href="{{ route('promotions.activate',[$r->id]) }}" class="btn btn-sm btn-flat btn-success" >
                                             <i class="fa fa-check-circle-o"></i>
                                         </a>
                                     @endif
@@ -76,10 +76,10 @@
                                 </td>
                                 <td>
                                     <div class="btn-group-sm">
-                                        <a href="{{ route('admin.promotions.edit',[$r->id]) }}" class="btn btn-sm btn-warning">
+                                        <a href="{{ route('promotions.edit',[$r->id]) }}" class="btn btn-sm btn-warning">
                                             <i class="fa fa-pencil"></i>
                                         </a>
-                                        <form style="display: inline;" method="post" action="{{ route('admin.promotions.destroy',[ $r->id]) }}">
+                                        <form style="display: inline;" method="post" action="{{ route('promotions.destroy',[ $r->id]) }}">
                                             {{ method_field('DELETE') }}
                                             {{ csrf_field() }}
                                             <button type="submit" class="btn btn-sm btn-danger">

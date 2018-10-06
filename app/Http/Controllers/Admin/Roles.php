@@ -53,10 +53,10 @@ class Roles extends Controller
 
         if($role==null){
             Session::flash('alert-warning', 'Error: Could Not Create Role');
-            return  redirect()->route('admin.roles.create');
+            return  redirect()->route('roles.create');
         }
         Session::flash('alert-success', 'Role Registered Successfully');
-        return  redirect()->route('admin.roles.index');
+        return  redirect()->route('roles.index');
     }
 
     /**
@@ -81,7 +81,7 @@ class Roles extends Controller
         $role = Sentinel::findRoleById($id);
         if($role==null){
             Session::flash('alert-warning', 'Error: Could Not Find Role');
-            return redirect()->route('admin.roles.index');
+            return redirect()->route('roles.index');
         }
 
         return view(VIEW.'edit')
@@ -100,7 +100,7 @@ class Roles extends Controller
         $role = Sentinel::findRoleById($id);
         if($role==null){
             Session::flash('alert-warning', 'Error: Could Not Find Role');
-            return redirect()->route('admin.roles.index');
+            return redirect()->route('roles.index');
         }
 
         $this->validate($request, [
@@ -113,7 +113,7 @@ class Roles extends Controller
         $role->update();
 
         Session::flash('alert-success', 'Role Updated Successfully');
-        return  redirect()->route('admin.roles.edit',['roles'=>$id]);
+        return  redirect()->route('roles.edit',['roles'=>$id]);
     }
 
     /**
@@ -136,19 +136,19 @@ class Roles extends Controller
         $role = Sentinel::findRoleById($id);
         if($role==null){
             Session::flash('alert-warning', 'Error: Role Not Found');
-            return redirect()->route('admin.roles.index');
+            return redirect()->route('roles.index');
         }
         return view(VIEW.'permission')->with('role',$role);
     }
     public function addPermissionDo (Request $request, $id) {
         $role = Sentinel::findRoleById($id);
         if($role==null){
-            return redirect()->route('admin.roles.index');
+            return redirect()->route('roles.index');
         }
 
         $role->addPermission($request->get('name'));
         $role->update();
-        return redirect()->route('admin.roles.addPermission', array('roles' => $id));
+        return redirect()->route('roles.addPermission', array('roles' => $id));
     }
 
     public function subPermission ($id) {
@@ -158,7 +158,7 @@ class Roles extends Controller
     public function subPermissionDo(Request $request, $id){
         $role = Sentinel::findRoleById($id);
         if($role==null){
-            return redirect()->route('admin.roles.index');
+            return redirect()->route('roles.index');
         }
 
         $role->removePermission($request->get('permission'));
@@ -168,6 +168,6 @@ class Roles extends Controller
 //
 //        $role->permissions = $arr;
         $role->save();
-        return redirect()->route('admin.roles.subPermission', array('roles' => $id));
+        return redirect()->route('roles.subPermission', array('roles' => $id));
     }
 }

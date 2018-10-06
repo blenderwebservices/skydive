@@ -53,10 +53,10 @@ class Offers extends Controller
 
         if($offer==null){
             Session::flash('alert-danger', 'Error: Could not Create Offer');
-            return redirect()->route('admin.offers.create');
+            return redirect()->route('offers.create');
         }
         Session::flash('alert-success', 'Jump type Created Successfully');
-        return redirect()->route('admin.offers.index');
+        return redirect()->route('offers.index');
     }
 
     /**
@@ -81,7 +81,7 @@ class Offers extends Controller
         $o = Offer::find($id);
         if($o==null){
             Session::flash('alert-warning', 'Error: Offer Does Not Exist');
-            return redirect()->route('admin.offer.index');
+            return redirect()->route('offer.index');
         }
         return view(OFFER.'edit')->with('offer',$o);
     }
@@ -98,7 +98,7 @@ class Offers extends Controller
         $o = Offer::find($id);
         if($o==null){
             Session::flash('alert-warning', 'Error: Jump Type Does Not Exist');
-            return redirect()->route('admin.jumps.index');
+            return redirect()->route('jumps.index');
         }
 
         $this->validate($request,[
@@ -115,7 +115,7 @@ class Offers extends Controller
         $o->update();
 
         Session::flash('alert-success', 'Offer Updated Successfully');
-        return redirect()->route('admin.offers.index');
+        return redirect()->route('offers.index');
     }
 
     /**
@@ -129,10 +129,10 @@ class Offers extends Controller
         $o = Offer::find($id);
         if($o==null){
             Session::flash('alert-warning', 'Error: Offer Does Not Exist');
-            return redirect()->route('admin.jumps.index');
+            return redirect()->route('jumps.index');
         }
         $o->delete();
         Session::flash('alert-success', 'Offer Deleted Successfully');
-        return redirect()->route('admin.offers.index');
+        return redirect()->route('offers.index');
     }
 }

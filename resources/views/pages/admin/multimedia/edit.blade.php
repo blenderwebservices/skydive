@@ -15,7 +15,7 @@
                     <h3 class="box-title">Edit Register #{{ $m->id }}</h3>
                 </div>
                 <div class="box-body">
-                    {!! FormFacade::open(array('route' => array('admin.multimedia.update', $m->id)), ['role'=> 'form']) !!}
+                    {!! FormFacade::open(array('route' => array('multimedia.update', $m->id)), ['role'=> 'form']) !!}
                     {{ csrf_field() }}
                     {{ method_field('PUT') }}
                     <div class="form-group">
@@ -33,7 +33,7 @@
 
                     <div class="row">
                         <div class="col-xs-4 pull-left">
-                            <a href="{{ route('admin.multimedia.index') }}" class="btn btn-danger btn-block btn-flat">Go Back</a>
+                            <a href="{{ route('multimedia.index') }}" class="btn btn-danger btn-block btn-flat">Go Back</a>
                         </div>
                         <div class="col-xs-4 pull-right">
                             {{ Form::submit('Register', array('class' => 'btn btn-primary btn-block btn-flat','id'=>'submit-btn')) }}

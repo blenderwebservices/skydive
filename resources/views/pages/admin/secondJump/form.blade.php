@@ -15,7 +15,7 @@
                     <h3 class="box-title">Second Jump Form</h3>
                 </div>
                 <div class="box-body">
-                    {!! FormFacade::open(array('route' => 'admin.bookings.create.pending.do'), ['role'=> 'form']) !!}
+                    {!! FormFacade::open(array('route' => 'bookings.create.pending.do'), ['role'=> 'form']) !!}
                     {{ csrf_field() }}
                     <div class="form-group">
                         <label for="first_name" class="control-label">First name</label>

@@ -185,7 +185,7 @@
                         </div>
                     </div>
 
-                    @if(\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->hasAccess('admin.bookings.info.payments'))
+                    @if(\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->hasAccess('bookings.info.payments'))
                     <div class="row">
                         <div class="col-xs-12">
                             <h4 class="text-blue text-bold">Payment Details</h4>
@@ -219,7 +219,7 @@
                                     <td colspan="5">$ {{ $b->getPaymentsTotal() }}</td>
                                 </tr>
                                 <tr>
-                                    <td colspan="6"><a href="{{ route('admin.bookings.info.payments',['bookings'=>$b->id]) }}" class="btn btn-sm btn-flat btn-block btn-success"><i class="fa fa-plus"></i>Payment</a></td>
+                                    <td colspan="6"><a href="{{ route('bookings.info.payments',['bookings'=>$b->id]) }}" class="btn btn-sm btn-flat btn-block btn-success"><i class="fa fa-plus"></i>Payment</a></td>
                                 </tr>
                                 </tfoot>
                             </table>
@@ -234,25 +234,25 @@
                     @endif
                     <div class="row">
                         <div class="col-xs-4 pull-left">
-                            <a href="{{ route('admin.bookings.view.date',[$b->dropzone_id,$b->jump_date->format('Y-m-d')]) }}" class="btn btn-danger btn-block btn-flat">Back to Bookings</a>
+                            <a href="{{ route('bookings.view.date',[$b->dropzone_id,$b->jump_date->format('Y-m-d')]) }}" class="btn btn-danger btn-block btn-flat">Back to Bookings</a>
                         </div>
                         <div class="col-xs-4">
                             @if($b->is_pending==true)
                                 @if($b->budget=='SS')
                                     <div style="padding:0;" class="col-xs-12 col-md-6">
-                                        <a href="{{ route('admin.bookings.info.secondjump.send-mail',[$b->id]) }}" class="btn btn-info btn-block btn-flat">Send SS Mail</a>
+                                        <a href="{{ route('bookings.info.secondjump.send-mail',[$b->id]) }}" class="btn btn-info btn-block btn-flat">Send SS Mail</a>
                                     </div>
                                     <div style="padding:0;" class="col-xs-12 col-md-6">
-                                            <a href="{{ route('admin.bookings.info.secondjump.send-mail',[$b->id]) }}" class="btn btn-info btn-block btn-flat">Send Payment Conf.</a>
+                                            <a href="{{ route('bookings.info.secondjump.send-mail',[$b->id]) }}" class="btn btn-info btn-block btn-flat">Send Payment Conf.</a>
                                     </div>
                                 @endif
                             @else
-                                <a href="{{ route('admin.bookings.info.send-mail',[$b->id]) }}" class="btn btn-info btn-block btn-flat">Re-Send Reservation Email</a>
+                                <a href="{{ route('bookings.info.send-mail',[$b->id]) }}" class="btn btn-info btn-block btn-flat">Re-Send Reservation Email</a>
                             @endif
                         </div>
                         @if(\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->hasAccess('admin.bookings.edit'))
                         <div class="col-xs-4 pull-right">
-                            <a href="{{ route('admin.bookings.edit',[$b->id]) }}" class="btn btn-warning btn-block btn-flat">Edit Booking</a>
+                            <a href="{{ route('bookings.edit',[$b->id]) }}" class="btn btn-warning btn-block btn-flat">Edit Booking</a>
                         </div>
                         @endif
                         <!-- /.col -->

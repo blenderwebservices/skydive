@@ -1,0 +1,155 @@
+.ui-datepicker,
+.ui-datepicker table,
+.ui-datepicker tr,
+.ui-datepicker td,
+.ui-datepicker th {
+    margin: 0;
+    padding: 0;
+    border: solid 1px #0099da;
+    border-spacing: 0;
+    font-size: 1.1em;
+
+}
+
+.ui-datepicker table {
+    width: inherit;
+}
+
+.ui-datepicker {
+    display: none;
+    width: 100%;
+    padding: 35px;
+    cursor: default;
+
+    text-transform: uppercase;
+    font-family: Alien;
+    font-size: 12px;
+
+    background: transparent;
+
+    -webkit-border-radius: 3px;
+    -moz-border-radius: 3px;
+    border-radius: 3px;
+
+}
+
+.ui-datepicker-header {
+    position: relative;
+    font-size: 1.4em;
+    width: 100%;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #0099da;
+}
+
+.ui-datepicker-title {
+    text-align: center;
+    width: 100%;
+}
+
+.ui-datepicker-month {
+    position: relative;
+    width: 100%;
+    padding-right: 15px;
+    color: #565656;
+}
+
+.ui-datepicker-year {
+    padding-left: 8px;
+    color: #0099da;
+}
+
+.ui-datepicker-month:before {
+    display: block;
+    position: absolute;
+    top: 5px;
+    right: 0;
+    width: 5px;
+    height: 5px;
+    content: '';
+
+    background: #0099da;
+    background: -moz-linear-gradient(top, #0099da 0%, #005a81 100%);
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#0099da), color-stop(100%,#005a81));
+    background: -webkit-linear-gradient(top, #0099da 0%,#005a81 100%);
+    background: -o-linear-gradient(top, #0099da 0%,#005a81 100%);
+    background: -ms-linear-gradient(top, #0099da 0%,#005a81 100%);
+    background: linear-gradient(top, #0099da 0%,#005a81 100%);
+
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    border-radius: 5px;
+}
+
+.ui-datepicker-prev,
+.ui-datepicker-next {
+    position: absolute;
+    top: -2px;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.ui-datepicker-prev {
+
+    left: 0;
+    padding-left: 0;
+}
+
+.ui-datepicker-next {
+    right: 0;
+    padding-right: 0;
+}
+
+.ui-datepicker-prev span,
+.ui-datepicker-next span{
+    color: #000;
+    display: block;
+    color: #006691;
+    height: 20px;
+}
+
+.ui-datepicker-prev span {
+    content: "<";
+    background-position: 0px 0px;
+}
+
+.ui-datepicker-next span {
+    content: ">";
+    background-position: -5px 0px;
+}
+
+.ui-datepicker-prev-hover span { background-position: 0px -10px; }
+
+.ui-datepicker-calendar th {
+    padding-top: 15px;
+    padding-bottom: 10px;
+
+    text-align: center;
+    font-weight: normal;
+    color: #006691;
+}
+
+.ui-datepicker-calendar td {
+    padding: 0;
+
+    text-align: center;
+    line-height: 26px;
+}
+
+.ui-datepicker-calendar .ui-state-default {
+    display: block;
+    width: inherit;
+    outline: none;
+
+    text-decoration: none;
+    color: #0099da;
+
+    border: 1px solid transparent;
+}
+
+.ui-datepicker-calendar .ui-state-active {
+    color: white;
+    background-color: #0099da;
+ /*   border: 1px solid #6a9113;*/
+}
+
+.ui-datepicker-other-month .ui-state-default { color: #979797; }

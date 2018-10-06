@@ -361,7 +361,7 @@
          $('#calendar').fullCalendar({
          header: { center: 'month,agendaWeek' },
          events: {
-         url: '{{ route('admin.bookings.ajax.all') }}', // use the `url` property
+         url: '{{ route('bookings.ajax.all') }}', // use the `url` property
          data: {
          },
          error: function() {

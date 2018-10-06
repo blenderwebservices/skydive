@@ -15,7 +15,7 @@
                     <h3 class="box-title">Form</h3>
                 </div>
                 <div class="box-body">
-                    {!! FormFacade::open(array('route' => 'admin.promotions.store'), ['role'=> 'form']) !!}
+                    {!! FormFacade::open(array('route' => 'promotions.store'), ['role'=> 'form']) !!}
                     {{ csrf_field() }}
                     <div class="row">
                         <div class="col-xs-12">
@@ -84,7 +84,7 @@
 
                     <div class="row">
                         <div class="col-xs-4 pull-left">
-                            <a href="{{ route('admin.promotions.index') }}" class="btn btn-danger btn-block btn-flat">Go Back</a>
+                            <a href="{{ route('promotions.index') }}" class="btn btn-danger btn-block btn-flat">Go Back</a>
                         </div>
                         <div class="col-xs-4 pull-right">
                             {{ Form::submit('Register', array('class' => 'btn btn-primary btn-block btn-flat')) }}

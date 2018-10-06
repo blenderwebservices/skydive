@@ -53,10 +53,10 @@ class Jumps extends Controller
 
         if($jump==null){
             Session::flash('alert-danger', 'Error: Could not Create Jump');
-            return redirect()->route('admin.jumps.create');
+            return redirect()->route('jumps.create');
         }
         Session::flash('alert-success', 'Jump type Created Successfully');
-        return redirect()->route('admin.jumps.index');
+        return redirect()->route('jumps.index');
     }
 
     /**
@@ -81,7 +81,7 @@ class Jumps extends Controller
         $j = Jump::find($id);
         if($j==null){
             Session::flash('alert-warning', 'Error: Jump Type Does Not Exist');
-            return redirect()->route('admin.jumps.index');
+            return redirect()->route('jumps.index');
         }
         return view(JUMP.'edit')->with('jump',$j);
     }
@@ -98,7 +98,7 @@ class Jumps extends Controller
         $j = Jump::find($id);
         if($j==null){
             Session::flash('alert-warning', 'Error: Jump Type Does Not Exist');
-            return redirect()->route('admin.jumps.index');
+            return redirect()->route('jumps.index');
         }
 
         $this->validate($request,[
@@ -115,7 +115,7 @@ class Jumps extends Controller
         $j->update();
 
         Session::flash('alert-success', 'Jump type Updated Successfully');
-        return redirect()->route('admin.jumps.index');
+        return redirect()->route('jumps.index');
     }
 
     /**
@@ -129,10 +129,10 @@ class Jumps extends Controller
         $j = Jump::find($id);
         if($j==null){
             Session::flash('alert-warning', 'Error: Jump Type Does Not Exist');
-            return redirect()->route('admin.jumps.index');
+            return redirect()->route('jumps.index');
         }
         $j->delete();
         Session::flash('alert-success', 'Jump type Deleted Successfully');
-        return redirect()->route('admin.jumps.index');
+        return redirect()->route('jumps.index');
     }
 }

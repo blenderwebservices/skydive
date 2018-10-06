@@ -68,7 +68,7 @@
                                 @endif
                             </td>
                             <td>
-                                <a href="{{ route('admin.bookings.info',[$p->booking_id]) }}">
+                                <a href="{{ route('bookings.info',[$p->booking_id]) }}">
                                     {{ $p->booking->code }}
                                 </a>
                                 - {{ $p->booking->org_name }}
@@ -76,7 +76,7 @@
                             <td>{{ $p->created_at->format('Y-m-d H:i:s') }}</td>
                             <td>
                                 @if($p->booking->getReferralBySon()!=null)
-                                    <a href="{{ route('admin.bookings.info',[$p->booking->getParentBooking()->id]) }}">
+                                    <a href="{{ route('bookings.info',[$p->booking->getParentBooking()->id]) }}">
                                         {{ $p->booking->getParentBooking()->code }}
                                     </a>
                                     - {{ $p->booking->getParentBooking()->org_name }}
@@ -95,7 +95,7 @@
 
                                 @if($p->is_conciliated!=true)
                                     @if($p->transaction_string==='completed')
-                                        <a href="{{route('admin.payments.conciliate.verify',[$p->id])}}" type="button" class="btn btn-sm btn-flat btn-success"
+                                        <a href="{{route('payments.conciliate.verify',[$p->id])}}" type="button" class="btn btn-sm btn-flat btn-success"
                                             onclick="return confirm('Review Payment in OPEN PAY!');">
                                             <i class="fa fa-check" style=" vertical-align: middle;" aria-hidden="true"></i>&nbsp;Conciliate
                                         </a>

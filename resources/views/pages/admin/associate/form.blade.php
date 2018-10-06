@@ -15,7 +15,7 @@
                     <h3 class="box-title">Associate Form</h3>
                 </div>
                 <div class="box-body">
-                    {!! FormFacade::open(array('route' => 'admin.associate.new.do'), ['role'=> 'form']) !!}
+                    {!! FormFacade::open(array('route' => 'associate.new.do'), ['role'=> 'form']) !!}
                     {{ csrf_field() }}
                     <div class="form-group">
                         <label for="first_name" class="control-label">First name</label>

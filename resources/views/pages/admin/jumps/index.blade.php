@@ -12,7 +12,7 @@
             <div class="panel">
                 <div class="panel-body">
                     <div class="btn-group block">
-                        <a href="{{ route('admin.jumps.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Add New Jump Type</a>
+                        <a href="{{ route('jumps.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Add New Jump Type</a>
                     </div>
                 </div>
             </div>
@@ -50,10 +50,10 @@
                                 <td>{{ $j->desired_price }}</td>
                                 <td>
                                     <div class="btn-group-sm">
-                                        <a href="{{ route('admin.jumps.edit',['jumps'=>$j->id]) }}" class="btn btn-sm btn-warning">
+                                        <a href="{{ route('jumps.edit',['jumps'=>$j->id]) }}" class="btn btn-sm btn-warning">
                                             <i class="fa fa-pencil"></i>
                                         </a>
-                                        <form style="display: inline;" method="post" action="{{ route('admin.jumps.destroy',[ 'jumps' => $j->id]) }}">
+                                        <form style="display: inline;" method="post" action="{{ route('jumps.destroy',[ 'jumps' => $j->id]) }}">
                                             {{ method_field('DELETE') }}
                                             {{ csrf_field() }}
                                             <button type="submit" class="btn btn-sm btn-danger">

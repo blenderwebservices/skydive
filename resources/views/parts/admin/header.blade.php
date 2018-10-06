@@ -2,7 +2,7 @@
 <header class="main-header">
 
     <!-- Logo -->
-    <a href="{{ route('admin.home') }}" class="logo">
+    <a href="{{ route('home') }}" class="logo">
         <!-- mini logo for sidebar mini 50x50 pixels -->
         <span class="logo-mini"><b>SCS</b></span>
         <!-- logo for regular state and mobile devices -->
@@ -55,10 +55,10 @@
                         <!-- Menu Footer-->
                         <li class="user-footer">
                             <div class="pull-left">
-                                <a href="{{ route('admin.reset') }}" class="btn btn-default btn-flat">Change Pass</a>
+                                <a href="{{ route('reset') }}" class="btn btn-default btn-flat">Change Pass</a>
                             </div>
                             <div class="pull-right">
-                                <a href="{{ route('admin.logout') }}" class="btn btn-default btn-flat">Log Out</a>
+                                <a href="{{ route('logout') }}" class="btn btn-default btn-flat">Log Out</a>
                             </div>
                         </li>
                     </ul>

@@ -21,7 +21,7 @@
                     </div>
                 </div>
                 <div class="box-body">
-                    {!! FormFacade::open(array('route' => 'admin.bookings.store'), ['role'=> 'form']) !!}
+                    {!! FormFacade::open(array('route' => 'bookings.store'), ['role'=> 'form']) !!}
                     {{ csrf_field() }}
                     <div class="row">
                         <div class="col-xs-12 col-sm-6">
@@ -84,7 +84,7 @@
 
                     <div class="row">
                         <div class="col-xs-4 pull-left">
-                            <a href="{{ route('admin.bookings.index') }}" class="btn btn-danger btn-block btn-flat">Go Back</a>
+                            <a href="{{ route('bookings.index') }}" class="btn btn-danger btn-block btn-flat">Go Back</a>
                         </div>
                         <div class="col-xs-4 pull-right">
                             {{ Form::submit('Continue', array('class' => 'btn btn-primary btn-block btn-flat','id'=>'submit-btn')) }}

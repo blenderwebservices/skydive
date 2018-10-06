@@ -12,8 +12,8 @@
             <div class="panel">
                 <div class="panel-body">
                     <div class="btn-group block">
-                        <a href="{{ route('admin.roles.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Add Role</a>
-                        <a href="{{ route('admin.roles.printList') }}" class="btn btn-primary"><i class="fa fa-print"></i>&nbsp;Print List</a>
+                        <a href="{{ route('roles.create') }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i>&nbsp;Add Role</a>
+                        <a href="{{ route('roles.printList') }}" class="btn btn-primary"><i class="fa fa-print"></i>&nbsp;Print List</a>
                     </div>
                 </div>
             </div>
@@ -47,8 +47,8 @@
                                     <td>{{ $r->slug }}</td>
                                     <td >
                                         <div class="btn-group-sm">
-                                            <a class="label label-success add-permission" href="{{ route('admin.roles.addPermission',['roles'=>$r->id]) }}"><i class="fa fa-plus-circle"></i></a>
-                                            <a class="label label-danger sub-permission" href="{{ route('admin.roles.subPermission',array('roles'=>$r->id)) }}"><i class="fa fa-minus-circle"></i></a>
+                                            <a class="label label-success add-permission" href="{{ route('roles.addPermission',['roles'=>$r->id]) }}"><i class="fa fa-plus-circle"></i></a>
+                                            <a class="label label-danger sub-permission" href="{{ route('roles.subPermission',array('roles'=>$r->id)) }}"><i class="fa fa-minus-circle"></i></a>
                                         </div>
                                         <div style="max-height: 100px; overflow: hidden;">
                                             @foreach(array_keys($r->permissions) as $key)
@@ -58,10 +58,10 @@
                                     </td>
                                     <td>
                                         <div class="btn-group-sm">
-                                            <a href="{{ route('admin.roles.edit',['roles'=>$r->id]) }}" class="btn btn-sm btn-warning">
+                                            <a href="{{ route('roles.edit',['roles'=>$r->id]) }}" class="btn btn-sm btn-warning">
                                                 <i class="fa fa-pencil"></i>
                                             </a>
-                                            <form style="display: inline;" method="post" action="{{ route('admin.roles.destroy',[ 'roles' => $r->id]) }}">
+                                            <form style="display: inline;" method="post" action="{{ route('roles.destroy',[ 'roles' => $r->id]) }}">
                                                 {{ method_field('DELETE') }}
                                                 {{ csrf_field() }}
                                                 <button type="submit" class="btn btn-sm btn-danger">

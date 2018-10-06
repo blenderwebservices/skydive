@@ -22,10 +22,10 @@
 
     <!-- REACT -->
     <meta name="theme-color" content="#000000">
-    <link rel="manifest" href="/rapp/manifest.json">
+    <link rel="manifest" href="{{ asset('/rapp/manifest.json') }}">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link href="/rapp/static/css/main.12083b99.css" rel="stylesheet">
+    <link href="{{ asset('/rapp/static/css/main.12083b99.css') }}" rel="stylesheet">
     @yield('header-scripts')
 
     <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -58,7 +58,7 @@
     <div class="content-wrapper">
       <noscript>You need to enable JavaScript to run this app.</noscript>
       <div id="root"></div>
-      <script type="text/javascript" src="/rapp/static/js/main.352fad40.js"></script>
+      <script type="text/javascript" src="{{ asset('/rapp/static/js/main.61e914aa.js') }}"></script>
     </div>
     <!-- /.content-wrapper -->
 </div>

@@ -25,7 +25,7 @@
             @endif
                 <div class="inner">
                         <h3>{{ $d->bookingsPax($weekStart) }} PAX<small style="color: whitesmoke;"> / {{ $d->getThisWeekBookingCount($weekStart) }} Bookings</small></h3>
-                        <a href="{{ route('admin.dz',['dropzone'=>$d->id]) }}" style="text-decoration: none; color: white">{{ title_case($d->name) }} <small>Week of: {{ $weekStart->format('l d \o\f M, Y') }}</small></a>
+                        <a href="{{ route('dz',['dropzone'=>$d->id]) }}" style="text-decoration: none; color: white">{{ title_case($d->name) }} <small>Week of: {{ $weekStart->format('l d \o\f M, Y') }}</small></a>
                     </div>
                     <div class="icon">
                         <i class="ion ion-paper-airplane"></i>
@@ -46,11 +46,11 @@
             <div class="box">
                 <div class="box-header text-center text-bold">
                     <div class="">
-                        <a href="{{ route('admin.dz',[$dz->id,$todayNextPrev->subDays(7)->format('Y-m-d')]) }}" class="btn btn-default pull-left">
+                        <a href="{{ route('dz',[$dz->id,$todayNextPrev->subDays(7)->format('Y-m-d')]) }}" class="btn btn-default pull-left">
                             <i class="fa fa-arrow-circle-left"></i>
                             Prev. Week
                         </a>
-                        <a href="{{ route('admin.dz',[$dz->id,$todayNextPrev->addDays(14)->format('Y-m-d')]) }}" class="btn btn-default pull-right">
+                        <a href="{{ route('dz',[$dz->id,$todayNextPrev->addDays(14)->format('Y-m-d')]) }}" class="btn btn-default pull-right">
                             Next Week
                             <i class="fa fa-arrow-circle-right"></i>
                         </a>
@@ -72,37 +72,37 @@
                         </tr>
                         <tr>
                             <th class="success" colspan="3" >
-                                <a href="{{ route('admin.bookings.view.date',['dropzone'=>$dz->id, 'date'=>$todayHeader->format('Y-m-d') ]) }}">
+                                <a href="{{ route('bookings.view.date',['dropzone'=>$dz->id, 'date'=>$todayHeader->format('Y-m-d') ]) }}">
                                     {{ $todayHeader->format('d/m') }}
                                 </a>
                             </th>
                             <th class="warning" colspan="3" >
-                                <a href="{{ route('admin.bookings.view.date',['dropzone'=>$dz->id, 'date'=>$todayHeader->addDay()->format('Y-m-d') ]) }}">
+                                <a href="{{ route('bookings.view.date',['dropzone'=>$dz->id, 'date'=>$todayHeader->addDay()->format('Y-m-d') ]) }}">
                                     {{ $todayHeader->format('d/m') }}
                                 </a>
                             </th>
                             <th class="info" colspan="3" >
-                                <a href="{{ route('admin.bookings.view.date',['dropzone'=>$dz->id, 'date'=>$todayHeader->addDay()->format('Y-m-d') ]) }}">
+                                <a href="{{ route('bookings.view.date',['dropzone'=>$dz->id, 'date'=>$todayHeader->addDay()->format('Y-m-d') ]) }}">
                                     {{ $todayHeader->format('d/m') }}
                                 </a>
                             </th>
                             <th class="success" colspan="3" >
-                                <a href="{{ route('admin.bookings.view.date',['dropzone'=>$dz->id, 'date'=>$todayHeader->addDay()->format('Y-m-d') ]) }}">
+                                <a href="{{ route('bookings.view.date',['dropzone'=>$dz->id, 'date'=>$todayHeader->addDay()->format('Y-m-d') ]) }}">
                                     {{ $todayHeader->format('d/m') }}
                                 </a>
                             </th>
                             <th class="warning" colspan="3" >
-                                <a href="{{ route('admin.bookings.view.date',['dropzone'=>$dz->id, 'date'=>$todayHeader->addDay()->format('Y-m-d') ]) }}">
+                                <a href="{{ route('bookings.view.date',['dropzone'=>$dz->id, 'date'=>$todayHeader->addDay()->format('Y-m-d') ]) }}">
                                     {{ $todayHeader->format('d/m') }}
                                 </a>
                             </th>
                             <th class="info" colspan="3" >
-                                <a href="{{ route('admin.bookings.view.date',['dropzone'=>$dz->id, 'date'=>$todayHeader->addDay()->format('Y-m-d') ]) }}">
+                                <a href="{{ route('bookings.view.date',['dropzone'=>$dz->id, 'date'=>$todayHeader->addDay()->format('Y-m-d') ]) }}">
                                     {{ $todayHeader->format('d/m') }}
                                 </a>
                             </th>
                             <th class="success" colspan="3" >
-                                <a href="{{ route('admin.bookings.view.date',['dropzone'=>$dz->id, 'date'=>$todayHeader->addDay()->format('Y-m-d') ]) }}">
+                                <a href="{{ route('bookings.view.date',['dropzone'=>$dz->id, 'date'=>$todayHeader->addDay()->format('Y-m-d') ]) }}">
                                     {{ $todayHeader->format('d/m') }}
                                 </a>
                             </th>
@@ -170,7 +170,7 @@
 
                                     @if($dz->getBookingsHours($today->format('Y-m-d'),$h)!=null and $dz->getSchedulesHours($w,$h)!=null)
                                         <td >
-                                            <a href="{{ route('admin.bookings.view.time',['dropzone'=>$dz->id,'date'=>$today->format('Y-m-d'), 'hour'=>$h]) }}">
+                                            <a href="{{ route('bookings.view.time',['dropzone'=>$dz->id,'date'=>$today->format('Y-m-d'), 'hour'=>$h]) }}">
                                                 <b>{{ $dz->getBookingsPaxHours($today,$h) }} Pax</b>
 <!--
                                                 <small>{{ $dz->getBookingsHours($today,$h) }} Bookings</small>
@@ -184,23 +184,23 @@
                                         @if($perc==0)
                                             <td class="success">
                                                 <a class="child">
-                                                    <a href="{{ route('admin.bookings.new',[$dz->id , $h, $today->format('Y-m-d')]) }}">
+                                                    <a href="{{ route('bookings.new',[$dz->id , $h, $today->format('Y-m-d')]) }}">
                                                         <i class="fa fa-plus-circle"></i>
                                                     </a>
                                                 </a>
                                         @elseif($perc<70)
                                             <td class="success">
-                                                <a href="{{ route('admin.bookings.new',[$dz->id , $h, $today->format('Y-m-d')]) }}">
+                                                <a href="{{ route('bookings.new',[$dz->id , $h, $today->format('Y-m-d')]) }}">
                                                     <i class="fa fa-plus-circle"></i>
                                                 </a>
                                         @elseif($perc>=70 && $perc<100)
                                             <td class="warning">
-                                                <a href="{{ route('admin.bookings.new',[$dz->id , $h, $today->format('Y-m-d')]) }}">
+                                                <a href="{{ route('bookings.new',[$dz->id , $h, $today->format('Y-m-d')]) }}">
                                                     <i class="fa fa-plus-circle"></i>
                                                 </a>
                                         @elseif($perc>=100)
                                             <td class="danger">
-                                                <a href="{{ route('admin.bookings.new',[$dz->id , $h, $today->format('Y-m-d')]) }}">
+                                                <a href="{{ route('bookings.new',[$dz->id , $h, $today->format('Y-m-d')]) }}">
                                                     <i class="fa fa-plus-circle"></i>
                                                 </a>
                                         @endif
@@ -212,7 +212,7 @@
                                             </td>
                                             @if($dz->getSchedulesHours($w,$h)!=null)
                                                 <td>
-                                                    <a href="{{ route('admin.bookings.new',[$dz->id , $h, $today->format('Y-m-d')]) }}"><i class="fa fa-plus-circle"></i></a>
+                                                    <a href="{{ route('bookings.new',[$dz->id , $h, $today->format('Y-m-d')]) }}"><i class="fa fa-plus-circle"></i></a>
                                                 </td>
                                             @else
                                                 <td>
@@ -234,7 +234,7 @@
 </div>
 <div class="row">
     <div class="col-xs-12 col-sm-6">
-        <form role="form" action="{{ route('admin.search.booking.code') }}" method="POST">
+        <form role="form" action="{{ route('search.booking.code') }}" method="POST">
             {{ csrf_field() }}
             <div class="row">
                 <div class="col-xs-8">
@@ -247,7 +247,7 @@
                 </div>
             </div>
         </form>
-        <form role="form" action="{{ route('admin.search.booking.name') }}" method="GET">
+        <form role="form" action="{{ route('search.booking.name') }}" method="GET">
             {{ csrf_field() }}
             <div class="row">
                 <div class="col-xs-8">

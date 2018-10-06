@@ -12,9 +12,9 @@
             <div class="box">
                 <div class="box-body">
                     @if($verified==null)
-                        <a href="{{ route('admin.payments.mercadopago',[1]) }}" class="btn btn-flat btn-sm btn-success">Show Conciliated</a>
+                        <a href="{{ route('payments.mercadopago',[1]) }}" class="btn btn-flat btn-sm btn-success">Show Conciliated</a>
                     @else
-                        <a href="{{ route('admin.payments.mercadopago') }}" class="btn btn-flat btn-sm btn-warning">Hide Conciliated</a>
+                        <a href="{{ route('payments.mercadopago') }}" class="btn btn-flat btn-sm btn-warning">Hide Conciliated</a>
                     @endif
                 </div>
             </div>
@@ -54,14 +54,14 @@
                         @foreach($payments as $p)
                         <tr>
                             <td>
-                                <a href="{{ route('admin.bookings.info',[$p->booking_id]) }}">
+                                <a href="{{ route('bookings.info',[$p->booking_id]) }}">
                                     {{ $p->booking->code }}
                                 </a>
                             </td>
                             <td>{{ $p->created_at->format('Y-m-d H:i:s') }}</td>
                             <td>
                                 @if($p->booking->getReferralBySon()!=null)
-                                    <a href="{{ route('admin.bookings.info',[$p->booking->getParentBooking()->id]) }}">
+                                    <a href="{{ route('bookings.info',[$p->booking->getParentBooking()->id]) }}">
                                         {{ $p->booking->getParentBooking()->code }}
                                     </a>
                                 @else
@@ -95,11 +95,11 @@
                                                             Chose one action...
                                                         </div>
                                                         <div class="modal-footer">
-                                                            <a href="{{route('admin.payments.conciliate.decline',[$p->id])}}" class="btn btn-danger pull-left" style="margin: 0">
+                                                            <a href="{{route('payments.conciliate.decline',[$p->id])}}" class="btn btn-danger pull-left" style="margin: 0">
                                                                 <i class="fa fa-3x fa-times" style=" vertical-align: middle;" aria-hidden="true"></i>
                                                                 Rejected
                                                             </a>
-                                                            <a href="{{route('admin.payments.conciliate.verify',[$p->id])}}" class="btn btn-success pull-right" style="margin: 0">
+                                                            <a href="{{route('payments.conciliate.verify',[$p->id])}}" class="btn btn-success pull-right" style="margin: 0">
                                                                 <i class="fa fa-3x fa-check" style=" vertical-align: middle;" aria-hidden="true"></i>
                                                                 Approved
                                                             </a>
@@ -121,7 +121,7 @@
                                                             <h4 class="modal-title">Payment #{{$p->id}} for Booking #{{$p->booking->id}}
                                                                 @if($p->booking->getReferralBySon()!=null)
                                                                     <small style="color: darkred;">has referral: #
-                                                                        <a href="{{ route('admin.bookings.info',[$p->booking->getParentBooking()->id]) }}">
+                                                                        <a href="{{ route('bookings.info',[$p->booking->getParentBooking()->id]) }}">
                                                                             {{$p->booking->getParentBooking()->code}}
                                                                         </a>
                                                                     </small>
@@ -131,7 +131,7 @@
                                                                 Organizer: {{$p->booking->org_name}}
                                                             </h3>
                                                         </div>
-                                                        <form method="post" action="{{ route('admin.bookings.info.payments.mercadopago', [$p->booking->id,$p->id]) }}">
+                                                        <form method="post" action="{{ route('bookings.info.payments.mercadopago', [$p->booking->id,$p->id]) }}">
                                                         <div class="modal-body">
                                                             {{ csrf_field() }}
                                                             <input type="text" class="form-control custom-date" placeholder="Date" name="date" id="date">
@@ -155,7 +155,7 @@
                                                 </div>
                                             </div>
                                     @else
-                                        <a href="{{route('admin.payments.conciliate.verify',[$p->id])}}" type="button" class="btn btn-sm btn-flat btn-success"
+                                        <a href="{{route('payments.conciliate.verify',[$p->id])}}" type="button" class="btn btn-sm btn-flat btn-success"
                                             onclick="return confirm('Review Payment in MERCADO PAGO!');">
                                             <i class="fa fa-check" style=" vertical-align: middle;" aria-hidden="true"></i>&nbsp;Conciliate
                                         </a>

@@ -54,7 +54,7 @@ class Admin extends BaseController
      **------------------------*/
     public function auth(){
         if(Sentinel::check()!=null){
-            return redirect()->route('admin.home');
+            return redirect()->route('home');
         }
         return view('pages/admin/auth/login');
     }
@@ -66,7 +66,7 @@ class Admin extends BaseController
         ]);
 
         if($user = Sentinel::stateless(Input::all())){
-            if($request->has('remember')){
+            if($request->filled('remember')){
                 Sentinel::loginAndRemember($user);
             } else {
                 Sentinel::login($user);
@@ -74,22 +74,22 @@ class Admin extends BaseController
             if (Activation::exists($user)!=false) {
                 Sentinel::logout();
                 Session::flash('alert-danger', 'User not Activated..');
-                return redirect()->route('admin.home');
+                return redirect()->route('home');
             }
             if($user->is_partner){
                 return redirect()->route('agency.month');
             }else {
-                return redirect()->route('admin.home');
+                return redirect()->route('home');
             }
         } else {
             Session::flash('alert-danger', 'Invalid Email or Password!');
-            return redirect()->route('admin.login');
+            return redirect()->route('login');
         }
     }
 
     public function logOutDo(){
         Sentinel::logout();
-        return redirect()->route('admin.login');
+        return redirect()->route('login');
     }
     public function logOutForceDo ($id){
         $user = Sentinel::findUserById($id);
@@ -113,7 +113,7 @@ class Admin extends BaseController
         Sentinel::register($data);
 
         Session::flash('alert-success', 'User Registered Successfully!, Wait for the Webmaster to Activate your Account');
-        return  redirect()->route('admin.register');
+        return  redirect()->route('register');
     }
 
     public function resetPass(){ return view('pages/admin/auth/reset'); }
@@ -134,7 +134,7 @@ class Admin extends BaseController
 
         Sentinel::update($user, array('password' => $password));
 
-        return redirect()->route('admin.home');
+        return redirect()->route('home');
     }
 
     /**------------------------
@@ -155,7 +155,7 @@ class Admin extends BaseController
         } elseif($user->inRole('staff-dz-divers')) {
             return redirect()->route('check.diver.main', [$user->dropzone]);
         } elseif ($user->inRole('staff-file-access')) {
-            return redirect()->route('admin.download.files.date', [ $user->dropzone, Carbon::now()->format('Y-m-d') ]);
+            return redirect()->route('download.files.date', [ $user->dropzone, Carbon::now()->format('Y-m-d') ]);
         } else {
             $dropzones = Dropzone::all();
             return view('pages/admin/dashboard')
@@ -187,7 +187,7 @@ class Admin extends BaseController
             }
         }
 
-        if($dropzone == null) return redirect()->route('admin.home');
+        if($dropzone == null) return redirect()->route('home');
 
         return view('pages/admin/dashboard_dz')
             ->with('dz',$dropzone)
@@ -195,10 +195,10 @@ class Admin extends BaseController
     }
 
     public function viewDate ($iDz, $date) {
-        if(!$iDz) return redirect()->route('admin.home');
-        if(!$date) return redirect()->route('admin.home');
-        if(Sentinel::inRole('agency')) return redirect()->route('admin.home');
-        if(Sentinel::inRole('partner')) return redirect()->route('admin.home');
+        if(!$iDz) return redirect()->route('home');
+        if(!$date) return redirect()->route('home');
+        if(Sentinel::inRole('agency')) return redirect()->route('home');
+        if(Sentinel::inRole('partner')) return redirect()->route('home');
 
         $dropzone = Dropzone::find($iDz);
         if($dropzone==null) return redirect()->back();
@@ -218,9 +218,9 @@ class Admin extends BaseController
     }
 
     public function viewDateRange ($iDz, $dateStart, $dateEnds) {
-        if(!$iDz) return redirect()->route('admin.home');
-        if(!$dateStart) return redirect()->route('admin.home');
-        if(!$dateEnds) return redirect()->route('admin.home');
+        if(!$iDz) return redirect()->route('home');
+        if(!$dateStart) return redirect()->route('home');
+        if(!$dateEnds) return redirect()->route('home');
 
         $dropzone = Dropzone::find($iDz);
         if($dropzone==null) return redirect()->back();
@@ -236,9 +236,9 @@ class Admin extends BaseController
     }
 
     public function viewHour ($iDz, $date, $hour) {
-        if(!$iDz) return redirect()->route('admin.home');
-        if(!$date) return redirect()->route('admin.home');
-        if(!$hour) return redirect()->route('admin.home');
+        if(!$iDz) return redirect()->route('home');
+        if(!$date) return redirect()->route('home');
+        if(!$hour) return redirect()->route('home');
 
         $dropzone = Dropzone::find($iDz);
         if($dropzone==null) return redirect()->back();
@@ -256,8 +256,8 @@ class Admin extends BaseController
     }
 
     public function generateDateFiles ($iDz, $date){
-        if(!$iDz) return redirect()->route('admin.home');
-        if(!$date) return redirect()->route('admin.home');
+        if(!$iDz) return redirect()->route('home');
+        if(!$date) return redirect()->route('home');
 
         $dropzone = Dropzone::find($iDz);
         if($dropzone==null) return redirect()->back();
@@ -280,8 +280,8 @@ class Admin extends BaseController
     }
 
     public function generateDateCsv ($iDz, $date){
-        if(!$iDz) return redirect()->route('admin.home');
-        if(!$date) return redirect()->route('admin.home');
+        if(!$iDz) return redirect()->route('home');
+        if(!$date) return redirect()->route('home');
 
         $dropzone = Dropzone::find($iDz);
         if($dropzone==null) return redirect()->back();
@@ -366,7 +366,7 @@ class Admin extends BaseController
     }
 
     public function searchCode (Request $request) {
-        if($request->get('code')==null) return redirect()->route('admin.home');
+        if($request->get('code')==null) return redirect()->route('home');
         $code = $request->get('code');
         $b = Booking::where('code',$code)
             ->whereNull('booking.deleted_at')
@@ -376,11 +376,11 @@ class Admin extends BaseController
             return redirect()->back();
         }
 
-        return redirect()->route('admin.bookings.info',$b->id);
+        return redirect()->route('bookings.info',$b->id);
     }
 
     public function searchName (Request $request){
-        if($request->get('name')==null) return redirect()->route('admin.home');
+        if($request->get('name')==null) return redirect()->route('home');
         $name = $request->get('name');
         $b = Booking::where('booking.org_name', 'LIKE', '%'.$name.'%')
             ->whereNull('booking.deleted_at')
@@ -395,7 +395,7 @@ class Admin extends BaseController
             return view('pages/admin/bookings/bySearch')->with('bs',$b);
         } else {
             Session::flash('alert-danger','Error. Booking Not Found');
-            return redirect()->route('admin.bookings.info',$b->id);
+            return redirect()->route('bookings.info',$b->id);
         }
     }
 
@@ -406,7 +406,7 @@ class Admin extends BaseController
         $currUser = Sentinel::getUser();
         if(!$currUser->is_partner){
             Session::flash('alert-warning','Permission Denied. You are not an Agency.');
-            return redirect()->route('admin.home');
+            return redirect()->route('home');
         }
         if($iDz==0){
             if($iDz == $currUser->dropzone){
@@ -631,7 +631,7 @@ class Admin extends BaseController
         if(!$currUser->inRole('sj-seller')){
             Sentinel::logout();
             Session::flash('alert-warning','Permission Denied. You are not an Second Jump Seller.');
-            return redirect()->route('admin.home');
+            return redirect()->route('home');
         }
         $dropzone = Dropzone::find($currUser->dropzone);
         $bookings = $dropzone->bookings()
@@ -1387,7 +1387,7 @@ class Admin extends BaseController
                         });*/
 
                     Session::flash('alert-success','Booking #'.$newBook->code.' Successfully Created');
-                    return redirect()->route('admin.dz',[$dz->id]);
+                    return redirect()->route('dz',[$dz->id]);
 
                 } else {
                     Session::flash('alert-info','Second Jump for '.$b->org_name.' has already be registered. CODE: '.$b->code);
@@ -1646,11 +1646,11 @@ class Admin extends BaseController
      * Download File Users
      */
     public function downloadFilesDate ($iDz, $date) {
-        if(!$iDz) return redirect()->route('admin.home');
-        if(!$date) return redirect()->route('admin.home');
+        if(!$iDz) return redirect()->route('home');
+        if(!$date) return redirect()->route('home');
 
         $dropzone = Dropzone::find($iDz);
-        if($dropzone==null) return redirect()->route('admin.home');
+        if($dropzone==null) return redirect()->route('home');
 
         $myDate = Carbon::parse($date);
         $bookings = $dropzone->bookings()->where('jump_date',$myDate)->orderBy('jump_time')->get();

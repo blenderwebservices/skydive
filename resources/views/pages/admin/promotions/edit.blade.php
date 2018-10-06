@@ -15,7 +15,7 @@
                     <h3 class="box-title">Form for Promotion #{{ $r->id }}</h3>
                 </div>
                 <div class="box-body">
-                    {!! FormFacade::open(array( 'route' => array('admin.promotions.update', $r->id)), ['role'=> 'form']) !!}
+                    {!! FormFacade::open(array( 'route' => array('promotions.update', $r->id)), ['role'=> 'form']) !!}
                     {{ method_field('PUT') }}
                     {{ csrf_field() }}
                     <div class="row">
@@ -89,7 +89,7 @@
 
                     <div class="row">
                         <div class="col-xs-4 pull-left">
-                            <a href="{{ route('admin.promotions.index') }}" class="btn btn-danger btn-block btn-flat">Go Back</a>
+                            <a href="{{ route('promotions.index') }}" class="btn btn-danger btn-block btn-flat">Go Back</a>
                         </div>
                         <div class="col-xs-4 pull-right">
                             {{ Form::submit('Edit', array('class' => 'btn btn-primary btn-block btn-flat')) }}

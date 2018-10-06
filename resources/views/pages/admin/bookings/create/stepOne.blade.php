@@ -21,7 +21,7 @@
                     </div>
                 </div>
                 <div class="box-body">
-                    {!! FormFacade::open(array('route' => array('admin.bookings.new.two',$dz->id,$sc->hour,$date)), ['role'=> 'form', "id"=>"myForm"]) !!}
+                    {!! FormFacade::open(array('route' => array('bookings.new.two',$dz->id,$sc->hour,$date)), ['role'=> 'form', "id"=>"myForm"]) !!}
                     {{ csrf_field() }}
                     <div class="row">
                         <div class="col-xs-12 col-sm-3">

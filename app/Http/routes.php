@@ -111,7 +111,7 @@ Route::group([
      */
     Route::get('/api/v1/booking/{code}','Admin\RestBookings@getBookingsFromCode')->name('api.get.booking.code');
 
-    Route::get('/api/v1/bookings/getAvailability/{dates}/{dz}','Admin\Bookings@ajaxGetAvailability')->name('admin.api.bookings.getAvailability');
+    Route::get('/api/v1/bookings/getAvailability/{dates}/{dz}','Admin\Bookings@ajaxGetAvailability')->name('api.bookings.getAvailability');
     Route::get('/api/v1/bookings/availability/{dropzone}/{date}','Admin\RestBookings@index')->name('api.bookings.availability');
     Route::get('/api/v1/bookings/availability/{dropzone}/{date}/{people}','Admin\RestBookings@indexPeople')->name('api.bookings.availability.people');
 
@@ -164,10 +164,10 @@ Route::group([
     /*
      * Login
      */
-    Route::get('/auth', function(){ return redirect()->route('admin.login'); });
-    Route::get('/auth/login', 'Admin@auth')->name('admin.login');
-    Route::post('/auth/login', 'Admin@authDo')->name('admin.login.do');
-    Route::get('/auth/logout', 'Admin@logOutDo')->name('admin.logout');
+    Route::get('/auth', function(){ return redirect()->route('login'); });
+    Route::get('/auth/login', 'Admin@auth')->name('login');
+    Route::post('/auth/login', 'Admin@authDo')->name('login.do');
+    Route::get('/auth/logout', 'Admin@logOutDo')->name('logout');
     Route::get('/mp/payments', 'Admin\MpController@receivePayment')->name('mp.receive.payment');
 
     /*
@@ -181,15 +181,15 @@ Route::group([
     /*
      * Register
 
-    Route::get('/auth/register','Admin@register')->name('admin.register');
-    Route::post('/auth/register','Admin@registerDo')->name('admin.register.do');
+    Route::get('/auth/register','Admin@register')->name('register');
+    Route::post('/auth/register','Admin@registerDo')->name('register.do');
      */
 
     
     Route::group([
         'middleware' => 'SentinelAuth'
     ],function() {
-        Route::get('/', 'Admin@main')->name('admin.home');
+        Route::get('/', 'Admin@main')->name('home');
 
         /*
          * API
@@ -198,110 +198,110 @@ Route::group([
         /*
          * Reset Password
          */
-        Route::get('/reset-pass', 'Admin@resetPass')->name('admin.reset');
-        Route::post('/reset-pass', 'Admin@resetPassDo')->name('admin.reset.do');
+        Route::get('/reset-pass', 'Admin@resetPass')->name('reset');
+        Route::post('/reset-pass', 'Admin@resetPassDo')->name('reset.do');
         /*
         * Users
         */
-        Route::get('/partner', 'Admin\Users@indexPartner')->name('admin.users.partner');
-        Route::get('/partner/password/{password}', 'Admin\Users@resetPartnersPassword')->name('admin.partner.reset.passwords');
-        Route::get('/users/partner', 'Admin\Users@createPartner')->name('admin.users.partner.new');
-        Route::post('/users/partner', 'Admin\Users@storePartner')->name('admin.users.partner.do');
+        Route::get('/partner', 'Admin\Users@indexPartner')->name('users.partner');
+        Route::get('/partner/password/{password}', 'Admin\Users@resetPartnersPassword')->name('partner.reset.passwords');
+        Route::get('/users/partner', 'Admin\Users@createPartner')->name('users.partner.new');
+        Route::post('/users/partner', 'Admin\Users@storePartner')->name('users.partner.do');
         Route::resource('/users', 'Admin\Users');
-        Route::post('/users/activate', 'Admin\Users@activateUser')->name('admin.users.activateDo');
-        Route::post('/users/deactivate', 'Admin\Users@deactivateUser')->name('admin.users.deactivateDo');
-        Route::get('/users/print-list', 'Admin\Users@printList')->name('admin.users.printList');
-        Route::get('/users/email/compose','Admin\Users@emailComposerForm')->name('admin.users.email.form');
-        Route::post('/users/email/compose','Admin\Users@emailComposerDo')->name('admin.users.email.form.do');
-        Route::get('/users/{users}/attach-role', 'Admin\Users@roleAdd')->name('admin.users.roleAdd');
-        Route::post('/users/{users}/attach-role', 'Admin\Users@roleAddDo')->name('admin.users.roleAddDo');
-        Route::get('/users/{users}/detach-role', 'Admin\Users@roleSub')->name('admin.users.roleSub');
-        Route::post('/users/{users}/detach-role', 'Admin\Users@roleSubDo')->name('admin.users.roleSubDo');
+        Route::post('/users/activate', 'Admin\Users@activateUser')->name('users.activateDo');
+        Route::post('/users/deactivate', 'Admin\Users@deactivateUser')->name('users.deactivateDo');
+        Route::get('/users/print-list', 'Admin\Users@printList')->name('users.printList');
+        Route::get('/users/email/compose','Admin\Users@emailComposerForm')->name('users.email.form');
+        Route::post('/users/email/compose','Admin\Users@emailComposerDo')->name('users.email.form.do');
+        Route::get('/users/{users}/attach-role', 'Admin\Users@roleAdd')->name('users.roleAdd');
+        Route::post('/users/{users}/attach-role', 'Admin\Users@roleAddDo')->name('users.roleAddDo');
+        Route::get('/users/{users}/detach-role', 'Admin\Users@roleSub')->name('users.roleSub');
+        Route::post('/users/{users}/detach-role', 'Admin\Users@roleSubDo')->name('users.roleSubDo');
 
 
         /*
          * Roles
          */
         Route::resource('/roles', 'Admin\Roles');
-        Route::post('/roles/print-list', 'Admin\Roles@printList')->name('admin.roles.printList');
-        Route::get('/roles/{roles}/add-permission', 'Admin\Roles@addPermission')->name('admin.roles.addPermission');
-        Route::post('/roles/{roles}/add-permission', 'Admin\Roles@addPermissionDo')->name('admin.roles.addPermissionDo');
-        Route::get('/roles/{roles}/sub-permission', 'Admin\Roles@subPermission')->name('admin.roles.subPermission');
-        Route::post('/roles/{roles}/sub-permission', 'Admin\Roles@subPermissionDo')->name('admin.roles.subPermissionDo');
+        Route::post('/roles/print-list', 'Admin\Roles@printList')->name('roles.printList');
+        Route::get('/roles/{roles}/add-permission', 'Admin\Roles@addPermission')->name('roles.addPermission');
+        Route::post('/roles/{roles}/add-permission', 'Admin\Roles@addPermissionDo')->name('roles.addPermissionDo');
+        Route::get('/roles/{roles}/sub-permission', 'Admin\Roles@subPermission')->name('roles.subPermission');
+        Route::post('/roles/{roles}/sub-permission', 'Admin\Roles@subPermissionDo')->name('roles.subPermissionDo');
 
         /*
          * Dropzones
          */
-        Route::get('/dropzones/{dropzone}/bookings','Admin\Dropzones@dashboard')->name('admin.dropzones.bookings');
+        Route::get('/dropzones/{dropzone}/bookings','Admin\Dropzones@dashboard')->name('dropzones.bookings');
         Route::resource('/dropzones', 'Admin\Dropzones');
-        Route::post('/dropzones/{dropzones}/attach-data', 'Admin\Dropzones@attachProperty')->name('admin.dropzones.attach');
-        Route::post('/dropzones/{dropzones}/detach-data', 'Admin\Dropzones@detachProperty')->name('admin.dropzones.detach');
-        Route::post('/dropzones/{dropzones}/update-schedule', 'Admin\Dropzones@updateSchedules')->name('admin.dropzones.schedule.update');
+        Route::post('/dropzones/{dropzones}/attach-data', 'Admin\Dropzones@attachProperty')->name('dropzones.attach');
+        Route::post('/dropzones/{dropzones}/detach-data', 'Admin\Dropzones@detachProperty')->name('dropzones.detach');
+        Route::post('/dropzones/{dropzones}/update-schedule', 'Admin\Dropzones@updateSchedules')->name('dropzones.schedule.update');
         /*
          * Bookings
          */
 
-        Route::get('/bookings/new/{dropzones}/{schedules}/{date}', 'Admin\Bookings@newBooking')->name('admin.bookings.new');
-        Route::post('/bookings/new/{dropzones}/{schedules}/{date}', 'Admin\Bookings@newBookingTwo')->name('admin.bookings.new.two');
+        Route::get('/bookings/new/{dropzones}/{schedules}/{date}', 'Admin\Bookings@newBooking')->name('bookings.new');
+        Route::post('/bookings/new/{dropzones}/{schedules}/{date}', 'Admin\Bookings@newBookingTwo')->name('bookings.new.two');
 
-        Route::get('/bookings/all', 'Admin\Bookings@getAllBookings')->name('admin.bookings.ajax.all');
+        Route::get('/bookings/all', 'Admin\Bookings@getAllBookings')->name('bookings.ajax.all');
         Route::resource('/bookings', 'Admin\Bookings');
 
-        Route::get('/mybookings', 'Admin\Bookings@myIndex')->name('admin.bookings.index.custom');
-        Route::get('/mybookings/{from}/{to}', 'Admin\Bookings@myIndexDate')->name('admin.bookings.index.date');
-        Route::get('/bookings/{bookings}/info', 'Admin\Bookings@info')->name('admin.bookings.info');
-        Route::get('/bookings/{bookings}/info/payments', 'Admin\Bookings@payments')->name('admin.bookings.info.payments');
-        Route::post('/bookings/{bookings}/info/payments', 'Admin\Bookings@paymentsDo')->name('admin.bookings.info.payments.do');
-        Route::get('/bookings/{bookings}/info/payments/delete/{payments}', 'Admin\Bookings@paymentsDelete')->name('admin.bookings.info.payments.delete');
-        Route::post('/bookings/{bookings}/info/payments/send-mail', 'Admin\Bookings@paymentsSendMail')->name('admin.bookings.info.payments.send-mail');
-        Route::post('/bookings/{bookings}/info/payments/confirm', 'Admin\Bookings@onConfirmChange')->name('admin.bookings.info.payments.confirm');
-        Route::get('/bookings/{bookings}/info/resend-mail', 'Admin\Bookings@resendMail')->name('admin.bookings.info.send-mail');
-        Route::get('/bookings/{bookings}/info/resend-ss-mail', 'Admin\Bookings@sendSecondJumpMail')->name('admin.bookings.info.secondjump.send-mail');
-        Route::get('/bookings/{bookings}/destroy', 'Admin\Bookings@destroy')->name('admin.bookings.destroy');
+        Route::get('/mybookings', 'Admin\Bookings@myIndex')->name('bookings.index.custom');
+        Route::get('/mybookings/{from}/{to}', 'Admin\Bookings@myIndexDate')->name('bookings.index.date');
+        Route::get('/bookings/{bookings}/info', 'Admin\Bookings@info')->name('bookings.info');
+        Route::get('/bookings/{bookings}/info/payments', 'Admin\Bookings@payments')->name('bookings.info.payments');
+        Route::post('/bookings/{bookings}/info/payments', 'Admin\Bookings@paymentsDo')->name('bookings.info.payments.do');
+        Route::get('/bookings/{bookings}/info/payments/delete/{payments}', 'Admin\Bookings@paymentsDelete')->name('bookings.info.payments.delete');
+        Route::post('/bookings/{bookings}/info/payments/send-mail', 'Admin\Bookings@paymentsSendMail')->name('bookings.info.payments.send-mail');
+        Route::post('/bookings/{bookings}/info/payments/confirm', 'Admin\Bookings@onConfirmChange')->name('bookings.info.payments.confirm');
+        Route::get('/bookings/{bookings}/info/resend-mail', 'Admin\Bookings@resendMail')->name('bookings.info.send-mail');
+        Route::get('/bookings/{bookings}/info/resend-ss-mail', 'Admin\Bookings@sendSecondJumpMail')->name('bookings.info.secondjump.send-mail');
+        Route::get('/bookings/{bookings}/destroy', 'Admin\Bookings@destroy')->name('bookings.destroy');
         /*
          * Unconfirmed Bookings
          */
-        Route::get('/unconfirmed', 'Admin\Bookings@myIndexUnconfirmedDate')->name('admin.bookings.unconfirmed.date');
+        Route::get('/unconfirmed', 'Admin\Bookings@myIndexUnconfirmedDate')->name('bookings.unconfirmed.date');
 
         /*
          * MercadoPago Payment
          */
         Route::post('/bookings/{bookings}/info/{payment}/mercadopago', 'Admin\Bookings@paymentDoMercadoPago')
-            ->name('admin.bookings.info.payments.mercadopago');
+            ->name('bookings.info.payments.mercadopago');
 
         Route::post('/bookings/{bookings}/info/payments/oxxo', 'Admin\OnlineBooking@mercadoPagoOxxo')
-            ->name('admin.bookings.info.payments.oxxo');
+            ->name('bookings.info.payments.oxxo');
 
 
         /*
          *
          */
 
-        Route::post('/bookings/create-data', 'Admin\Bookings@createData')->name('admin.bookings.createData');
-        Route::post('/bookings/create-data-final', 'Admin\Bookings@createData2')->name('admin.bookings.createData2');
+        Route::post('/bookings/create-data', 'Admin\Bookings@createData')->name('bookings.createData');
+        Route::post('/bookings/create-data-final', 'Admin\Bookings@createData2')->name('bookings.createData2');
 
-        Route::get('/bookings/{bookings}/customer-sub/{customers}', 'Admin\Bookings@subCustomer')->name('admin.bookings.sub.customer');
-        Route::get('/bookings/{bookings}/customer-add/', 'Admin\Bookings@addCustomer')->name('admin.bookings.add.customer');
+        Route::get('/bookings/{bookings}/customer-sub/{customers}', 'Admin\Bookings@subCustomer')->name('bookings.sub.customer');
+        Route::get('/bookings/{bookings}/customer-add/', 'Admin\Bookings@addCustomer')->name('bookings.add.customer');
 
-        Route::post('/bookings/{bookings}/certify', 'Admin\Bookings@certify')->name('admin.bookings.certify');
-        Route::post('/bookings/{bookings}/change/{customers}', 'Admin\Bookings@changeCustomerDetails')->name('admin.bookings.change.customer');
-        Route::post('/bookings/{bookings}/change-budget', 'Admin\Bookings@changeBudget')->name('admin.bookings.changes.budget');
-        Route::post('/bookings/{bookings}/change-promo', 'Admin\Bookings@changePromo')->name('admin.bookings.changes.promo');
-        Route::post('/bookings/{bookings}/change-dropzone', 'Admin\Bookings@changeDropzone')->name('admin.bookings.changes.dropzone');
-        Route::post('/bookings/{bookings}/change-jump-type', 'Admin\Bookings@changeJumpType')->name('admin.bookings.changes.jump');
-        Route::post('/bookings/{bookings}/change-jump-date', 'Admin\Bookings@changeDate')->name('admin.bookings.changes.date');
-        Route::post('/bookings/{bookings}/change-jump-time', 'Admin\Bookings@changeTime')->name('admin.bookings.changes.time');
-        Route::post('/bookings/{bookings}/change-comments', 'Admin\Bookings@changeComments')->name('admin.bookings.changes.comments');
-        Route::post('/bookings/{bookings}/change-organizer', 'Admin\Bookings@changeOrganizer')->name('admin.bookings.changes.organizer');
+        Route::post('/bookings/{bookings}/certify', 'Admin\Bookings@certify')->name('bookings.certify');
+        Route::post('/bookings/{bookings}/change/{customers}', 'Admin\Bookings@changeCustomerDetails')->name('bookings.change.customer');
+        Route::post('/bookings/{bookings}/change-budget', 'Admin\Bookings@changeBudget')->name('bookings.changes.budget');
+        Route::post('/bookings/{bookings}/change-promo', 'Admin\Bookings@changePromo')->name('bookings.changes.promo');
+        Route::post('/bookings/{bookings}/change-dropzone', 'Admin\Bookings@changeDropzone')->name('bookings.changes.dropzone');
+        Route::post('/bookings/{bookings}/change-jump-type', 'Admin\Bookings@changeJumpType')->name('bookings.changes.jump');
+        Route::post('/bookings/{bookings}/change-jump-date', 'Admin\Bookings@changeDate')->name('bookings.changes.date');
+        Route::post('/bookings/{bookings}/change-jump-time', 'Admin\Bookings@changeTime')->name('bookings.changes.time');
+        Route::post('/bookings/{bookings}/change-comments', 'Admin\Bookings@changeComments')->name('bookings.changes.comments');
+        Route::post('/bookings/{bookings}/change-organizer', 'Admin\Bookings@changeOrganizer')->name('bookings.changes.organizer');
 
-        Route::get('/bookings/{bookings}/change-schedule', 'Admin\Bookings@changeSchedule')->name('admin.bookings.changes.schedule');
-        Route::post('/bookings/{bookings}/change-schedule', 'Admin\Bookings@changeScheduleDo')->name('admin.bookings.changes.schedule.do');
+        Route::get('/bookings/{bookings}/change-schedule', 'Admin\Bookings@changeSchedule')->name('bookings.changes.schedule');
+        Route::post('/bookings/{bookings}/change-schedule', 'Admin\Bookings@changeScheduleDo')->name('bookings.changes.schedule.do');
 
         /*
          * BOOKING ASSOCIATED
          */
-        Route::get('/associate/new', 'Admin\OnlineBooking@newBookingFrequentClient')->name('admin.associate.new');
-        Route::post('/associate/new', 'Admin\OnlineBooking@newBookingFrequentClientDo')->name('admin.associate.new.do');
+        Route::get('/associate/new', 'Admin\OnlineBooking@newBookingFrequentClient')->name('associate.new');
+        Route::post('/associate/new', 'Admin\OnlineBooking@newBookingFrequentClientDo')->name('associate.new.do');
 
         /*
          * Schedules
@@ -331,19 +331,19 @@ Route::group([
          * Promotions
          */
         Route::resource('/promotions','Admin\PromotionController');
-        Route::get('/promotions/{id}/activate','Admin\PromotionController@activate')->name('admin.promotions.activate');
-        Route::get('/promotions/{id}/deactivate','Admin\PromotionController@deactivate')->name('admin.promotions.deactivate');
+        Route::get('/promotions/{id}/activate','Admin\PromotionController@activate')->name('promotions.activate');
+        Route::get('/promotions/{id}/deactivate','Admin\PromotionController@deactivate')->name('promotions.deactivate');
 
         /*
          * Payments
          */
-        Route::get('/payments/mercado-pago/{verified?}','Admin\Payments@indexMP')->name('admin.payments.mercadopago');
-        Route::get('/payments/{payment}/conciliate/verify','Admin\Payments@verify')->name('admin.payments.conciliate.verify');
-        Route::get('/payments/{payment}/conciliate/decline','Admin\Payments@decline')->name('admin.payments.conciliate.decline');
+        Route::get('/payments/mercado-pago/{verified?}','Admin\Payments@indexMP')->name('payments.mercadopago');
+        Route::get('/payments/{payment}/conciliate/verify','Admin\Payments@verify')->name('payments.conciliate.verify');
+        Route::get('/payments/{payment}/conciliate/decline','Admin\Payments@decline')->name('payments.conciliate.decline');
 
-        Route::get('/payments/openpay/{verified?}','Admin\Payments@openPayPanel')->name('admin.payments.openpay');
-        Route::get('/payments/conciliate/openpay/{from?}/{to?}','Admin\OnlineBooking@verifyAmountsWithOpenPay')->name('admin.payments.conciliate.openpay.date');
-        Route::get('/payments/date/openpay/{from?}/{to?}','Admin\Payments@openPayPanelByDate')->name('admin.payments.openpay.date');
+        Route::get('/payments/openpay/{verified?}','Admin\Payments@openPayPanel')->name('payments.openpay');
+        Route::get('/payments/conciliate/openpay/{from?}/{to?}','Admin\OnlineBooking@verifyAmountsWithOpenPay')->name('payments.conciliate.openpay.date');
+        Route::get('/payments/date/openpay/{from?}/{to?}','Admin\Payments@openPayPanelByDate')->name('payments.openpay.date');
 
 
         /*
@@ -359,60 +359,60 @@ Route::group([
         /*
          * Pending
          */
-        Route::get('/pending','Admin\Bookings@viewPending')->name('admin.bookings.view.pending');
-        Route::get('/pending/date/{from?}/{to?}','Admin\Bookings@viewPendingByDate')->name('admin.bookings.pending.date');
-        Route::get('/pending/create','Admin\Bookings@createSecondJump')->name('admin.bookings.create.pending');
-        Route::post('/pending/create','Admin\Bookings@createSecondJumpDo')->name('admin.bookings.create.pending.do');
-        Route::get('/pending/get-by-date','Admin\Bookings@getSecondJumpByDate')->name('admin.secondjump.get.form');
-        Route::post('/pending/get-by-date','Admin\Bookings@getSecondJumpByDateDo')->name('admin.secondjump.get.form.do');
+        Route::get('/pending','Admin\Bookings@viewPending')->name('bookings.view.pending');
+        Route::get('/pending/date/{from?}/{to?}','Admin\Bookings@viewPendingByDate')->name('bookings.pending.date');
+        Route::get('/pending/create','Admin\Bookings@createSecondJump')->name('bookings.create.pending');
+        Route::post('/pending/create','Admin\Bookings@createSecondJumpDo')->name('bookings.create.pending.do');
+        Route::get('/pending/get-by-date','Admin\Bookings@getSecondJumpByDate')->name('secondjump.get.form');
+        Route::post('/pending/get-by-date','Admin\Bookings@getSecondJumpByDateDo')->name('secondjump.get.form.do');
 
         /*
          * Import Data
          */
-        Route::get('/import', 'Admin@getImportExcel')->name('admin.import.get');
-        Route::post('/import', 'Admin@postImportExcel')->name('admin.import.post');
+        Route::get('/import', 'Admin@getImportExcel')->name('import.get');
+        Route::post('/import', 'Admin@postImportExcel')->name('import.post');
 
         /*
          * Import Second Jumps
          */
-        Route::get('/import-sj', 'Admin@getImportExcelSJ')->name('admin.import.sj.get');
-        Route::post('/import-sj', 'Admin@postImportExcelSJ')->name('admin.import.sj.post');
+        Route::get('/import-sj', 'Admin@getImportExcelSJ')->name('import.sj.get');
+        Route::post('/import-sj', 'Admin@postImportExcelSJ')->name('import.sj.post');
 
 
         /*
          * Set Schedules
          */
-        Route::get('/set-schedules', 'Admin@getSetSchedules')->name('admin.setSchedule.get');
-        Route::post('/set-schedules', 'Admin@postSetSchedules')->name('admin.setSchedule.post');
+        Route::get('/set-schedules', 'Admin@getSetSchedules')->name('setSchedule.get');
+        Route::post('/set-schedules', 'Admin@postSetSchedules')->name('setSchedule.post');
         /*
          * Set Exceptions
         */
-        Route::get('/set-exceptions', 'Admin@setExceptionsGet')->name('admin.setException.get');
-        Route::post('/set-exceptions', 'Admin@setExceptionsPost')->name('admin.setException.post');
+        Route::get('/set-exceptions', 'Admin@setExceptionsGet')->name('setException.get');
+        Route::post('/set-exceptions', 'Admin@setExceptionsPost')->name('setException.post');
         /*
          * Set Organizer Data
          */
-        Route::get('/set-organizer-data', 'Admin@setOrganizerData')->name('admin.set.organizer.data');
+        Route::get('/set-organizer-data', 'Admin@setOrganizerData')->name('set.organizer.data');
 
         /*
          * Get FREQUENT / DIVER / STAFF DATA
          */
-        Route::get('/frequent/get-by-date','Admin\Bookings@getFrequentByDate')->name('admin.frequent.get.form');
-        Route::post('/frequent/get-by-date','Admin\Bookings@getFrequentByDateDo')->name('admin.frequent.get.form.do');
+        Route::get('/frequent/get-by-date','Admin\Bookings@getFrequentByDate')->name('frequent.get.form');
+        Route::post('/frequent/get-by-date','Admin\Bookings@getFrequentByDateDo')->name('frequent.get.form.do');
         /*
          * Dashboards
          */
-        Route::get('/month/{dropzone?}', 'Admin@mainMonth')->name('admin.month');
-        Route::get('/search/{dropzone}/{week?}', 'Admin@mainDz')->name('admin.dz');
-        Route::get('/search/{dropzone}/date/{date}', 'Admin@viewDate')->name('admin.bookings.view.date');
-        Route::get('/search/{dropzone}/date/{date}/send-reminder', 'Admin\Bookings@sendReminder')->name('admin.bookings.mail.reminder');
-        Route::get('/search/{dropzone}/date/{date}/send-sms-reminder', 'Admin\Bookings@sendSmsReminder')->name('admin.bookings.sms.reminder');
-        Route::get('/search/{dropzone}/date/{date}/generate-pdf', 'Admin@generateDateFiles')->name('admin.bookings.view.date.generate.files');
-        Route::get('/search/{dropzone}/date/{date}/generate-csv', 'Admin@generateDateCsv')->name('admin.bookings.view.date.generate.csv');
-        Route::get('/search/{dropzone}/hour/{date}/{hour}', 'Admin@viewHour')->name('admin.bookings.view.time');
-        Route::get('/search/{dropzone}/range/{dateStart}/{dateEnds}', 'Admin@viewDateRange')->name('admin.bookings.view.date.range');
-        Route::post('/search-booking-code', 'Admin@searchCode')->name('admin.search.booking.code');
-        Route::get('/search-booking-name', 'Admin@searchName')->name('admin.search.booking.name');
+        Route::get('/month/{dropzone?}', 'Admin@mainMonth')->name('month');
+        Route::get('/search/{dropzone}/{week?}', 'Admin@mainDz')->name('dz');
+        Route::get('/search/{dropzone}/date/{date}', 'Admin@viewDate')->name('bookings.view.date');
+        Route::get('/search/{dropzone}/date/{date}/send-reminder', 'Admin\Bookings@sendReminder')->name('bookings.mail.reminder');
+        Route::get('/search/{dropzone}/date/{date}/send-sms-reminder', 'Admin\Bookings@sendSmsReminder')->name('bookings.sms.reminder');
+        Route::get('/search/{dropzone}/date/{date}/generate-pdf', 'Admin@generateDateFiles')->name('bookings.view.date.generate.files');
+        Route::get('/search/{dropzone}/date/{date}/generate-csv', 'Admin@generateDateCsv')->name('bookings.view.date.generate.csv');
+        Route::get('/search/{dropzone}/hour/{date}/{hour}', 'Admin@viewHour')->name('bookings.view.time');
+        Route::get('/search/{dropzone}/range/{dateStart}/{dateEnds}', 'Admin@viewDateRange')->name('bookings.view.date.range');
+        Route::post('/search-booking-code', 'Admin@searchCode')->name('search.booking.code');
+        Route::get('/search-booking-name', 'Admin@searchName')->name('search.booking.name');
 
         /*
          * Agency Dashboard
@@ -455,7 +455,7 @@ Route::group([
         /*
          * File Download Users
          */
-        Route::get('/download-files/{dropzone}/{date}', 'Admin@downloadFilesDate')->name('admin.download.files.date');
+        Route::get('/download-files/{dropzone}/{date}', 'Admin@downloadFilesDate')->name('download.files.date');
 
         /*
          * Frequent Client Panel

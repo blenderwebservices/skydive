@@ -22,7 +22,7 @@
                     <h4 class="text-blue text-bold">Booking</h4>
                     <div class="row">
                         <div class="col-xs-12 col-sm-3">
-                            <form class="" action="{{ route('admin.bookings.changes.dropzone',[$b->id]) }}" method="POST">
+                            <form class="" action="{{ route('bookings.changes.dropzone',[$b->id]) }}" method="POST">
                                 {{ csrf_field() }}
                                 <div class="col-lg-8">
                                     <input type="text" class="form-control" disabled value="{{ $b->dropzone->name }}">
@@ -49,7 +49,7 @@
                             </div>
                         </div>
                         <div class="col-xs-6 col-sm-2">
-                            <form class="form-inline" action="{{ route('admin.bookings.changes.budget',[$b->id]) }}" method="POST">
+                            <form class="form-inline" action="{{ route('bookings.changes.budget',[$b->id]) }}" method="POST">
 
                                 {{ csrf_field() }}
                                 <div class="form-group">
@@ -59,7 +59,7 @@
                             </form>
                         </div>
                         <div class="col-xs-6 col-sm-2">
-                            <form class="form-inline" action="{{ route('admin.bookings.changes.promo',[$b->id]) }}" method="POST">
+                            <form class="form-inline" action="{{ route('bookings.changes.promo',[$b->id]) }}" method="POST">
 
                                 {{ csrf_field() }}
                                 <div class="form-group">
@@ -72,7 +72,7 @@
                     <h4 class="text-blue text-bold">Jump</h4>
                     <div class="row">
                         <div class="col-xs-12 col-sm-3">
-                            <form class="" action="{{ route('admin.bookings.changes.jump',[$b->id]) }}" method="POST">
+                            <form class="" action="{{ route('bookings.changes.jump',[$b->id]) }}" method="POST">
                                 {{ csrf_field() }}
                                 <div class="col-lg-8">
                                     <input type="text" class="form-control" disabled value="{{ $b->getJump()->description }}">
@@ -98,7 +98,7 @@
                                 <input type="text" class="form-control" disabled value="{{ $b->jump_date->format('l d \o\f M, Y') }}">
                                 <input type="text" class="form-control" disabled value="{{ $b->jump_time }}">
                             </div>
-                            <a class="btn btn-warning btn-flat" href="{{ route('admin.bookings.changes.schedule',[$b->id]) }}">Reschedule Booking</a>
+                            <a class="btn btn-warning btn-flat" href="{{ route('bookings.changes.schedule',[$b->id]) }}">Reschedule Booking</a>
                         </div>
                         <div class="col-xs-6 col-sm-2">
 
@@ -108,7 +108,7 @@
                     <h4 class="text-blue text-bold">Organizer</h4>
                     <div class="row">
                         <div class="col-xs-12">
-                            <form class="" action="{{ route('admin.bookings.changes.organizer',[$b->id]) }}" method="POST">
+                            <form class="" action="{{ route('bookings.changes.organizer',[$b->id]) }}" method="POST">
                                 {{ csrf_field() }}
                                 <div class="col-lg-3">
                                     <input type="text" class="form-control" placeholder="Name" name="org_name" value="{{ $b->org_name }}">
@@ -143,7 +143,7 @@
 
                                         <th>Price</th>
                                         <th>
-                                            <a class="btn btn-flat btn-sm btn-success" href="{{ route('admin.bookings.add.customer',['bookings'=>$b->id]) }}"><i class="fa fa-plus-circle"></i> Customer</a>
+                                            <a class="btn btn-flat btn-sm btn-success" href="{{ route('bookings.add.customer',['bookings'=>$b->id]) }}"><i class="fa fa-plus-circle"></i> Customer</a>
                                         </th>
                                     </tr>
                                 </thead>
@@ -169,7 +169,7 @@
                                         @else
                                             <tr>
                                         @endif
-                                            <form role="form" class="form-inline" method="POST" action="{{ route('admin.bookings.change.customer',[$b->id, $c->id]) }}">
+                                            <form role="form" class="form-inline" method="POST" action="{{ route('bookings.change.customer',[$b->id, $c->id]) }}">
                                                 {{ csrf_field() }}
                                             <td>
                                                 <input type="text" class="form-control" value="{{ $c->first_name }}" name="first_name">
@@ -206,7 +206,7 @@
                                             </td>
                                             <td>
                                                 <button class="btn btn-flat btn-sm btn-warning">Update</button>
-                                                <a class="btn btn-flat btn-sm btn-danger" href="{{ route('admin.bookings.sub.customer',['bookings'=>$b->id,'customers'=>$c->id]) }}"><i class="fa fa-trash"></i></a>
+                                                <a class="btn btn-flat btn-sm btn-danger" href="{{ route('bookings.sub.customer',['bookings'=>$b->id,'customers'=>$c->id]) }}"><i class="fa fa-trash"></i></a>
                                             </td>
                                             </form>
                                         </tr>
@@ -218,7 +218,7 @@
 
                     <div class="row">
                         <div class="col-xs-12">
-                            <form role="form" action="{{ route('admin.bookings.changes.comments',[$b->id]) }}" method="POST">
+                            <form role="form" action="{{ route('bookings.changes.comments',[$b->id]) }}" method="POST">
                                 {{ csrf_field() }}
                                 <div class="form-group">
                                     <label for="dropzone" class="control-label">Comments</label>
@@ -231,7 +231,7 @@
 
                     <div class="row">
                         <div class="col-xs-4 pull-left">
-                            <a href="{{ route('admin.bookings.info',[$b->id]) }}" class="btn btn-danger btn-block btn-flat">Go Back to Info</a>
+                            <a href="{{ route('bookings.info',[$b->id]) }}" class="btn btn-danger btn-block btn-flat">Go Back to Info</a>
                         </div>
                         <!-- /.col -->
                     </div>
