@@ -49,7 +49,7 @@
     <div class="row">
         <div class="col-xs-12">
             <div class="box">
-                <div class="box-body">
+                <div style="overflow:auto;" class="box-body">
                     <table id="table-all" class="display compact" cellspacing="0" width="100%" >
                         <thead>
                         <tr>
