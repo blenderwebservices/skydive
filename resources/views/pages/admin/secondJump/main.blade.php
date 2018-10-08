@@ -59,7 +59,7 @@
                         Past Week Registers
                     </h3>
                 </div>
-                <div class="box-body">
+                <div style="overflow:auto;" class="box-body">
                     <table id="table-all" class="display compact" cellspacing="0" width="100%" >
                         <thead>
                         <tr>
@@ -67,6 +67,7 @@
                             <td>Due Date</td>
                             <td>People</td>
                             <td>Created At</td>
+                            <td>Actions</td>
                         </tr>
                         </thead>
                         <tfoot>
@@ -75,6 +76,7 @@
                             <td>Due Date</td>
                             <td>People</td>
                             <td>Created At</td>
+                            <td>Actions</td>
                         </tr>
                         </tfoot>
                         <tbody>
@@ -93,6 +95,18 @@
                                 </td>
                                 <td>
                                     {{ $b->budget.' / '.$b->created_at }}
+                                </td>
+                                <td>
+                                    @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agencies'))
+                                    <div class="btn-group-sm">
+                                        <a href="{{ route('bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                        <a href="{{ route('bookings.destroy',['bookings'=>$b->id]) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete the booking ?');">
+                                            <i class="fa fa-trash"></i>
+                                        </a>
+                                    </div>
+                                    @endif
                                 </td>
 
                             </tr>
