@@ -108,7 +108,7 @@
                                     @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('staff-file-access'))
                                         <div class="btn-group-sm">
                                             <a href="{{ route('bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
-                                                <i class="fa fa-info-circle"></i>::inRole(
+                                                <i class="fa fa-info-circle"></i>
                                             </a>
                                             <form style="display: inline;" method="post" action="{{ route('bookings.destroy',[ 'bookings' => $b->id]) }}">
                                                 {{ method_field('DELETE') }}
