@@ -39,6 +39,9 @@
                                         {{ $b->org_phone }} <br>
                                         {{ $b->org_email }} <br>
                                         {{$b->budget}}
+                                        @If($b->customers_jumped==true)
+                                            <br><span class="label label-warning" >JUMPED</span>
+                                        @endif
                                     @endif
                                 </td>
                                 <td>
@@ -46,9 +49,11 @@
                                         <i class="fa fa-info-circle"></i>
                                         More Info
                                     </a>
-                                    <a href="{{ route('check.diver.email.resend', [$b->code]) }}" class="btn btn-warning btn-sm" onclick="return confirm('Are you sure?');">
-                                        Re-Send Mail
-                                    </a>
+                                    @If($b->customers_jumped!==true)
+                                        <a href="{{ route('check.diver.email.resend', [$b->code]) }}" class="btn btn-warning btn-sm" onclick="return confirm('Are you sure?');">
+                                            Re-Send Mail
+                                        </a>
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach

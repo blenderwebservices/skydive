@@ -93,6 +93,9 @@
                                     @if($b->is_pending==true)
                                         <br><span class="label label-warning" >SS Pending</span>
                                     @endif
+                                    @If($b->customers_jumped==true)
+                                        <br><span class="label label-success" >JUMPED</span>
+                                    @endif
                                 </td>
                                 <td>{{ with($b->created_at)->format('d M Y') }}
                                     @if($b->seller!=null)
@@ -110,13 +113,16 @@
                                             <a href="{{ route('bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
                                                 <i class="fa fa-info-circle"></i>
                                             </a>
-                                            <form style="display: inline;" method="post" action="{{ route('bookings.destroy',[ 'bookings' => $b->id]) }}">
-                                                {{ method_field('DELETE') }}
-                                                {{ csrf_field() }}
-                                                <button type="submit" class="btn btn-sm btn-danger">
-                                                    <i class="fa fa-trash"></i>
-                                                </button>
-                                            </form>
+
+                                            @if($b->canBeModified())
+                                                <form style="display: inline;" method="post" action="{{ route('bookings.destroy',[ 'bookings' => $b->id]) }}">
+                                                    {{ method_field('DELETE') }}
+                                                    {{ csrf_field() }}
+                                                    <button type="submit" class="btn btn-sm btn-danger">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            @endif
                                         </div>
                                     @endif
                                 </td>

@@ -36,6 +36,9 @@
                         @foreach($bookings as $b)
                             <tr>
                                 <td>
+                                    @If($b->customers_jumped==true)
+                                        <br><span class="label label-warning" >JUMPED</span>
+                                    @endif
                                     <a href="{{ route('bookings.info', [$b->id]) }}">{{ $b->code }}</a>
                                 </td>
                                 <td>

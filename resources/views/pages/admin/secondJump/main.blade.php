@@ -96,6 +96,9 @@
                                 <td>
                                     {{ $b->budget.' / '.$b->created_at }}
                                 </td>
+                                @If($b->customers_jumped==true)
+                                    <br><span class="label label-warning" >JUMPED</span>
+                                @endif
                                 <td>
                                     @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agencies'))
                                     <div class="btn-group-sm">

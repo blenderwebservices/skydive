@@ -75,6 +75,9 @@
                                     @if($b->is_pending==true)
                                         <br><span class="label label-warning" >PENDING</span>
                                     @endif
+                                    @If($b->customers_jumped==true)
+                                        <br><span class="label label-success" >JUMPED</span>
+                                    @endif
                                 </td>
                                 <td>
                                     @if($b->is_confirmed==3)
