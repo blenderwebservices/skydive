@@ -92,7 +92,7 @@
           <p class="t-white">CÓDIGO DE PROMOCIÓN: TC</p>
           <div class="clearfix"></div>
           <div class="t-stroke"><h1 class="t-orange"><strong>$2,600</strong></h1></div>
-          <div><a href="https://reservas.skydivecuautla.com/1/salto"><h4 class="t-red"><strong>RESERVAR AHORA</strong></h4></a></div>
+          <div><a href="https://reservaparacaidismo.com/1/salto"><h4 class="t-red"><strong>RESERVAR AHORA</strong></h4></a></div>
           <p class="lh-1e">Y PUEDES REDUCIR ELPRECIO DE TU SALTO HASTA EN $1,000 CON NUSTRA PROMO <strong>INVITA AMIGOS<br> ¡LLAMA YA PARA CONOCER LA DINÁMICA!</strong></p>
         </div>
         <div class="hidden-xs hidden-sm col-md-12 col-lg-12 text-center text-shadow-white"><p>* APLICA RESCTRICCIONES *</p></div>
@@ -108,7 +108,7 @@
           <p class="t-white">CÓDIGO DE PROMOCIÓN: TC</p>
           <div class="clearfix"></div>
           <div class="t-stroke p-price"><h1 class="t-orange "><strong>$2,600</strong></h1></div>
-          <div><a href="https://reservas.skydivecuautla.com/1/salto"><h4 class="t-red"><strong>RESERVAR AHORA</strong></h4></a></div>
+          <div><a href="https://reservaparacaidismo.com/1/salto"><h4 class="t-red"><strong>RESERVAR AHORA</strong></h4></a></div>
         </div>
         <div class="col-xs-12 text-center"><p class="lh-1e">Y PUEDES REDUCIR EL PRECIO DE TU SALTO HASTA EN $1,000 CON NUSTRA PROMO <strong>INVITA AMIGOS<br> ¡LLAMA YA PARA CONOCER LA DINÁMICA!</strong></p></div>
         <div class="col-xs-12 text-center top-20 text-shadow-white"><p>* APLICA RESCTRICCIONES *</p></div>
