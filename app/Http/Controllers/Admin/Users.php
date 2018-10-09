@@ -382,7 +382,7 @@ class Users extends Controller
     }
 
     public function emailComposerForm (Request $request) {
-        if(!Sentinel::getUser()->inRole('admin')){
+        if(!Sentinel::inRole('admin')){
             Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }

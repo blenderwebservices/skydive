@@ -36,13 +36,13 @@
             <!-- Left side column. contains the logo and sidebar -->
     @if(Sentinel::getUser()->is_partner)
         @include('parts.admin.sidebar-partners')
-    @elseif(Sentinel::getUser()->inRole('sj-seller'))
+    @elseif(Sentinel::inRole('sj-seller'))
         @include('parts.admin.sidebar-secondjump')
-    @elseif(Sentinel::getUser()->inRole('partners'))
+    @elseif(Sentinel::inRole('partners'))
         @include('parts.admin.sidebar-partners-seller')
-    @elseif(Sentinel::getUser()->inRole('staff-dz-divers'))
+    @elseif(Sentinel::inRole('staff-dz-divers'))
         @include('parts.admin.sidebar-divers')
-    @elseif(Sentinel::getUser()->inRole('staff-file-access'))
+    @elseif(Sentinel::inRole('staff-file-access'))
         @include('parts.admin.sidebar-download-files')
     @else
         @include('parts.admin.sidebar')

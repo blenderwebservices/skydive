@@ -88,14 +88,14 @@
                                     </b>
                                 </td>
                                 <td>
-                                     @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('staff-file-access'))
+                                     @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('staff-file-access'))
                                         <div class="btn-group-sm">
                                             <a href="{{ route('bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
                                                 <i class="fa fa-info-circle"></i>
                                             </a>
                                         </div>
                                     @endif
-                                    @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('staff-seller') or !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('admin'))
+                                    @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('staff-seller') or !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('admin'))
                                         <form style="display: inline;" method="post" action="{{ route('bookings.destroy',[ 'bookings' => $b->id]) }}">
                                                 {{ method_field('DELETE') }}
                                                 {{ csrf_field() }}
