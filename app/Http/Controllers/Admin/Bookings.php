@@ -463,10 +463,6 @@ class Bookings extends Controller
             Session::flash('alert-warning','Error. Can\'t be modified');
             return redirect()->back();
         }
-        if (Sentinel::inRole('payment-access')) {
-            Session::flash('alert-warning','Unauthorized for Action');
-            return redirect()->back();
-        }
 
         return view(BOOK.'payment')->with('b',$b);
     }
@@ -483,10 +479,6 @@ class Bookings extends Controller
         }
         if(!$b->canBeModified()) { 
             Session::flash('alert-warning','Error. Can\'t be modified');
-            return redirect()->back();
-        }
-        if (Sentinel::inRole('payment-access')) {
-            Session::flash('alert-warning','Unauthorized for Action');
             return redirect()->back();
         }
 
@@ -524,10 +516,6 @@ class Bookings extends Controller
         }
         if(!$b->canBeModified()) { 
             Session::flash('alert-warning','Error. Can\'t be modified');
-            return redirect()->back();
-        }
-        if (Sentinel::inRole('payment-access')) {
-            Session::flash('alert-warning','Unauthorized for Action');
             return redirect()->back();
         }
 
