@@ -298,4 +298,9 @@ class Booking extends Model
                 return intval(round($this->getReservationTotal()-$this->getPaymentsTotal()));
         }
     }
+
+    public function canBeModified() {
+        if ($this->customers_jumped==true) { return false; }
+        return true;
+    }
 }

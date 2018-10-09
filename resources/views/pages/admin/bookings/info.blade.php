@@ -1,4 +1,7 @@
-<?php use Collective\Html\FormFacade; ?>
+<?php 
+use Collective\Html\FormFacade;
+use Cartalyst\Sentinel\Laravel\Facades\Sentinel;
+?>
 
 @extends('layouts.admin')
 
@@ -49,6 +52,11 @@
                                 <tr>
                                     <th class="col-xs-4">Status</th>
                                     <td>
+                                        
+                                        @If($b->customers_jumped==true)
+                                            <span class="label label-success" >JUMPED {{$b->customers_qty}}/{{$b->customers->count()}}</span>
+                                        @endif
+                                        <br />
                                         @if($b->is_confirmed==3)
                                             <span class="label label-success" style="background-color: darkgreen !important;">Confirmed</span>
                                         @elseif($b->is_confirmed==2)
@@ -185,7 +193,7 @@
                         </div>
                     </div>
 
-                    @if(\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->hasAccess('bookings.info.payments'))
+                    
                     <div class="row">
                         <div class="col-xs-12">
                             <h4 class="text-blue text-bold">Payment Details</h4>
@@ -200,7 +208,7 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($b->getPayments() as $p)
+                                @foreach($b->payments as $p)
                                     <tr>
                                         <td>
                                             {{ $p->created_at->format('l d-M-Y') }}
@@ -219,10 +227,20 @@
                                     <td colspan="5">$ {{ $b->getPaymentsTotal() }}</td>
                                 </tr>
                                 <tr>
-                                    <td colspan="6"><a href="{{ route('bookings.info.payments',['bookings'=>$b->id]) }}" class="btn btn-sm btn-flat btn-block btn-success"><i class="fa fa-plus"></i>Payment</a></td>
+                                    @if(Sentinel::inRole('payment-access')  && $b->canBeModified())
+                                        <td colspan="6"><a href="{{ route('bookings.info.payments',['bookings'=>$b->id]) }}" class="btn btn-sm btn-flat btn-block btn-success"><i class="fa fa-plus"></i>Payment</a></td>
+                                    @endif
                                 </tr>
                                 </tfoot>
                             </table>
+                            @if($b->payments->count() > 0 && $b->canBeModified()) 
+                                <form action="{{ route('bookings.info.payments.send-mail',[$b->id]) }}" method="post">
+                                    {{ csrf_field() }}
+                                    <div class="col-xs-4 pull-right">
+                                        {{ Form::submit('Send Payment Confirmation', array('class' => 'btn btn-info btn-block btn-flat')) }}
+                                    </div>
+                                </form>
+                            @endif
                         </div>
                         <div class="col-xs-12 ">
                             <div class="form-group">
@@ -231,11 +249,12 @@
                             </div>
                         </div>
                     </div>
-                    @endif
+                    
                     <div class="row">
                         <div class="col-xs-4 pull-left">
                             <a href="{{ route('bookings.view.date',[$b->dropzone_id,$b->jump_date->format('Y-m-d')]) }}" class="btn btn-danger btn-block btn-flat">Back to Bookings</a>
                         </div>
+                        @if($b->canBeModified())
                         <div class="col-xs-4">
                             @if($b->is_pending==true)
                                 @if($b->budget=='SS')
@@ -250,12 +269,12 @@
                                 <a href="{{ route('bookings.info.send-mail',[$b->id]) }}" class="btn btn-info btn-block btn-flat">Re-Send Reservation Email</a>
                             @endif
                         </div>
-                        @if(\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->hasAccess('admin.bookings.edit'))
+                        @if(Sentinel::getUser()->hasAccess('admin.bookings.edit'))
                         <div class="col-xs-4 pull-right">
                             <a href="{{ route('bookings.edit',[$b->id]) }}" class="btn btn-warning btn-block btn-flat">Edit Booking</a>
                         </div>
                         @endif
-                        <!-- /.col -->
+                        @endif
                     </div>
                 </div>
                 <!-- /.box-body -->

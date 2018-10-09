@@ -96,6 +96,9 @@
                                     @else
                                         <span class="label label-danger">Unconfirmed</span>
                                     @endif
+                                    @If($b->customers_jumped==true)
+                                        <br><span class="label label-success" >JUMPED</span>
+                                    @endif
                                 </td>
                                 <td>{{ with($b->created_at)->format('d M Y') }}
                                 </td>

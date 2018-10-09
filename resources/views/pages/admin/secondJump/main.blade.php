@@ -94,7 +94,9 @@
                                 <td>
                                     {{ $b->budget.' / '.$b->created_at }}
                                 </td>
-
+                                @If($b->customers_jumped==true)
+                                    <br><span class="label label-warning" >JUMPED</span>
+                                @endif
                             </tr>
                         @endforeach
                         </tbody>

@@ -415,9 +415,9 @@ class Bookings extends Controller
     public function info($id){
         $booking = Booking::find($id);
         if($booking==null){
-            Session::flash('alert-warning','Error. Dropzone not Found');
-            return redirect()->route('bookings.index');
+            
         }
+    
         return view(BOOK.'info')->with('b',$booking);
     }
 
@@ -426,8 +426,14 @@ class Bookings extends Controller
         $booking = Booking::find($id);
         if($booking==null){
             Session::flash('alert-warning','Error. Dropzone not Found');
-            return redirect()->route('bookings.index');
+            return redirect()->back();
         }
+
+        if(!$booking->canBeModified()) { 
+            Session::flash('alert-warning','Error. Can\'t be modified');
+            return  redirect()->route('bookings.info', ['bookings'=>$id]);
+        }
+
         return view(BOOK.'edit')->with('b',$booking);
     }
 
@@ -453,6 +459,14 @@ class Bookings extends Controller
             Session::flash('alert-warning', 'Unauthorized Access');
             return redirect()->back();
         }
+        if(!$b->canBeModified()) { 
+            Session::flash('alert-warning','Error. Can\'t be modified');
+            return redirect()->back();
+        }
+        if (Sentinel::inRole('payment-access')) {
+            Session::flash('alert-warning','Unauthorized for Action');
+            return redirect()->back();
+        }
 
         return view(BOOK.'payment')->with('b',$b);
     }
@@ -465,6 +479,14 @@ class Bookings extends Controller
         }
         if(!Sentinel::inRole('payment-access')){
             Session::flash('alert-warning', 'Unauthorized Access');
+            return redirect()->back();
+        }
+        if(!$b->canBeModified()) { 
+            Session::flash('alert-warning','Error. Can\'t be modified');
+            return redirect()->back();
+        }
+        if (Sentinel::inRole('payment-access')) {
+            Session::flash('alert-warning','Unauthorized for Action');
             return redirect()->back();
         }
 
@@ -499,6 +521,14 @@ class Bookings extends Controller
         if($b==null){
             Session::flash('alert-danger', 'Booking or Customer Not Found');
             return redirect()-back();
+        }
+        if(!$b->canBeModified()) { 
+            Session::flash('alert-warning','Error. Can\'t be modified');
+            return redirect()->back();
+        }
+        if (Sentinel::inRole('payment-access')) {
+            Session::flash('alert-warning','Unauthorized for Action');
+            return redirect()->back();
         }
 
         $payment = Payment::find($idP);
@@ -601,6 +631,10 @@ class Bookings extends Controller
             Session::flash('alert-danger', 'Booking or Customer Not Found');
             return redirect()->back();
         }
+        if(!$b->canBeModified()) { 
+            Session::flash('alert-warning','Error. Can\'t be modified');
+            return redirect()->back();
+        }
         $p = Payment::find($idP);
         if($p==null){
             Session::flash('alert-danger', 'Payment Not Found');
@@ -664,6 +698,11 @@ class Bookings extends Controller
         if($b==null){
             Session::flash('alert-danger', 'Booking or Customer Not Found');
             return redirect()-back();
+        }
+
+        if(!$b->canBeModified()) { 
+            Session::flash('alert-warning','Error. Can\'t be modified');
+            return redirect()->back();
         }
 
         $dropzone=Dropzone::find($b->dropzone_id);
@@ -765,6 +804,11 @@ class Bookings extends Controller
         if($b==null){
             Session::flash('alert-danger', 'Booking or Customer Not Found');
             return redirect()-back();
+        }
+
+        if(!$b->canBeModified()) { 
+            Session::flash('alert-warning','Error. Can\'t be modified');
+            return redirect()->back();
         }
 
         $cl = $b->getLeader();
@@ -994,7 +1038,7 @@ class Bookings extends Controller
         $booking = Booking::find($bId);
         if($booking==null){
             Session::flash('alert-warning','Error. Dropzone not Found');
-            return redirect()->route('bookings.index');
+            return redirect()->back();
         }
         foreach ($booking->customers as $c){
             $c->pivot->clave_budget = $request->get('budget');
@@ -1011,7 +1055,7 @@ class Bookings extends Controller
         $booking = Booking::find($bId);
         if($booking==null){
             Session::flash('alert-warning','Error. Dropzone not Found');
-            return redirect()->route('bookings.index');
+            return redirect()->back();
         }
         foreach ($booking->customers as $c){
             $c->pivot->clave_promo = $request->get('promo');
@@ -1026,7 +1070,7 @@ class Bookings extends Controller
         $booking = Booking::find($bId);
         if($booking==null){
             Session::flash('alert-warning','Error. Dropzone not Found');
-            return redirect()->route('bookings.index');
+            return redirect()->back();
         }
 
         $c = $request->get('comments');
@@ -1046,18 +1090,18 @@ class Bookings extends Controller
         $booking = Booking::find($bId);
         if($booking==null){
             Session::flash('alert-warning','Error. Booking not Found');
-            return redirect()->route('bookings.index');
+            return redirect()->back();
         }
 
         $dzId = $request->get('dz');
         if($dzId==$booking->dropzone->id){
-            return redirect()->route('bookings.index');
+            return redirect()->back();
         }
 
         $dz = Dropzone::find($dzId);
         if($dz==null){
             Session::flash('alert-warning','Error. Dropzone not Found');
-            return redirect()->route('bookings.index');
+            return redirect()->back();
         }
 
         $booking->dropzone_id = $dz->id;
@@ -1071,18 +1115,18 @@ class Bookings extends Controller
         $booking = Booking::find($bId);
         if($booking==null){
             Session::flash('alert-warning','Error. Booking not Found');
-            return redirect()->route('bookings.index');
+            return redirect()->back();
         }
 
         $jumpId = $request->get('jump');
         if($jumpId==$booking->getJump()->id){
-            return redirect()->route('bookings.index');
+            return redirect()->back();
         }
 
         $jump = $booking->dropzone->jumps()->where('id',$jumpId)->first();
         if($jump==null){
             Session::flash('alert-warning','Error. Jump not Found');
-            return redirect()->route('bookings.index');
+            return redirect()->back();
         }
 
         foreach ($booking->customers as $c){
@@ -1169,7 +1213,7 @@ class Bookings extends Controller
         $booking = Booking::find($bId);
         if($booking==null){
             Session::flash('alert-warning','Error. Dropzone not Found');
-            return redirect()->route('bookings.index');
+            return redirect()->back();
         }
 
         if($request->get('org_name')==null || $request->get('org_email')==null || $request->get('org_phone')==null ){
@@ -1263,10 +1307,14 @@ class Bookings extends Controller
      */
     public function destroy($id)
     {
-        Log::info('METHOD -> BOOKINGS-DESTROY');
         $b = Booking::find($id);
         if($b==null){
             Session::flash('alert-warning','Error. Booking Does Not Exist!');
+            return redirect()->back();
+        }
+
+        if ($b->canBeModified()==false) {
+            Session::flash('alert-warning','Can\'t be Destroyed!');
             return redirect()->back();
         }
 
@@ -1277,13 +1325,7 @@ class Bookings extends Controller
             return redirect()->back();
         }
 
-        //if($b->getPayments()->count()>0){
-        //    Session::flash('alert-warning','Error. This Booking has Payment Attached!');
-        //    return redirect()->back();
-        //}
-        // Borrar los pagos asociados
         $b->payments()->delete();
-        // borrar la reservacion
         $b->delete();
         Session::flash('alert-success','Booking deleted Successfully!');
         return redirect()->back();

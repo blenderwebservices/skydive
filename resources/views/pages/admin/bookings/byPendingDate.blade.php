@@ -120,6 +120,9 @@
                                     @else
                                         <span class="label label-success">Booked</span>
                                     @endif
+                                    @If($b->customers_jumped==true)
+                                        <br><span class="label label-success" >JUMPED</span>
+                                    @endif
                                 </td>
                                 <td>{{ with($b->created_at)->format('Y-m-d') }}
                                     @if($b->seller!=null)
