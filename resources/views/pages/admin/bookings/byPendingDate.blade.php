@@ -131,10 +131,10 @@
                                     @endif
                                 </td>
                                 <td>
-                                    @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agencies'))
+                                    @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('agencies'))
                                     <div class="btn-group-sm">
                                         <a href="{{ route('bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
-                                            <i class="fa fa-info-circle"></i>::inRole(
+                                            <i class="fa fa-info-circle"></i>
                                         </a>
                                         <a href="{{ route('bookings.destroy',['bookings'=>$b->id]) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete the booking ?');">
                                             <i class="fa fa-trash"></i>
