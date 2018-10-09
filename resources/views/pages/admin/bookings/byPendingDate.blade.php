@@ -60,7 +60,7 @@
                             <td>People</td>
                             <td>Status</td>
                             <td>Created At</td>
-                            @if( !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agencies'))
+                            @if( !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('agencies'))
                                 <td>Actions</td>
                             @endif
                         </tr>
@@ -74,7 +74,7 @@
                             <td>People</td>
                             <td>Status</td>
                             <td>Created At</td>
-                            @if( !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agencies'))
+                            @if( !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('agencies'))
                               <td>Actions</td>
                             @endif
                         </tr>
@@ -134,7 +134,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agencies'))
+                                    @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('agencies'))
                                     <div class="btn-group-sm">
                                         <a href="{{ route('bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
                                             <i class="fa fa-info-circle"></i>

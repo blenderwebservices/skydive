@@ -16,7 +16,7 @@
                         <a href="{{ route('bookings.view.date.generate.files',[$dz->id,$date]) }}" class="btn btn-success"><i class="fa fa-download"></i>&nbsp;Generate Dz Files</a>
                         <a href="{{ route('bookings.view.date.generate.csv',[$dz->id,$date]) }}" class="btn btn-info"><i class="fa fa-file-archive-o"></i>&nbsp;Generate CSV File</a>
                         <a href="{{ route('openpay.receipts.view',[$dz->id,$date]) }}" target="_blank" class="btn btn-danger"><i class="fa fa-money"></i> OpenPay Receipts</a>
-                        @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('staff-file-access'))
+                        @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('staff-file-access'))
                             <a href="{{ route('bookings.mail.reminder',[$dz->id,$date]) }}" class="btn btn-warning"><i class="fa fa-mail-forward"></i>&nbsp;Send Email Payment Reminder</a>
                         @endif
                     </div>
@@ -108,7 +108,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('staff-file-access'))
+                                    @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('staff-file-access'))
                                         <div class="btn-group-sm">
                                             <a href="{{ route('bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
                                                 <i class="fa fa-info-circle"></i>

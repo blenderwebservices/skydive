@@ -100,7 +100,7 @@
                                     <br><span class="label label-warning" >JUMPED</span>
                                 @endif
                                 <td>
-                                    @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agencies'))
+                                    @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('agencies'))
                                     <div class="btn-group-sm">
                                         <a href="{{ route('bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
                                             <i class="fa fa-info-circle"></i>
@@ -120,8 +120,6 @@
             </div>
         </div>
     </div>
-
-
 
 @endsection
 

@@ -38,7 +38,7 @@
                             <td>People</td>
                             <td>Status</td>
                             <td>Created At</td>
-                            @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('partners') AND !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agency'))
+                            @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('partners') AND !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('agency'))
                                 <td>Actions</td>
                             @endif
                         </tr>
@@ -52,7 +52,7 @@
                             <td>People</td>
                             <td>Status</td>
                             <td>Created At</td>
-                            @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('partners') AND !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agency'))
+                            @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('partners') AND !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('agency'))
                                 <td>Actions</td>
                             @endif
                         </tr>
@@ -102,13 +102,13 @@
                                 </td>
                                 <td>{{ with($b->created_at)->format('d M Y') }}
                                 </td>
-                                @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('partners') AND !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agency'))
+                                @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('partners') AND !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('agency'))
                                 <td>
                                     <div class="btn-group-sm">
-                                        <a href="{{ route('bookings.info',['bookings'=>$b->id]) }}" class="btn btn-sm btn-info">
+                                        <a href="{{ route('bookings.info',[ 'bookings' => $b->id]) }}" class="btn btn-sm btn-info">
                                             <i class="fa fa-info-circle"></i>
                                         </a>
-                                        @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('partners') AND !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::getUser()->inRole('agency'))
+                                        @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('partners') AND !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('agency'))
                                             <form style="display: inline;" method="post" action="{{ route('bookings.destroy',[ 'bookings' => $b->id]) }}">
                                                 {{ method_field('DELETE') }}
                                                 {{ csrf_field() }}
