@@ -102,13 +102,13 @@
                                 @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('partners') AND !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('agency'))
                                 <td>
                                     <div class="btn-group-sm">
-                                        <a href="{{ route('bookings.info',['booki::inRole(lass="btn btn-sm btn-info">::inRole(
+                                        <a href="{{ route('bookings.info',[ 'bookings' => $b->id]) }}" class="btn btn-sm btn-info">
                                             <i class="fa fa-info-circle"></i>
                                         </a>
                                         @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('partners') AND !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('agency'))
                                             <form style="display: inline;" method="post" action="{{ route('bookings.destroy',[ 'bookings' => $b->id]) }}">
                                                 {{ method_field('DELETE') }}
-                                                {{ csrf_field() }}::inRole(::inRole(
+                                                {{ csrf_field() }}
                                                 <button type="submit" class="btn btn-sm btn-danger">
                                                     <i class="fa fa-trash"></i>
                                                 </button>
