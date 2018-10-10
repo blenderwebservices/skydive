@@ -111,8 +111,7 @@ use \Cartalyst\Sentinel\Laravel\Facades\Sentinel;
                                             <i class="fa fa-info-circle"></i>
                                         </a>
                                         @if(!Sentinel::inRole('partners') && !Sentinel::inRole('agency'))
-                                            <form style="display: inline;" method="post" action="{{ route('bookings.destroy',[ 'bookings' => $b->id]) }}">
-                                                {{ method_field('DELETE') }}
+                                            <form style="display: inline;" method="get" action="{{ route('bookings.destroy',[ 'bookings' => $b->id]) }}">
                                                 {{ csrf_field() }}
                                                 <button type="submit" class="btn btn-sm btn-danger">
                                                     <i class="fa fa-trash"></i>
