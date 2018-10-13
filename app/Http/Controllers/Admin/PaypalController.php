@@ -377,20 +377,20 @@ class PaypalController extends Controller
         switch ($paymentType) {
             case 'D':
                 if ($paymentTotal == $people*$jump->online_deposit)
-                    $request->session()->set('total_payment', $paymentTotal);
+                    $request->session()->put('total_payment', $paymentTotal);
                 break;
             case 'F':
                 if ($paymentTotal == $people*$jump->desired_price)
-                    $request->session()->set('total_payment', $paymentTotal);
+                    $request->session()->put('total_payment', $paymentTotal);
                 break;
             case 'MSI':
                 if ($paymentTotal == $people*$jump->msi_price)
-                    $request->session()->set('total_payment', $paymentTotal);
+                    $request->session()->put('total_payment', $paymentTotal);
                 break;
             default:
                 return redirect()->back();
         }
-        $request->session()->set('paymentType', $paymentType);
+        $request->session()->put('paymentType', $paymentType);
 
         if ($request->session()->get('code')!=null and $id==$request->session()->get('code')) {
             if($request->session()->get('ref')!=null){
