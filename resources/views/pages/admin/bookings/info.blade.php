@@ -227,7 +227,7 @@ use Cartalyst\Sentinel\Laravel\Facades\Sentinel;
                                     <td colspan="5">$ {{ $b->getPaymentsTotal() }}</td>
                                 </tr>
                                 <tr>
-                                    @if(Sentinel::inRole('payment-access')  && $b->canBeModified())
+                                    @if(Sentinel::inRole('payment-access') && $b->canBeModified())
                                         <td colspan="6"><a href="{{ route('bookings.info.payments',['bookings'=>$b->id]) }}" class="btn btn-sm btn-flat btn-block btn-success"><i class="fa fa-plus"></i>Payment</a></td>
                                     @endif
                                 </tr>

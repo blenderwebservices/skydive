@@ -96,8 +96,7 @@
                                         </div>
                                     @endif
                                     @if(!\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('staff-seller') or !\Cartalyst\Sentinel\Laravel\Facades\Sentinel::inRole('admin'))
-                                        <form style="display: inline;" method="post" action="{{ route('bookings.destroy',[ 'bookings' => $b->id]) }}">
-                                                {{ method_field('DELETE') }}
+                                        <form style="display: inline;" method="get" action="{{ route('bookings.destroy',[ 'bookings' => $b->id]) }}">
                                                 {{ csrf_field() }}
                                                 <button type="submit" class="btn btn-sm btn-danger">
                                                     <i class="fa fa-trash"></i>
