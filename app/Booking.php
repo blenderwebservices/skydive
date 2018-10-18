@@ -303,4 +303,24 @@ class Booking extends Model
         if ($this->customers_jumped==true) { return false; }
         return true;
     }
+
+    public function getReservationTotalExistingMSI() {
+        $jump = $this->getJump();
+        $qty = $this->customers->count();
+        $price = $jump->msi_price;
+
+        $total = 0;
+        
+        foreach ($this->customers as $c){
+            $total += $price;
+        }
+
+        switch ($jump->type) {
+            case 'T-JUMP':
+                return intval(round(($total) * 1.05));
+                break;
+            default:
+                return $total;
+        }
+    }
 }

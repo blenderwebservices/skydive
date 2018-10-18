@@ -601,7 +601,7 @@ class OnlineBooking extends Controller
         $amount = $payment->amount;
         if ($selection != null) { // Meaning it is coming from the Reservation Email Link or After-Booking payment link
             // Either if it is T-JUMP or TANDEM doesn't matter, get the normal reservation diff or the deposit total.
-            $amount = ($selection == 'TOTAL') ? $booking->getReservationDiff() : $booking->getDepositTotal() ;
+            $amount = ($selection == 'DEPOSIT') ? $booking->getDepositTotal() : $booking->getReservationDiff() ;
         }
 
         $p = new Payment();
@@ -831,7 +831,7 @@ class OnlineBooking extends Controller
     public function myBooking (){
         return view('pages/booking/mybooking/1-code');
     }
-    
+
     public function myBookingDo (Request $request){
         $this->validate($request,[
             'code'=>'required|max:255'
@@ -898,9 +898,14 @@ class OnlineBooking extends Controller
         }
         Log::info('Booking Amount: '. $booking->getDepositOrFullAmount());
         if($promo==1){
-            return view('pages/booking/booking_payment_existing')->with('b',$booking)->with('total', $booking->getDepositOrFullAmount())->with('promo',1);
+            return view('pages/booking/booking_payment_existing')
+            ->with('b',$booking)
+            ->with('total', $booking->getDepositOrFullAmount())
+            ->with('promo',1);
         }else{
-            return view('pages/booking/booking_payment_existing')->with('b',$booking)->with('total', $booking->getDepositOrFullAmount());
+            return view('pages/booking/booking_payment_existing')
+            ->with('b',$booking)
+            ->with('total', $booking->getDepositOrFullAmount());
         }
     }
     Public function myBookingPaymentDo (Request $request, $idBook,$promo=0)
@@ -935,6 +940,9 @@ class OnlineBooking extends Controller
             case 'TOTAL':
                 $total = $booking->getReservationDiffExisting();
                 break;
+            case 'TOTALMSI':
+                $total = $booking->getReservationTotalExistingMSI();
+                break;    
             default:
                 Session::flash('alert-danger', 'Monto Inválido');
                 return redirect()->back();

@@ -87,7 +87,7 @@
                                         </div>
                                     </div>
                                 @else
-                                    <div class="col-xs-6">
+                                    <div class="col-xs-4">
                                         <div class="form-check text-center">
                                             <label class="form-check-label">
                                                 <input class="form-check-input" type="radio" name="paymentSelection" value="DEPOSIT" checked>
@@ -99,8 +99,7 @@
                                             </label>
                                         </div>
                                     </div>
-
-                                    <div class="col-xs-6">
+                                    <div class="col-xs-4">
                                         <div class="form-check text-center">
                                             <label class="form-check-label">
                                                 <input class="form-check-input" type="radio" name="paymentSelection" value="TOTAL">
@@ -108,6 +107,18 @@
                                                 <br>
                                                 <span class="text-muted" style="font-size: 1rem">
                                                     Pago total de la Reserva
+                                                </span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-4">
+                                        <div class="form-check text-center">
+                                            <label class="form-check-label">
+                                                <input class="form-check-input" type="radio" name="paymentSelection" value="TOTALMSI">
+                                                $ {{ $b->getReservationTotalExistingMSI() }}.00 MXN
+                                                <br>
+                                                <span class="text-muted" style="font-size: 1rem">
+                                                    Pago total de la Reserva a MSI
                                                 </span>
                                             </label>
                                         </div>
@@ -138,25 +149,25 @@
                                 <input type="text" class="form-control" id="cardNumber" data-checkout="cardNumber" placeholder="4509 9535 6623 3704" data-openpay-card="card_number"/>
                             </div>
                         </div>
-                        @if(false)
-                            <div class="form-group">
-                                <div class="col-sm-8 col-sm-offset-2">
-                                    <label for="cardNumber">Mensualidades</label>
-                                    <div class="row">
-                                        <div class="col-sm-6">
-                                            <select id="paymentPlan" name="paymentPlan" class="form-control">
-                                                <option value="3">3 Meses sin intereses</option>
-                                                <option value="6">6 Meses sin intereses</option>
-                                                <option value="9">9 Meses sin intereses</option>
-                                                <option value="12">12 Meses sin intereses</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <p id="descMSI" class="text-muted text-center"></p>
-                                        </div>
+                        @if($b->getJump()->msi == true)
+                        <div class="form-group" id="msiSelector" style="display:none">
+                            <div class="col-sm-8 col-sm-offset-2">
+                                <label for="cardNumber">Mensualidades</label>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <select id="paymentPlan" name="paymentPlan" class="form-control">
+                                            <option value="3">3 Meses sin intereses</option>
+                                            <option value="6">6 Meses sin intereses</option>
+                                            <option value="9">9 Meses sin intereses</option>
+                                            <option value="12">12 Meses sin intereses</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <p id="descMSI" class="text-muted text-center"></p>
                                     </div>
                                 </div>
                             </div>
+                        </div>
                         @endif
                         <div class="form-group">
                             <div class="col-sm-8 col-sm-offset-2">
@@ -209,7 +220,7 @@
                             <div class="col-sm-6  col-sm-offset-4">
                                 <a id="pay-button" class="btn btn-flat btn-primary btn-block lead">
                                     <i class="fa fa-lock" aria-hidden="true"></i>
-                                     Pagar
+                                    <span id="payment-text">Pagar</span>
                                 </a>
                             </div>
                         </div>
@@ -492,14 +503,18 @@
         });
 
 
-        $('#paymentPlan').on('change', function() {
+        $('#paymentPlan').on('change', updatePaymentOptions);
+
+        function updatePaymentOptions () {
+            updatePaymentText();
             updateMSI();
-        });
+        }
 
         function updateMSI (){
-            total = {!! $total  !!};
+            total = {!! $b->getReservationTotalExistingMSI() !!};
             months = $('#paymentPlan').val();
             msi = total/months;
+
             $('#descMSI').html("a " + months + " meses sin intereses de $ " + round(msi,2) + " MXN");
         }
 
@@ -507,14 +522,30 @@
             return Number(Math.round(value+'e'+decimals)+'e-'+decimals);
         }
 
-        $( "input[type=radio]" ).on( "click", updatePaymentText() );
+        $( "input[type=radio][name=paymentSelection]" ).change(updatePaymentOptions);
+
         function updatePaymentText() {
             var deposit = {!! $b->getDepositTotal() !!};
             var total = {!! $b->getReservationDiff() !!};
-            if ($("input:checked").val() == "TOTAL") {
-                $("#paymentText").html("Usted pagará un total de $ " + total + " MXN");
+            var paymentPlan = $('#paymentPlan').val();
+            var totalMSI = {!! $b->getReservationTotalExistingMSI() !!};
+
+            var selected = $("input[type=radio]:checked").val();
+            var paymentTextElem = $("#payment-text");
+            if ( selected == "TOTAL") {
+                paymentTextElem.html("Pagar $ " + total + " MXN");
+            } else if ( selected == "TOTALMSI") {
+                paymentTextElem.html("Pagar $ " + totalMSI + " MXN a  " + paymentPlan + " MSI");
+            } else if ( selected == "DEPOSIT") {
+                paymentTextElem.html("Pagar $ " + deposit + " MXN");
+            }
+
+            if (selected=="TOTALMSI") {
+                console.log('Display Block')
+                $("#msiSelector").css('display', 'block');
             } else {
-                $("#paymentText").html("Usted pagará un total de $ " + deposit + " MXN");
+                console.log('Display None')
+                $("#msiSelector").css('display', 'none');
             }
         }
     </script>
