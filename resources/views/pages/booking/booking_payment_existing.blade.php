@@ -111,6 +111,7 @@
                                             </label>
                                         </div>
                                     </div>
+                                    @if($b->getJump()->msi)
                                     <div class="col-xs-4">
                                         <div class="form-check text-center">
                                             <label class="form-check-label">
@@ -123,6 +124,7 @@
                                             </label>
                                         </div>
                                     </div>
+                                    @endif
                                 @endif
                             </div>
                         </div>
@@ -140,13 +142,13 @@
                         <div class="form-group">
                             <div class="col-sm-8 col-sm-offset-2">
                                 <label for="cardholderName">Nombre (así como aparece en la tarjeta)</label>
-                                <input type="text" class="form-control" id="cardholderName" name="cardholderName" data-openpay-card="holder_name"/>
+                                <input type="text" class="form-control" id="cardholderName" name="cardholderName" data-openpay-card="holder_name" required/>
                             </div>
                         </div>
                         <div class="form-group">
                             <div class="col-sm-8 col-sm-offset-2">
                                 <label for="cardNumber">Número de la tarjeta</label>
-                                <input type="text" class="form-control" id="cardNumber" data-checkout="cardNumber" placeholder="4509 9535 6623 3704" data-openpay-card="card_number"/>
+                                <input type="text" class="form-control" id="cardNumber" data-checkout="cardNumber" placeholder="4509 9535 6623 3704" data-openpay-card="card_number" required/>
                             </div>
                         </div>
                         @if($b->getJump()->msi == true)
@@ -172,7 +174,7 @@
                         <div class="form-group">
                             <div class="col-sm-8 col-sm-offset-2">
                                 <label for="securityCode">Código de seguridad (CVV)</label>
-                                <input type="text" class="form-control" id="securityCode" data-checkout="securityCode" placeholder="123" data-openpay-card="cvv2"/>
+                                <input type="text" class="form-control" id="securityCode" data-checkout="securityCode" placeholder="123" data-openpay-card="cvv2" required/>
                             </div>
                         </div>
                         <div class="form-group">
@@ -498,7 +500,7 @@
             var payButton = document.querySelector("#pay-button")
             addEvent(payButton, 'click', openpayDoPay)
 
-            updateMSI();
+            updatePaymentOptions();
 
         });
 
@@ -541,10 +543,8 @@
             }
 
             if (selected=="TOTALMSI") {
-                console.log('Display Block')
                 $("#msiSelector").css('display', 'block');
             } else {
-                console.log('Display None')
                 $("#msiSelector").css('display', 'none');
             }
         }
