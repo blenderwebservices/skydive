@@ -182,22 +182,10 @@
                                             <th style="text-align: right; width: 50%;">Total a Pagar </th>
                                             <td style="text-align: left; width: 50%;">$ {{ $b->getReservationTotal() }} MXN</td>
                                         </tr>
-                                        @if(\App\Payment::where('booking_id',$b->id)->get()->count()==0)
-                                            <tr>
-                                                <td colspan="2" align="center">
-                                                    <p class="alert alert-info">
-                                                        No tenemos ningun pago registrado, te invitamos a realizar tu depósito (de ${{ $b->getJump()->desired_deposit }}
-                                                        o el pago total en el siguiente enlace:
-                                                    </p>
-                                                    <a href="#" class="btn btn-block btn-sm btn-flat btn-info">
-                                                        Realizar un Pago
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                        @else
+                                        <tr>
                                             <th style="text-align: right; width: 50%;">Total de Pagos Realizados</th>
                                             <td style="text-align: left; width: 50%;">- $ {{ $b->getPaymentsTotal() }} MXN</td>
-                                        @endif
+                                        </tr>
                                         <tr>
                                             <th style="text-align: right; width: 50%;">Diferencia por pagar en la Zona de Salto</th>
                                             <td style="text-align: left; width: 50%;">$ {{ $b->getReservationDiff() }} MXN</td>
@@ -243,7 +231,7 @@
                             @endif
 
                             @if($b->is_confirmed==1 OR $b->is_confirmed==0)
-                                <form action="{{ route('my.booking.confirm', ["code"=>$b->code]) }}" method="POST">
+                                <form action="{{ route('my.booking.confirm', ["code"=>$b->code]) }}" method="POST" style="margin-top: 2rem;">
                                     {{ csrf_field() }}
                                     <div class="row">
                                         <div class="col-md-12">

@@ -831,6 +831,7 @@ class OnlineBooking extends Controller
     public function myBooking (){
         return view('pages/booking/mybooking/1-code');
     }
+    
     public function myBookingDo (Request $request){
         $this->validate($request,[
             'code'=>'required|max:255'
