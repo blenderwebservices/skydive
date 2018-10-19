@@ -84,7 +84,6 @@ class OnlineBooking extends Controller
             }
 
             $request->session()->put('ref',$ref);
-            Log::info("REF - selectionJump -----> ".$request->session()->get('ref'));
             return view('pages/booking/selection')->with('dz',$dz)->with('ref',$booking);
         }
         return view('pages/booking/selection')->with('dz',$dz);
@@ -269,9 +268,8 @@ class OnlineBooking extends Controller
     }
 
     public function handleOpenpayWebhook(Request $request) {
-
-        ChannelLog::write('openpay', $request->getContent());
     }
+    
     public function receivePayment(Request $request) {
 
         if($request->get('type')!=null and $request->get('data')!=null){
@@ -445,6 +443,7 @@ class OnlineBooking extends Controller
                     'payment_plan' => $paymentPlan,
                 );
             }
+            Log::info($chargeData);
             $charge = $this->_openpay->charges->create($chargeData);
         } catch (\OpenpayApiTransactionError $e) {
             Session::flash('alert-danger',$e->getdescription());
@@ -584,13 +583,27 @@ class OnlineBooking extends Controller
         }
         return $payment_status;
     }
+
+    public function updateCustomerPricesToMSIPrice($booking, $msiPrice) {
+        foreach( $booking->customers as $c ){
+            if ( $c->pivot->has_price != $msiPrice ) {
+                $c->pivot->has_price = $msiPrice;
+                $c->pivot->update();
+            }
+        }
+    }
+
     public function saveBookingPayment ($payment, $booking, $selection = null){
         $paymentConcept = '';
         $paymentPlan = null;
         $cardDetails = $this->getCardData($payment->card);
 
         if( $payment != null ) {
-            if( $payment->payment_plan != null ) {
+            if(
+                $payment->payment_plan != null
+                &&
+                (($selection==null) || ($selection=='TOTALMSI'))
+                ) {
                 $paymentConcept = $payment->transaction_type.' - '.$payment->payment_plan->payments.' MSI - '.$payment->method.' ('.$payment->card->brand.')';
                 $paymentPlan = json_encode($payment->payment_plan);
             } else {
@@ -599,9 +612,14 @@ class OnlineBooking extends Controller
         }
 
         $amount = $payment->amount;
-        if ($selection != null) { // Meaning it is coming from the Reservation Email Link or After-Booking payment link
+        if ($selection != null) { 
+            // Meaning it is coming from the Reservation Email Link or After-Booking payment link
             // Either if it is T-JUMP or TANDEM doesn't matter, get the normal reservation diff or the deposit total.
-            $amount = ($selection == 'TOTAL') ? $booking->getReservationDiff() : $booking->getDepositTotal() ;
+            if ($selection == 'TOTALMSI') {
+                $this->updateCustomerPricesToMSIPrice($booking, $booking->getJump()->msi_price);
+            } else {
+                $amount = ($selection == 'DEPOSIT') ? $booking->getDepositTotal() : $booking->getReservationDiff() ;
+            }
         }
 
         $p = new Payment();
@@ -623,6 +641,7 @@ class OnlineBooking extends Controller
         $booking->update();
         $p->save();
     }
+
     public function methodPaymentProcess($payment,$booking){
         $p = new Payment();
         $p->id = $payment["response"]["id"];
@@ -831,6 +850,7 @@ class OnlineBooking extends Controller
     public function myBooking (){
         return view('pages/booking/mybooking/1-code');
     }
+
     public function myBookingDo (Request $request){
         $this->validate($request,[
             'code'=>'required|max:255'
@@ -895,11 +915,15 @@ class OnlineBooking extends Controller
             Session::flash('alert-danger','Error. Reservación no encontrada');
             return redirect()->back();
         }
-        Log::info('Booking Amount: '. $booking->getDepositOrFullAmount());
         if($promo==1){
-            return view('pages/booking/booking_payment_existing')->with('b',$booking)->with('total', $booking->getDepositOrFullAmount())->with('promo',1);
+            return view('pages/booking/booking_payment_existing')
+            ->with('b',$booking)
+            ->with('total', $booking->getDepositOrFullAmount())
+            ->with('promo',1);
         }else{
-            return view('pages/booking/booking_payment_existing')->with('b',$booking)->with('total', $booking->getDepositOrFullAmount());
+            return view('pages/booking/booking_payment_existing')
+            ->with('b',$booking)
+            ->with('total', $booking->getDepositOrFullAmount());
         }
     }
     Public function myBookingPaymentDo (Request $request, $idBook,$promo=0)
@@ -934,6 +958,9 @@ class OnlineBooking extends Controller
             case 'TOTAL':
                 $total = $booking->getReservationDiffExisting();
                 break;
+            case 'TOTALMSI':
+                $total = $booking->getReservationTotalExistingMSI();
+                break;    
             default:
                 Session::flash('alert-danger', 'Monto Inválido');
                 return redirect()->back();
@@ -944,8 +971,13 @@ class OnlineBooking extends Controller
         $jump_date = $booking->jump_date;
         $jump_time = $booking->jump_time;
         $people = $booking->customers->count();
-        $paymentPlan = ($request->get('paymentPlan')!=null) ? $request->get('paymentPlan') : 1;
         $has_ref = $booking->getParentBooking();
+        
+        $paymentPlan = 1;
+
+        if ($request->get('paymentPlan') && $selection=='TOTALMSI') {
+            $paymentPlan = $request->get('paymentPlan');
+        }
 
         /*
          * OpenPay process
@@ -1303,7 +1335,6 @@ class OnlineBooking extends Controller
         $openPayPayments = [];
 
         $queryDate = Carbon::parse($date)->format('Y-m-d');
-        Log::info($queryDate);
 
         $bookings = Booking::where('dropzone_id',$dropzone)
                     ->where('jump_date', $queryDate)

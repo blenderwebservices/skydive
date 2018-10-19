@@ -303,4 +303,45 @@ class Booking extends Model
         if ($this->customers_jumped==true) { return false; }
         return true;
     }
+
+    public function getReservationTotalExistingMSI() {
+        $jump = $this->getJump();
+        $qty = $this->customers->count();
+        $price = $jump->msi_price;
+
+        $total = 0;
+        
+        foreach ($this->customers as $c){
+            $total += $price;
+        }
+
+        switch ($jump->type) {
+            case 'T-JUMP':
+                return intval(round(($total)));
+                break;
+            default:
+                return $total;
+        }
+    }
+
+    public function getDepositIndividualExisting () {
+        $jump = $this->getJump();
+        $online_deposit = ($jump->online_deposit != 0) ? $jump->online_deposit : 1000;
+
+        switch ($jump->type) {
+            case 'T-JUMP':
+                return intval($online_deposit * 1.05);
+                break;
+            default:
+                return intval($online_deposit);
+        }
+    }
+
+    public function getTotalIndividualExistingMSI () {
+        return $this->getJump()->msi_price;
+    }
+
+    public function hasAmountBelowOpenPayLimit() {
+        return ($this->getReservationTotalExistingMSI() < 10000) ? true : false;
+    }
 }
