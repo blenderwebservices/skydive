@@ -317,10 +317,31 @@ class Booking extends Model
 
         switch ($jump->type) {
             case 'T-JUMP':
-                return intval(round(($total) * 1.05));
+                return intval(round(($total)));
                 break;
             default:
                 return $total;
         }
+    }
+
+    public function getDepositIndividualExisting () {
+        $jump = $this->getJump();
+        $online_deposit = ($jump->online_deposit != 0) ? $jump->online_deposit : 1000;
+
+        switch ($jump->type) {
+            case 'T-JUMP':
+                return intval($online_deposit * 1.05);
+                break;
+            default:
+                return intval($online_deposit);
+        }
+    }
+
+    public function getTotalIndividualExistingMSI () {
+        return $this->getJump()->msi_price;
+    }
+
+    public function hasAmountBelowOpenPayLimit() {
+        return ($this->getReservationTotalExistingMSI() < 10000) ? true : false;
     }
 }
