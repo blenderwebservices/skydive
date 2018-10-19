@@ -92,34 +92,44 @@
                                             <label class="form-check-label">
                                                 <input class="form-check-input" type="radio" name="paymentSelection" value="DEPOSIT" checked>
                                                 $ {{ $b->getDepositTotalExisting() }}.00 MXN
-                                                <br>
+                                                <br />
                                                 <span class="text-muted" style="font-size: 1rem">
                                                     Pago de Anticipo
+                                                </span>
+                                                <br />
+                                                <span class="text-muted" style="font-size: 1rem">
+                                                    ({{ $b->customers->count() }} x $ {{ $b->getDepositIndividualExisting() }}.00 MXN)
                                                 </span>
                                             </label>
                                         </div>
                                     </div>
+                                    @if($b->hasAmountBelowOpenPayLimit())
                                     <div class="col-xs-4">
                                         <div class="form-check text-center">
                                             <label class="form-check-label">
                                                 <input class="form-check-input" type="radio" name="paymentSelection" value="TOTAL">
                                                 $ {{ $b->getReservationTotalExisting() }}.00 MXN
-                                                <br>
+                                                <br />
                                                 <span class="text-muted" style="font-size: 1rem">
                                                     Pago total de la Reserva
                                                 </span>
                                             </label>
                                         </div>
                                     </div>
-                                    @if($b->getJump()->msi)
+                                    @endif
+                                    @if($b->getJump()->msi && $b->hasAmountBelowOpenPayLimit())
                                     <div class="col-xs-4">
                                         <div class="form-check text-center">
                                             <label class="form-check-label">
                                                 <input class="form-check-input" type="radio" name="paymentSelection" value="TOTALMSI">
                                                 $ {{ $b->getReservationTotalExistingMSI() }}.00 MXN
-                                                <br>
+                                                <br />
                                                 <span class="text-muted" style="font-size: 1rem">
                                                     Pago total de la Reserva a MSI
+                                                </span>
+                                                <br />
+                                                <span class="text-muted" style="font-size: 1rem">
+                                                    ({{ $b->customers->count() }} x $ {{ $b->getTotalIndividualExistingMSI() }}.00 MXN)
                                                 </span>
                                             </label>
                                         </div>
@@ -527,8 +537,8 @@
         $( "input[type=radio][name=paymentSelection]" ).change(updatePaymentOptions);
 
         function updatePaymentText() {
-            var deposit = {!! $b->getDepositTotal() !!};
-            var total = {!! $b->getReservationDiff() !!};
+            var deposit = {!! $b->getDepositTotalExisting() !!};
+            var total = {!! $b->getReservationTotalExisting() !!};
             var paymentPlan = $('#paymentPlan').val();
             var totalMSI = {!! $b->getReservationTotalExistingMSI() !!};
 
