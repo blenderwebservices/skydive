@@ -472,12 +472,21 @@ class ApiService extends Controller
       return false;
     });
 
-    if ($dataTypeQuery == 'BOOKINGS') {
-      return $filteredBookings->count();
-    } else {
-      return $filteredBookings->reduce(function ($carry, $item) {
-        return $carry + $item->customers->count();
-      }, 0);
+    switch($dataTypeQuery) {
+      case 'BOOKINGS':
+        return $filteredBookings->count();
+      case 'JUMPED_PAX':
+        return $filteredBookings->reduce(function ($carry, $item) {
+          if ($item->customers_jumped != null && $item->customers_jumped != false) {
+            return ($item->customers_qty != null) ? $carry + $item->customers_qty : $carry;
+          } else {
+            return $carry;
+          }
+        }, 0);
+      default:
+        return $filteredBookings->reduce(function ($carry, $item) {
+          return $carry + $item->customers->count();
+        }, 0);
     }
   }
 }

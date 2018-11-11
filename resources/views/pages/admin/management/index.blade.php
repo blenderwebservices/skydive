@@ -58,7 +58,7 @@
       <app-root></app-root>
       <script type="text/javascript" src="{{ asset('ngapp/inline.318b50c57b4eba3d437b.bundle.js') }}"></script>
       <script type="text/javascript" src="{{ asset('ngapp/polyfills.194f3db5c95bb635c66b.bundle.js') }}"></script>
-      <script type="text/javascript" src="{{ asset('ngapp/main.6c824cd03f2132abf335.bundle.js') }}"></script>
+      <script type="text/javascript" src="{{ asset('ngapp/main.d19e995e6b1a23aeed6c.bundle.js') }}"></script>
     </div>
     <!-- /.content-wrapper -->
 </div>
