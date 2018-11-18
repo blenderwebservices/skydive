@@ -254,6 +254,25 @@ class RestBookings extends Controller
       return response()->json($bookings->toArray());
     }
 
+    public function getBookingsInvitesFromCode($code)
+    {
+        if ($code == null) {
+            return response('Not Found', 402);
+        }
+
+      // get your main collection with all the attributes...
+        $bookings = Booking::where('code', $code)->first();
+
+      // build your second collection with a subset of attributes. this new
+      // collection will be a collection of plain arrays, not Users models.
+      // $bookingSubset = $bookings->map(function ($booking) {
+      //     return collect($booking->toArray())
+      //         ->only(['jump_date', 'org_name', 'dropzone_id'])
+      //         ->all();
+      // });
+
+        return response()->json($bookings->toArray());
+    }
     /**
      * Show the form for creating a new resource.
      *
