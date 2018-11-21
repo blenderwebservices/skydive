@@ -235,7 +235,7 @@ class RestBookings extends Controller
         return $o;
     }
 
-    public function getBookingsFromCode($code){
+    public function getBookingsFromCode4App($code) {
       if($code==null){
         return response('Not Found', 402);
       }
@@ -245,15 +245,60 @@ class RestBookings extends Controller
 
       // build your second collection with a subset of attributes. this new
       // collection will be a collection of plain arrays, not Users models.
+      //$bookingSubset = $bookings->map(function ($booking) {
+      //     return collect($booking->toArray())
+      //         ->only(['dropzone_id','code','jump_date','jump_time','budget','is_pending', 'org_name','org_phone','org_email','is_confirmed']);
+      //         ->all();
+      // });
+
+      return response()->json($bookings);
+    }
+
+    public function getBookingsInvitesFromCode4App($code) {
+        if ($code == null) {
+            return response('Not Found', 402);
+        }
+
+      // get your main collection with all the attributes...
+        $bookings = Booking::where('code', $code)->first();
+        $invites = $bookings->customers()->get();
+
+      // build your second collection with a subset of attributes. this new
+      // collection will be a collection of plain arrays, not Users models.
       // $bookingSubset = $bookings->map(function ($booking) {
       //     return collect($booking->toArray())
       //         ->only(['jump_date', 'org_name', 'dropzone_id'])
       //         ->all();
       // });
+        // $result = array(["booking" => $bookings, "invites" => $invites]);
+        // $resultjson = json_encode($result);
 
-      return response()->json($bookings->toArray());
+        return response()->json($invites->toArray());
     }
 
+    public function getBookingsFromCode($code)
+    {
+        if ($code == null) {
+            return response('Not Found', 402);
+        }
+
+      // get your main collection with all the attributes...
+        $bookings = Booking::where('code', $code)->first();
+        //$invites = $bookings->customers()->get();
+      // build your second collection with a subset of attributes. this new
+      // collection will be a collection of plain arrays, not Users models.
+      // $bookingSubset = $bookings->map(function ($booking) {
+      //     return collect($booking->toArray())
+      //         ->only(['jump_date', 'org_name', 'dropzone_id'])
+      //         ->all();
+      // });
+        //$result = array(["booking" => $bookings, "invites" => $invites]);
+        //$resultjson = json_encode($result);
+        //dd($resultjson);
+         //return json_encode($result);
+        // return response()->json($bookings->toArray());
+        return json_encode($bookings->toArray());
+    }
     /**
      * Show the form for creating a new resource.
      *
