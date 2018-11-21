@@ -251,7 +251,7 @@ class RestBookings extends Controller
       //         ->all();
       // });
 
-      return response()->json($bookings);
+      return response()->json($bookings->toArray());
     }
 
     public function getBookingsInvitesFromCode4App($code) {
