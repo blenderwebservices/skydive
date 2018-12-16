@@ -183,6 +183,9 @@
                                                         <li>Efectivo.</li>
                                                         <li>Tarjetas de crédito y debito ( Visa, Visa Electron, Master Card y American Express <b>*sin cargo adicional*</b>).</li>
                                                     </ul>
+                                                    <p style="color: red">
+                                                        Todos los pagos con tarjeta tendrán un cargo de 5% adicional.
+                                                    </p>
                                                     <p style="color:red;">
                                                         Los depósitos no son reembolsables, podemos hacer modificaciones en cuanto a la fecha y horario siempre y cuando sea con una anticipación minima de 48 horas.
                                                         En el único caso que podemos reembolsar los depósitos es debido a una cancelación por nuestra parte.

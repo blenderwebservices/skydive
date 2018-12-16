@@ -138,6 +138,9 @@
                                                         <li>Efectivo.</li>
                                                         <li>Tarjetas de crédito y debito ( Visa, Visa Electron, Master Card y American Express).</li>
                                                     </ul>
+                                                    <p style="color: red">
+                                                        Todos los pagos con tarjeta tendrán un cargo de 5% adicional.
+                                                    </p>
                                                     <p style="color:red;">
                                                         Los depósitos no son reembolsables, podemos hacer modificaciones en cuanto a la fecha y horario siempre y cuando sea con una anticipación minima de 48 horas.
                                                         En el único caso que podemos reembolsar los depósitos es debido a una cancelación por nuestra parte.
@@ -158,21 +161,34 @@
                                                     <h3 style="color: royalblue;">Paquetes de Foto o Video</h3>
                                                     <h4>Foto y video - Camarógrafo Profesional</h4>
                                                     <ul>
-                                                        <li>$1,400.00</li>
-                                                        <li>60 fotos aproximadamente.</li>
-                                                        <li>5 min de grabación desde el momento de tu preparación hasta el momento del aterrizaje.</li>
-                                                        <li>Servicio <strong>Individual</strong>.</li>
-                                                    </ul>
-                                                    <h4>Video de Mano</h4>
-                                                    <ul>
-                                                        <li>$1000.00</li>
+                                                        @if($b->dropzone->id==3)
+                                                            <li>$1,100.00</li>
+                                                        @else
+                                                            <li>$1,000.00</li>
+                                                        @endif
                                                         <li>Un video de aproximadamente 5 min desde el momento de tu preparación hasta el momento de tu aterrizaje, con hermosas tomas de tu vuelo sobre la zona ya con tu paracaídas abierto.</li>
                                                         <li>5 min de grabación desde el momento de tu preparación hasta el momento del aterrizaje.</li>
-                                                        <li>Servicio <strong>Individual</strong></li>
+                                                        <li>Servicio Individual.</li>
+                                                    </ul>
+                                                    <h3>Foto y video - Camarógrafo Profesional:</h3>
+                                                    <ul class="">
+                                                        @if($b->dropzone->id==3)
+                                                            <li>$1,600.00</li>
+                                                        @else
+                                                            <li>$1,400.00</li>
+                                                        @endif
+                                                        <li>60 fotos aproximadamente.</li>
+                                                        <li>5 min de grabación desde el momento de tu preparación hasta el momento del aterrizaje.</li>
+                                                        <li>Servicio Individual.</li>
+                                                        <li>Sujeto a disponibilidad en salto T-Jump.</li>
                                                     </ul>
                                                     <h3>Servicio Gold (Los dos anteriores):</h3>
                                                     <ul>
-                                                        <li>$1,900.00</li>
+                                                        @if($b->dropzone->id==3)
+                                                            <li>$2,200.00</li>
+                                                        @else
+                                                            <li>$1,900.00</li>
+                                                        @endif
                                                         <li>Combinación de ambas tomas (video de mano y del camarógrafo) en un solo video, además de las fotos que te tomará en camarógrafo.</li>
                                                         <li>Servicio Individual.</li>
                                                         <li>Sujeto a disponibilidad en salto T-Jump.</li>
