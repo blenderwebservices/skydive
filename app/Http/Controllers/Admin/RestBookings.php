@@ -250,8 +250,10 @@ class RestBookings extends Controller
       //         ->only(['dropzone_id','code','jump_date','jump_time','budget','is_pending', 'org_name','org_phone','org_email','is_confirmed']);
       //         ->all();
       // });
-
-      return response()->json($bookings);
+        if ($bookings->count() == 0) {
+            return response('Not Found', 404);
+        };
+      return response()->json($bookings->toArray());
     }
 
     public function getBookingsInvitesFromCode4App($code) {
@@ -272,7 +274,9 @@ class RestBookings extends Controller
       // });
         // $result = array(["booking" => $bookings, "invites" => $invites]);
         // $resultjson = json_encode($result);
-
+        if ($invites->count() == 0) {
+            return response('Not Found', 402);
+        };
         return response()->json($invites->toArray());
     }
 
@@ -297,6 +301,9 @@ class RestBookings extends Controller
         //dd($resultjson);
          //return json_encode($result);
         // return response()->json($bookings->toArray());
+        if ($bookings->count() == 0) {
+            return response('Not Found', 404);
+        };
         return json_encode($bookings->toArray());
     }
     /**
