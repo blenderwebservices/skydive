@@ -251,6 +251,9 @@
                         <strong><ins>"sin cargo adicional"</ins></strong>)
                     </li>
                 </ul>
+                <p style="color: red">
+                    Todos los pagos con tarjeta tendrán un cargo de 5% adicional.
+                </p>
             </td>
         </tr>
         </tbody>
