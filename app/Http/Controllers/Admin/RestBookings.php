@@ -250,7 +250,9 @@ class RestBookings extends Controller
       //         ->only(['dropzone_id','code','jump_date','jump_time','budget','is_pending', 'org_name','org_phone','org_email','is_confirmed']);
       //         ->all();
       // });
-
+        if ($bookings->count() == 0) {
+            return response('Not Found', 404);
+        };
       return response()->json($bookings->toArray());
     }
 
@@ -272,10 +274,27 @@ class RestBookings extends Controller
       // });
         // $result = array(["booking" => $bookings, "invites" => $invites]);
         // $resultjson = json_encode($result);
-
+        if ($invites->count() == 0) {
+            return response('Not Found', 402);
+        };
         return response()->json($invites->toArray());
     }
 
+    public function getBookingsPaymentsFromCode4App($code) {
+        if ($code == null) {
+            return response('Not Found', 402);
+        }
+
+      // get your main collection with all the attributes...
+        $bookings = Booking::where('code', $code)->first();
+        $payments = $bookings->payments()->get();
+
+        if ($payments->count() == 0) {
+            return response('Not Found', 402);
+        };
+        return response()->json($invites->toArray());
+    }
+    
     public function getBookingsFromCode($code)
     {
         if ($code == null) {
@@ -297,6 +316,9 @@ class RestBookings extends Controller
         //dd($resultjson);
          //return json_encode($result);
         // return response()->json($bookings->toArray());
+        if ($bookings->count() == 0) {
+            return response('Not Found', 404);
+        };
         return json_encode($bookings->toArray());
     }
     /**
