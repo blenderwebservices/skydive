@@ -292,9 +292,9 @@ class RestBookings extends Controller
         if ($payments->count() == 0) {
             return response('Not Found', 402);
         };
-        return response()->json($invites->toArray());
+        return response()->json($payments->toArray());
     }
-    
+
     public function getBookingsFromCode($code)
     {
         if ($code == null) {
