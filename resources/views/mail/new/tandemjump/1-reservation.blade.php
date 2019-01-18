@@ -258,7 +258,9 @@
                 </ul>
 
                 <p>Pago en línea con Tarjeta de Crédito (MasterCard, Visa o American Express):</p>
-
+                <p style="color: red">
+                    Todos los pagos con tarjeta tendrán un cargo de 5% adicional.
+                </p>
                 <ul>
                     <li><a href="https://reservaparacaidismo.com/mi-reserva/{{ $b->code }}/pagos">Ir al pago en línea.</a></li>
                 </ul>
@@ -318,9 +320,9 @@
                 <p  style="color: red">
                     Si alguno de tus acompañantes quiere saltar sin tener reservación pagará el precio sin reservación:
                 <br>
-                    Tandem 17,000 pies en $3,200
+                    Tandem 17,000 pies SNM en $3,200
                 <br>
-                    T-Jump 13,000 pies en $2,200
+                    T-Jump 13,000 pies SNM en $2,200
                 <br>
                     Ambos sujetos a disponibilidad.
                 </p>
@@ -368,7 +370,7 @@
         <tr>
             <td>
                 <p style="text-align: justify;">
-                    * En caso de exceder los 90 kg, en salto T-Jump (13,000 ft.) el tabulador de precio se modificará en automático a $1,850 más el costo adicional por peso extra (éste se determinará en la zona de salto, una vez que tu instructor te evalúa y pesa). En salto tándem Premium (17,000 ft.) solo se aplicará el costo adicional por peso extra.  Si rebasas los 105 kg no podrás realizar la actividad por cuestiones de seguridad. 
+                    * En caso de exceder los 90 kg, en salto T-Jump (13,000 pies SNM) el tabulador de precio se modificará en automático a $1,850 más el costo adicional por peso extra (éste se determinará en la zona de salto, una vez que tu instructor te evalúa y pesa). En salto tándem Premium (17,000 pies SNM) solo se aplicará el costo adicional por peso extra.  Si rebasas los 105 kg no podrás realizar la actividad por cuestiones de seguridad. 
                 </p>
             </td>
         </tr>
