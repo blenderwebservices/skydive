@@ -69,7 +69,7 @@ class Users extends Controller
      */
     public function store(Request $request)
     {
-        if(Sentinel::inRole('admin')==false) {
+        if(Sentinel::inRole('admin')==false || Sentinel::inRole('partner-registrer')==false ) {
             Session::flash('alert-warning','Unauthorized');
             return redirect()->back();
         }
@@ -386,7 +386,7 @@ class Users extends Controller
             Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
-        return view('pages.users.mail_composer');
+        return view('pages.admin.users.mail_composer');
     }
 
     public function emailComposerDo (Request $request) {
