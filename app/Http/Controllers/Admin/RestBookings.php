@@ -295,6 +295,32 @@ class RestBookings extends Controller
         return response()->json($payments->toArray());
     }
 
+    public function getBookingsTotalsFromCode4App($code) {
+        if ($code == null) {
+            return response('Not Found', 402);
+        }
+
+      // get your main collection with all the attributes...
+        $bookings = Booking::where('code', $code)->first();
+        $payments = $bookings->payments()->get();
+        $invites = $bookings->customers()->get();
+
+        if ($payments->count() == 0) {
+            $totalabonos=0;
+        };
+        if ($invites->count() == 0) {
+            $totalapagar=0;
+        };
+
+        $totalapagar = $invites->sum('has_price');
+        $totalabonos = $payments->sum('amount');
+        $diferenciaapagar = $totalapagar - $totalabonos;
+
+
+        return compact('code','totalapagar','totalabonos','diferenciaapagar');   //,$totalabonos,$diferenciaapagar
+    }
+
+
     public function getBookingsFromCode($code)
     {
         if ($code == null) {
