@@ -312,12 +312,12 @@ class RestBookings extends Controller
             $totalapagar=0;
         };
 
-        $totalapagar = $invites->sum('has_price');
-        $totalabonos = $payments->sum('amount');
-        $diferenciaapagar = $totalapagar - $totalabonos;
+        $TotalxPagar = $invites->sum('pivot.has_price');
+        $TotalAbonos = $payments->sum('amount');
+        $DiferenciaxPagar = $TotalxPagar - $TotalAbonos;
 
 
-        return compact('code','totalapagar','totalabonos','diferenciaapagar');   //,$totalabonos,$diferenciaapagar
+        return compact('code','TotalxPagar','TotalAbonos','DiferenciaxPagar');   //,$totalabonos,$diferenciaapagar
     }
 
 
