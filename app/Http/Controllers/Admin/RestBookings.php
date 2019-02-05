@@ -302,6 +302,9 @@ class RestBookings extends Controller
 
       // get your main collection with all the attributes...
         $bookings = Booking::where('code', $code)->first();
+        if ($bookings == null) {
+            return response('Not Found', 402);
+        }
         $payments = $bookings->payments()->get();
         $invites = $bookings->customers()->get();
 
@@ -311,13 +314,38 @@ class RestBookings extends Controller
         if ($invites->count() == 0) {
             $totalapagar=0;
         };
+        //fecha del salto
+        $fechaDelSalto = substr($bookings->jump_date, 0, 10);
+        
+        //dias para el salto
+        $created = Carbon::createFromDate(
+            intval(substr($fechaDelSalto, 0, 4)), 
+            intval(substr($fechaDelSalto, 5, 2)), 
+            intval(substr($fechaDelSalto, 8, 2)));
+        $now = \Carbon\Carbon::now();
+       if ($now->greaterThanOrEqualTo($created)) {
+            $vigencia = 'CADUCADO';
+        }
+        else {
+            $vigencia = 'VIGENTE';
+        }
+        $diasParaElSalto = $now->diffInDays($created);
 
         $TotalxPagar = $invites->sum('pivot.has_price');
         $TotalAbonos = $payments->sum('amount');
+        //NumInvitados
+        $numInvitadosQueAceptaron = $payments->where('type','=','INVITADO')->count();
         $DiferenciaxPagar = $TotalxPagar - $TotalAbonos;
+        $is_confirmed = $bookings->is_confirmed;
+        $is_pending = $bookings->is_pending;
+        $budget = $bookings->budget;
 
-
-        return compact('code','TotalxPagar','TotalAbonos','DiferenciaxPagar');   //,$totalabonos,$diferenciaapagar
+        return compact(
+            'code','fechaDelSalto','vigencia','diasParaElSalto',
+            'numInvitadosQueAceptaron',
+            'TotalxPagar','TotalAbonos','DiferenciaxPagar',
+            'budget','is_confirmed','is_pending'
+        );   
     }
 
 
