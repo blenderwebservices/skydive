@@ -339,9 +339,12 @@ class RestBookings extends Controller
         $is_confirmed = $bookings->is_confirmed;
         $is_pending = $bookings->is_pending;
         $budget = $bookings->budget;
+        $org_name = $bookings->org_name;
+        $array_name = explode (" ", $org_name);
+        $first_name = $array_name[0];
 
         return compact(
-            'code','fechaDelSalto','vigencia','diasParaElSalto',
+            'code','first_name','org_name','fechaDelSalto','vigencia','diasParaElSalto',
             'numInvitadosQueAceptaron',
             'TotalxPagar','TotalAbonos','DiferenciaxPagar',
             'budget','is_confirmed','is_pending'
