@@ -295,6 +295,44 @@ class RestBookings extends Controller
         return response()->json($payments->toArray());
     }
 
+    public function getBookingsPaymentsFromCode4Divers($code) {
+        if ($code == null) {
+            return response('Not Found', 402);
+        }
+
+      // get your main collection with all the attributes...
+        $bookings = Booking::where('code', $code)->first();
+        $invitaciones = $bookings->payments()->where('type','INVITACION')->get();
+        $redenciones = $bookings->payments()->where('type','REDENCION')->get();
+        if ($invitaciones == null)
+            $countInvitaciones = 0;
+        else
+            $countInvitaciones = $invitaciones->count();
+
+        if ($redenciones == null)
+            $countRedenciones = 0;
+        else 
+            $countRedenciones = $redenciones->count();
+        
+        if (($countInvitaciones > 0) && ($countRedenciones > 0)) 
+            $arrayAmigos = array_merge ($invitaciones->toArray(), $redenciones->toArray());
+        
+        else
+            if (($countInvitaciones > 0) && ($countRedenciones == 0)) 
+                $arrayAmigos = $invitaciones->toArray();
+            
+            else
+                if (($countInvitaciones == 0) && ($countRedenciones->count() > 0))
+                    $arrayAmigos = $redenciones->toArray();
+                
+                else
+                    return response('Not Found', 402);
+            
+        
+        return response()->json($arrayAmigos);
+    }
+
+
     public function getBookingsTotalsFromCode4App($code) {
         if ($code == null) {
             return response('Not Found', 402);
