@@ -242,7 +242,6 @@ class RestBookings extends Controller
 
       // get your main collection with all the attributes...
       $bookings = Booking::where('code',$code)->first();
-
       // build your second collection with a subset of attributes. this new
       // collection will be a collection of plain arrays, not Users models.
       //$bookingSubset = $bookings->map(function ($booking) {
@@ -253,7 +252,19 @@ class RestBookings extends Controller
         if ($bookings->count() == 0) {
             return response('Not Found', 404);
         };
-      return response()->json($bookings->toArray());
+
+        $idDropZone = $bookings->dropzone_id;
+        $DropZone = Dropzone::find($idDropZone);
+        if ($DropZone == null)
+            $nameDropZone = "*** Not Found ***";
+        else
+            $nameDropZone = $DropZone->name;
+        
+        $arrayDropZone = compact('nameDropZone');
+        $arrayBooking = $bookings->toArray();
+        $arrayFinal = array_merge($arrayDropZone,  $arrayBooking);
+
+        return response()->json( $arrayFinal );
     }
 
     public function getBookingsInvitesFromCode4App($code) {
@@ -304,6 +315,7 @@ class RestBookings extends Controller
         $bookings = Booking::where('code', $code)->first();
         $invitaciones = $bookings->payments()->where('type','INVITACION')->get();
         $redenciones = $bookings->payments()->where('type','REDENCION')->get();
+
         if ($invitaciones == null)
             $countInvitaciones = 0;
         else
