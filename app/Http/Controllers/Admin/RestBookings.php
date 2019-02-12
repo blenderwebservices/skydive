@@ -295,6 +295,44 @@ class RestBookings extends Controller
         return response()->json($payments->toArray());
     }
 
+    public function getBookingsPaymentsFromCode4Divers($code) {
+        if ($code == null) {
+            return response('Not Found', 402);
+        }
+
+      // get your main collection with all the attributes...
+        $bookings = Booking::where('code', $code)->first();
+        $invitaciones = $bookings->payments()->where('type','INVITACION')->get();
+        $redenciones = $bookings->payments()->where('type','REDENCION')->get();
+        if ($invitaciones == null)
+            $countInvitaciones = 0;
+        else
+            $countInvitaciones = $invitaciones->count();
+
+        if ($redenciones == null)
+            $countRedenciones = 0;
+        else 
+            $countRedenciones = $redenciones->count();
+        
+        if (($countInvitaciones > 0) && ($countRedenciones > 0)) 
+            $arrayAmigos = array_merge ($invitaciones->toArray(), $redenciones->toArray());
+        
+        else
+            if (($countInvitaciones > 0) && ($countRedenciones == 0)) 
+                $arrayAmigos = $invitaciones->toArray();
+            
+            else
+                if (($countInvitaciones == 0) && ($countRedenciones->count() > 0))
+                    $arrayAmigos = $redenciones->toArray();
+                
+                else
+                    return response('Not Found', 402);
+            
+        
+        return response()->json($arrayAmigos);
+    }
+
+
     public function getBookingsTotalsFromCode4App($code) {
         if ($code == null) {
             return response('Not Found', 402);
@@ -334,7 +372,7 @@ class RestBookings extends Controller
         $TotalxPagar = $invites->sum('pivot.has_price');
         $TotalAbonos = $payments->sum('amount');
         //NumInvitados
-        $numInvitadosQueAceptaron = $payments->where('type','=','INVITADO')->count();
+        $numInvitadosQueAceptaron = $payments->where('type','INVITACION')->count();
         $DiferenciaxPagar = $TotalxPagar - $TotalAbonos;
         $is_confirmed = $bookings->is_confirmed;
         $is_pending = $bookings->is_pending;
@@ -346,6 +384,65 @@ class RestBookings extends Controller
         return compact(
             'code','first_name','org_name','fechaDelSalto','vigencia','diasParaElSalto',
             'numInvitadosQueAceptaron',
+            'TotalxPagar','TotalAbonos','DiferenciaxPagar',
+            'budget','is_confirmed','is_pending'
+        );   
+    }
+
+    public function getBookingsTotalsFromCode4Divers($code) {
+        if ($code == null) {
+            return response('Not Found', 402);
+        }
+
+      // get your main collection with all the attributes...
+        $bookings = Booking::where('code', $code)->first();
+        if ($bookings == null) {
+            return response('Not Found', 402);
+        }
+        $payments = $bookings->payments()->get();
+        $invites = $bookings->customers()->get();
+
+        if ($payments->count() == 0) {
+            $totalabonos=0;
+        };
+        if ($invites->count() == 0) {
+            $totalapagar=0;
+        };
+        //fecha del salto
+        $fechaDelSalto = substr($bookings->jump_date, 0, 10);
+        
+        //dias para el salto
+        $created = Carbon::createFromDate(
+            intval(substr($fechaDelSalto, 0, 4)), 
+            intval(substr($fechaDelSalto, 5, 2)), 
+            intval(substr($fechaDelSalto, 8, 2)));
+        $now = \Carbon\Carbon::now();
+       if ($now->greaterThanOrEqualTo($created)) {
+            $vigencia = 'CADUCADO';
+        }
+        else {
+            $vigencia = 'VIGENTE';
+        }
+        $diasParaElSalto = $now->diffInDays($created);
+
+        $TotalxPagar = $invites->sum('pivot.has_price');
+        $TotalAbonos = $payments->sum('amount');
+        //NumInvitados
+        $totalRedenciones = $payments->where('type','REDENCION')->count();
+        $totalTicketsxRedimir = $payments->where('type','INVITACION')->count();
+        $totalAmigos =  $totalTicketsxRedimir + $totalRedenciones;
+
+        $DiferenciaxPagar = $TotalxPagar - $TotalAbonos;
+        $is_confirmed = $bookings->is_confirmed;
+        $is_pending = $bookings->is_pending;
+        $budget = $bookings->budget;
+        $org_name = $bookings->org_name;
+        $array_name = explode (" ", $org_name);
+        $first_name = $array_name[0];
+
+        return compact(
+            'code','first_name','org_name','fechaDelSalto','vigencia','diasParaElSalto',
+            'totalRedenciones','totalTicketsxRedimir','totalAmigos',
             'TotalxPagar','TotalAbonos','DiferenciaxPagar',
             'budget','is_confirmed','is_pending'
         );   

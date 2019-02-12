@@ -113,7 +113,9 @@ Route::group([
     Route::get( '/api/v1/booking4App/{code}', 'Admin\RestBookings@getBookingsFromCode4App')->name('api.get.booking4app.code');
     Route::get( '/api/v1/bookinginvites4App/{code}', 'Admin\RestBookings@getBookingsInvitesFromCode4App')->name('api.get.bookinginvites4app.code');
     Route::get( '/api/v1/bookingpayments4App/{code}', 'Admin\RestBookings@getBookingsPaymentsFromCode4App')->name('api.get.bookingpayments4app.code');
-    Route::get( '/api/v1/bookingtotals4App/{code}', 'Admin\RestBookings@getBookingsTotalsFromCode4App')->name('api.get.bookingtotals4app.code'); //falto esta ruta en el p.r.
+    Route::get( '/api/v1/bookingtotals4App/{code}', 'Admin\RestBookings@getBookingsTotalsFromCode4App')->name('api.get.bookingtotals4app.code'); 
+    Route::get( '/api/v1/bookingtotals4Divers/{code}', 'Admin\RestBookings@getBookingsTotalsFromCode4Divers')->name('api.get.bookingtotals4Divers.code'); 
+    Route::get( '/api/v1/bookingpayments4Divers/{code}', 'Admin\RestBookings@getBookingsPaymentsFromCode4Divers')->name('api.get.bookingpayments4Divers.code'); 
 
     Route::get('/api/v1/bookings/getAvailability/{dates}/{dz}','Admin\Bookings@ajaxGetAvailability')->name('api.bookings.getAvailability');
     Route::get('/api/v1/bookings/availability/{dropzone}/{date}','Admin\RestBookings@index')->name('api.bookings.availability');
