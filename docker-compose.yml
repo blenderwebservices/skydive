@@ -8,7 +8,7 @@ services:
     ports:
       - 3306:3306
     environment:
-      MYSQL_ROOT_PASSWORD: @araque
+      MYSQL_ROOT_PASSWORD: rootpass
       MYSQL_DATABASE: skydive_cuautla
     volumes:
       - dbdata:/var/lib/mysql
