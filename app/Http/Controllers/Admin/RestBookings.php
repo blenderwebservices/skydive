@@ -21,8 +21,7 @@ class RestBookings extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index($dz,$date)
-    {
+    public function index($dz,$date)    {
         $dropzone = Dropzone::find($dz);
         if($dropzone==null){
             return response('Dropzone Not Found',404);
@@ -95,8 +94,7 @@ class RestBookings extends Controller
         return $myarray;
     }
 
-    public function indexAdmin($dz,$date)
-    {
+    public function indexAdmin($dz,$date)    {
         $dropzone = Dropzone::find($dz);
         if($dropzone==null){
             return response('Dropzone Not Found',404);
@@ -145,8 +143,7 @@ class RestBookings extends Controller
         return $myarray;
     }
 
-    public function indexPeople($dz,$date,$people)
-    {
+    public function indexPeople($dz,$date,$people)    {
         $dropzone = Dropzone::find($dz);
         if($dropzone==null){
             return response('Dropzone Not Found',404);
@@ -242,7 +239,6 @@ class RestBookings extends Controller
 
       // get your main collection with all the attributes...
       $bookings = Booking::where('code',$code)->first();
-
       // build your second collection with a subset of attributes. this new
       // collection will be a collection of plain arrays, not Users models.
       //$bookingSubset = $bookings->map(function ($booking) {
@@ -253,7 +249,31 @@ class RestBookings extends Controller
         if ($bookings->count() == 0) {
             return response('Not Found', 404);
         };
-      return response()->json($bookings->toArray());
+        // Recuperar el nombre de zona e integrarlo
+        $idDropZone = $bookings->dropzone_id;
+        $DropZone = Dropzone::find($idDropZone);
+        if ($DropZone == null)
+            $nameDropZone = "*** Not Found ***";
+        else
+            $nameDropZone = $DropZone->name;
+        
+
+        // agregar los campos de tipo datetime en formato date DD/MM/YYYY
+        // jump_date sera jump_date_dmy
+        // created_at sera created_at_dmy
+        // updated_at sera updated_at_dmy
+        $d = substr($bookings->jump_date, 0, 10);
+        $jumpDateDMY    = substr($d,8,2) . '/' . substr($d,5,2) . '/' . substr($d,0,4);
+        $d = substr($bookings->created_at, 0, 10);
+        $createdAtDMY   = substr($d,8,2) . '/' . substr($d,5,2) . '/' . substr($d,0,4);
+        $d = substr($bookings->updated_at, 0, 10);
+        $updatedAtDMY     = substr($d,8,2) . '/' . substr($d,5,2) . '/' . substr($d,0,4);
+
+        $arrayExtraFields = compact('nameDropZone','jumpDateDMY','createdAtDMY','updatedAtDMY');
+        $arrayBooking = $bookings->toArray();
+        $arrayFinal = array_merge($arrayExtraFields,  $arrayBooking);
+
+        return response()->json( $arrayFinal );
     }
 
     public function getBookingsInvitesFromCode4App($code) {
@@ -304,6 +324,7 @@ class RestBookings extends Controller
         $bookings = Booking::where('code', $code)->first();
         $invitaciones = $bookings->payments()->where('type','INVITACION')->get();
         $redenciones = $bookings->payments()->where('type','REDENCION')->get();
+
         if ($invitaciones == null)
             $countInvitaciones = 0;
         else
@@ -322,11 +343,11 @@ class RestBookings extends Controller
                 $arrayAmigos = $invitaciones->toArray();
             
             else
-                if (($countInvitaciones == 0) && ($countRedenciones->count() > 0))
+                if (($countInvitaciones == 0) && ($countRedenciones > 0))
                     $arrayAmigos = $redenciones->toArray();
                 
                 else
-                    return response('Not Found', 402);
+                    return response('Sin Invitaciones ni Redenciones', 402);
             
         
         return response()->json($arrayAmigos);
@@ -449,8 +470,7 @@ class RestBookings extends Controller
     }
 
 
-    public function getBookingsFromCode($code)
-    {
+    public function getBookingsFromCode($code)    {
         if ($code == null) {
             return response('Not Found', 402);
         }
@@ -480,8 +500,7 @@ class RestBookings extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
-    {
+    public function create()    {
         //
     }
 
@@ -491,8 +510,7 @@ class RestBookings extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
-    {
+    public function store(Request $request)    {
         //
     }
 
@@ -502,8 +520,7 @@ class RestBookings extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($date)
-    {
+    public function show($date)    {
         Carbon::parse($date);
 
 
@@ -516,8 +533,7 @@ class RestBookings extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
-    {
+    public function edit($id)    {
         //
     }
 
@@ -528,8 +544,7 @@ class RestBookings extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
-    {
+    public function update(Request $request, $id)    {
         //
     }
 
@@ -539,8 +554,7 @@ class RestBookings extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
-    {
+    public function destroy($id)    {
         //
     }
 }
