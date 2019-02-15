@@ -21,7 +21,7 @@ class Offers extends Controller
     public function index()
     {
         return view(OFFER.'index')
-            ->with('offers',Offer::all());
+            ->with('offers', Offer::all());
     }
 
     /**
@@ -42,7 +42,7 @@ class Offers extends Controller
      */
     public function store(Request $request)
     {
-        $this->validate($request,[
+        $this->validate($request, [
             'code' => 'required|max:255',
             'description' => 'required|max:255',
             'type' => 'required|max:255',
@@ -51,7 +51,7 @@ class Offers extends Controller
 
         $offer = Offer::create($request->all());
 
-        if($offer==null){
+        if ($offer==null) {
             Session::flash('alert-danger', 'Error: Could not Create Offer');
             return redirect()->route('offers.create');
         }
@@ -79,11 +79,11 @@ class Offers extends Controller
     public function edit($id)
     {
         $o = Offer::find($id);
-        if($o==null){
+        if ($o==null) {
             Session::flash('alert-warning', 'Error: Offer Does Not Exist');
             return redirect()->route('offer.index');
         }
-        return view(OFFER.'edit')->with('offer',$o);
+        return view(OFFER.'edit')->with('offer', $o);
     }
 
     /**
@@ -96,12 +96,12 @@ class Offers extends Controller
     public function update(Request $request, $id)
     {
         $o = Offer::find($id);
-        if($o==null){
+        if ($o==null) {
             Session::flash('alert-warning', 'Error: Jump Type Does Not Exist');
             return redirect()->route('jumps.index');
         }
 
-        $this->validate($request,[
+        $this->validate($request, [
             'code' => 'required|max:255',
             'description' => 'required|max:255',
             'type' => 'required|max:255',
@@ -127,7 +127,7 @@ class Offers extends Controller
     public function destroy($id)
     {
         $o = Offer::find($id);
-        if($o==null){
+        if ($o==null) {
             Session::flash('alert-warning', 'Error: Offer Does Not Exist');
             return redirect()->route('jumps.index');
         }

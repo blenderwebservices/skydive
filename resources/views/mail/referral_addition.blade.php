@@ -51,7 +51,7 @@
                                                     <table>
                                                         @foreach($b->customers as $c)
                                                             <tr>
-                                                                <td>{{ $c->Fullname() }}</td>
+                                                                <td>{{ $c->FullName() }}</td>
                                                                 <td>$ 400 </td>
                                                             </tr>
                                                         @endforeach

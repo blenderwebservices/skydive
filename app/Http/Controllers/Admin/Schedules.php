@@ -20,7 +20,7 @@ class Schedules extends Controller
      */
     public function index()
     {
-        return view(SCHE.'index')->with('schedules',Schedule::all());
+        return view(SCHE.'index')->with('schedules', Schedule::all());
     }
 
     /**
@@ -41,7 +41,7 @@ class Schedules extends Controller
      */
     public function store(Request $request)
     {
-        $this->validate($request,[
+        $this->validate($request, [
             'description' => 'max:255',
             'hour' => 'required|max:255',
             'day_week' => 'required|max:255',
@@ -58,7 +58,6 @@ class Schedules extends Controller
 
         Session::flash('alert-success', 'Schedule Created Successfully');
         return redirect()->route('schedules.index');
-
     }
 
     /**
@@ -81,12 +80,12 @@ class Schedules extends Controller
     public function edit($id)
     {
         $s = Schedule::find($id);
-        if($s==null){
+        if ($s==null) {
             Session::flash('alert-warning', 'Schedule ID not found');
             return redirect()->route('schedules.index');
         }
         return view(SCHE.'edit')
-            ->with('s',$s);
+            ->with('s', $s);
     }
 
     /**
@@ -99,11 +98,11 @@ class Schedules extends Controller
     public function update(Request $request, $id)
     {
         $s = Schedule::find($id);
-        if($s==null){
+        if ($s==null) {
             Session::flash('alert-warning', 'Schedule ID not found');
             return redirect()->route('schedules.index');
         }
-        $this->validate($request,[
+        $this->validate($request, [
             'description' => 'max:255',
             'hour' => 'required|max:255',
             'day_week' => 'required|max:255',
@@ -118,7 +117,7 @@ class Schedules extends Controller
         $s->update();
 
         Session::flash('alert-success', 'Schedule Updated Successfully');
-        return redirect()->route('schedules.edit',[$s->id]);
+        return redirect()->route('schedules.edit', [$s->id]);
     }
 
     /**
@@ -130,12 +129,12 @@ class Schedules extends Controller
     public function destroy($id)
     {
         $s = Schedule::find($id);
-        if($s == null){
+        if ($s == null) {
             Session::flash('alert-warning', 'Schedule ID not found');
             return redirect()->route('schedules.index');
         }
 
-        if($s->dropzones->count()>0){
+        if ($s->dropzones->count()>0) {
             Session::flash('alert-danger', 'Error. Schedule Associated to one or more dropzones');
             return redirect()->route('schedules.index');
         }

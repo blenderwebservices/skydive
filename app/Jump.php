@@ -27,7 +27,8 @@ class Jump extends Model
 
     protected $dates = ['deleted_at'];
 
-    public function dropzones () {
+    public function dropzones()
+    {
         return $this->belongsToMany('App\Dropzone')
             ->withTimestamps()
             ->withPivot('zone_price');

@@ -144,20 +144,20 @@
                                     @if($dz->getSchedulesHours($w,$h)!=null)
                                         <td>
                                             <?php
-                                                $count =$dz->getSchedulesHours($w,$h)->capacity-$dz->getBookingsPaxHours($today,$h);
-                                                $ex = $dz->getExceptionHour($today,$h);
+                                                $count =$dz->getSchedulesHours($w, $h)->capacity-$dz->getBookingsPaxHours($today, $h);
+                                                $ex = $dz->getExceptionHour($today, $h);
 
-                                                if($ex != null){
-                                                    echo $ex->capacity;
+                                            if ($ex != null) {
+                                                echo $ex->capacity;
+                                            } else {
+                                                if ($count<0) {
+                                                    echo 'Full';
+                                                } else if ($count==0) {
+                                                    echo '&nbsp';
                                                 } else {
-                                                    if($count<0){
-                                                        echo 'Full';
-                                                    } else if($count==0) {
-                                                        echo '&nbsp';
-                                                    } else {
-                                                        echo $count;
-                                                    }
+                                                    echo $count;
                                                 }
+                                            }
 
                                             ?>
                                         </td>
@@ -178,7 +178,7 @@
                                             </a>
                                         </td>
                                         <?php
-                                        $perc =  $dz->getBookingsPaxPercentage($today,$h);
+                                        $perc =  $dz->getBookingsPaxPercentage($today, $h);
                                         ?>
 
                                         @if($perc==0)

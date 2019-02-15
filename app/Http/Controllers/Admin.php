@@ -52,21 +52,23 @@ class Admin extends BaseController
     /**------------------------
      * AUTHENTICATION ROUTES
      **------------------------*/
-    public function auth(){
-        if(Sentinel::check()!=null){
+    public function auth()
+    {
+        if (Sentinel::check()!=null) {
             return redirect()->route('home');
         }
         return view('pages/admin/auth/login');
     }
-    public function authDo ( Request $request ) {
+    public function authDo(Request $request)
+    {
 
         $this->validate($request, [
             'email' => 'required|max:255',
             'password' => 'required',
         ]);
 
-        if($user = Sentinel::stateless(Input::all())){
-            if($request->filled('remember')){
+        if ($user = Sentinel::stateless(Input::all())) {
+            if ($request->filled('remember')) {
                 Sentinel::loginAndRemember($user);
             } else {
                 Sentinel::login($user);
@@ -76,9 +78,9 @@ class Admin extends BaseController
                 Session::flash('alert-danger', 'User not Activated..');
                 return redirect()->route('home');
             }
-            if($user->is_partner){
+            if ($user->is_partner) {
                 return redirect()->route('agency.month');
-            }else {
+            } else {
                 return redirect()->route('home');
             }
         } else {
@@ -87,11 +89,13 @@ class Admin extends BaseController
         }
     }
 
-    public function logOutDo(){
+    public function logOutDo()
+    {
         Sentinel::logout();
         return redirect()->route('login');
     }
-    public function logOutForceDo ($id){
+    public function logOutForceDo($id)
+    {
         $user = Sentinel::findUserById($id);
 
         Sentinel::logout($user, true);
@@ -99,8 +103,12 @@ class Admin extends BaseController
         return redirect()->back();
     }
 
-    public function register(){ return view('pages/admin/auth/register'); }
-    public function registerDo( Request $request){
+    public function register()
+    {
+        return view('pages/admin/auth/register');
+    }
+    public function registerDo(Request $request)
+    {
 
         $this->validate($request, [
             'first_name' => 'required|max:255',
@@ -116,8 +124,11 @@ class Admin extends BaseController
         return  redirect()->route('register');
     }
 
-    public function resetPass(){ return view('pages/admin/auth/reset'); }
-    public function resetPassDo( Request $request)
+    public function resetPass()
+    {
+        return view('pages/admin/auth/reset');
+    }
+    public function resetPassDo(Request $request)
     {
         $hasher = Sentinel::getHasher();
 
@@ -141,18 +152,19 @@ class Admin extends BaseController
      * MAIN DASHBOARD ROUTES
      **------------------------*/
 
-    public function main(){
+    public function main()
+    {
         $user = Sentinel::getUser();
 
-        if($user->is_partner == true) {
+        if ($user->is_partner == true) {
             return redirect()->route('agency.month', [$user->dropzone]);
         }
 
-        if($user->inRole('sj-seller')) {
+        if ($user->inRole('sj-seller')) {
             return redirect()->route('secondjump.main');
-        } elseif($user->inRole('partners')){
-            return redirect()->route('partner.month',[$user->dropzone]);
-        } elseif($user->inRole('staff-dz-divers')) {
+        } elseif ($user->inRole('partners')) {
+            return redirect()->route('partner.month', [$user->dropzone]);
+        } elseif ($user->inRole('staff-dz-divers')) {
             return redirect()->route('check.diver.main', [$user->dropzone]);
         } elseif ($user->inRole('staff-file-access')) {
             return redirect()->route('download.files.date', [ $user->dropzone, Carbon::now()->format('Y-m-d') ]);
@@ -163,128 +175,174 @@ class Admin extends BaseController
         }
     }
 
-    public function mainMonth($iDz=1){
+    public function mainMonth($iDz = 1)
+    {
         $dropzone = Dropzone::find($iDz);
         return view('pages/admin/calendar')
-            ->with('dzs',Dropzone::all(['id','name']))
-            ->with('dz',$dropzone);
+            ->with('dzs', Dropzone::all(['id','name']))
+            ->with('dz', $dropzone);
     }
 
-    public function mainDz ($iDz,$week=null){
+    public function mainDz($iDz, $week = null)
+    {
         $dropzone = Dropzone::find($iDz);
-        if(!$week) {
-            if(Carbon::today()->dayOfWeek==Carbon::MONDAY){
+        if (!$week) {
+            if (Carbon::today()->dayOfWeek==Carbon::MONDAY) {
                 $weekStart=Carbon::today();
             } else {
                 $weekStart = Carbon::parse('last monday');
             }
         } else {
             $week = Carbon::parse($week);
-            if($week->dayOfWeek==Carbon::MONDAY){
+            if ($week->dayOfWeek==Carbon::MONDAY) {
                 $weekStart=$week;
             } else {
                 $weekStart = Carbon::parse('last monday');
             }
         }
 
-        if($dropzone == null) return redirect()->route('home');
+        if ($dropzone == null) {
+            return redirect()->route('home');
+        }
 
         return view('pages/admin/dashboard_dz')
-            ->with('dz',$dropzone)
+            ->with('dz', $dropzone)
             ->with('weekStart', $weekStart);
     }
 
-    public function viewDate ($iDz, $date) {
-        if(!$iDz) return redirect()->route('home');
-        if(!$date) return redirect()->route('home');
-        if(Sentinel::inRole('agency')) return redirect()->route('home');
-        if(Sentinel::inRole('partner')) return redirect()->route('home');
+    public function viewDate($iDz, $date)
+    {
+        if (!$iDz) {
+            return redirect()->route('home');
+        }
+        if (!$date) {
+            return redirect()->route('home');
+        }
+        if (Sentinel::inRole('agency')) {
+            return redirect()->route('home');
+        }
+        if (Sentinel::inRole('partner')) {
+            return redirect()->route('home');
+        }
 
         $dropzone = Dropzone::find($iDz);
-        if($dropzone==null) return redirect()->back();
+        if ($dropzone==null) {
+            return redirect()->back();
+        }
 
         $myDate = Carbon::parse($date);
         $bookings = $dropzone
                         ->bookings()
-                        ->where('jump_date',$myDate)
-                        ->where('is_pending',false)
+                        ->where('jump_date', $myDate)
+                        ->where('is_pending', false)
                         ->orderBy('jump_time')
                         ->get();
 
         return view('pages/admin/bookings/byDate')
-            ->with('dz',$dropzone)
-            ->with('bookings',$bookings)
+            ->with('dz', $dropzone)
+            ->with('bookings', $bookings)
             ->with('date', $date);
     }
 
-    public function viewDateRange ($iDz, $dateStart, $dateEnds) {
-        if(!$iDz) return redirect()->route('home');
-        if(!$dateStart) return redirect()->route('home');
-        if(!$dateEnds) return redirect()->route('home');
+    public function viewDateRange($iDz, $dateStart, $dateEnds)
+    {
+        if (!$iDz) {
+            return redirect()->route('home');
+        }
+        if (!$dateStart) {
+            return redirect()->route('home');
+        }
+        if (!$dateEnds) {
+            return redirect()->route('home');
+        }
 
         $dropzone = Dropzone::find($iDz);
-        if($dropzone==null) return redirect()->back();
+        if ($dropzone==null) {
+            return redirect()->back();
+        }
 
         $myDateStart = Carbon::parse($dateStart);
         $myDateEnds = Carbon::parse($dateEnds);
-        $bookings = $dropzone->bookings()->where('jump_date','>',$myDateStart)->where('jump_date','>',$myDateEnds)->orderBy('jump_time')->orderBy('jump_time')->get();
+        $bookings = $dropzone->bookings()->where('jump_date', '>', $myDateStart)->where('jump_date', '>', $myDateEnds)->orderBy('jump_time')->orderBy('jump_time')->get();
 
         return view('pages/admin/bookings/byDate')
-            ->with('dz',$dropzone)
-            ->with('date',$dateStart.' - '.$dateEnds)
-            ->with('bookings',$bookings);
+            ->with('dz', $dropzone)
+            ->with('date', $dateStart.' - '.$dateEnds)
+            ->with('bookings', $bookings);
     }
 
-    public function viewHour ($iDz, $date, $hour) {
-        if(!$iDz) return redirect()->route('home');
-        if(!$date) return redirect()->route('home');
-        if(!$hour) return redirect()->route('home');
+    public function viewHour($iDz, $date, $hour)
+    {
+        if (!$iDz) {
+            return redirect()->route('home');
+        }
+        if (!$date) {
+            return redirect()->route('home');
+        }
+        if (!$hour) {
+            return redirect()->route('home');
+        }
 
         $dropzone = Dropzone::find($iDz);
-        if($dropzone==null) return redirect()->back();
+        if ($dropzone==null) {
+            return redirect()->back();
+        }
 
         $myDate = Carbon::parse($date);
-        $bookings = $dropzone->bookings()->where('jump_date',$myDate)->where('jump_time',$hour)->orderBy('jump_time')->get();
-        $schedule = $dropzone->getSchedulesHours($myDate->format('l'),$hour)->id;
+        $bookings = $dropzone->bookings()->where('jump_date', $myDate)->where('jump_time', $hour)->orderBy('jump_time')->get();
+        $schedule = $dropzone->getSchedulesHours($myDate->format('l'), $hour)->id;
 
         return view('pages/admin/bookings/byTime')
-            ->with('dz',$dropzone)
-            ->with('date',$myDate)
-            ->with('hour',$hour)
-            ->with('schedule',$schedule)
-            ->with('bookings',$bookings);
+            ->with('dz', $dropzone)
+            ->with('date', $myDate)
+            ->with('hour', $hour)
+            ->with('schedule', $schedule)
+            ->with('bookings', $bookings);
     }
 
-    public function generateDateFiles ($iDz, $date){
-        if(!$iDz) return redirect()->route('home');
-        if(!$date) return redirect()->route('home');
+    public function generateDateFiles($iDz, $date)
+    {
+        if (!$iDz) {
+            return redirect()->route('home');
+        }
+        if (!$date) {
+            return redirect()->route('home');
+        }
 
         $dropzone = Dropzone::find($iDz);
-        if($dropzone==null) return redirect()->back();
+        if ($dropzone==null) {
+            return redirect()->back();
+        }
 
         $myDate = Carbon::parse($date);
         $bookings = $dropzone
                         ->bookings()
-                        ->where('jump_date',$myDate)
-                        ->where('is_pending',false)
+                        ->where('jump_date', $myDate)
+                        ->where('is_pending', false)
                         ->orderBy('jump_time')
                         ->get();
 
         $pdf = App::make('dompdf.wrapper');
 
-        $pdf->loadView('pdf/reservations',['bookings'=>$bookings,'dz'=>$dropzone, 'date'=>$myDate])
-            ->setPaper('letter','landscape');
+        $pdf->loadView('pdf/reservations', ['bookings'=>$bookings,'dz'=>$dropzone, 'date'=>$myDate])
+            ->setPaper('letter', 'landscape');
 
         return $pdf->download('Reservaciones-'.$dropzone->name.'-'.$date.'.pdf');
-
     }
 
-    public function generateDateCsv ($iDz, $date){
-        if(!$iDz) return redirect()->route('home');
-        if(!$date) return redirect()->route('home');
+    public function generateDateCsv($iDz, $date)
+    {
+        if (!$iDz) {
+            return redirect()->route('home');
+        }
+        if (!$date) {
+            return redirect()->route('home');
+        }
 
         $dropzone = Dropzone::find($iDz);
-        if($dropzone==null) return redirect()->back();
+        if ($dropzone==null) {
+            return redirect()->back();
+        }
 
         $headers = [
             'Cache-Control'       => 'must-revalidate, post-check=0, pre-check=0'
@@ -306,13 +364,13 @@ class Admin extends BaseController
         $myDate = Carbon::parse($date);
         $bookings = $dropzone
                         ->bookings()
-                        ->where('jump_date',$myDate)
-                        ->where('is_pending',false)
+                        ->where('jump_date', $myDate)
+                        ->where('is_pending', false)
                         ->orderBy('jump_time')
                         ->get();
 
         $zoneFile = array();
-        array_push($zoneFile,array(
+        array_push($zoneFile, array(
             'code',
             'fecha_reserva',
             'nombre',
@@ -328,7 +386,7 @@ class Admin extends BaseController
             'referencia',
             'id_salto',
             'desc_salto'));
-        foreach ($bookings as $b){
+        foreach ($bookings as $b) {
             $code = $b->code;
             $fres = $b->created_at->format('d/m/Y');
             $refe = $b->getLeader()->first_name.' '.$b->getLeader()->last_name;
@@ -337,7 +395,7 @@ class Admin extends BaseController
             $qnty = $b->customers->count();
             $pric = number_format($b->getJump()->desired_price, 2, '.', '');
 
-            foreach ($b->customers as $c){
+            foreach ($b->customers as $c) {
                 array_push(
                     $zoneFile,
                     array(
@@ -360,162 +418,172 @@ class Admin extends BaseController
                 );
             }
         }
-        $exporter->export($filename,$zoneFile);
+        $exporter->export($filename, $zoneFile);
 
-        return Response::download($file = $filename,$filename,$headers);
+        return Response::download($file = $filename, $filename, $headers);
     }
 
-    public function searchCode (Request $request) {
-        if($request->get('code')==null) return redirect()->route('home');
+    public function searchCode(Request $request)
+    {
+        if ($request->get('code')==null) {
+            return redirect()->route('home');
+        }
         $code = $request->get('code');
-        $b = Booking::where('code',$code)
+        $b = Booking::where('code', $code)
             ->whereNull('booking.deleted_at')
             ->first();
-        if($b==null){
-            Session::flash('alert-danger','Error. Booking Not Found');
+        if ($b==null) {
+            Session::flash('alert-danger', 'Error. Booking Not Found');
             return redirect()->back();
         }
 
-        return redirect()->route('bookings.info',$b->id);
+        return redirect()->route('bookings.info', $b->id);
     }
 
-    public function searchName (Request $request){
-        if($request->get('name')==null) return redirect()->route('home');
+    public function searchName(Request $request)
+    {
+        if ($request->get('name')==null) {
+            return redirect()->route('home');
+        }
         $name = $request->get('name');
         $b = Booking::where('booking.org_name', 'LIKE', '%'.$name.'%')
             ->whereNull('booking.deleted_at')
             ->get();
 
-        if($b==null){
-            Session::flash('alert-danger','Error. Not Found');
+        if ($b==null) {
+            Session::flash('alert-danger', 'Error. Not Found');
             return redirect()->back();
         }
         
-        if($b!=null){
-            return view('pages/admin/bookings/bySearch')->with('bs',$b);
+        if ($b!=null) {
+            return view('pages/admin/bookings/bySearch')->with('bs', $b);
         } else {
-            Session::flash('alert-danger','Error. Booking Not Found');
-            return redirect()->route('bookings.info',$b->id);
+            Session::flash('alert-danger', 'Error. Booking Not Found');
+            return redirect()->route('bookings.info', $b->id);
         }
     }
 
     /** ----------------------- *
      * AGENCIES
      * ------------------------ */
-    public function agencyMonth($iDz=0){
+    public function agencyMonth($iDz = 0)
+    {
         $currUser = Sentinel::getUser();
-        if(!$currUser->is_partner){
-            Session::flash('alert-warning','Permission Denied. You are not an Agency.');
+        if (!$currUser->is_partner) {
+            Session::flash('alert-warning', 'Permission Denied. You are not an Agency.');
             return redirect()->route('home');
         }
-        if($iDz==0){
-            if($iDz == $currUser->dropzone){
+        if ($iDz==0) {
+            if ($iDz == $currUser->dropzone) {
                 $dropzone = Dropzone::find(1);
                 return view('pages/admin/agency/calendar')
-                    ->with('dzs',Dropzone::all(['id','name']))
-                    ->with('dz',$dropzone);
+                    ->with('dzs', Dropzone::all(['id','name']))
+                    ->with('dz', $dropzone);
             } else {
                 $dropzone = Dropzone::find($currUser->dropzone);
                 return view('pages/admin/agency/calendar')
-                    ->with('dzs',Dropzone::all(['id','name']))
-                    ->with('dz',$dropzone);
+                    ->with('dzs', Dropzone::all(['id','name']))
+                    ->with('dz', $dropzone);
             }
         } else {
-            if($iDz==$currUser->dropzone or $currUser->dropzone==0){
-                if($currUser->dropzone==0){
+            if ($iDz==$currUser->dropzone or $currUser->dropzone==0) {
+                if ($currUser->dropzone==0) {
                     $dropzone = Dropzone::find($iDz);
                 } else {
                     $dropzone = Dropzone::find($currUser->dropzone);
                 }
                 return view('pages/admin/agency/calendar')
-                    ->with('dzs',Dropzone::all(['id','name']))
-                    ->with('dz',$dropzone);
+                    ->with('dzs', Dropzone::all(['id','name']))
+                    ->with('dz', $dropzone);
             } else {
-                Session::flash('alert-danger','Permission Denied.');
-                return redirect()->route('agency.month',[$currUser->dropzone]);
+                Session::flash('alert-danger', 'Permission Denied.');
+                return redirect()->route('agency.month', [$currUser->dropzone]);
             }
         }
     }
 
-    public function agencyNewBooking($d, $h, $date){
+    public function agencyNewBooking($d, $h, $date)
+    {
         $dz=Dropzone::find($d);
-        if($dz==null){
-            Session::flash('alert-danger','Error. Dropzone not Found');
+        if ($dz==null) {
+            Session::flash('alert-danger', 'Error. Dropzone not Found');
             return redirect()->back();
         }
         $currUser = Sentinel::getUser();
-        if($currUser->dropzone!=$d and $currUser->dropzone!=0){
-            Session::flash('alert-danger','Permission Denied to this Dropzone');
+        if ($currUser->dropzone!=$d and $currUser->dropzone!=0) {
+            Session::flash('alert-danger', 'Permission Denied to this Dropzone');
             return redirect()->back();
         }
         $days = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
         $mydate = Carbon::parse($date);
 
-        $sc = $dz->exceptions()->where('hour',$h)->where('date',$mydate)->first();
-        if($sc==null){
-            $sc = $dz->schedules()->where('hour',$h)->where('day_week',$days[$mydate->dayOfWeek])->first();
-            if($sc==null){
-                Session::flash('alert-danger','Error. Schedule not Found');
+        $sc = $dz->exceptions()->where('hour', $h)->where('date', $mydate)->first();
+        if ($sc==null) {
+            $sc = $dz->schedules()->where('hour', $h)->where('day_week', $days[$mydate->dayOfWeek])->first();
+            if ($sc==null) {
+                Session::flash('alert-danger', 'Error. Schedule not Found');
                 return redirect()->back();
             }
         }
 
         return view('pages/admin/agency/stepOne')
-            ->with('dz',$dz)
-            ->with('sc',$sc)
-            ->with('date',$date)
+            ->with('dz', $dz)
+            ->with('sc', $sc)
+            ->with('date', $date)
             ;
     }
 
-    public function agencyNewBookingTwo(Request $request, $d,$h,$date){
+    public function agencyNewBookingTwo(Request $request, $d, $h, $date)
+    {
         $dz=Dropzone::find($d);
-        if($dz==null){
-            Session::flash('alert-danger','Error. Dropzone not Found');
+        if ($dz==null) {
+            Session::flash('alert-danger', 'Error. Dropzone not Found');
             return redirect()->back();
         }
         $currUser = Sentinel::getUser();
-        if($currUser->dropzone!=$d and $currUser->dropzone!=0){
-            Session::flash('alert-danger','Permission Denied to this Dropzone');
+        if ($currUser->dropzone!=$d and $currUser->dropzone!=0) {
+            Session::flash('alert-danger', 'Permission Denied to this Dropzone');
             return redirect()->back();
         }
 
         $days = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
         $mydate = Carbon::parse($date);
 
-        $sc = $dz->exceptions()->where('hour',$h)->where('date',$mydate)->first();
-        if($sc==null){
-            $sc = $dz->schedules()->where('hour',$h)->where('day_week',$days[$mydate->dayOfWeek])->first();
-            if($sc==null){
-                Session::flash('alert-danger','Error. Schedule not Found');
+        $sc = $dz->exceptions()->where('hour', $h)->where('date', $mydate)->first();
+        if ($sc==null) {
+            $sc = $dz->schedules()->where('hour', $h)->where('day_week', $days[$mydate->dayOfWeek])->first();
+            if ($sc==null) {
+                Session::flash('alert-danger', 'Error. Schedule not Found');
                 return redirect()->back();
             }
         }
 
         $jump_date = Carbon::parse($date);
-        $pax = $dz->getBookingsPaxHours($date,$sc->hour);
+        $pax = $dz->getBookingsPaxHours($date, $sc->hour);
         $people = $request->get('people');
-        if($people==null || ($people>$sc->capacity-$pax and ( !Sentinel::inRole('admin') and !Sentinel::inRole('moderator') ) )){
-            Session::flash('alert-danger','Error. Schedule Full!');
+        if ($people==null || ($people>$sc->capacity-$pax and ( !Sentinel::inRole('admin') and !Sentinel::inRole('moderator') ) )) {
+            Session::flash('alert-danger', 'Error. Schedule Full!');
             return redirect()->back();
         }
 
         return view('pages/admin/agency/stepTwo')
-            ->with('dz',$dz)
-            ->with('js',$dz->jumps()->first())
-            ->with('ss',$sc)
-            ->with('jd',$jump_date)
+            ->with('dz', $dz)
+            ->with('js', $dz->jumps()->first())
+            ->with('ss', $sc)
+            ->with('jd', $jump_date)
             ->with('qty', $people);
     }
 
-    public function agencyNewBookingThree (Request $request) {
+    public function agencyNewBookingThree(Request $request)
+    {
 
         $dz=Dropzone::find($request->get('dropzone'));
-        if($dz==null){
-            Session::flash('alert-danger','Error. Dropzone not Found');
+        if ($dz==null) {
+            Session::flash('alert-danger', 'Error. Dropzone not Found');
             return redirect()->back();
         }
 
-        $this->validate($request,[
+        $this->validate($request, [
             'dropzone' => 'required',
             'people' => 'required',
             'budget' => 'required',
@@ -525,12 +593,12 @@ class Admin extends BaseController
         ]);
 
         $jump = Jump::find($request->get('jump_type'));
-        if($jump==null){
-            Session::flash('alert-danger','Error. Jump Type Not Found');
+        if ($jump==null) {
+            Session::flash('alert-danger', 'Error. Jump Type Not Found');
             return redirect()->back();
         }
         $express = false;
-        if($request->get('express')!=null){
+        if ($request->get('express')!=null) {
             $express = true;
         }
 
@@ -553,8 +621,7 @@ class Admin extends BaseController
         $b->code = $b->id.str_random(3);
         $b->update();
 
-        for($i=1;$i<=$qty;$i++){
-
+        for ($i=1; $i<=$qty; $i++) {
             $c = new Customer();
 
             $c->first_name = ($request->get('first_name'.$i)==null)? 'First Name #'.$i : $request->get('first_name'.$i);
@@ -565,7 +632,7 @@ class Admin extends BaseController
             $c->phone_work = ($request->get('phone_work'.$i)==null)? 'Phone Work #'.$i : $request->get('phone_work'.$i);
             $c->phone_mobile = ($request->get('phone_mobile'.$i)==null)? 'Phone Mobile #'.$i : $request->get('phone_mobile'.$i);
 
-            if($request->get('is_leader') == $i){
+            if ($request->get('is_leader') == $i) {
                 $leader = true;
                 $b->org_name = $c->first_name.' '.$c->last_name;
                 $b->org_email = trim($c->email);
@@ -587,8 +654,8 @@ class Admin extends BaseController
                     'has_deposit'=>0,
                     'has_price'=>$has_price,
                     'clave_promo'=>$clave_promo,
-                    'clave_budget'=>'NORMAL']);
-
+                'clave_budget'=>'NORMAL']
+            );
         }
 
         /**
@@ -609,42 +676,46 @@ class Admin extends BaseController
 
         $cl = $b->getLeader();
 
-        Mail::send('mail/agency_confirmation',
+        Mail::send(
+            'mail/agency_confirmation',
             array('b' => $b),
-            function ($m) use($b, $cl) {
-                $m->to($b->org_email,$b->org_name)
+            function ($m) use ($b, $cl) {
+                $m->to($b->org_email, $b->org_name)
                     ->subject('Reservación en '.$b->dropzone->name.' de '.$b->org_name)
                     ->bcc($b->seller->email)
                     ->bcc('info@skydivepuertoescondido.com')
-                    ->from('info@skydivecuautla.com','Reservaciones '.$b->dropzone->name);
-            });
+                    ->from('info@skydivecuautla.com', 'Reservaciones '.$b->dropzone->name);
+            }
+        );
 
-        Session::flash('alert-success','Booking #<a href="/admin/bookings/'.$b->code.'/info">'.$b->code.'</a> of '.$b->org_name.' ('.$b->org_email.') Successfully Created');
-        return redirect()->route('agency.month',[$dz->id]);
+        Session::flash('alert-success', 'Booking #<a href="/admin/bookings/'.$b->code.'/info">'.$b->code.'</a> of '.$b->org_name.' ('.$b->org_email.') Successfully Created');
+        return redirect()->route('agency.month', [$dz->id]);
     }
 
     /**
      *  SECOND JUMPS
      */
-    public function sjMain(){
+    public function sjMain()
+    {
         $currUser = Sentinel::getUser();
-        if(!$currUser->inRole('sj-seller')){
+        if (!$currUser->inRole('sj-seller')) {
             Sentinel::logout();
-            Session::flash('alert-warning','Permission Denied. You are not an Second Jump Seller.');
+            Session::flash('alert-warning', 'Permission Denied. You are not an Second Jump Seller.');
             return redirect()->route('home');
         }
         $dropzone = Dropzone::find($currUser->dropzone);
         $bookings = $dropzone->bookings()
-                        ->where('created_at','>=',Carbon::now()->subWeek())
-                        ->where('is_pending',true)
-                        ->where('seller_id',$currUser->id)
+                        ->where('created_at', '>=', Carbon::now()->subWeek())
+                        ->where('is_pending', true)
+                        ->where('seller_id', $currUser->id)
                         ->get();
         return view('pages/admin/secondJump/main')
-            ->with('dz',$dropzone)
-            ->with('bookings',$bookings);
+            ->with('dz', $dropzone)
+            ->with('bookings', $bookings);
     }
 
-    public function sjMainDo(Request $request){
+    public function sjMainDo(Request $request)
+    {
 
         $this->validate($request, [
             'first_name' => 'required',
@@ -655,14 +726,14 @@ class Admin extends BaseController
         ]);
 
         $dz = Dropzone::find($request->get('dropzone'));
-        if($dz==null){
-            Session::flash('alert-danger','Zona de Salto Inválida');
+        if ($dz==null) {
+            Session::flash('alert-danger', 'Zona de Salto Inválida');
             return redirect()->back();
         }
 
         $jump = $dz->jumps()->first();
-        if($jump==null){
-            Session::flash('alert-danger','Tipo de Salto Inválida');
+        if ($jump==null) {
+            Session::flash('alert-danger', 'Tipo de Salto Inválida');
             return redirect()->back();
         }
 
@@ -679,7 +750,7 @@ class Admin extends BaseController
         $b->comments = 'N/A';
         $b->is_confirmed = 3; // Crear usuario onlinebooking
         $b->seller_id = Sentinel::getUser()->id;
-        if($dz->getPromoActive()!=null){
+        if ($dz->getPromoActive()!=null) {
             $b->promo_id = $dz->getPromoActive()->id;
         }
 
@@ -698,7 +769,8 @@ class Admin extends BaseController
         $c->phone = $request->get('phone');
         $c->phone_work = '123'.str_random(4);
         $c->phone_mobile = '123'.str_random(4);
-        $b->customers()->save($c,
+        $b->customers()->save(
+            $c,
             [
                 'jump_id'=>$jump->id,
                 'multimedia_id'=>null,
@@ -722,27 +794,29 @@ class Admin extends BaseController
 
         $subject = 'Registro de Segundo Salto de '.$b->org_name.' en '.$b->dropzone->name;
 
-        Mail::send('mail/associate_notification',
+        Mail::send(
+            'mail/associate_notification',
             array('b' => $b),
-            function ($m) use($b,$subject) {
-                $m->to($b->org_email,$b->org_name)
-                    ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
+            function ($m) use ($b, $subject) {
+                $m->to($b->org_email, $b->org_name)
+                    ->bcc('info@skydivecuautla.com', 'info@skydivecuautla.com')
                     ->subject($subject);
-            });
+            }
+        );
 
-        Session::flash('alert-success','Booking #'.$b->code.' Successfully Created');
+        Session::flash('alert-success', 'Booking #'.$b->code.' Successfully Created');
         return redirect()->route('secondjump.main');
-
     }
 
  /** ----------------------- *
      * PARTNERS
      * ------------------------ */
-    public function partnersMonth($iDz=null,$week=null){
+    public function partnersMonth($iDz = null, $week = null)
+    {
         $currUser = Sentinel::getUser();
         $weekStart;
-        if(!$week) {
-            if(Carbon::today()->dayOfWeek==Carbon::MONDAY){
+        if (!$week) {
+            if (Carbon::today()->dayOfWeek==Carbon::MONDAY) {
                 $weekStart=Carbon::today();
             } else {
                 $weekStart = Carbon::parse('last monday');
@@ -752,103 +826,104 @@ class Admin extends BaseController
             $weekStart = $weekParsed->startOfWeek();
         }
 
-        if($iDz==null){
-            Session::flash('alert-danger','Permission Denied.');
-            return redirect()->route('partner.month',[$currUser->dropzone]);
+        if ($iDz==null) {
+            Session::flash('alert-danger', 'Permission Denied.');
+            return redirect()->route('partner.month', [$currUser->dropzone]);
         }
 
-        if($iDz==$currUser->dropzone or $currUser->dropzone==0){
+        if ($iDz==$currUser->dropzone or $currUser->dropzone==0) {
             $dropzone = Dropzone::find($currUser->dropzone);
             return view('pages/admin/partnerSeller/calendar')
-                ->with('dz',$dropzone)
+                ->with('dz', $dropzone)
                 ->with('weekStart', $weekStart);
         } else {
-            Session::flash('alert-danger','Permission Denied.');
-            return redirect()->route('partner.month',[$currUser->dropzone]);
+            Session::flash('alert-danger', 'Permission Denied.');
+            return redirect()->route('partner.month', [$currUser->dropzone]);
         }
-
-
     }
 
-    public function partnersNewBooking($d, $h, $date){
+    public function partnersNewBooking($d, $h, $date)
+    {
         $dz=Dropzone::find($d);
-        if($dz==null){
-            Session::flash('alert-danger','Error. Dropzone not Found');
+        if ($dz==null) {
+            Session::flash('alert-danger', 'Error. Dropzone not Found');
             return redirect()->back();
         }
         $currUser = Sentinel::getUser();
-        if($currUser->dropzone!=$d and $currUser->dropzone!=0){
-            Session::flash('alert-danger','Permission Denied to this Dropzone');
+        if ($currUser->dropzone!=$d and $currUser->dropzone!=0) {
+            Session::flash('alert-danger', 'Permission Denied to this Dropzone');
             return redirect()->back();
         }
         $days = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
         $mydate = Carbon::parse($date);
 
-        $sc = $dz->exceptions()->where('hour',$h)->where('date',$mydate)->first();
-        if($sc==null){
-            $sc = $dz->schedules()->where('hour',$h)->where('day_week',$days[$mydate->dayOfWeek])->first();
-            if($sc==null){
-                Session::flash('alert-danger','Error. Schedule not Found');
+        $sc = $dz->exceptions()->where('hour', $h)->where('date', $mydate)->first();
+        if ($sc==null) {
+            $sc = $dz->schedules()->where('hour', $h)->where('day_week', $days[$mydate->dayOfWeek])->first();
+            if ($sc==null) {
+                Session::flash('alert-danger', 'Error. Schedule not Found');
                 return redirect()->back();
             }
         }
 
         return view('pages/admin/partnerSeller/stepOne')
-            ->with('dz',$dz)
-            ->with('sc',$sc)
-            ->with('date',$date)
+            ->with('dz', $dz)
+            ->with('sc', $sc)
+            ->with('date', $date)
             ;
     }
 
-    public function partnersNewBookingTwo(Request $request, $d,$h,$date){
+    public function partnersNewBookingTwo(Request $request, $d, $h, $date)
+    {
         $dz=Dropzone::find($d);
-        if($dz==null){
-            Session::flash('alert-danger','Error. Dropzone not Found');
+        if ($dz==null) {
+            Session::flash('alert-danger', 'Error. Dropzone not Found');
             return redirect()->back();
         }
         $currUser = Sentinel::getUser();
-        if($currUser->dropzone!=$d and $currUser->dropzone!=0){
-            Session::flash('alert-danger','Permission Denied to this Dropzone');
+        if ($currUser->dropzone!=$d and $currUser->dropzone!=0) {
+            Session::flash('alert-danger', 'Permission Denied to this Dropzone');
             return redirect()->back();
         }
 
         $days = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
         $mydate = Carbon::parse($date);
 
-        $sc = $dz->exceptions()->where('hour',$h)->where('date',$mydate)->first();
-        if($sc==null){
-            $sc = $dz->schedules()->where('hour',$h)->where('day_week',$days[$mydate->dayOfWeek])->first();
-            if($sc==null){
-                Session::flash('alert-danger','Error. Schedule not Found');
+        $sc = $dz->exceptions()->where('hour', $h)->where('date', $mydate)->first();
+        if ($sc==null) {
+            $sc = $dz->schedules()->where('hour', $h)->where('day_week', $days[$mydate->dayOfWeek])->first();
+            if ($sc==null) {
+                Session::flash('alert-danger', 'Error. Schedule not Found');
                 return redirect()->back();
             }
         }
 
         $jump_date = Carbon::parse($date);
-        $pax = $dz->getBookingsPaxHours($date,$sc->hour);
+        $pax = $dz->getBookingsPaxHours($date, $sc->hour);
         $people = $request->get('people');
-        if($people==null || ($people>$sc->capacity-$pax and ( !Sentinel::inRole('admin') and !Sentinel::inRole('moderator') ) )){
-            Session::flash('alert-danger','Error. Schedule Full!');
+        if ($people==null || ($people>$sc->capacity-$pax and ( !Sentinel::inRole('admin') and !Sentinel::inRole('moderator') ) )) {
+            Session::flash('alert-danger', 'Error. Schedule Full!');
             return redirect()->back();
         }
 
         return view('pages/admin/partnerSeller/stepTwo')
-            ->with('dz',$dz)
-            ->with('js',$dz->jumps()->get())
-            ->with('ss',$sc)
-            ->with('jd',$jump_date)
+            ->with('dz', $dz)
+            ->with('js', $dz->jumps()->get())
+            ->with('ss', $sc)
+            ->with('jd', $jump_date)
             ->with('qty', $people);
     }
 
-    public function partnersNewBookingThree (Request $request) {
+    public function partnersNewBookingThree(Request $request)
+    {
 
         $dz=Dropzone::find($request->get('dropzone'));
-        if($dz==null){
-            Session::flash('alert-danger','Error. Dropzone not Found');
+        if ($dz==null) {
+            Session::flash('alert-danger', 'Error. Dropzone not Found');
             return redirect()->back();
         }
 
-        $this->validate($request,[
+        $this->validate($request, [
             'dropzone' => 'required',
             'people' => 'required',
             'budget' => 'required',
@@ -858,12 +933,12 @@ class Admin extends BaseController
         ]);
 
         $jump = Jump::find($request->get('jump_type'));
-        if($jump==null){
-            Session::flash('alert-danger','Error. Jump Type Not Found');
+        if ($jump==null) {
+            Session::flash('alert-danger', 'Error. Jump Type Not Found');
             return redirect()->back();
         }
         $express = false;
-        if($request->get('express')!=null){
+        if ($request->get('express')!=null) {
             $express = true;
         }
 
@@ -886,12 +961,12 @@ class Admin extends BaseController
         $b->code = $b->id.str_random(3);
         $b->update();
 
-        for($i=1;$i<=$qty;$i++){
-
+        for ($i=1; $i<=$qty; $i++) {
             $c = new Customer();
             $reference = "";
-            if(Sentinel::getUser()->reference != null)
+            if (Sentinel::getUser()->reference != null) {
                 $reference = Sentinel::getUser()->reference;
+            }
 
             $c->first_name = ($request->get('first_name'.$i)==null)? 'First Name #'.$i : $reference.' '.$request->get('first_name'.$i);
             $c->last_name = ($request->get('last_name'.$i)==null)? 'Last Name #'.$i : $request->get('last_name'.$i);
@@ -901,7 +976,7 @@ class Admin extends BaseController
             $c->phone_work = ($request->get('phone_work'.$i)==null)? 'Phone Work #'.$i : $request->get('phone_work'.$i);
             $c->phone_mobile = ($request->get('phone_mobile'.$i)==null)? 'Phone Mobile #'.$i : $request->get('phone_mobile'.$i);
 
-            if($request->get('is_leader') == $i){
+            if ($request->get('is_leader') == $i) {
                 $leader = true;
                 $b->org_name =  $c->first_name.' '.$c->last_name;
                 $b->org_email = trim($c->email);
@@ -924,8 +999,8 @@ class Admin extends BaseController
                     'has_deposit'=>0,
                     'has_price'=>$has_price,
                     'clave_promo'=>$clave_promo,
-                    'clave_budget'=>'NORMAL']);
-
+                'clave_budget'=>'NORMAL']
+            );
         }
 
         $cl = $b->getLeader();
@@ -933,17 +1008,16 @@ class Admin extends BaseController
 
         $template = "";
         $subject = "";
-        if($express){
+        if ($express) {
             $template = "mail/booking_express";
             $subject = 'Confirmación de Reservación Express, '.$b->org_name;
-
         } else {
             $template = $jump->template_mail."/1-reservation";
             $subject = 'Reserva de '.$b->org_name;
         }
 
         $from = "";
-        switch($b->dropzone_id){
+        switch ($b->dropzone_id) {
             case 1:
                 $from = "reservas_cuautla@skydivecuautla.com";
                 break;
@@ -953,17 +1027,17 @@ class Admin extends BaseController
             case 3:
             default:
                 $from = "reservas_puerto@skydivecuautla.com";
-
         }
 
-        switch ( $b->dropzone_id ) {
+        switch ($b->dropzone_id) {
             case 1:
                 $file = [
                     "pdf/SKYDIVE_CUAUTLA-min.pdf",
                     "Skydive_Cuautla.pdf",
                     "application/pdf"
                 ];
-                Mail::send($template,
+                Mail::send(
+                    $template,
                     array('b' => $b),
                     function ($m) use ($b, $cl, $subject, $file, $from) {
                         $m->to($b->org_email, $cl->org_name)
@@ -971,7 +1045,8 @@ class Admin extends BaseController
                             ->bcc(Sentinel::getUser()->email)
                             ->attach($file[0], ['as' => $file[1], 'mime' => $file[2]])
                             ->from($from, 'Reservaciones ' . $b->dropzone->name);
-                    });
+                    }
+                );
                 break;
             case 2:
                 $files = [
@@ -986,7 +1061,8 @@ class Admin extends BaseController
                         "application/pdf"
                     ]
                 ];
-                Mail::send($template,
+                Mail::send(
+                    $template,
                     array('b' => $b),
                     function ($m) use ($b, $cl, $subject, $files, $from) {
                         $m->to($b->org_email, $cl->org_name)
@@ -994,32 +1070,37 @@ class Admin extends BaseController
                             ->bcc(Sentinel::getUser()->email)
                             ->attach($files[0][0], ['as' => $files[0][1], 'mime' => $files[0][2]])
                             ->attach($files[1][0], ['as' => $files[1][1], 'mime' => $files[1][2]])
-                            ->from($from , 'Reservaciones ' . $b->dropzone->name);
-                    });
+                            ->from($from, 'Reservaciones ' . $b->dropzone->name);
+                    }
+                );
                 break;
             case 3:
-                Mail::send($template,
+                Mail::send(
+                    $template,
                     array('b' => $b),
                     function ($m) use ($b, $cl, $subject, $from) {
                         $m->to($b->org_email, $cl->org_name)
                             ->subject($subject)
                             ->bcc(Sentinel::getUser()->email)
                             ->from($from, 'Reservaciones ' . $b->dropzone->name);
-                    });
+                    }
+                );
                 break;
             default:
-                Mail::send($template,
+                Mail::send(
+                    $template,
                     array('b' => $b),
                     function ($m) use ($b, $cl, $subject, $from) {
                         $m->to($b->org_email, $cl->org_name)
                             ->subject($subject)
                             ->bcc(Sentinel::getUser()->email)
                             ->from($from, 'Reservaciones ' . $b->dropzone->name);
-                    });
+                    }
+                );
         }
 
-        Session::flash('alert-success','Booking #'.$b->code.' Successfully Created');
-        return redirect()->route('agency.month',[$dz->id]);
+        Session::flash('alert-success', 'Booking #'.$b->code.' Successfully Created');
+        return redirect()->route('agency.month', [$dz->id]);
     }
 
 
@@ -1029,7 +1110,8 @@ class Admin extends BaseController
     /**------------------------
      * TEST ROUTES
      **------------------------*/
-    public  function testPost() {
+    public function testPost()
+    {
         $days = ['MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY','SUNDAY'];
         $carbon = Carbon::now();
         /* Dropzones
@@ -1104,16 +1186,18 @@ class Admin extends BaseController
         */
     }
 
-    public function getImportExcel (){
+    public function getImportExcel()
+    {
         return view('pages/admin/import');
     }
-    public function postImportExcel(Request $request) {
+    public function postImportExcel(Request $request)
+    {
 
-        if($request->hasFile('database')){
+        if ($request->hasFile('database')) {
             $file = $request->file('database');
             $file = $request->file('database');
-            $file = $file->move(self::UPLOAD_PATH.'/csv-data','Data'.Carbon::now()->format('Ymd-H:i:s').'.'.$file->getClientOriginalExtension());
-            Session::flash('alert-success','File Saved in ('.self::UPLOAD_PATH.'/csv-data'.') Directory as ('.$file->getFilename().')');
+            $file = $file->move(self::UPLOAD_PATH.'/csv-data', 'Data'.Carbon::now()->format('Ymd-H:i:s').'.'.$file->getClientOriginalExtension());
+            Session::flash('alert-success', 'File Saved in ('.self::UPLOAD_PATH.'/csv-data'.') Directory as ('.$file->getFilename().')');
             $config = new LexerConfig();
             $config
                 ->setDelimiter("\t")
@@ -1145,21 +1229,20 @@ class Admin extends BaseController
             $column[16] = id usuario **
             $column[17] = zona de salto
             */
-            $interpreter->addObserver(function(array $columns) {
+            $interpreter->addObserver(function (array $columns) {
 
-                if( (Booking::where('code',$columns[0])->first()==null) ){
-
+                if ((Booking::where('code', $columns[0])->first()==null)) {
                     $newBook = new Booking();
                     $newBook->code = $columns[0];
-                    $newBook->jump_date = Carbon::createFromFormat('Y-m-d H:i:s.u',$columns[2]);
-                    $newBook->jump_time = Carbon::createFromFormat('H:i:s',$columns[3]);
+                    $newBook->jump_date = Carbon::createFromFormat('Y-m-d H:i:s.u', $columns[2]);
+                    $newBook->jump_time = Carbon::createFromFormat('H:i:s', $columns[3]);
                     $newBook->budget = $columns[9]!=null ? $columns[9] : '-' ;
                     $newBook->comments = $columns[12]!=null ? $columns[12] : '-' ;
                     $newBook->is_confirmed = $columns[5] == 1 ? 1 : 0 ;
-                    $newBook->created_at = Carbon::createFromFormat('Y-m-d H:i:s.u',$columns[1]);
+                    $newBook->created_at = Carbon::createFromFormat('Y-m-d H:i:s.u', $columns[1]);
 
-                    if(isset($columns[17])){
-                        switch($columns[17]){
+                    if (isset($columns[17])) {
+                        switch ($columns[17]) {
                             case 3:
                                 $newBook->dropzone_id = 3;
                                 break;
@@ -1173,7 +1256,7 @@ class Admin extends BaseController
                     } else {
                         $newBook->dropzone_id = 1;
                     }
-                    switch($columns[11]){
+                    switch ($columns[11]) {
                         case "Karla Osnaya":
                             $newBook->seller_id = 4;
                             break;
@@ -1183,7 +1266,6 @@ class Admin extends BaseController
                         case "Ursula Osnaya":
                         default:
                             $newBook->seller_id = 3;
-
                     }
 
                     $newBook->save();
@@ -1196,7 +1278,7 @@ class Admin extends BaseController
                     $c->email = ($columns[8]==null)? $newBook->code."-".str_random('5'): $columns[8];
                     $c->phone = ($columns[10]==null)? $newBook->code."-".str_random('5'): $columns[10];
 
-                    if($columns[15] == 1){
+                    if ($columns[15] == 1) {
                         $leader = true;
                     } else {
                         $leader = false;
@@ -1211,10 +1293,10 @@ class Admin extends BaseController
                             'has_price'=>$columns[4],
                             'has_deposit'=>0,
                             'clave_promo'=>$columns[14],
-                            'clave_budget'=>'NORMAL']);
-
+                        'clave_budget'=>'NORMAL']
+                    );
                 } else {
-                    $savedBook = Booking::where('code',$columns[0])->first();
+                    $savedBook = Booking::where('code', $columns[0])->first();
 
                     $c = new Customer();
 
@@ -1224,7 +1306,7 @@ class Admin extends BaseController
                     $c->email = ($columns[8]==null)? $savedBook->code."-".str_random('5'): $columns[8];
                     $c->phone = ($columns[10]==null)? $savedBook->code."-".str_random('5'): $columns[10];
 
-                    if($columns[15] == 1){
+                    if ($columns[15] == 1) {
                         $leader = true;
                     } else {
                         $leader = false;
@@ -1240,29 +1322,30 @@ class Admin extends BaseController
                             'has_deposit'=>0,
                             'clave_promo'=>$columns[14],
                             'clave_budget'=>''
-                        ]);
-
+                        ]
+                    );
                 }
             });
 
-            $lexer->parse($file->getPath().'/'.$file->getFilename(),$interpreter);
+            $lexer->parse($file->getPath().'/'.$file->getFilename(), $interpreter);
             return redirect()->back();
         } else {
-            Session::flash('alert-danger','No File Attached');
+            Session::flash('alert-danger', 'No File Attached');
             return redirect()->back();
         }
-
     }
 
     /**
      * Import Second Jumps
      */
-    public function getImportExcelSJ (){
+    public function getImportExcelSJ()
+    {
         return view('pages/admin/import-sj');
     }
-    public function postImportExcelSJ (Request $request) {
+    public function postImportExcelSJ(Request $request)
+    {
 
-        if($request->hasFile('database')){
+        if ($request->hasFile('database')) {
             $file = $request->file('database');
             $file = $request->file('database');
             //$file = $file->move(self::UPLOAD_PATH.'/csv-data','Data'.Carbon::now()->format('Ymd-H:i:s').'.'.$file->getClientOriginalExtension());
@@ -1296,34 +1379,34 @@ class Admin extends BaseController
             $column[12] = Notas
             */
 
-            $interpreter->addObserver(function(array $columns) {
+            $interpreter->addObserver(function (array $columns) {
 
-                $b = Booking::where('org_email','%'.$columns[10].'%')
-                                ->where('budget','SS')
-                                ->where('org_name',$columns[1])
+                $b = Booking::where('org_email', '%'.$columns[10].'%')
+                                ->where('budget', 'SS')
+                                ->where('org_name', $columns[1])
                                 ->first();
 
-                if($b==null){
-                    $dz = Dropzone::where('name','like','%'.$columns[0].'%')->first();
-                    if($dz==null){
-                        Session::flash('alert-danger','ERROR: Dropzone Not Found!');
+                if ($b==null) {
+                    $dz = Dropzone::where('name', 'like', '%'.$columns[0].'%')->first();
+                    if ($dz==null) {
+                        Session::flash('alert-danger', 'ERROR: Dropzone Not Found!');
                         return redirect()->back();
                     }
                     $jump = $dz->jumps()->first();
-                    if($jump==null){
-                        Session::flash('alert-danger','ERROR: Jump Type Not Found!');
+                    if ($jump==null) {
+                        Session::flash('alert-danger', 'ERROR: Jump Type Not Found!');
                         return redirect()->back();
                     }
 
                     $newBook = new Booking();
                     $newBook->code ='SS-'.str_random(5);
-                    $newBook->created_at = Carbon::createFromFormat('d/m/Y',$columns[2]);
-                    $newBook->jump_date = Carbon::createFromFormat('d/m/Y',$columns[3]);
+                    $newBook->created_at = Carbon::createFromFormat('d/m/Y', $columns[2]);
+                    $newBook->jump_date = Carbon::createFromFormat('d/m/Y', $columns[3]);
                     $newBook->jump_time = '08:00:00';
                     $newBook->budget = 'SS';
                     $newBook->is_confirmed = 2; // Crear usuario onlinebooking
                     $newBook->seller_id = 1;
-                    if($dz->getPromoActive()!=null){
+                    if ($dz->getPromoActive()!=null) {
                         $newBook->promo_id = $dz->getPromoActive()->id;
                     }
                     $newBook->is_pending = true;
@@ -1343,17 +1426,17 @@ class Admin extends BaseController
                     $c->phone_mobile = '123'.str_random(4);
 
                     $has_price = 0;
-                    switch($columns[7]){
+                    switch ($columns[7]) {
                         case '300':
                             $has_price = 2300;
                             break;
                         case '200':
                         default:
                             $has_price = 1800;
-
                     }
 
-                    $newBook->customers()->save($c,
+                    $newBook->customers()->save(
+                        $c,
                         [
                             'jump_id'=>$jump->id,
                             'multimedia_id'=>null,
@@ -1386,26 +1469,26 @@ class Admin extends BaseController
                                 ->subject($subject);
                         });*/
 
-                    Session::flash('alert-success','Booking #'.$newBook->code.' Successfully Created');
-                    return redirect()->route('dz',[$dz->id]);
-
+                    Session::flash('alert-success', 'Booking #'.$newBook->code.' Successfully Created');
+                    return redirect()->route('dz', [$dz->id]);
                 } else {
-                    Session::flash('alert-info','Second Jump for '.$b->org_name.' has already be registered. CODE: '.$b->code);
+                    Session::flash('alert-info', 'Second Jump for '.$b->org_name.' has already be registered. CODE: '.$b->code);
                 }
             });
-            $lexer->parse($file->getPath().'/'.$file->getFilename(),$interpreter);
+            $lexer->parse($file->getPath().'/'.$file->getFilename(), $interpreter);
             return redirect()->back();
         } else {
-            Session::flash('alert-danger','No File Attached');
+            Session::flash('alert-danger', 'No File Attached');
             return redirect()->back();
         }
-
     }
 
-    public function getSetSchedules () {
+    public function getSetSchedules()
+    {
         return view('pages/admin/setSchedules');
     }
-    public function postSetSchedules (Request $request) {
+    public function postSetSchedules(Request $request)
+    {
 
         $this->validate($request, [
             'inputDz' => 'required',
@@ -1422,9 +1505,9 @@ class Admin extends BaseController
         $places = $request->get('inputPlaces');
 
         $max = $hourIni->diffInHours($hourEnd);
-        for($i = 0 ; $i<=$max ;$i++){
-            $s = $this->isScheduleDayHour($day,$hourIni,$places);
-            if($s==null){
+        for ($i = 0; $i<=$max; $i++) {
+            $s = $this->isScheduleDayHour($day, $hourIni, $places);
+            if ($s==null) {
                 $snew = new Schedule();
                 $snew->hour = $hourIni;
                 $snew->description = $dz->description;
@@ -1434,8 +1517,8 @@ class Admin extends BaseController
                 $snew->save();
 
                 $dz->schedules()->attach($snew);
-            }else{
-                if($dz->schedules()->where('id',$s->id)->first()!=null){
+            } else {
+                if ($dz->schedules()->where('id', $s->id)->first()!=null) {
                     // Do Something?
                 } else {
                     $dz->schedules()->attach($s);
@@ -1445,14 +1528,16 @@ class Admin extends BaseController
         }
 
 
-        Session::flash('alert-success', 'Schedules for Drop Zone '.$dz->name.' Updated Successfully!' );
+        Session::flash('alert-success', 'Schedules for Drop Zone '.$dz->name.' Updated Successfully!');
         return redirect()->back();
     }
 
-    public function setExceptionsGet () {
+    public function setExceptionsGet()
+    {
         return view('pages/admin/setExceptions');
     }
-    public function setExceptionsPost (Request $request) {
+    public function setExceptionsPost(Request $request)
+    {
 
         $this->validate($request, [
             'inputDz' => 'required',
@@ -1463,7 +1548,7 @@ class Admin extends BaseController
         ]);
 
         $dz = Dropzone::find($request->get('inputDz'));
-        if($dz==null){
+        if ($dz==null) {
             return redirect()->back();
         }
 
@@ -1474,9 +1559,9 @@ class Admin extends BaseController
 
         $max = $dateStarts->diffInDays($dateEnds);
 
-        for($i = 0 ; $i<=$max ;$i++){
-            $s = $this->isExceptionDateHour($dateStarts,$hour,$places);
-            if($s==null){
+        for ($i = 0; $i<=$max; $i++) {
+            $s = $this->isExceptionDateHour($dateStarts, $hour, $places);
+            if ($s==null) {
                 $snew = new Exception();
                 $snew->hour = $hour->format('H:i:s');
                 $snew->description = $dz->description;
@@ -1486,8 +1571,8 @@ class Admin extends BaseController
                 $snew->save();
 
                 $dz->exceptions()->attach($snew);
-            }else{
-                if($dz->exceptions()->where('id',$s->id)->first()!=null){
+            } else {
+                if ($dz->exceptions()->where('id', $s->id)->first()!=null) {
                     // Do Something?
                 } else {
                     $dz->exceptions()->attach($s);
@@ -1497,44 +1582,49 @@ class Admin extends BaseController
         }
 
 
-        Session::flash('alert-success', 'Schedules for Drop Zone '.$dz->name.' Updated Successfully!' );
+        Session::flash('alert-success', 'Schedules for Drop Zone '.$dz->name.' Updated Successfully!');
         return redirect()->back();
     }
 
-    public function isScheduleDayHour ($day, $hour, $capacity){
-        if($day!=null and $hour!=null){
-            $s = Schedule::where('day_week',$day)->where('hour',$hour)->where('capacity', $capacity)->first();
-            if($s==null)
+    public function isScheduleDayHour($day, $hour, $capacity)
+    {
+        if ($day!=null and $hour!=null) {
+            $s = Schedule::where('day_week', $day)->where('hour', $hour)->where('capacity', $capacity)->first();
+            if ($s==null) {
                 return null;
+            }
             return $s;
         }
     }
 
-    public function isExceptionDateHour ($date, $hour, $capacity) {
-        if($date!=null and $hour!=null and $capacity!=null){
-            $e = Exception::where('date',$date)->where('hour',$hour)->where('capacity',$capacity)->first();
-            if($e==null)
+    public function isExceptionDateHour($date, $hour, $capacity)
+    {
+        if ($date!=null and $hour!=null and $capacity!=null) {
+            $e = Exception::where('date', $date)->where('hour', $hour)->where('capacity', $capacity)->first();
+            if ($e==null) {
                 return null;
+            }
             return $e;
-
         }
     }
 
-    public function getScheduleDayHour ($day, $hour, $capacity){
-        if($day!=null and $hour!=null and $capacity!=null){
-            $s = Schedule::where('day_week',$day)->where('hour',$hour)->where('capacity', $capacity)->first();
+    public function getScheduleDayHour($day, $hour, $capacity)
+    {
+        if ($day!=null and $hour!=null and $capacity!=null) {
+            $s = Schedule::where('day_week', $day)->where('hour', $hour)->where('capacity', $capacity)->first();
             return $s;
         }
         return null;
     }
 
-    public function setOrganizerData (){
+    public function setOrganizerData()
+    {
         $string = '';
         Booking::chunk(100, function ($bookings) use ($string) {
-            foreach ($bookings as $b){
+            foreach ($bookings as $b) {
                 $string .= $b->code;
                 $leader = $b->getLeader();
-                if($leader!=null){
+                if ($leader!=null) {
                     $b->org_name = $leader->first_name.' '.$leader->last_name;
                     $b->org_email = $leader->email;
                     $b->org_phone = $leader->phone;
@@ -1543,18 +1633,19 @@ class Admin extends BaseController
             }
         });
 
-        Session::flash('alert-danger','ORGANIZER DATA UPDATED!');
+        Session::flash('alert-danger', 'ORGANIZER DATA UPDATED!');
         return redirect()->back();
     }
 
     /*
      * Check Divers
      */
-    public function checkDiverMain () {
+    public function checkDiverMain()
+    {
         $dz = Dropzone::find(1);
-        $divers = Booking::where('jump_date','2030-05-07')
-                    ->where('budget','DIVER')
-                    ->orWhere('budget','STAFF')
+        $divers = Booking::where('jump_date', '2030-05-07')
+                    ->where('budget', 'DIVER')
+                    ->orWhere('budget', 'STAFF')
                     ->get();
 
         return view('pages/admin/checkDivers/main')
@@ -1562,10 +1653,11 @@ class Admin extends BaseController
         ->with('bookings', $divers);
     }
 
-    public function checkDiverInfo (Request $request, $code){
-        $b = Booking::where('code',$code)->first();
-        if($b == null ) {
-            Session::flash('alert-danger','No Such Diver');
+    public function checkDiverInfo(Request $request, $code)
+    {
+        $b = Booking::where('code', $code)->first();
+        if ($b == null) {
+            Session::flash('alert-danger', 'No Such Diver');
             return redirect()->back();
         }
 
@@ -1573,10 +1665,11 @@ class Admin extends BaseController
                     ->with('b', $b);
     }
 
-    public function checkDiverAdd ( Request $request, $code ) {
-        $b = Booking::where('code',$code)->first();
-        if($b == null && ($b->budget == 'STAFF' || $b->budget == 'DIVER') ) {
-            Session::flash('alert-danger','No Such Diver');
+    public function checkDiverAdd(Request $request, $code)
+    {
+        $b = Booking::where('code', $code)->first();
+        if ($b == null && ($b->budget == 'STAFF' || $b->budget == 'DIVER')) {
+            Session::flash('alert-danger', 'No Such Diver');
             return redirect()->back();
         }
 
@@ -1591,53 +1684,57 @@ class Admin extends BaseController
         $p->is_verified = true;
         $p->save();
         
-        Session::flash('alert-success','Ticket Added To Diver');
+        Session::flash('alert-success', 'Ticket Added To Diver');
         return redirect()->back();
     }
 
-    public function checkDiverRemove ( Request $request, $code ) {
-        $b = Booking::where('code',$code)->first();
-        if($b == null && ($b->budget == 'STAFF' || $b->budget == 'DIVER') ) {
-            Session::flash('alert-danger','No Such Diver');
+    public function checkDiverRemove(Request $request, $code)
+    {
+        $b = Booking::where('code', $code)->first();
+        if ($b == null && ($b->budget == 'STAFF' || $b->budget == 'DIVER')) {
+            Session::flash('alert-danger', 'No Such Diver');
             return redirect()->back();
         }
 
         $p = Payment::find($request->get('invite'));
 
-        if( $p!=null ){
+        if ($p!=null) {
             $p->type = 'REDENCION';
             $p->concept = 'REDENCION Promo INVITA AMIGOS';
 
             $p->update();
-            Session::flash('alert-success','Ticket Redemeed');
+            Session::flash('alert-success', 'Ticket Redemeed');
             return redirect()->back();
         } else {
-            Session::flash('alert-danger','Error');
+            Session::flash('alert-danger', 'Error');
             return redirect()->back();
         }
-        Session::flash('alert-success','Ticket Redemeed');
+        Session::flash('alert-success', 'Ticket Redemeed');
         return redirect()->back();
     }
 
-    public function reSendSJMail (Request $request, $code){
+    public function reSendSJMail(Request $request, $code)
+    {
         
-        $secondJump = Booking::where('code',$code)->first();
-        if($secondJump == null && ($secondJump->budget == 'STAFF' || $secondJump->budget == 'DIVER') ) {
-            Session::flash('alert-danger','No Such Diver');
+        $secondJump = Booking::where('code', $code)->first();
+        if ($secondJump == null && ($secondJump->budget == 'STAFF' || $secondJump->budget == 'DIVER')) {
+            Session::flash('alert-danger', 'No Such Diver');
             return redirect()->back();
         }
 
         $subject = 'Registro de '.$secondJump->org_name.' en '.$secondJump->dropzone->name;
 
-        Mail::send('mail/associate_notification',
-        array('b' => $secondJump),
-        function ($m) use($secondJump,$subject) {
-            $m->to($secondJump->org_email,$secondJump->org_name)
-                ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
+        Mail::send(
+            'mail/associate_notification',
+            array('b' => $secondJump),
+            function ($m) use ($secondJump, $subject) {
+                $m->to($secondJump->org_email, $secondJump->org_name)
+                ->bcc('info@skydivecuautla.com', 'info@skydivecuautla.com')
                 ->subject($subject);
-        });
+            }
+        );
 
-        Session::flash('alert-success','Email Re-Sent to '.$secondJump->org_name);
+        Session::flash('alert-success', 'Email Re-Sent to '.$secondJump->org_name);
         return redirect()->back();
     }
 
@@ -1645,32 +1742,39 @@ class Admin extends BaseController
     /*
      * Download File Users
      */
-    public function downloadFilesDate ($iDz, $date) {
-        if(!$iDz) return redirect()->route('home');
-        if(!$date) return redirect()->route('home');
+    public function downloadFilesDate($iDz, $date)
+    {
+        if (!$iDz) {
+            return redirect()->route('home');
+        }
+        if (!$date) {
+            return redirect()->route('home');
+        }
 
         $dropzone = Dropzone::find($iDz);
-        if($dropzone==null) return redirect()->route('home');
+        if ($dropzone==null) {
+            return redirect()->route('home');
+        }
 
         $myDate = Carbon::parse($date);
-        $bookings = $dropzone->bookings()->where('jump_date',$myDate)->orderBy('jump_time')->get();
+        $bookings = $dropzone->bookings()->where('jump_date', $myDate)->orderBy('jump_time')->get();
 
         return view('pages/admin/bookings/byDate')
-            ->with('dz',$dropzone)
-            ->with('bookings',$bookings)
+            ->with('dz', $dropzone)
+            ->with('bookings', $bookings)
             ->with('date', $date);
     }
 
     /*
      * Frequent Client Main
      */
-    public function checkFrequentMain () {
-        $divers = Booking::where('jump_date','2030-05-07')
-            ->where('budget','FREQUENT')
+    public function checkFrequentMain()
+    {
+        $divers = Booking::where('jump_date', '2030-05-07')
+            ->where('budget', 'FREQUENT')
             ->get();
 
         return view('pages/admin/checkFrequents/main')
             ->with('bookings', $divers);
     }
-    
 }

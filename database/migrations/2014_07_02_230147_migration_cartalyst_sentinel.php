@@ -1,4 +1,5 @@
 <?php
+namespace migrations;
 
 /**
  * Part of the Sentinel package.
@@ -40,7 +41,6 @@ class MigrationCartalystSentinel extends Migration
             $table->softDeletes();
 
             $table->engine = 'InnoDB';
-
         });
 
         Schema::create('persistences', function (Blueprint $table) {

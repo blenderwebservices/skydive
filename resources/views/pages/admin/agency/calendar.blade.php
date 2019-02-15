@@ -96,13 +96,13 @@
 
     </style>
     <?php
-        if($dz->id==1){
-            $minDate = 3;
-        } else if($dz->id==2) {
-            $minDate = 3;
-        } else {
-            $minDate = 0;
-        }
+    if ($dz->id==1) {
+        $minDate = 3;
+    } else if ($dz->id==2) {
+        $minDate = 3;
+    } else {
+        $minDate = 0;
+    }
     ?>
     <script>
         $.datepicker.setDefaults( $.datepicker.regional[ "es" ] );

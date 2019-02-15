@@ -15,9 +15,10 @@ class Offer extends Model
         'code','description','type','price'
     ];
 
-    public function bookings () {
+    public function bookings()
+    {
         return $this->belongsToMany('App\Dropzone')
             ->withTimestamps()
-            ->withPivot('is_enabled','has_price');
+            ->withPivot('is_enabled', 'has_price');
     }
 }

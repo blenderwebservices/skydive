@@ -1,4 +1,4 @@
-<?php 
+<?php
 use \Cartalyst\Sentinel\Laravel\Facades\Sentinel;
 ?>
 

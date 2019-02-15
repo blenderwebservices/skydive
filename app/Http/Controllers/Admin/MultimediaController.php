@@ -9,7 +9,6 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Session;
 
-
 const MUL = 'pages/admin/multimedia/';
 
 class MultimediaController extends Controller
@@ -21,7 +20,7 @@ class MultimediaController extends Controller
      */
     public function index()
     {
-        return view(MUL.'index')->with('mul',Multimedia::all());
+        return view(MUL.'index')->with('mul', Multimedia::all());
     }
 
     /**
@@ -42,7 +41,7 @@ class MultimediaController extends Controller
      */
     public function store(Request $request)
     {
-        $this->validate($request,[
+        $this->validate($request, [
             'description' => 'required|max:255',
             'name' => 'required|max:255|unique:multimedia',
             'price' => 'required|numeric',
@@ -50,7 +49,7 @@ class MultimediaController extends Controller
 
         $mul = Multimedia::create($request->all());
 
-        if($mul==null){
+        if ($mul==null) {
             Session::flash('alert-danger', 'Error: Could not Create Multimedia');
             return redirect()->route('multimedia.create');
         }
@@ -66,7 +65,6 @@ class MultimediaController extends Controller
      */
     public function show($id)
     {
-
     }
 
     /**
@@ -78,11 +76,11 @@ class MultimediaController extends Controller
     public function edit($id)
     {
         $m = Multimedia::find($id);
-        if($m==null){
+        if ($m==null) {
             Session::flash('alert-warning', 'Error: Multimedia Package not Found');
             return redirect()->route('multimedia.index');
         }
-        return view(MUL.'edit')->with('m',$m);
+        return view(MUL.'edit')->with('m', $m);
     }
 
     /**
@@ -95,12 +93,12 @@ class MultimediaController extends Controller
     public function update(Request $request, $id)
     {
         $m = Multimedia::find($id);
-        if($m==null){
+        if ($m==null) {
             Session::flash('alert-warning', 'Error: Multimedia Package not Found');
             return redirect()->route('multimedia.index');
         }
 
-        $this->validate($request,[
+        $this->validate($request, [
             'description' => 'required|max:255',
             'name' => 'required|max:255',
             'price' => 'required|numeric',
@@ -112,13 +110,12 @@ class MultimediaController extends Controller
 
         $m->update();
 
-        if($m==null){
+        if ($m==null) {
             Session::flash('alert-danger', 'Error: Could not Update Multimedia Package');
             return redirect()->route('multimedia.create');
         }
         Session::flash('alert-success', 'Multimedia Package Updated Successfully');
-        return redirect()->route('multimedia.edit',[$m->id]);
-
+        return redirect()->route('multimedia.edit', [$m->id]);
     }
 
     /**
@@ -130,7 +127,7 @@ class MultimediaController extends Controller
     public function destroy($id)
     {
         $m = Multimedia::find($id);
-        if($m==null){
+        if ($m==null) {
             Session::flash('alert-warning', 'Error: Multimedia Package not Found');
             return redirect()->route('multimedia.index');
         }

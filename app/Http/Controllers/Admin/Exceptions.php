@@ -19,7 +19,7 @@ class Exceptions extends Controller
      */
     public function index()
     {
-        return view(EXCE.'index')->with('schedules',Exception::all());
+        return view(EXCE.'index')->with('schedules', Exception::all());
     }
 
     /**
@@ -40,7 +40,7 @@ class Exceptions extends Controller
      */
     public function store(Request $request)
     {
-        $this->validate($request,[
+        $this->validate($request, [
             'description' => 'max:255',
             'hour' => 'required|max:255',
             'date' => 'required|max:255',
@@ -79,12 +79,12 @@ class Exceptions extends Controller
     public function edit($id)
     {
         $s = Exception::find($id);
-        if($s==null){
+        if ($s==null) {
             Session::flash('alert-warning', 'Exception ID not found');
             return redirect()->route('exception.index');
         }
         return view(EXCE.'edit')
-            ->with('s',$s);
+            ->with('s', $s);
     }
 
     /**
@@ -97,11 +97,11 @@ class Exceptions extends Controller
     public function update(Request $request, $id)
     {
         $s = Exception::find($id);
-        if($s==null){
+        if ($s==null) {
             Session::flash('alert-warning', 'Exception ID not found');
             return redirect()->route('exceptions.index');
         }
-        $this->validate($request,[
+        $this->validate($request, [
             'description' => 'max:255',
             'hour' => 'required|max:255',
             'date' => 'required|max:255',
@@ -116,7 +116,7 @@ class Exceptions extends Controller
         $s->update();
 
         Session::flash('alert-success', 'Exception Updated Successfully');
-        return redirect()->route('exceptions.edit',[$s->id]);
+        return redirect()->route('exceptions.edit', [$s->id]);
     }
 
     /**
@@ -128,12 +128,12 @@ class Exceptions extends Controller
     public function destroy($id)
     {
         $s = Exception::find($id);
-        if($s == null){
+        if ($s == null) {
             Session::flash('alert-warning', 'Exception ID not found');
             return redirect()->route('exceptions.index');
         }
 
-        if($s->dropzones->count()>0){
+        if ($s->dropzones->count()>0) {
             Session::flash('alert-danger', 'Error. Exception Associated to one or more dropzones');
             return redirect()->route('exceptions.index');
         }

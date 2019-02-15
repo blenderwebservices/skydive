@@ -20,7 +20,7 @@ class PromotionController extends Controller
      */
     public function index()
     {
-        return view(VIEW_PATH.'index')->with('promos',Promotion::all());
+        return view(VIEW_PATH.'index')->with('promos', Promotion::all());
     }
 
     /**
@@ -54,7 +54,7 @@ class PromotionController extends Controller
 
         $promo = Promotion::create($request->all());
 
-        if($promo==null){
+        if ($promo==null) {
             Session::flash('alert-warning', 'Error: Could Not Create Role');
             return  redirect()->route('roles.create');
         }
@@ -82,7 +82,7 @@ class PromotionController extends Controller
     public function edit($id)
     {
         $role = Promotion::find($id);
-        if($role==null){
+        if ($role==null) {
             Session::flash('alert-warning', 'Error: Could Not Find Promotion');
             return redirect()->route('promotions.index');
         }
@@ -101,7 +101,7 @@ class PromotionController extends Controller
     public function update(Request $request, $id)
     {
         $pro = Promotion::find($id);
-        if($pro==null){
+        if ($pro==null) {
             Session::flash('alert-warning', 'Error: Could Not Find Promotion');
             return redirect()->route('promotions.index');
         }
@@ -126,7 +126,7 @@ class PromotionController extends Controller
         $pro->update();
 
         Session::flash('alert-success', 'Role Updated Successfully');
-        return  redirect()->route('promotions.edit',[$id]);
+        return  redirect()->route('promotions.edit', [$id]);
     }
 
     /**
@@ -140,9 +140,10 @@ class PromotionController extends Controller
         //
     }
 
-    public function activate (Request $request, $id){
+    public function activate(Request $request, $id)
+    {
         $pro = Promotion::find($id);
-        if($pro==null){
+        if ($pro==null) {
             Session::flash('alert-warning', 'Error: Could Not Find Promotion');
             return redirect()->route('promotions.index');
         }
@@ -150,9 +151,10 @@ class PromotionController extends Controller
         $pro->update();
         return redirect()->route('promotions.index');
     }
-    public function deactivate (Request $request, $id){
+    public function deactivate(Request $request, $id)
+    {
         $pro = Promotion::find($id);
-        if($pro==null){
+        if ($pro==null) {
             Session::flash('alert-warning', 'Error: Could Not Find Promotion');
             return redirect()->route('promotions.index');
         }

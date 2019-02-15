@@ -40,7 +40,9 @@ class ChannelWriter
         'emergency' => Logger::EMERGENCY,
     ];
 
-    public function __construct() {}
+    public function __construct()
+    {
+    }
 
     /**
      * Write to log based on the given channel and log level set
@@ -53,12 +55,12 @@ class ChannelWriter
     public function writeLog($channel, $level, $message, array $context = [])
     {
         //check channel exist
-        if( !in_array($channel, array_keys($this->channels)) ){
+        if (!in_array($channel, array_keys($this->channels))) {
             throw new InvalidArgumentException('Invalid channel used.');
         }
 
         //lazy load logger
-        if( !isset($this->channels[$channel]['_instance']) ){
+        if (!isset($this->channels[$channel]['_instance'])) {
             //create instance
             $this->channels[$channel]['_instance'] = new Logger($channel);
             //add custom handler
@@ -75,18 +77,19 @@ class ChannelWriter
         $this->channels[$channel]['_instance']->{$level}($message, $context);
     }
 
-    public function write($channel, $message, array $context = []){
+    public function write($channel, $message, array $context = [])
+    {
         //get method name for the associated level
-        $level = array_flip( $this->levels )[$this->channels[$channel]['level']];
+        $level = array_flip($this->levels)[$this->channels[$channel]['level']];
         //write to log
         $this->writeLog($channel, $level, $message, $context);
     }
 
     //alert('event','Message');
-    function __call($func, $params){
-        if(in_array($func, array_keys($this->levels))){
+    public function __call($func, $params)
+    {
+        if (in_array($func, array_keys($this->levels))) {
             return $this->writeLog($params[0], $func, $params[1]);
         }
     }
-
 }

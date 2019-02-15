@@ -1,0 +1,69 @@
+version: 2
+jobs:
+  build-and-test:
+    working_directory: ~/skd-laravel-app
+    docker:
+      - image: circleci/php:7.1-jessie-node-browsers
+    steps:
+      - checkout
+
+      - run:
+          command: |-
+            echo "TRIGGERER: ${CIRCLE_USERNAME}"
+            echo "BUILD_NUMBER: ${CIRCLE_BUILD_NUM}"
+            echo "BUILD_URL: ${CIRCLE_BUILD_URL}"
+            echo "BRANCH: ${CIRCLE_BRANCH}"
+            echo "RUNNING JOB: ${CIRCLE_JOB}"
+            echo "JOB PARALLELISM: ${CIRCLE_NODE_TOTAL}"
+            echo "CIRCLE_REPOSITORY_URL: ${CIRCLE_REPOSITORY_URL}"
+          name: Show some of the CircleCI runtime env vars
+
+      - run:
+          command: |-
+            echo "uname:" $(uname -a)
+            echo "arch:" $(arch)
+          name: Show system information
+
+      - run: sudo apt update && sudo apt install zlib1g-dev libsqlite3-dev libpng-dev
+      
+      - run:
+          name: Install PHP Extensions
+          command: |-
+            sudo docker-php-ext-install gd
+            sudo docker-php-ext-install zip
+
+      - restore_cache:
+          keys:
+          # "composer.lock" can be used if it is committed to the repo
+          - v1-dependencies-{{ checksum "composer.json" }}
+          # fallback to using the latest cache if no exact match is found
+          - v1-dependencies-
+      
+      - run: composer install -n --prefer-dist
+
+      - save_cache:
+          key: composer-v1-{{ checksum "composer.lock" }}
+          paths:
+            - vendor
+
+      - run:
+          name: CheckLinting in App Folder
+          command: vendor/bin/phpcs --extensions=php --warning-severity=0 --report=full --standard=PSR2 app
+
+      - run:
+          name: CheckLinting in Config Folder
+          command: vendor/bin/phpcs --extensions=php --warning-severity=0 --report=full --standard=PSR2 config
+
+      - run:
+          name: CheckLinting in Database Folder
+          command: vendor/bin/phpcs --extensions=php --warning-severity=0 --report=full --standard=PSR2 database
+
+      - run:
+          name: Check Linting in Resources Folder
+          command: vendor/bin/phpcs --extensions=php --warning-severity=0 --report=full --standard=PSR2 resources
+
+workflows:
+  Skydive Cuautla Test:
+    jobs:
+    - build-and-test
+  version: 2

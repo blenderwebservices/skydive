@@ -172,7 +172,7 @@
 
         <div class="t-center">
             <p>________________________________</p>
-            <p>Firma de Conformidad <strong>{{ $c->Fullname() }}</strong></p>
+            <p>Firma de Conformidad <strong>{{ $c->FullName() }}</strong></p>
         </div>
         <div class="page-break"></div>
     @endforeach

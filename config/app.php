@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'env' => env('APP_ENV','development'),
+    'env' => env('APP_ENV', 'development'),
 
     /*
     |--------------------------------------------------------------------------
@@ -26,7 +26,7 @@ return [
     |
     */
 
-    'debug' => env('APP_DEBUG',true),
+    'debug' => env('APP_DEBUG', true),
 
     /*
     |--------------------------------------------------------------------------
@@ -91,7 +91,7 @@ return [
     |
     */
 
-    'key' => env('APP_KEY','base64:EzQJGdPdk8y/yDerpGa3hE9SnMAVaBYKGJFCXoZBO2Q='),
+    'key' => env('APP_KEY', 'base64:EzQJGdPdk8y/yDerpGa3hE9SnMAVaBYKGJFCXoZBO2Q='),
 
     'cipher' => 'AES-256-CBC',
 

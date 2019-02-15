@@ -21,7 +21,7 @@ class Jumps extends Controller
     public function index()
     {
         return view(JUMP.'index')
-            ->with('jumps',Jump::all());
+            ->with('jumps', Jump::all());
     }
 
     /**
@@ -42,7 +42,7 @@ class Jumps extends Controller
      */
     public function store(Request $request)
     {
-        $this->validate($request,[
+        $this->validate($request, [
             'description' => 'required|max:255',
             'type' => 'required|max:255',
             'altitude' => 'required|max:255',
@@ -51,7 +51,7 @@ class Jumps extends Controller
 
         $jump = Jump::create($request->all());
 
-        if($jump==null){
+        if ($jump==null) {
             Session::flash('alert-danger', 'Error: Could not Create Jump');
             return redirect()->route('jumps.create');
         }
@@ -79,11 +79,11 @@ class Jumps extends Controller
     public function edit($id)
     {
         $j = Jump::find($id);
-        if($j==null){
+        if ($j==null) {
             Session::flash('alert-warning', 'Error: Jump Type Does Not Exist');
             return redirect()->route('jumps.index');
         }
-        return view(JUMP.'edit')->with('jump',$j);
+        return view(JUMP.'edit')->with('jump', $j);
     }
 
     /**
@@ -96,12 +96,12 @@ class Jumps extends Controller
     public function update(Request $request, $id)
     {
         $j = Jump::find($id);
-        if($j==null){
+        if ($j==null) {
             Session::flash('alert-warning', 'Error: Jump Type Does Not Exist');
             return redirect()->route('jumps.index');
         }
 
-        $this->validate($request,[
+        $this->validate($request, [
             'description' => 'required|max:255',
             'type' => 'required|max:255',
             'altitude' => 'required|max:255',
@@ -127,7 +127,7 @@ class Jumps extends Controller
     public function destroy($id)
     {
         $j = Jump::find($id);
-        if($j==null){
+        if ($j==null) {
             Session::flash('alert-warning', 'Error: Jump Type Does Not Exist');
             return redirect()->route('jumps.index');
         }

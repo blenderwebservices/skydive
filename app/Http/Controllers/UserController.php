@@ -40,12 +40,13 @@ class UserController extends BaseController
     public function store(Request $request)
     {
 
-        $validator = Validator::make($request->all(),
+        $validator = Validator::make(
+            $request->all(),
             ['email' => 'required|max:255',
                 'password' => 'required',
                 'first_name' => 'required',
                 'last_name' => 'required',]
-            );
+        );
 
         if ($validator->fails()) {
             return redirect()->back()
@@ -55,7 +56,7 @@ class UserController extends BaseController
 
         $user = Sentinel::registerAndActivate(Input::all());
 
-        if($user){
+        if ($user) {
             Sentinel::login($user);
             return redirect()->route('home');
         } else {

@@ -58,8 +58,8 @@
                                     <br>
                                     <span style="color: red;">( Max. {{ $sc->capacity-$dz->getBookingsPaxHours($date,$sc->hour) }} )</span></label>
                                     <select name="people" class="form-control" required="required">
-                                        <?php 
-                                        $max = $sc->capacity-$dz->getBookingsPaxHours($date,$sc->hour);
+                                        <?php
+                                        $max = $sc->capacity-$dz->getBookingsPaxHours($date, $sc->hour);
                                         $limit = ($max >= 4) ? 4 : $max;
                                         ?>
                                         @for($i = 1; $i <= $limit ; $i++ )

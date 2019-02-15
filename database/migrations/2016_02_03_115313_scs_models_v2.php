@@ -1,4 +1,5 @@
 <?php
+namespace migrations;
 
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -69,8 +70,6 @@ class ScsModelsV2 extends Migration
             $table->engine = 'InnoDB';
             $table->primary(['dropzone_id', 'exception_id']);
         });
-
-
     }
 
 

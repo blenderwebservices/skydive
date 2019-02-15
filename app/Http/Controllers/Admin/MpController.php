@@ -20,11 +20,11 @@ class MpController extends Controller
     {
         require_once base_path('vendor/mercadopago/sdk/lib/mercadopago.php');
         $this->_api_context = new \MP(
-                                    'APP_USR-5362752873498941-101315-7cc3466f96c5c19ee1580a39efe0c944__LD_LB__-62988176' //Access Token
-                                );
+            'APP_USR-5362752873498941-101315-7cc3466f96c5c19ee1580a39efe0c944__LD_LB__-62988176' //Access Token
+        );
     }
 
-    public function test ()
+    public function test()
     {
         $preference_data = array (
             "items" => array (
@@ -40,7 +40,7 @@ class MpController extends Controller
         return redirect()->to($preference['response']['sandbox_init_point']);
     }
 
-    public function sendPaymentRequest (Request $request,$id,$desc,$qty,$price)
+    public function sendPaymentRequest(Request $request, $id, $desc, $qty, $price)
     {
         if ($request->session()->get('code')!=null and $id==$request->session()->get('code')) {
             $dz = Dropzone::find($request->session()->get('dropzone'));
@@ -56,7 +56,7 @@ class MpController extends Controller
 
             $dz->bookings()->save($b);
 
-            Session::put('current_booking_id',$b->id);
+            Session::put('current_booking_id', $b->id);
 
             $b->code = $b->id.$b->code;
             $b->update();
@@ -69,7 +69,7 @@ class MpController extends Controller
             $c->phone = $request->session()->get('org_phone');
             $c->phone_work = '123'.str_random(4);
             $c->phone_mobile = '123'.str_random(4);
-            $b->customers()->save($c,['jump_id'=>$request->session()->get('jump_id'),'multimedia_id'=>null,'is_leader'=>true, 'has_jumped'=>false]);
+            $b->customers()->save($c, ['jump_id'=>$request->session()->get('jump_id'),'multimedia_id'=>null,'is_leader'=>true, 'has_jumped'=>false]);
 
             $b->org_name = $c->first_name.' '.$c->last_name;
             $b->org_email = $c->email;
@@ -77,8 +77,8 @@ class MpController extends Controller
             $b->update();
 
             $max = $request->session()->get('people');
-            if($max>1){
-                for($i=2;$i<=$max;$i++){
+            if ($max>1) {
+                for ($i=2; $i<=$max; $i++) {
                     $c = new Customer();
 
                     $c->first_name = 'Jumper #'.$i;
@@ -87,7 +87,7 @@ class MpController extends Controller
                     $c->phone = '123'.str_random(4);
                     $c->phone_work = '123'.str_random(4);
                     $c->phone_mobile = '123'.str_random(4);
-                    $b->customers()->save($c,['jump_id'=>$request->session()->get('jump_id'),'multimedia_id'=>null,'is_leader'=>false, 'has_jumped'=>false]);
+                    $b->customers()->save($c, ['jump_id'=>$request->session()->get('jump_id'),'multimedia_id'=>null,'is_leader'=>false, 'has_jumped'=>false]);
                 }
             }
 
@@ -96,15 +96,16 @@ class MpController extends Controller
             Mail::send(
                 'mail.'.$locale.'.online_booking',
                 array('booking'=>$b),
-                function ($m) use($b) {
-                    $m->to($b->getLeader()->email,$b->getLeader()->email)
-                        ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
+                function ($m) use ($b) {
+                    $m->to($b->getLeader()->email, $b->getLeader()->email)
+                        ->bcc('info@skydivecuautla.com', 'info@skydivecuautla.com')
                         ->subject($b->dropzone->description.' '.$b->getLeader()->first_name.' '.$b->getLeader()->last_name);
-                });
+                }
+            );
         } else {
-            $b = Booking::where('code',$id)->first();
-            if($b==null) {
-                Session::flash('alert-danger','Error. Reservación no encontrada');
+            $b = Booking::where('code', $id)->first();
+            if ($b==null) {
+                Session::flash('alert-danger', 'Error. Reservación no encontrada');
                 return redirect()->back();
             }
         }
@@ -135,16 +136,16 @@ class MpController extends Controller
     }
 
 
-    public function receivePayment (Request $request)
+    public function receivePayment(Request $request)
     {
         if (($request->get('id')==null and $request->get('topic')==null) or !ctype_digit($request->get('id'))) {
             return response(400);
         }
 
-        if($request->get('topic') == 'payment'){
+        if ($request->get('topic') == 'payment') {
             $payment_info = $this->_api_context->get("/collections/notifications/" . $request->get('id'));
             $merchant_order_info = $this->_api_context->get("/merchant_orders/" . $payment_info["response"]["collection"]["merchant_order_id"]);
-        } else if($request->get('topic') == 'merchant_order'){
+        } else if ($request->get('topic') == 'merchant_order') {
             $merchant_order_info = $this->_api_context->get("/merchant_orders/" . $request->get('id'));
         }
 
@@ -152,15 +153,15 @@ class MpController extends Controller
             // If the payment's transaction amount is equal (or bigger) than the merchant_order's amount you can release your items
             $paid_amount = 0;
 
-            foreach ($merchant_order_info["response"]["payments"] as  $payment) {
-                if ($payment['status'] == 'approved'){
+            foreach ($merchant_order_info["response"]["payments"] as $payment) {
+                if ($payment['status'] == 'approved') {
                     $paid_amount += $payment['transaction_amount'];
                 }
             }
 
-            if($paid_amount >= $merchant_order_info["response"]["total_amount"]){
-                if(count($merchant_order_info["response"]["shipments"]) > 0) { // The merchant_order has shipments
-                    if($merchant_order_info["response"]["shipments"][0]["status"] == "ready_to_ship"){
+            if ($paid_amount >= $merchant_order_info["response"]["total_amount"]) {
+                if (count($merchant_order_info["response"]["shipments"]) > 0) { // The merchant_order has shipments
+                    if ($merchant_order_info["response"]["shipments"][0]["status"] == "ready_to_ship") {
                         print_r("Totally paid. Print the label and release your item.");
                     }
                 } else { // The merchant_order don't has any shipments
@@ -170,7 +171,5 @@ class MpController extends Controller
                 print_r("Not paid yet. Do not release your item.");
             }
         }
-
     }
-
 }

@@ -1,4 +1,5 @@
 <?php
+namespace migrations;
 
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -46,7 +47,6 @@ class CreateReferrals extends Migration
             $table->timestamps();
             $table->softDeletes();
         });
-
     }
 
     /**

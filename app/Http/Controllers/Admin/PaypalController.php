@@ -44,8 +44,6 @@ use PayPal\Rest\ApiContext;
 use phpDocumentor\Reflection\DocBlock\Tags\Return_;
 use ReCaptcha\ReCaptcha;
 
-
-
 define('CAPTCHA_SECRET', '6Le-miQTAAAAAJU4uA2IDxNICB7-a_z_t6bQKL2K');
 
 class PaypalController extends Controller
@@ -72,7 +70,6 @@ class PaypalController extends Controller
             'log.FileName' => storage_path() . '/logs/paypal.log',
             'log.LogLevel' => 'FINE'
         ));
-
     }
     /**
      * Display a listing of the resource.
@@ -80,7 +77,8 @@ class PaypalController extends Controller
      * @return \Illuminate\Http\Response
      */
 
-    public function select(){
+    public function select()
+    {
         return view('pages/booking/selection');
     }
     public function index()
@@ -93,37 +91,38 @@ class PaypalController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create(Request $request, $dz, $date, $hour) {
+    public function create(Request $request, $dz, $date, $hour)
+    {
         $week = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
         $cdate = Carbon::parse($date);
 
         $d = Dropzone::find($dz);
 
-        $ex = $d->exceptions()->where('date',$cdate)->where('hour',$hour)->first();
-        if($ex != null){
+        $ex = $d->exceptions()->where('date', $cdate)->where('hour', $hour)->first();
+        if ($ex != null) {
             $sc = $ex;
-        }else{
-            $sc = $d->schedules->where('day_week',$week[$cdate->dayOfWeek])->where('hour',$hour)->first();
+        } else {
+            $sc = $d->schedules->where('day_week', $week[$cdate->dayOfWeek])->where('hour', $hour)->first();
         }
 
-        if($d==null){
+        if ($d==null) {
             redirect()->back(302);
         }
-        if($sc==null){
+        if ($sc==null) {
             redirect()->back(302);
         }
-        if($request->session()->get('ref')!=null){
-            $ref = Booking::where('code',$request->session()->get('ref'))->first();
+        if ($request->session()->get('ref')!=null) {
+            $ref = Booking::where('code', $request->session()->get('ref'))->first();
             return view('pages/booking/booking_form')
-                ->with('ref',$ref)
-                ->with('dz',$d)
-                ->with('sc',$sc)
-                ->with('date',$cdate);
+                ->with('ref', $ref)
+                ->with('dz', $d)
+                ->with('sc', $sc)
+                ->with('date', $cdate);
         }
         return view('pages/booking/booking_form')
-            ->with('dz',$d)
-            ->with('sc',$sc)
-            ->with('date',$cdate);
+            ->with('dz', $d)
+            ->with('sc', $sc)
+            ->with('date', $cdate);
     }
 
     /**
@@ -136,11 +135,11 @@ class PaypalController extends Controller
     {
         Log::info('Method Store!!!>>>>>>>>');
         $dz=Dropzone::find($request->get('InputDz'));
-        if($dz==null){
-            Session::flash('alert-danger','Error. Zona de Salto no Encontrada');
+        if ($dz==null) {
+            Session::flash('alert-danger', 'Error. Zona de Salto no Encontrada');
             return redirect()->back();
         }
-        $this->validate($request,[
+        $this->validate($request, [
             'InputDz' => 'required',
             'InputName' => 'required',
             'InputLastname' => 'required',
@@ -165,13 +164,13 @@ class PaypalController extends Controller
         }
         */
         $dz = Dropzone::find($request->get('InputDz'));
-        if($dz==null){
-            Session::flash('alert-danger','Error. Dropzone not Found');
+        if ($dz==null) {
+            Session::flash('alert-danger', 'Error. Dropzone not Found');
             return redirect()->back()->with($request);
         }
         $j = Jump::find($request->get('InputJump'));
-        if($j==null){
-            Session::flash('alert-danger','Error. Jump Type not Found');
+        if ($j==null) {
+            Session::flash('alert-danger', 'Error. Jump Type not Found');
             return redirect()->back();
         }
 
@@ -187,11 +186,11 @@ class PaypalController extends Controller
             return redirect()->back();
         }*/
 
-        $sc = $dz->exceptions()->where('hour',$h)->where('date',$myDate)->first();
-        if($sc==null){
-            $sc = $dz->schedules()->where('hour',$h)->where('day_week',$days[$myDate->dayOfWeek])->first();
-            if($sc==null){
-                Session::flash('alert-danger','Error. Schedule not Found');
+        $sc = $dz->exceptions()->where('hour', $h)->where('date', $myDate)->first();
+        if ($sc==null) {
+            $sc = $dz->schedules()->where('hour', $h)->where('day_week', $days[$myDate->dayOfWeek])->first();
+            if ($sc==null) {
+                Session::flash('alert-danger', 'Error. Schedule not Found');
                 return redirect()->back();
             }
         }
@@ -199,70 +198,72 @@ class PaypalController extends Controller
         $date = Carbon::parse($request->get('InputDate'));
         $max = $request->get('InputPeople');
 
-        $request->session()->put('code',str_random(6));
-        $request->session()->put('dropzone',$dz->id);
-        $request->session()->put('jump_date',$date->format('d-m-Y'));
-        $request->session()->put('jump_time',$sc->hour);
-        $request->session()->put('budget','ONLINE BOOKING');
-        $request->session()->put('follow_date',$date->addDays(3));
-        $request->session()->put('comments',($request->get('InputComments')==null)? 'No Comments' : $request->get('InputComments'));
-        $request->session()->put('org_firstname',$request->get('InputName'));
-        $request->session()->put('org_lastname',$request->get('InputLastname'));
-        $request->session()->put('org_email',$request->get('InputEmail'));
-        $request->session()->put('org_phone',$request->get('InputPhone'));
-        $request->session()->put('org_payment',$request->get('InputPaymentOrg'));
-        $request->session()->put('people',$max);
-        $request->session()->put('jump_id',$j->id);
-        $request->session()->put('jump_price',($j->msi == true) ? $j->msi_price : $j->desired_price);
-        $request->session()->put('jump_deposit',$j->desired_deposit);
-        $request->session()->put('jump_total',$j->desired_deposit*$max);
+        $request->session()->put('code', str_random(6));
+        $request->session()->put('dropzone', $dz->id);
+        $request->session()->put('jump_date', $date->format('d-m-Y'));
+        $request->session()->put('jump_time', $sc->hour);
+        $request->session()->put('budget', 'ONLINE BOOKING');
+        $request->session()->put('follow_date', $date->addDays(3));
+        $request->session()->put('comments', ($request->get('InputComments')==null)? 'No Comments' : $request->get('InputComments'));
+        $request->session()->put('org_firstname', $request->get('InputName'));
+        $request->session()->put('org_lastname', $request->get('InputLastname'));
+        $request->session()->put('org_email', $request->get('InputEmail'));
+        $request->session()->put('org_phone', $request->get('InputPhone'));
+        $request->session()->put('org_payment', $request->get('InputPaymentOrg'));
+        $request->session()->put('people', $max);
+        $request->session()->put('jump_id', $j->id);
+        $request->session()->put('jump_price', ($j->msi == true) ? $j->msi_price : $j->desired_price);
+        $request->session()->put('jump_deposit', $j->desired_deposit);
+        $request->session()->put('jump_total', $j->desired_deposit*$max);
 
         $total_pay = 0;
-        if($request->get('InputPaymentOrg')=='D'){
+        if ($request->get('InputPaymentOrg')=='D') {
             $total_pay += $j->online_deposit;
         } else {
-            if($j->msi){
+            if ($j->msi) {
                 $total_pay += $j->msi_price;
             } else {
-                if(isset($ref)) {
+                if (isset($ref)) {
                     $total_pay += $j->referral_price;
-                }else{
+                } else {
                     $total_pay += $j->regular_price;
                 }
             }
-
         }
 
-        if($max>1){
-            for($i=2;$i<=$max;$i++){
-                $request->session()->put('name_pax'.$i,$request->get('InputNamePax'.$i));
-                $request->session()->put('last_pax'.$i,$request->get('InputLastPax'.$i));
-                $request->session()->put('paym_pax'.$i,$request->get('InputPayment'.$i));
-                if($request->get('InputPayment'.$i)=='D'){
+        if ($max>1) {
+            for ($i=2; $i<=$max; $i++) {
+                $request->session()->put('name_pax'.$i, $request->get('InputNamePax'.$i));
+                $request->session()->put('last_pax'.$i, $request->get('InputLastPax'.$i));
+                $request->session()->put('paym_pax'.$i, $request->get('InputPayment'.$i));
+                if ($request->get('InputPayment'.$i)=='D') {
                     $total_pay += $j->online_deposit;
                 } else {
-                    if($j->msi){
+                    if ($j->msi) {
                         $total_pay += $j->msi_price;
                     } else {
-                        if(isset($ref)){
+                        if (isset($ref)) {
                             $total_pay += $j->referral_price;
-                        }else{
+                        } else {
                             $total_pay += $j->regular_price;
                         }
                     }
                 }
             }
         }
-        $request->session()->put('total_payment',$total_pay);
+        $request->session()->put('total_payment', $total_pay);
 
-        return redirect()->route('paypal.confirm.placeholder',[$request->session()->get('code')]);
+        return redirect()->route('paypal.confirm.placeholder', [$request->session()->get('code')]);
     }
 
-    public function edit($bid){
-        $b = Booking::where('code',$bid)->first();
-        if($b==null){ return redirect()->back(); }
+    public function edit($bid)
+    {
+        $b = Booking::where('code', $bid)->first();
+        if ($b==null) {
+            return redirect()->back();
+        }
 
-        return view('pages/booking/booking_edit')->with('b',$b);
+        return view('pages/booking/booking_edit')->with('b', $b);
     }
 
     /**
@@ -272,19 +273,28 @@ class PaypalController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id){
-        $b= Booking::where('code',$id)->first();
-        if($b==null){
-            Session::flash('alert-danger','Error. Reservación no encontrada');
+    public function update(Request $request, $id)
+    {
+        $b= Booking::where('code', $id)->first();
+        if ($b==null) {
+            Session::flash('alert-danger', 'Error. Reservación no encontrada');
             return redirect()->back();
         }
 
         Log::info($request);
         $leader = $b->getLeader();
-        if($request->get('InputName')!=null) $leader->first_name = $request->get('InputName');
-        if($request->get('InputLastname')!=null) $leader->last_name = $request->get('InputLastname');
-        if($request->get('InputEmail')!=null) $leader->email = $request->get('InputEmail');
-        if($request->get('InputPhone')!=null) $leader->phone = $request->get('InputPhone');
+        if ($request->get('InputName')!=null) {
+            $leader->first_name = $request->get('InputName');
+        }
+        if ($request->get('InputLastname')!=null) {
+            $leader->last_name = $request->get('InputLastname');
+        }
+        if ($request->get('InputEmail')!=null) {
+            $leader->email = $request->get('InputEmail');
+        }
+        if ($request->get('InputPhone')!=null) {
+            $leader->phone = $request->get('InputPhone');
+        }
         $leader->update();
 
         Log::info($request->get('g-recaptcha-response'));
@@ -294,78 +304,83 @@ class PaypalController extends Controller
             Session::flash('alert-danger', $resp->getErrorCodes());
             return redirect()->back();
         }*/
-        Session::flash('alert-success','Datos actualizados correctamente');
+        Session::flash('alert-success', 'Datos actualizados correctamente');
         return redirect()->route('paypal.confirm', ['bookings'=>$b->id]);
     }
 
-    public function confirm(Request $request, $id) {
+    public function confirm(Request $request, $id)
+    {
         return "CONFIRM";
-        $b = Booking::where('code',$id)->first();
-        if($b==null) {
-            Session::flash('alert-danger','Error. Reservación no encontrada');
+        $b = Booking::where('code', $id)->first();
+        if ($b==null) {
+            Session::flash('alert-danger', 'Error. Reservación no encontrada');
             return redirect()->back();
         }
-        if($request->session()->get('ref')!=null){
-            $ref = Booking::where('code',$request->session()->get('ref'))->first();
+        if ($request->session()->get('ref')!=null) {
+            $ref = Booking::where('code', $request->session()->get('ref'))->first();
             return view('pages/booking/booking_confirmation')
-                ->with('ref',$ref)
-                ->with('b',$b);
+                ->with('ref', $ref)
+                ->with('b', $b);
         }
-        return view('pages/booking/booking_confirmation')->with('b',$b);
+        return view('pages/booking/booking_confirmation')->with('b', $b);
     }
 
 
-    public function confirmPlaceholder(Request $request, $id=0) {
+    public function confirmPlaceholder(Request $request, $id = 0)
+    {
         if ($request->session()->get('code')!=null and $id==$request->session()->get('code')) {
-            if($request->session()->get('ref')!=null){
-                $ref = Booking::where('code',$request->session()->get('ref'))->first();
+            if ($request->session()->get('ref')!=null) {
+                $ref = Booking::where('code', $request->session()->get('ref'))->first();
                 return view('pages/booking/booking_confirmation')
-                    ->with('ref',$ref)
-                    ->with('sb',$request->session()->all());
+                    ->with('ref', $ref)
+                    ->with('sb', $request->session()->all());
             }
             return view('pages/booking/booking_confirmation')
-                ->with('sb',$request->session()->all());
+                ->with('sb', $request->session()->all());
         } else {
-            $b = Booking::where('code',$id)->first();
-            if($b==null) {
-                Session::flash('alert-danger','Error. Reservación no encontrada');
+            $b = Booking::where('code', $id)->first();
+            if ($b==null) {
+                Session::flash('alert-danger', 'Error. Reservación no encontrada');
                 return redirect()->back();
             }
 
-            if($request->session()->get('ref')!=null){
-                $ref = Booking::where('code',$request->session()->get('ref'))->first();
+            if ($request->session()->get('ref')!=null) {
+                $ref = Booking::where('code', $request->session()->get('ref'))->first();
                 return view('pages/booking/booking_confirmation')
-                    ->with('ref',$ref)
-                    ->with('b',$b);
+                    ->with('ref', $ref)
+                    ->with('b', $b);
             }
             return view('pages/booking/booking_confirmation')
-                ->with('b',$b);
+                ->with('b', $b);
         }
     }
 
-    public function confirmPayment ($id=0){
-        $b = Booking::where('code',$id)->first();
-        if($b==null) {
-            Session::flash('alert-danger','Error. Reservación no encontrada');
+    public function confirmPayment($id = 0)
+    {
+        $b = Booking::where('code', $id)->first();
+        if ($b==null) {
+            Session::flash('alert-danger', 'Error. Reservación no encontrada');
             return redirect()->back();
         }
 
-        return view('pages/booking/booking_payment_selection')->with('b',$b);
+        return view('pages/booking/booking_payment_selection')->with('b', $b);
     }
 
-    public function confirmExistingBookingPayment ($id=0){
-        $b = Booking::where('code',$id)->first();
-        if($b==null) {
-            Session::flash('alert-danger','Error. Reservación no encontrada');
+    public function confirmExistingBookingPayment($id = 0)
+    {
+        $b = Booking::where('code', $id)->first();
+        if ($b==null) {
+            Session::flash('alert-danger', 'Error. Reservación no encontrada');
             return redirect()->back();
         }
 
-        return view('pages/booking/booking_payment_selection')->with('b',$b);
+        return view('pages/booking/booking_payment_selection')->with('b', $b);
     }
 
-    public function confirmPaymentPlaceholder (Request $request,$id=0){
+    public function confirmPaymentPlaceholder(Request $request, $id = 0)
+    {
 
-        $this->validate($request,[
+        $this->validate($request, [
             'paymentTotal' => 'required',
             'paymentType' => 'required',
         ]);
@@ -376,16 +391,19 @@ class PaypalController extends Controller
 
         switch ($paymentType) {
             case 'D':
-                if ($paymentTotal == $people*$jump->online_deposit)
+                if ($paymentTotal == $people*$jump->online_deposit) {
                     $request->session()->put('total_payment', $paymentTotal);
+                }
                 break;
             case 'F':
-                if ($paymentTotal == $people*$jump->desired_price)
+                if ($paymentTotal == $people*$jump->desired_price) {
                     $request->session()->put('total_payment', $paymentTotal);
+                }
                 break;
             case 'MSI':
-                if ($paymentTotal == $people*$jump->msi_price)
+                if ($paymentTotal == $people*$jump->msi_price) {
                     $request->session()->put('total_payment', $paymentTotal);
+                }
                 break;
             default:
                 return redirect()->back();
@@ -393,65 +411,63 @@ class PaypalController extends Controller
         $request->session()->put('paymentType', $paymentType);
 
         if ($request->session()->get('code')!=null and $id==$request->session()->get('code')) {
-            if($request->session()->get('ref')!=null){
-                $ref = Booking::where('code',$request->session()->get('ref'))->first();
+            if ($request->session()->get('ref')!=null) {
+                $ref = Booking::where('code', $request->session()->get('ref'))->first();
                 return view('pages/booking/booking_payment_selection')
-                    ->with('ref',$ref)
-                    ->with('sb',$request->session()->all());
+                    ->with('ref', $ref)
+                    ->with('sb', $request->session()->all());
             }
-            return view('pages/booking/booking_payment_selection')->with('sb',$request->session()->all());
+            return view('pages/booking/booking_payment_selection')->with('sb', $request->session()->all());
         } else {
-            $b = Booking::where('code',$id)->first();
-            if($b==null) {
-                Session::flash('alert-danger','Error. Reservación no encontrada');
+            $b = Booking::where('code', $id)->first();
+            if ($b==null) {
+                Session::flash('alert-danger', 'Error. Reservación no encontrada');
                 return redirect()->back();
             }
-            if($request->session()->get('ref')!=null){
-                $ref = Booking::where('code',$request->session()->get('ref'))->first();
+            if ($request->session()->get('ref')!=null) {
+                $ref = Booking::where('code', $request->session()->get('ref'))->first();
                 return view('pages/booking/booking_payment_selection')
-                    ->with('ref',$ref)
-                    ->with('b',$b);
-
+                    ->with('ref', $ref)
+                    ->with('b', $b);
             }
-            return view('pages/booking/booking_payment_selection')->with('b',$b);
+            return view('pages/booking/booking_payment_selection')->with('b', $b);
         }
-
     }
 
-    public function printDepositData($id) {
-        $b = Booking::where('code',$id)->first();
-        if($b==null) {
-            Session::flash('alert-danger','Error. Reservación no encontrada');
+    public function printDepositData($id)
+    {
+        $b = Booking::where('code', $id)->first();
+        if ($b==null) {
+            Session::flash('alert-danger', 'Error. Reservación no encontrada');
             return redirect()->back();
         }
         return view('pages/booking/booking_deposit_info')
-            ->with('b',$b);
+            ->with('b', $b);
     }
 
     /**
      * PAYPAL ACCOUNT PAYMENTS
      */
 
-    public function getPaymentProcess (Request $request, $id)
+    public function getPaymentProcess(Request $request, $id)
     {
         /*
          * Get Booking
          */
-        $this->validate($request,[
+        $this->validate($request, [
             'opt' => 'required',
             'paymentTotal' => 'required',
         ]);
 
         if ($request->session()->get('code')!=null and $id==$request->session()->get('code')) {
-
             $jump = Jump::find($request->session()->get('jump_id'));
             $qty = $request->session()->get('people');
             $opt = $request->get('opt');
             $code = $request->session()->get('code');
         } else {
-            $book = Booking::where('code',$id)->first();
-            if($book==null){
-                Session::flash('alert-danger','Error. Reservación no encontrada');
+            $book = Booking::where('code', $id)->first();
+            if ($book==null) {
+                Session::flash('alert-danger', 'Error. Reservación no encontrada');
                 redirect()->back();
             }
 
@@ -464,7 +480,7 @@ class PaypalController extends Controller
         $finalprice = 0;
 
         Log::info('DATE-SESSION - '.$request->session()->get('jump_date'));
-        switch ($opt){
+        switch ($opt) {
             case 'paypal_deposit':
                 $finalprice = $jump->desired_deposit;
                 break;
@@ -472,9 +488,9 @@ class PaypalController extends Controller
                 $finalprice = $jump->desired_price;
                 break;
             case 'mercadopago_deposit':
-                return redirect()->route('mercadopago.payment.do',[$request->session()->get('code'),$jump->description,$qty,$jump->desired_deposit]);
+                return redirect()->route('mercadopago.payment.do', [$request->session()->get('code'),$jump->description,$qty,$jump->desired_deposit]);
             case 'mercadopago_total':
-                return redirect()->route('mercadopago.payment.do',[$request->session()->get('code'),$jump->description,$qty,$jump->desired_price]);
+                return redirect()->route('mercadopago.payment.do', [$request->session()->get('code'),$jump->description,$qty,$jump->desired_price]);
             default:
                 $dz = Dropzone::find($request->session()->get('dropzone'));
 
@@ -489,7 +505,7 @@ class PaypalController extends Controller
 
                 $dz->bookings()->save($b);
 
-                Session::put('current_booking_id',$b->id);
+                Session::put('current_booking_id', $b->id);
 
                 $b->code = $b->id.$b->code;
                 $b->update();
@@ -502,7 +518,7 @@ class PaypalController extends Controller
                 $c->phone = $request->session()->get('org_phone');
                 $c->phone_work = '123'.str_random(4);
                 $c->phone_mobile = '123'.str_random(4);
-                $b->customers()->save($c,['jump_id'=>$request->session()->get('jump_id'),'multimedia_id'=>null,'is_leader'=>true, 'has_jumped'=>false]);
+                $b->customers()->save($c, ['jump_id'=>$request->session()->get('jump_id'),'multimedia_id'=>null,'is_leader'=>true, 'has_jumped'=>false]);
 
                 $b->org_name = $c->first_name.' '.$c->last_name;
                 $b->org_email = $c->email;
@@ -510,8 +526,8 @@ class PaypalController extends Controller
                 $b->update();
 
                 $max = $request->session()->get('people');
-                if($max>1){
-                    for($i=2;$i<=$max;$i++){
+                if ($max>1) {
+                    for ($i=2; $i<=$max; $i++) {
                         $c = new Customer();
 
                         $c->first_name = 'Jumper #'.$i;
@@ -520,7 +536,7 @@ class PaypalController extends Controller
                         $c->phone = '123'.str_random(4);
                         $c->phone_work = '123'.str_random(4);
                         $c->phone_mobile = '123'.str_random(4);
-                        $b->customers()->save($c,['jump_id'=>$request->session()->get('jump_id'),'multimedia_id'=>null,'is_leader'=>false, 'has_jumped'=>false]);
+                        $b->customers()->save($c, ['jump_id'=>$request->session()->get('jump_id'),'multimedia_id'=>null,'is_leader'=>false, 'has_jumped'=>false]);
                     }
                 }
 
@@ -529,12 +545,13 @@ class PaypalController extends Controller
                 Mail::send(
                     'mail.'.$locale.'.online_booking',
                     array('booking'=>$b),
-                    function ($m) use($b) {
-                        $m->to($b->getLeader()->email,$b->getLeader()->email)
-                            ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
+                    function ($m) use ($b) {
+                        $m->to($b->getLeader()->email, $b->getLeader()->email)
+                            ->bcc('info@skydivecuautla.com', 'info@skydivecuautla.com')
                             ->subject($b->dropzone->description.' '.$b->getLeader()->first_name.' '.$b->getLeader()->last_name);
-                    });
-                return view('pages/booking/booking_deposit_info')->with('b',$request->session()->get('code'));
+                    }
+                );
+                return view('pages/booking/booking_deposit_info')->with('b', $request->session()->get('code'));
         }
 
         /*
@@ -559,7 +576,8 @@ class PaypalController extends Controller
         $cred = new OAuthTokenCredential(
             'AcMeo6_Js3zLpehwdrz8Sf7RFjvQVsguQe-reIcb75FdZyB-I5hIjWMTLEhvZmtSLHo8mZWBkOheCjmt',
             'EHMzV3ftQgx15oQ1PxrWMXHRq9ABpkwngDrUfQfKed2W6YxQxvkE13B6kq7EOBJl2UbJawJlhCnjE5a3',
-            $sdkConfig);
+            $sdkConfig
+        );
 
         $apiContext = new ApiContext($cred, 'Request' . time());
         $apiContext->setConfig($sdkConfig);
@@ -596,7 +614,7 @@ class PaypalController extends Controller
             /*->setDetails($details)*/;
 
         $text = "";
-        if($opt=="opt1"){
+        if ($opt=="opt1") {
             $text .= "(".$finalprice.") Deposito Salto Tandem 500MXN x ".$qty." Pasajeros";
         } else {
             $text .= "(".$finalprice."MXN) Pago Total Salto Tandem ".$jump->desired_price."MXN x ".$qty." Pasajeros";
@@ -609,8 +627,8 @@ class PaypalController extends Controller
 
         //$baseUrl = getBaseUrl();
         $redirectUrls = new RedirectUrls();
-        $redirectUrls->setReturnUrl(URL::route('paypal.status',['dropzones'=>$code]));
-        $redirectUrls->setCancelUrl(URL::route('paypal.confirm',['dropzones'=>$code]));
+        $redirectUrls->setReturnUrl(URL::route('paypal.status', ['dropzones'=>$code]));
+        $redirectUrls->setCancelUrl(URL::route('paypal.confirm', ['dropzones'=>$code]));
 
         $payment = new Payment();
         $payment->setIntent("sale");
@@ -619,7 +637,7 @@ class PaypalController extends Controller
         $payment->setTransactions(array($transaction));
 
         Log::info($payment);
-        try{
+        try {
             $payment->create($apiContext);
         } catch (\PayPal\Exception\PPConnectionException $ex) {
             if (\Config::get('app.debug')) {
@@ -631,8 +649,8 @@ class PaypalController extends Controller
             }
         }
 
-        foreach($payment->getLinks() as $link) {
-            if($link->getRel() == 'approval_url') {
+        foreach ($payment->getLinks() as $link) {
+            if ($link->getRel() == 'approval_url') {
                 $redirect_url = $link->getHref();
                 break;
             }
@@ -641,23 +659,25 @@ class PaypalController extends Controller
         // add payment ID to session
         Session::put('paypal_payment_id', $payment->getId());
 
-        if(isset($redirect_url)) {
+        if (isset($redirect_url)) {
             // redirect to paypal
             return Redirect::away($redirect_url);
         }
     }
 
-    public function getPaymentCardProcess (Request $request)
+    public function getPaymentCardProcess(Request $request)
     {
         /*
          * Get Booking
          */
-        $this->validate($request,[
+        $this->validate($request, [
             'opt' => 'required',
         ]);
 
         $book = Booking::find(Session::get('current_booking_id'));
-        if($book==null){ redirect()->back(); }
+        if ($book==null) {
+            redirect()->back();
+        }
         $jump = $book->getJump();
         $leader = $book->getLeader();
         $qty = $book->customers->count();
@@ -677,7 +697,8 @@ class PaypalController extends Controller
         $cred = new OAuthTokenCredential(
             'AekPr80Q8BvFBvbCap5Gwa7u9DNy-ob0-epk2SUt9DRLSj3inAazj09l0Jamt_qvX8WFdghDVlWgQ1WY',
             'EIZpvQ83uzUE28PY2kp6l_VIQtXdaRdkcd3Ugekllhp_EZhdLM2Ld7KJMNRhsrtKOt86ZAMJd81HpRcg',
-            $sdkConfig);
+            $sdkConfig
+        );
 
 
         $apiContext = new ApiContext($cred, 'Request' . time());
@@ -741,7 +762,7 @@ class PaypalController extends Controller
             /*->setDetails($details)*/;
 
         $text = "";
-        if($finalprice/$qty==500){
+        if ($finalprice/$qty==500) {
             $text .= "(".$finalprice.") Deposito Salto Tandem 500MXN x ".$qty." Pasajeros";
         } else {
             $text .= "(".$finalprice."MXN) Pago Total Salto Tandem ".$jump->desired_price."MXN x ".$qty." Pasajeros";
@@ -764,7 +785,7 @@ class PaypalController extends Controller
             ->setTransactions(array($transaction));
 
         Log::info($payment);
-        try{
+        try {
             $payment->create($apiContext);
         } catch (\PayPal\Exception\PPConnectionException $ex) {
             if (\Config::get('app.debug')) {
@@ -776,8 +797,8 @@ class PaypalController extends Controller
             }
         }
 
-        foreach($payment->getLinks() as $link) {
-            if($link->getRel() == 'approval_url') {
+        foreach ($payment->getLinks() as $link) {
+            if ($link->getRel() == 'approval_url') {
                 $redirect_url = $link->getHref();
                 break;
             }
@@ -786,7 +807,7 @@ class PaypalController extends Controller
         // add payment ID to session
         Session::put('paypal_payment_id', $payment->getId());
 
-        if(isset($redirect_url)) {
+        if (isset($redirect_url)) {
             // redirect to paypal
             return Redirect::away($redirect_url);
         }
@@ -804,7 +825,7 @@ class PaypalController extends Controller
 
 
         if (empty(Input::get('PayerID')) || empty(Input::get('token'))) {
-            return Redirect::route('paypal.confirm',[Session::get('current_booking_id')])
+            return Redirect::route('paypal.confirm', [Session::get('current_booking_id')])
                 ->with('error', 'Payment failed');
         }
 
@@ -823,9 +844,7 @@ class PaypalController extends Controller
         //echo '<pre>';print_r($result);echo '</pre>';exit; // DEBUG RESULT, remove it later
 
         if ($result->getState() == 'approved') { // payment made
-
             if ($request->session()->get('code')!=null and $code==$request->session()->get('code')) {
-
                 $dz = Dropzone::find($request->session()->get('dropzone'));
 
                 $b = new Booking();
@@ -839,7 +858,7 @@ class PaypalController extends Controller
 
                 $dz->bookings()->save($b);
 
-                Session::put('current_booking_id',$b->id);
+                Session::put('current_booking_id', $b->id);
 
                 $b->code = $b->id.$b->code;
                 $b->update();
@@ -852,7 +871,7 @@ class PaypalController extends Controller
                 $c->phone = $request->session()->get('phone');
                 $c->phone_work = '123'.str_random(4);
                 $c->phone_mobile = '123'.str_random(4);
-                $b->customers()->save($c,['jump_id'=>$request->session()->get('jump_id'),'multimedia_id'=>null,'is_leader'=>true, 'has_jumped'=>false]);
+                $b->customers()->save($c, ['jump_id'=>$request->session()->get('jump_id'),'multimedia_id'=>null,'is_leader'=>true, 'has_jumped'=>false]);
 
                 $b->org_name = $c->first_name.' '.$c->last_name;
                 $b->org_email = $c->email;
@@ -860,8 +879,8 @@ class PaypalController extends Controller
                 $b->update();
 
                 $max = $request->session()->get('people');
-                if($max>1){
-                    for($i=2;$i<=$max;$i++){
+                if ($max>1) {
+                    for ($i=2; $i<=$max; $i++) {
                         $c = new Customer();
 
                         $c->first_name = 'Jumper #'.$i;
@@ -870,7 +889,7 @@ class PaypalController extends Controller
                         $c->phone = '123'.str_random(4);
                         $c->phone_work = '123'.str_random(4);
                         $c->phone_mobile = '123'.str_random(4);
-                        $b->customers()->save($c,['jump_id'=>$request->session()->get('jump_id'),'multimedia_id'=>null,'is_leader'=>false, 'has_jumped'=>false]);
+                        $b->customers()->save($c, ['jump_id'=>$request->session()->get('jump_id'),'multimedia_id'=>null,'is_leader'=>false, 'has_jumped'=>false]);
                     }
                 }
 
@@ -879,13 +898,14 @@ class PaypalController extends Controller
                 Mail::send(
                     'mail.'.$locale.'.online_booking',
                     array('booking'=>$b),
-                    function ($m) use($b) {
-                        $m->to($b->getLeader()->email,$b->getLeader()->email)
-                            ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
+                    function ($m) use ($b) {
+                        $m->to($b->getLeader()->email, $b->getLeader()->email)
+                            ->bcc('info@skydivecuautla.com', 'info@skydivecuautla.com')
                             ->subject($b->dropzone->description.' '.$b->getLeader()->first_name.' '.$b->getLeader()->last_name);
-                    });
+                    }
+                );
             } else {
-                $booking = Booking::where('code',$code)->first();
+                $booking = Booking::where('code', $code)->first();
             }
 
             $locale ='es';
@@ -893,11 +913,12 @@ class PaypalController extends Controller
             Mail::send(
                 'mail.'.$locale.'.online_booking_confirmed',
                 array('booking'=>$booking, 'payment'=>$payment),
-                function ($m) use($booking) {
-                    $m->to($booking->getLeader()->email,$booking->getLeader()->email)
-                        ->bcc('info@skydivecuautla.com','info@skydivecuautla.com')
+                function ($m) use ($booking) {
+                    $m->to($booking->getLeader()->email, $booking->getLeader()->email)
+                        ->bcc('info@skydivecuautla.com', 'info@skydivecuautla.com')
                         ->subject($booking->dropzone->description.' '.$booking->getLeader()->first_name.' '.$booking->getLeader()->last_name);
-                });
+                }
+            );
 
             $p = new \App\Payment();
             $p->id = $payment->getId();
@@ -907,7 +928,7 @@ class PaypalController extends Controller
             $p->transaction_string = $payment->getTransactions()[0]->toJSON();
             $p->amount = $payment->getTransactions()[0]->getAmount()->total;
             $links = "";
-            foreach ($payment->getLinks() as $link){
+            foreach ($payment->getLinks() as $link) {
                 $links .= $link->getMethod().'-'.$link->getHref().'-'.$link->getRel();
             }
             $p->additional_data = $payment->getIntent().''.$links;
@@ -917,18 +938,18 @@ class PaypalController extends Controller
 
             Session::forget('current_booking_id');
             return view('pages/booking/booking_success')
-                ->with('payment',"Pago Satisfactorio, se ha enviado un correo con la información a ".$booking->getLeader()->email);
+                ->with('payment', "Pago Satisfactorio, se ha enviado un correo con la información a ".$booking->getLeader()->email);
         }
         return view('pages/booking/booking_failed')
             ->with('error', 'Payment failed');
     }
 
-    public function success ()
+    public function success()
     {
         return 'Success';
     }
 
-    public function failed ()
+    public function failed()
     {
         return 'Failed';
     }
@@ -955,7 +976,8 @@ class PaypalController extends Controller
         //
     }
 
-    public function showBankData(){
+    public function showBankData()
+    {
         $locale ='es';
         /*Mail::send(
             'mail.'.$locale.'.online_booking',

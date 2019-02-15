@@ -1,4 +1,5 @@
 <?php use Collective\Html\FormFacade;
+
     $jump = \App\Jump::find($sb['jump_id']);
 ?>
 

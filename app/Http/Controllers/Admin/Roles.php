@@ -23,7 +23,7 @@ class Roles extends Controller
     public function index()
     {
         return view(VIEW.'index')
-            ->with('roles', EloquentRole::all() );
+            ->with('roles', EloquentRole::all());
     }
 
     /**
@@ -51,7 +51,7 @@ class Roles extends Controller
 
         $role = Sentinel::getRoleRepository()->createModel()->create($request->all());
 
-        if($role==null){
+        if ($role==null) {
             Session::flash('alert-warning', 'Error: Could Not Create Role');
             return  redirect()->route('roles.create');
         }
@@ -79,7 +79,7 @@ class Roles extends Controller
     public function edit($id)
     {
         $role = Sentinel::findRoleById($id);
-        if($role==null){
+        if ($role==null) {
             Session::flash('alert-warning', 'Error: Could Not Find Role');
             return redirect()->route('roles.index');
         }
@@ -98,7 +98,7 @@ class Roles extends Controller
     public function update(Request $request, $id)
     {
         $role = Sentinel::findRoleById($id);
-        if($role==null){
+        if ($role==null) {
             Session::flash('alert-warning', 'Error: Could Not Find Role');
             return redirect()->route('roles.index');
         }
@@ -113,7 +113,7 @@ class Roles extends Controller
         $role->update();
 
         Session::flash('alert-success', 'Role Updated Successfully');
-        return  redirect()->route('roles.edit',['roles'=>$id]);
+        return  redirect()->route('roles.edit', ['roles'=>$id]);
     }
 
     /**
@@ -132,17 +132,19 @@ class Roles extends Controller
         return 'Print List';
     }
 
-    public function addPermission ($id) {
+    public function addPermission($id)
+    {
         $role = Sentinel::findRoleById($id);
-        if($role==null){
+        if ($role==null) {
             Session::flash('alert-warning', 'Error: Role Not Found');
             return redirect()->route('roles.index');
         }
-        return view(VIEW.'permission')->with('role',$role);
+        return view(VIEW.'permission')->with('role', $role);
     }
-    public function addPermissionDo (Request $request, $id) {
+    public function addPermissionDo(Request $request, $id)
+    {
         $role = Sentinel::findRoleById($id);
-        if($role==null){
+        if ($role==null) {
             return redirect()->route('roles.index');
         }
 
@@ -151,13 +153,15 @@ class Roles extends Controller
         return redirect()->route('roles.addPermission', array('roles' => $id));
     }
 
-    public function subPermission ($id) {
+    public function subPermission($id)
+    {
         $role = Sentinel::findRoleById($id);
-        return view(VIEW.'permissionSub')->with('role',$role);
+        return view(VIEW.'permissionSub')->with('role', $role);
     }
-    public function subPermissionDo(Request $request, $id){
+    public function subPermissionDo(Request $request, $id)
+    {
         $role = Sentinel::findRoleById($id);
-        if($role==null){
+        if ($role==null) {
             return redirect()->route('roles.index');
         }
 

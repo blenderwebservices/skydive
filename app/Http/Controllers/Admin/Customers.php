@@ -21,7 +21,7 @@ class Customers extends Controller
     public function index()
     {
         $cus = Customer::all();
-        return view(CUS.'index')->with('cus',$cus);
+        return view(CUS.'index')->with('cus', $cus);
     }
 
     /**
@@ -65,11 +65,11 @@ class Customers extends Controller
     public function edit($id)
     {
         $cus = Customer::find($id);
-        if($cus==null){
+        if ($cus==null) {
             Session::flash('alert-warning', 'Customer ID not found');
             return redirect()->route('customers.index');
         }
-        return view(CUS.'edit')->with('cus',$cus);
+        return view(CUS.'edit')->with('cus', $cus);
     }
 
     /**
@@ -82,12 +82,12 @@ class Customers extends Controller
     public function update(Request $request, $id)
     {
         $cus = Customer::find($id);
-        if($cus==null){
+        if ($cus==null) {
             Session::flash('alert-warning', 'Customer ID not found');
             return redirect()->route('customers.index');
         }
 
-        $this->validate($request,[
+        $this->validate($request, [
 
             ]);
 
@@ -100,7 +100,7 @@ class Customers extends Controller
         $cus->phone_work = $request->get('phone_work');
         $cus->phone_mobile = $request->get('phone_mobile');
 
-        if($request->get('user_id')==0){
+        if ($request->get('user_id')==0) {
             $cus->user_id = null;
         } else {
             $cus->user_id = $request->get('user_id');
@@ -111,7 +111,7 @@ class Customers extends Controller
 
 
         Session::flash('alert-success', 'Customer Edited Successfully');
-        return redirect()->route('customers.edit',$id);
+        return redirect()->route('customers.edit', $id);
     }
 
     /**
@@ -123,7 +123,7 @@ class Customers extends Controller
     public function destroy($id)
     {
         $cus = Customer::find($id);
-        if($cus==null){
+        if ($cus==null) {
             Session::flash('alert-warning', 'Customer ID not found');
             return redirect()->route('customers.index');
         }

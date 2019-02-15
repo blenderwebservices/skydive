@@ -29,7 +29,7 @@ class Dropzones extends Controller
      */
     public function index()
     {
-        return view( DZ.'index')
+        return view(DZ.'index')
             ->with('dz', Dropzone::all());
     }
 
@@ -40,7 +40,7 @@ class Dropzones extends Controller
      */
     public function create()
     {
-        return view( DZ.'create');
+        return view(DZ.'create');
     }
 
     /**
@@ -51,13 +51,13 @@ class Dropzones extends Controller
      */
     public function store(Request $request)
     {
-        $this->validate($request,[
+        $this->validate($request, [
             'name' => 'required|max:255|unique:dropzone',
             'description' => 'required|max:255',
         ]);
 
         $dz = Dropzone::create($request->all());
-        if($dz==null){
+        if ($dz==null) {
             Session::flash('alert-warning', 'Error: Could Not Register Dropzone');
             return redirect()->route('dropzones.index');
         }
@@ -75,26 +75,27 @@ class Dropzones extends Controller
     {
         $dz = Dropzone::find($id);
         $jumps = Jump::all();
-        $schedules = Schedule::orderBy('day_week','ASC')->orderBy('hour','ASC')->get();
+        $schedules = Schedule::orderBy('day_week', 'ASC')->orderBy('hour', 'ASC')->get();
         $offers = Offer::all();
         $multimedia = Multimedia::all();
 
         return view(DZ.'show')
-            ->with('dz',$dz)
+            ->with('dz', $dz)
             ->with('jumps', $jumps)
             ->with('offers', $offers)
             ->with('schedules', $schedules)
             ->with('multimedia', $multimedia);
     }
 
-    public function attachProperty (Request $request, $id){
+    public function attachProperty(Request $request, $id)
+    {
         $dz = Dropzone::find($id);
-        if($dz==null){
+        if ($dz==null) {
             Session::flash('alert-success', 'Error, Dropzone not Found');
             return redirect()->route('dropzones.index');
         }
 
-        if($request->get('jump')!=null) {
+        if ($request->get('jump')!=null) {
             $jump = Jump::find($request->get('jump'));
             if ($jump != null) {
                 Session::flash('alert-success', 'Jump Successfully Attached');
@@ -102,7 +103,7 @@ class Dropzones extends Controller
             }
         }
 
-        if($request->get('offer')!=null) {
+        if ($request->get('offer')!=null) {
             $offer = Offer::find($request->get('offer'));
             if ($offer != null) {
                 Session::flash('alert-success', 'Offer Successfully Attached');
@@ -110,32 +111,33 @@ class Dropzones extends Controller
             }
         }
 
-        if($request->get('multimedia')!=null){
+        if ($request->get('multimedia')!=null) {
             $multimedia = Multimedia::find($request->get('multimedia'));
-            if($multimedia!=null){
+            if ($multimedia!=null) {
                 Session::flash('alert-success', 'Multimedia Successfully Attached');
                 $dz->multimedia()->attach($multimedia);
             }
         }
 
-        if($request->get('schedule')!=null){
+        if ($request->get('schedule')!=null) {
             $schedule = Schedule::find($request->get('schedule'));
-            if($schedule!=null){
+            if ($schedule!=null) {
                 Session::flash('alert-success', 'Schedule Successfully Attached');
                 $dz->schedules()->attach($schedule);
             }
         }
-        return redirect()->route('dropzones.show',[$id]);
+        return redirect()->route('dropzones.show', [$id]);
     }
 
-    public function detachProperty (Request $request, $id){
+    public function detachProperty(Request $request, $id)
+    {
         $dz = Dropzone::find($id);
-        if($dz==null){
+        if ($dz==null) {
             Session::flash('alert-success', 'Error, Dropzone not Found');
             return redirect()->route('dropzones.index');
         }
 
-        if($request->get('jump')!=null) {
+        if ($request->get('jump')!=null) {
             $jump = Jump::find($request->get('jump'));
             if ($jump != null) {
                 Session::flash('alert-success', 'Jump Successfully Detached');
@@ -143,7 +145,7 @@ class Dropzones extends Controller
             }
         }
 
-        if($request->get('offer')!=null) {
+        if ($request->get('offer')!=null) {
             $offer = Offer::find($request->get('offer'));
             if ($offer != null) {
                 Session::flash('alert-success', 'Offer Successfully Detached');
@@ -151,22 +153,22 @@ class Dropzones extends Controller
             }
         }
 
-        if($request->get('multimedia')!=null){
+        if ($request->get('multimedia')!=null) {
             $multimedia = Multimedia::find($request->get('multimedia'));
-            if($multimedia!=null){
+            if ($multimedia!=null) {
                 Session::flash('alert-success', 'Multimedia Successfully Detached');
                 $dz->multimedia()->detach($multimedia);
             }
         }
 
-        if($request->get('schedule')!=null){
+        if ($request->get('schedule')!=null) {
             $schedule = Schedule::find($request->get('schedule'));
-            if($schedule!=null){
+            if ($schedule!=null) {
                 Session::flash('alert-success', 'Schedule Successfully Detached');
                 $dz->schedules()->detach($schedule);
             }
         }
-        return redirect()->route('dropzones.show',[$id]);
+        return redirect()->route('dropzones.show', [$id]);
     }
 
     /**
@@ -179,14 +181,14 @@ class Dropzones extends Controller
     {
 
         $dz = Dropzone::find($id);
-        if($dz == null){
+        if ($dz == null) {
             Log::info('edit NULL ID:'.$id);
             Session::flash('alert-warning', 'Error: Dropzone Not Found');
             return redirect()->route('dropzones.index');
         }
         Log::info('edit ID:'.$id);
         return view(DZ.'edit')
-            ->with('dz', $dz );
+            ->with('dz', $dz);
     }
 
     /**
@@ -199,12 +201,12 @@ class Dropzones extends Controller
     public function update(Request $request, $id)
     {
         $dz = Dropzone::find($id);
-        if($dz == null){
+        if ($dz == null) {
             Session::flash('alert-warning', 'Error: Dropzone Not Found');
             return redirect()->route('dropzones.index');
         }
 
-        $this->validate($request,[
+        $this->validate($request, [
             'name' => 'required|max:255',
             'description' => 'required|max:255',
         ]);
@@ -214,8 +216,7 @@ class Dropzones extends Controller
         $dz->update();
 
         Session::flash('alert-success', 'Updated Successfully');
-        return redirect()->route('dropzones.edit',[$id]);
-
+        return redirect()->route('dropzones.edit', [$id]);
     }
 
     /**
@@ -227,11 +228,11 @@ class Dropzones extends Controller
     public function destroy($id)
     {
         $dz = Dropzone::find($id);
-        if($dz == null){
+        if ($dz == null) {
             Session::flash('alert-warning', 'Error: Dropzone Not Found');
             return redirect()->route('dropzones.index');
         }
-        if($dz->bookings->count()>0 || $dz->jumps->count()>0 || $dz->multimedia->count()>0 || $dz->bookings->count()>0){
+        if ($dz->bookings->count()>0 || $dz->jumps->count()>0 || $dz->multimedia->count()>0 || $dz->bookings->count()>0) {
             Session::flash('alert-warning', 'Error: Can NOT delete dropzone in Use');
             return redirect()->route('dropzones.index');
         }
@@ -243,12 +244,13 @@ class Dropzones extends Controller
     /**
      *  DASHBOARDS
      */
-    public function dashboard($id){
+    public function dashboard($id)
+    {
         $actualDate = Carbon::now("America/Mexico_City");
         $nextmonth = Carbon::now("America/Mexico_City");
         $lastmonth = Carbon::now("America/Mexico_City");
 
-        $bookings = Booking::where('dropzone_id',$id)->get();
+        $bookings = Booking::where('dropzone_id', $id)->get();
         return view('pages/admin/dropzones/bookings')
             ->with('bookings', $bookings)
             ->with('date', $actualDate)
@@ -257,23 +259,24 @@ class Dropzones extends Controller
             ;
     }
 
-    public function updateSchedules(Request $request, $id)  {
+    public function updateSchedules(Request $request, $id)
+    {
         $dz = Dropzone::find($id);
-        if($dz == null){
+        if ($dz == null) {
             Session::flash('alert-warning', 'Error: Dropzone Not Found');
             return redirect()->back();
         }
 
         $data = $request->get('schedule');
-        if($data==null){
-            foreach ($dz->schedules as $s){
+        if ($data==null) {
+            foreach ($dz->schedules as $s) {
                 $s->pivot->is_enabled = false;
                 $s->update();
                 $s->pivot->update();
             }
         } else {
-            foreach ($dz->schedules as $s){
-                if(array_key_exists(strval($s->id),$data)){
+            foreach ($dz->schedules as $s) {
+                if (array_key_exists(strval($s->id), $data)) {
                     $s->pivot->is_enabled = true;
                 } else {
                     $s->pivot->is_enabled = false;

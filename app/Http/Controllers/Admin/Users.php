@@ -26,8 +26,8 @@ class Users extends Controller
      */
     public function index()
     {
-        if(Sentinel::inRole('admin')==false) {
-            Session::flash('alert-warning','Unauthorized');
+        if (Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
         $users = EloquentUser::whereNull('is_partner')->get();
@@ -37,11 +37,11 @@ class Users extends Controller
 
     public function indexPartner()
     {
-        if(Sentinel::inRole('admin')==false) {
-            Session::flash('alert-warning','Unauthorized');
+        if (Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
-        $agenc = EloquentUser::where('is_partner',true)->get();
+        $agenc = EloquentUser::where('is_partner', true)->get();
         return view(USERS.'indexPartner')
             ->with('agenc', $agenc);
     }
@@ -69,8 +69,8 @@ class Users extends Controller
      */
     public function store(Request $request)
     {
-        if(Sentinel::inRole('admin')==false || Sentinel::inRole('partner-registrer')==false ) {
-            Session::flash('alert-warning','Unauthorized');
+        if (Sentinel::inRole('admin')==false || Sentinel::inRole('partner-registrer')==false) {
+            Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
         $this->validate($request, [
@@ -82,7 +82,7 @@ class Users extends Controller
 
         $user = null;
 
-        if($request->get('activate')=='activate'){
+        if ($request->get('activate')=='activate') {
             $data = $request->all();
             $user = Sentinel::registerAndActivate($data);
             Session::flash('alert-success', 'User Registered and Activated Successfully!');
@@ -92,7 +92,7 @@ class Users extends Controller
             Session::flash('alert-success', 'User Registered Successfully!, Wait for the Webmaster to Activate the Account');
         }
 
-        if($user==null){
+        if ($user==null) {
             Session::flash('alert-warning', 'Error: Could Not Register User');
             return  redirect()->route('users.create');
         }
@@ -101,9 +101,10 @@ class Users extends Controller
         return  redirect()->route('users.index');
     }
 
-    public function storePartner(Request $request){
-        if(Sentinel::inRole('admin')==false) {
-            Session::flash('alert-warning','Unauthorized');
+    public function storePartner(Request $request)
+    {
+        if (Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
         $this->validate($request, [
@@ -128,7 +129,7 @@ class Users extends Controller
         $role->save();
         Session::flash('alert-success', 'User Registered and Activated Successfully!');
 
-        if($user==null){
+        if ($user==null) {
             Session::flash('alert-warning', 'Error: Could Not Register User');
             return  redirect()->route('users.create');
         }
@@ -145,17 +146,16 @@ class Users extends Controller
      */
     public function show($id)
     {
-        if(Sentinel::inRole('admin')==false) {
-            Session::flash('alert-warning','Unauthorized');
+        if (Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
         $user = Sentinel::findById($id);
-        if($user!=null){
+        if ($user!=null) {
             return response()->json($user);
-        } else{
+        } else {
             return null;
         }
-
     }
 
     /**
@@ -166,12 +166,12 @@ class Users extends Controller
      */
     public function edit($id)
     {
-        if(Sentinel::inRole('admin')==false) {
-            Session::flash('alert-warning','Unauthorized');
+        if (Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
         $u = Sentinel::findById($id);
-        if($u!=null){
+        if ($u!=null) {
             return view(USERS.'edit')
                 ->with('user', $u);
         }
@@ -188,12 +188,12 @@ class Users extends Controller
      */
     public function update(Request $request, $id)
     {
-        if(Sentinel::inRole('admin')==false) {
-            Session::flash('alert-warning','Unauthorized');
+        if (Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
         $user = User::find($id);
-        if($user==null){
+        if ($user==null) {
             Session::flash('alert-danger', 'Error Updating!');
             return view(USERS.'edit')
                 ->with('user', $user);
@@ -211,7 +211,7 @@ class Users extends Controller
         $user->update();
 
         Session::flash('alert-success', 'User Updated Successfully!');
-        return  redirect()->route('users.edit',['users'=>$id]);
+        return  redirect()->route('users.edit', ['users'=>$id]);
     }
 
     /**
@@ -222,8 +222,8 @@ class Users extends Controller
      */
     public function destroy($id)
     {
-        if(Sentinel::inRole('admin')==false) {
-            Session::flash('alert-warning','Unauthorized');
+        if (Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
         $user = Sentinel::findById($id);
@@ -235,20 +235,20 @@ class Users extends Controller
 
     public function activateUser(Request $request)
     {
-        if(Sentinel::inRole('admin')==false) {
-            Session::flash('alert-warning','Unauthorized');
+        if (Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
         $this->validate($request, [
             'user_id' => 'required',
         ]);
         $user = Sentinel::findById($request->get('user_id'));
-        if($user!=null){
-            if(Activation::exists($user)!=false){
+        if ($user!=null) {
+            if (Activation::exists($user)!=false) {
                 Session::flash('alert-warning', 'User Already Activated!');
             } else {
                 $act = Activation::create($user);
-                if(Activation::complete($user,$act->code)){
+                if (Activation::complete($user, $act->code)) {
                     Session::flash('alert-success', 'User Activation Completed Successfully!');
                 } else {
                     Session::flash('alert-warning', 'Error: Could Not Complete Activation!');
@@ -260,10 +260,10 @@ class Users extends Controller
         return redirect()->back();
     }
 
-    public function  deactivateUser (Request $request)
+    public function deactivateUser(Request $request)
     {
-        if(Sentinel::inRole('admin')==false) {
-            Session::flash('alert-warning','Unauthorized');
+        if (Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
         $this->validate($request, [
@@ -271,11 +271,11 @@ class Users extends Controller
         ]);
         $user = Sentinel::findById($request->get('user_id'));
 
-        if($user!=null){
-            if(Activation::completed($user)==null){
+        if ($user!=null) {
+            if (Activation::completed($user)==null) {
                 Session::flash('alert-warning', 'User IS Inactive!');
             } else {
-                if(Activation::remove($user)){
+                if (Activation::remove($user)) {
                     Session::flash('alert-success', 'User Deactivated Successfully!');
                 } else {
                     Session::flash('alert-warning', 'Error: Could Not Deactivate User!');
@@ -285,7 +285,6 @@ class Users extends Controller
             Session::flash('alert-danger', 'Error. User Does Not Exist!');
         }
         return redirect()->route('users.index');
-
     }
 
     public function printList()
@@ -298,78 +297,82 @@ class Users extends Controller
      */
     public function roleAdd($id)
     {
-        if(Sentinel::inRole('admin')==false) {
-            Session::flash('alert-warning','Unauthorized');
+        if (Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
         $u = Sentinel::findById($id);
         return view(USERS.'roleAdd')
-            ->with('user',$u)
-            ->with('roles',EloquentRole::all());
+            ->with('user', $u)
+            ->with('roles', EloquentRole::all());
     }
     public function roleAddDo(Request $request, $id)
     {
-        if(Sentinel::inRole('admin')==false) {
-            Session::flash('alert-warning','Unauthorized');
+        if (Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
         $user = Sentinel::findById($id);
 
-        if($user==null){
+        if ($user==null) {
             Session::flash('alert-danger', 'Error. User Does Not Exist!');
-            return redirect()->route('users.roleAdd',['users'=>$id]);
+            return redirect()->route('users.roleAdd', ['users'=>$id]);
         }
         $role = Sentinel::findRoleById($request->get('role'));
-        if($role==null){
+        if ($role==null) {
             Session::flash('alert-danger', 'Error. Role Does Not Exist!');
-            return redirect()->route('users.roleAdd',['users'=>$id]);
+            return redirect()->route('users.roleAdd', ['users'=>$id]);
         }
 
-        if($user->inRole($role)){
+        if ($user->inRole($role)) {
             Session::flash('alert-warning', 'Error. User Already in Role!');
-            return redirect()->route('users.roleAdd',['users'=>$id]);
+            return redirect()->route('users.roleAdd', ['users'=>$id]);
         }
 
         $role->users()->attach($user);
         $role->save();
-        return redirect()->route('users.roleAdd',array('users'=>$id));
+        return redirect()->route('users.roleAdd', array('users'=>$id));
     }
     public function roleSub($id)
     {
-        if(Sentinel::inRole('admin')==false) {
-            Session::flash('alert-warning','Unauthorized');
+        if (Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
         $u = Sentinel::findById($id);
         return view(USERS.'roleSub')
-            ->with('user',$u)
-            ->with('roles',$u->roles);
+            ->with('user', $u)
+            ->with('roles', $u->roles);
     }
     public function roleSubDo(Request $request, $id)
     {
-        if(Sentinel::inRole('admin')==false) {
-            Session::flash('alert-warning','Unauthorized');
+        if (Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
         $user = Sentinel::findById($id);
-        if($user==null){ return redirect()->route('users.roleSub'); }
+        if ($user==null) {
+            return redirect()->route('users.roleSub');
+        }
         $role = Sentinel::findRoleById($request->get('role'));
-        if($role==null){ return redirect()->route('users.roleSub'); }
+        if ($role==null) {
+            return redirect()->route('users.roleSub');
+        }
 
         $role->users()->detach($user);
         $role->save();
-        return redirect()->route('users.roleSub',array('users'=>$id));
+        return redirect()->route('users.roleSub', array('users'=>$id));
     }
 
     public function resetPartnersPassword($password)
     {
-        if(Sentinel::inRole('admin')==false) {
-            Session::flash('alert-warning','Unauthorized');
+        if (Sentinel::inRole('admin')==false) {
+            Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
 
-        if(strlen($password) <= 0 || strlen($password) > 16) {
-            Session::flash('alert-danger','Wrong Password Length');
+        if (strlen($password) <= 0 || strlen($password) > 16) {
+            Session::flash('alert-danger', 'Wrong Password Length');
             return redirect()->back();
         }
 
@@ -381,15 +384,17 @@ class Users extends Controller
         return redirect()->back();
     }
 
-    public function emailComposerForm (Request $request) {
-        if(!Sentinel::inRole('admin')){
+    public function emailComposerForm(Request $request)
+    {
+        if (!Sentinel::inRole('admin')) {
             Session::flash('alert-warning', 'Unauthorized');
             return redirect()->back();
         }
         return view('pages.admin.users.mail_composer');
     }
 
-    public function emailComposerDo (Request $request) {
+    public function emailComposerDo(Request $request)
+    {
         $this->validate($request, [
             'dropzone' => 'required|numeric',
             'userType' => 'required',
@@ -416,31 +421,35 @@ class Users extends Controller
                 null;
         }
 
-        foreach($users as $u){
-            array_push($emailAddressesArray,$u->email);
+        foreach ($users as $u) {
+            array_push($emailAddressesArray, $u->email);
         }
 
-        Log::info('Emails -> '.implode(' | ',$emailAddressesArray));
+        Log::info('Emails -> '.implode(' | ', $emailAddressesArray));
         $success = $this->sendUsersMailNotice($emailAddressesArray, $sj, $mj, $dz);
         if (!$success) {
             Session::flash('alert-danger', 'There was an error');
             return redirect()->back();
         }
-        Session::flash('alert-success','Message Sent Successfully');
+        Session::flash('alert-success', 'Message Sent Successfully');
         return redirect()->route('users.index');
     }
 
-    public function sendUsersMailNotice($emailAddressesArray, $subject, $message, $dropzone){
-        if ($emailAddressesArray == null) return false;
+    public function sendUsersMailNotice($emailAddressesArray, $subject, $message, $dropzone)
+    {
+        if ($emailAddressesArray == null) {
+            return false;
+        }
         Mail::send(
             'mail/mail_partners_notice',
             array('bodyMessage' => $message, 'dz_id' => $dropzone, 'subject' => $subject),
             function ($m) use ($emailAddressesArray, $subject, $message) {
                 $m->to('info@skydivepuertoescondido.com')
-                    ->from('info@skydivecuautla.com','Paracaidismo Cuautla, Puebla & Puerto Escondido')
+                    ->from('info@skydivecuautla.com', 'Paracaidismo Cuautla, Puebla & Puerto Escondido')
                     ->bcc($emailAddressesArray)
                     ->subject($subject);
-            });
+            }
+        );
         return true;
     }
 }

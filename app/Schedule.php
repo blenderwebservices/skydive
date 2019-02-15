@@ -20,16 +20,17 @@ class Schedule extends Model
 
     public function dropzones()
     {
-        return $this->belongsToMany('App\Dropzone')->withTimestamps()->withPivot('is_enabled','exception_from','exception_to');
+        return $this->belongsToMany('App\Dropzone')->withTimestamps()->withPivot('is_enabled', 'exception_from', 'exception_to');
     }
 
-    public function actualCapacity ($d){
+    public function actualCapacity($d)
+    {
         $date = Carbon::parse($d);
-        $bookings = Booking::where('jump_date',$date)
-            ->where('jump_time',$this->hour)
+        $bookings = Booking::where('jump_date', $date)
+            ->where('jump_time', $this->hour)
             ->get();
 
-        if($bookings->count()>0){
+        if ($bookings->count()>0) {
             $counter = 0;
             foreach ($bookings as $b) {
                 $counter+=$b->customers->count();
@@ -39,5 +40,4 @@ class Schedule extends Model
             return $this->capacity;
         }
     }
-
 }

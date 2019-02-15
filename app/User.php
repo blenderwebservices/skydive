@@ -38,9 +38,8 @@ class User extends Authenticatable
         return $this->hasOne('App\Customer');
     }
 
-    public function logs(){
+    public function logs()
+    {
         return $this->hasMany('App\Log');
     }
-
-
 }

@@ -121,7 +121,7 @@
                                         @foreach($b->customers as $c)
                                             <tr>
                                                 <td>
-                                                    {{$c->Fullname() }}
+                                                    {{$c->FullName() }}
                                                             <!--
                                                     <input type="text" class="form-control" name="first_name{{$c->id}}" value="{{ $c->first_name }}">
                                                     -->

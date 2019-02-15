@@ -108,7 +108,7 @@
                                         {{ $b->getLeader()->first_name.' '.$b->getLeader()->last_name}}<br>
                                     @else
                                         <?php
-                                        foreach($b->customers as $cus){
+                                        foreach ($b->customers as $cus) {
                                             echo ''.$cus->first_name.' '.$cus->last_name;
                                         }
                                         ?>

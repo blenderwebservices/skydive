@@ -12,11 +12,21 @@ class Instalaciones extends BaseController
     use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
 
     // MAIN ROUTES
-    public function main(){ return redirect()->route('instalaciones.dropzone'); }
+    public function main()
+    {
+        return redirect()->route('instalaciones.dropzone');
+    }
     // SUB MENU ROUTES
-    public function dropzone(){ return view('pages/instalaciones/dropzones'); }
-    public function staff(){ return view('pages/instalaciones/staff'); }
-    public function aviones(){ return view('pages/instalaciones/planes'); }
-
-
+    public function dropzone()
+    {
+        return view('pages/instalaciones/dropzones');
+    }
+    public function staff()
+    {
+        return view('pages/instalaciones/staff');
+    }
+    public function aviones()
+    {
+        return view('pages/instalaciones/planes');
+    }
 }

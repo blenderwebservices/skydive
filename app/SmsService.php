@@ -12,15 +12,18 @@ use Illuminate\Support\Facades\Log;
 // const SMS_API_URI = 'http://localhost:3000/service/sms'; // For development only
 const SMS_API_URI = 'http://35.192.78.135/service/sms';
 
-class SmsService {
+class SmsService
+{
 
-	public static function sendSms($message, $mobile_phone) {
+    public static function sendSms($message, $mobile_phone)
+    {
         $jsonApiRequestBody = '{"message":"'.$message.'", "to": "'.$mobile_phone.'"}';
 
         ApiRequest::post(SMS_API_URI)->body($jsonApiRequestBody)->sendsJson()->send();
     }
 
-    public static function formatMobilePhone($mobile_phone) {
+    public static function formatMobilePhone($mobile_phone)
+    {
         $phoneUtil = PhoneNumberUtil::getInstance();
 
         $mobile_phone_proto = $phoneUtil->getExampleNumber('MX');
@@ -40,7 +43,8 @@ class SmsService {
         return $phoneUtil->format($mobile_phone_proto, PhoneNumberFormat::E164);
     }
 
-    public static function validateMobilePhoneProto($mobile_phone_proto) {
+    public static function validateMobilePhoneProto($mobile_phone_proto)
+    {
         $phoneUtil = PhoneNumberUtil::getInstance();
 
         if (!$phoneUtil->isValidNumber($mobile_phone_proto)) {

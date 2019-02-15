@@ -46,92 +46,105 @@ class Booking extends Model
 
     public function seller()
     {
-        return $this->belongsTo('App\User','seller_id');
+        return $this->belongsTo('App\User', 'seller_id');
     }
 
-    public function customers () {
+    public function customers()
+    {
         return $this->belongsToMany('App\Customer')
             ->withTimestamps()
-            ->withPivot('jump_id','multimedia_id','is_leader','has_confirmed','has_jumped','has_deposit','has_price','clave_promo','clave_budget');
+            ->withPivot('jump_id', 'multimedia_id', 'is_leader', 'has_confirmed', 'has_jumped', 'has_deposit', 'has_price', 'clave_promo', 'clave_budget');
     }
 
-    public function promotion () {
-        return $this->belongsTo('App\Promotion','promo_id');
+    public function promotion()
+    {
+        return $this->belongsTo('App\Promotion', 'promo_id');
     }
 
-    public function getLeader(){
-        foreach($this->customers as $c){
-            if($c->pivot->is_leader){
+    public function getLeader()
+    {
+        foreach ($this->customers as $c) {
+            if ($c->pivot->is_leader) {
                 return $c;
             }
         }
     }
 
-    public function getReferrals(){
-        return Referral::where('referredBy_id',$this->id)->where('is_confirmed',true)->get();
+    public function getReferrals()
+    {
+        return Referral::where('referredBy_id', $this->id)->where('is_confirmed', true)->get();
     }
-    Public function getReferralsTotal(){
-        $ref = Referral::where('referredBy_id',$this->id)->where('is_confirmed',true)->get();
-        if($ref->count()==0){
+    public function getReferralsTotal()
+    {
+        $ref = Referral::where('referredBy_id', $this->id)->where('is_confirmed', true)->get();
+        if ($ref->count()==0) {
             return 0;
         } else {
             $count = 0;
-            foreach($ref as $r){
+            foreach ($ref as $r) {
                 $count += $r->amount;
             }
             return $count;
         }
     }
 
-    public function getParentBooking(){
-        if($this->getReferralBySon()!=null){
+    public function getParentBooking()
+    {
+        if ($this->getReferralBySon()!=null) {
             return Booking::find($this->getReferralBySon()->referredBy_id);
         } else {
             return null;
         }
     }
-    public function getReferralBySon(){
-        $parent = Referral::where('taken_booking_id',$this->id)->first();
-        if($parent!=null)
+    public function getReferralBySon()
+    {
+        $parent = Referral::where('taken_booking_id', $this->id)->first();
+        if ($parent!=null) {
             return $parent;
-        else
+        } else {
             return null;
+        }
     }
 
-    public function getReferralByParent(){
-        $parent = Referral::where('referredBy_id',$this->id)->first();
-        if($parent!=null)
+    public function getReferralByParent()
+    {
+        $parent = Referral::where('referredBy_id', $this->id)->first();
+        if ($parent!=null) {
             return $parent;
-        else
+        } else {
             return null;
-
+        }
     }
-    public function isReferral(){
-        return Referral::where('taken_booking_id',$this->id)->first();
+    public function isReferral()
+    {
+        return Referral::where('taken_booking_id', $this->id)->first();
     }
 
-    public function getJump(){
+    public function getJump()
+    {
         $jump = Jump::find($this->getLeader()->pivot->jump_id);
         return $jump;
     }
 
-    public function getDepositTotal () {
+    public function getDepositTotal()
+    {
         // Adds default deposit of $1000
         $deposit = ($this->getJump()->desired_deposit != 0) ? $this->getJump()->desired_deposit : 1000 ;
         $qty = $this->customers->count();
 
-        if($qty>1){
+        if ($qty>1) {
             return $qty*$deposit;
         } else {
             return $deposit;
         }
     }
 
-    public function getReservationTotal () {
+    public function getReservationTotal()
+    {
         $price = $this->getJump()->desired_price;
         $total = 0;
-        foreach ($this->customers as $c){
-            if($c->pivot->has_price){
+        foreach ($this->customers as $c) {
+            if ($c->pivot->has_price) {
                 $total += intval($c->pivot->has_price);
             } else {
                 $total += $price;
@@ -140,119 +153,142 @@ class Booking extends Model
         return $total;
     }
 
-    public function getReservationDiff () {
+    public function getReservationDiff()
+    {
         return $this->getReservationTotal()-$this->getPaymentsTotal();
     }
 
-    public function getDesiredTotal (){
+    public function getDesiredTotal()
+    {
         return $this->getJump()->desired_price*$this->customers()->count();
     }
 
 
-    public function getPayments() {
-        return Payment::where('booking_id',$this->id)->get();
+    public function getPayments()
+    {
+        return Payment::where('booking_id', $this->id)->get();
     }
 
-    public function getPaymentsFilter(){
-        $payments = Payment::where('booking_id',$this->id)
-                        ->where('type','!=','INVITACION')->get();
+    public function getPaymentsFilter()
+    {
+        $payments = Payment::where('booking_id', $this->id)
+                        ->where('type', '!=', 'INVITACION')->get();
         $counter = 0;
-        foreach ($payments as $p){
-            if($p->is_verified==true) $counter += $p->amount;
+        foreach ($payments as $p) {
+            if ($p->is_verified==true) {
+                $counter += $p->amount;
+            }
         }
         return $counter;
     }
 
-    public function getPaymentsInvite(){
-        $payments = Payment::where('booking_id',$this->id)
-                        ->where('type','LIKE','INVITACION')->get();
+    public function getPaymentsInvite()
+    {
+        $payments = Payment::where('booking_id', $this->id)
+                        ->where('type', 'LIKE', 'INVITACION')->get();
         return $payments;
     }
-    public function getPaymentsInviteTotal(){
-        $payments = Payment::where('booking_id',$this->id)
-            ->where('type','LIKE','INVITACION')->get();
+    public function getPaymentsInviteTotal()
+    {
+        $payments = Payment::where('booking_id', $this->id)
+            ->where('type', 'LIKE', 'INVITACION')->get();
         $counter = 0;
-        foreach ($payments as $p){
-            if($p->is_verified==true) $counter += $p->amount;
+        foreach ($payments as $p) {
+            if ($p->is_verified==true) {
+                $counter += $p->amount;
+            }
         }
         return $counter;
     }
 
-    public function getPaymentsInviteRedemtion(){
-        $payments = Payment::where('booking_id',$this->id)
-            ->where('type','LIKE','REDENCION')->get();
+    public function getPaymentsInviteRedemtion()
+    {
+        $payments = Payment::where('booking_id', $this->id)
+            ->where('type', 'LIKE', 'REDENCION')->get();
         return $payments;
     }
-    public function getPaymentsInviteRedemtionTotal(){
-        $payments = Payment::where('booking_id',$this->id)
-            ->where('type','LIKE','REDENCION')->get();
+    public function getPaymentsInviteRedemtionTotal()
+    {
+        $payments = Payment::where('booking_id', $this->id)
+            ->where('type', 'LIKE', 'REDENCION')->get();
         $counter = 0;
-        foreach ($payments as $p){
-            if($p->is_verified==true) $counter += $p->amount;
+        foreach ($payments as $p) {
+            if ($p->is_verified==true) {
+                $counter += $p->amount;
+            }
         }
         return $counter;
     }
 
 
 
-    public function getPaymentsTotal() {
-        $payments = Payment::where('booking_id',$this->id)->get();
+    public function getPaymentsTotal()
+    {
+        $payments = Payment::where('booking_id', $this->id)->get();
         $counter = 0;
-        foreach ($payments as $p){
-            if($p->is_verified==true) $counter += $p->amount;
+        foreach ($payments as $p) {
+            if ($p->is_verified==true) {
+                $counter += $p->amount;
+            }
         }
         return $counter;
     }
 
-    public function getPromoCodes () {
+    public function getPromoCodes()
+    {
         $string = '';
-        foreach ($this->customers as $c){
+        foreach ($this->customers as $c) {
             $string .= $c->pivot->clave_promo.' ';
         }
         return $string;
     }
 
-    public function calculoPagarAhora (){
-        if(Carbon::now()<=$this->jump_date->subDays(4)){
-            if(($this->getDesiredTotal()-$this->getPaymentsFilter())<$this->getReservationDiff()){
+    public function calculoPagarAhora()
+    {
+        if (Carbon::now()<=$this->jump_date->subDays(4)) {
+            if (($this->getDesiredTotal()-$this->getPaymentsFilter())<$this->getReservationDiff()) {
                 return $this->getDesiredTotal()-$this->getPaymentsFilter();
             } else {
                 return 0;
             }
-        }else{
+        } else {
             return 0;
         }
-
     }
 
-    public function deleteReferrals(){
-        if($this->getReferrals()->count()>0){
-            foreach($this->getReferrals() as $ref){
+    public function deleteReferrals()
+    {
+        if ($this->getReferrals()->count()>0) {
+            foreach ($this->getReferrals() as $ref) {
                 $ref->delete();
             }
-            $payments = Payment::where('booking_id',$this->id)->where('type','=','INVITACION')->get();
+            $payments = Payment::where('booking_id', $this->id)->where('type', '=', 'INVITACION')->get();
             foreach ($payments as $pay) {
                 $pay->delete();
             }
         }
     }
 
-    public function updateCustomersPrice ($newPrice){
-        foreach($this->customers as $c){
+    public function updateCustomersPrice($newPrice)
+    {
+        foreach ($this->customers as $c) {
             $c->pivot->has_price = $newPrice;
             $c->update();
             $this->update();
         }
     }
 
-    public function hasDeposit() {
+    public function hasDeposit()
+    {
         return ($this->getPaymentsTotal() != 0) ? true : false;
     }
-    public function getDepositOrFullAmount () {
+    public function getDepositOrFullAmount()
+    {
         return ($this->hasDeposit()) ? $this->getDepositTotal() : $this->getReservationDiff();
     }
 
-    public function getDepositTotalExisting () {
+    public function getDepositTotalExisting()
+    {
         $jump = $this->getJump();
         $qty = $this->customers->count();
         $online_deposit = ($jump->online_deposit != 0) ? $jump->online_deposit : 1000;
@@ -266,14 +302,15 @@ class Booking extends Model
         }
     }
 
-    public function getReservationTotalExisting () {
+    public function getReservationTotalExisting()
+    {
         $jump = $this->getJump();
         $qty = $this->customers->count();
         $price = $jump->desired_price;
 
         $total = 0;
-        foreach ($this->customers as $c){
-            if($c->pivot->has_price){
+        foreach ($this->customers as $c) {
+            if ($c->pivot->has_price) {
                 $total += intval($c->pivot->has_price);
             } else {
                 $total += $price;
@@ -288,7 +325,8 @@ class Booking extends Model
         }
     }
 
-    public function getReservationDiffExisting () {
+    public function getReservationDiffExisting()
+    {
         $jump = $this->getJump();
 
         switch ($jump->type) {
@@ -299,19 +337,23 @@ class Booking extends Model
         }
     }
 
-    public function canBeModified() {
-        if ($this->customers_jumped==true) { return false; }
+    public function canBeModified()
+    {
+        if ($this->customers_jumped==true) {
+            return false;
+        }
         return true;
     }
 
-    public function getReservationTotalExistingMSI() {
+    public function getReservationTotalExistingMSI()
+    {
         $jump = $this->getJump();
         $qty = $this->customers->count();
         $price = $jump->msi_price;
 
         $total = 0;
         
-        foreach ($this->customers as $c){
+        foreach ($this->customers as $c) {
             $total += $price;
         }
 
@@ -324,7 +366,8 @@ class Booking extends Model
         }
     }
 
-    public function getDepositIndividualExisting () {
+    public function getDepositIndividualExisting()
+    {
         $jump = $this->getJump();
         $online_deposit = ($jump->online_deposit != 0) ? $jump->online_deposit : 1000;
 
@@ -337,11 +380,13 @@ class Booking extends Model
         }
     }
 
-    public function getTotalIndividualExistingMSI () {
+    public function getTotalIndividualExistingMSI()
+    {
         return $this->getJump()->msi_price;
     }
 
-    public function hasAmountBelowOpenPayLimit() {
+    public function hasAmountBelowOpenPayLimit()
+    {
         return ($this->getReservationTotalExistingMSI() < 10000) ? true : false;
     }
 }

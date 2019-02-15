@@ -20,27 +20,37 @@ class BasicRoutes extends BaseController
     use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
 
     // MAIN ROUTES
-    public function landing (Request $request) {
+    public function landing(Request $request)
+    {
 
-        if($request->cookie('site-selected')==null){
+        if ($request->cookie('site-selected')==null) {
             return view('pages/landing_final');
         } else {
             return redirect()->route('home');
         }
-
     }
 
-    public function landingPost (Request $request) {
-
+    public function landingPost(Request $request)
+    {
     }
 
-    public function main(){ return view('pages/landing_teques'); }
+    public function main()
+    {
+        return view('pages/landing_teques');
+    }
 
-    public function avisoPrivacidad(){ return view('pages/terms'); }
+    public function avisoPrivacidad()
+    {
+        return view('pages/terms');
+    }
 
-    public function contacto(){ return view('pages/contact'); }
+    public function contacto()
+    {
+        return view('pages/contact');
+    }
 
-    public function contactoDo(){
+    public function contactoDo()
+    {
         /**
          * RULES
          */
@@ -56,42 +66,44 @@ class BasicRoutes extends BaseController
 
         // check if the validator failed -----------------------
         if ($validator->fails()) {
-
             // get the error messages from the validator
             $messages = $validator->messages();
 
             // redirect our user back to the form with the errors from the validator
             return Redirect::to('/contacto')
                 ->withErrors($validator);
-
         } else {
             $data = Input::all();
             $locale = LaravelLocalization::getCurrentLocale();
 
 
-            Mail::send('mail.'.$locale.'.contact_staff',
+            Mail::send(
+                'mail.'.$locale.'.contact_staff',
                 array('name'=>$data{'InputName'},
                     'email'=>$data{'InputEmail'},
                     'phone'=>$data{'InputPhone'},
                     'comments'=>$data{'InputComments'}
                 ),
                 function ($m) use ($data) {
-                    $m->to('ursula@skydivecuautla.com','Ursula Osnaya')
+                    $m->to('ursula@skydivecuautla.com', 'Ursula Osnaya')
                         ->subject('Notificacion de Contacto')
                         ->cc('reservationform@skydivecuautla.com')
-                        ->from('reservationform@skydivecuautla.com','Reservaciones ('.$data['InputName'].')');
-                });
+                        ->from('reservationform@skydivecuautla.com', 'Reservaciones ('.$data['InputName'].')');
+                }
+            );
 
-            Mail::send('mail.'.$locale.'.contact_user',
+            Mail::send(
+                'mail.'.$locale.'.contact_user',
                 array('name'=>$data{'InputName'},
                     'email'=>$data{'InputEmail'},
                     'phone'=>$data{'InputPhone'},
                     'comments'=>$data{'InputComments'}
                 ),
-                function ($m) use($data) {
-                    $m->to($data['InputEmail'],$data['InputEmail'])
+                function ($m) use ($data) {
+                    $m->to($data['InputEmail'], $data['InputEmail'])
                         ->subject('Notificacion de Reserva de '.$data['InputName']);
-                });
+                }
+            );
 
             return redirect()->route('contacto.gracias')
                 ->with('success', 'true')
@@ -99,12 +111,22 @@ class BasicRoutes extends BaseController
         }
     }
 
-    public function contactoConfirm(){ return view('pages/contact-gracias'); }
+    public function contactoConfirm()
+    {
+        return view('pages/contact-gracias');
+    }
 
-    public function servicios(){ return redirect()->route('primersalto.precios'); }
+    public function servicios()
+    {
+        return redirect()->route('primersalto.precios');
+    }
 
-    public function reservas(){ return view('pages/booking_form'); }
-    public function reservasDo(){
+    public function reservas()
+    {
+        return view('pages/booking_form');
+    }
+    public function reservasDo()
+    {
         /**
          * RULES
          */
@@ -123,14 +145,12 @@ class BasicRoutes extends BaseController
 
         // check if the validator failed -----------------------
         if ($validator->fails()) {
-
             // get the error messages from the validator
             $messages = $validator->messages();
 
             // redirect our user back to the form with the errors from the validator
             return redirect()->route('reservas')
                 ->withErrors($validator);
-
         } else {
             $data = Input::all();
             $success = 'true';
@@ -138,7 +158,8 @@ class BasicRoutes extends BaseController
 
             $locale = LaravelLocalization::getCurrentLocale();
 
-            Mail::send('mail.'.$locale.'.reservation_staff',
+            Mail::send(
+                'mail.'.$locale.'.reservation_staff',
                 array('name'=>$data{'InputName'},
                     'email'=>$data{'InputEmail'},
                     'phone'=>$data{'InputPhone'},
@@ -148,14 +169,16 @@ class BasicRoutes extends BaseController
                     'comments'=>$data{'InputComments'},
                     'type'=>$data{'InputTypeReservation'}
                 ),
-                function ($m) use($data) {
-                    $m->to('ursula@skydivecuautla.com','Ursula Osnaya')
+                function ($m) use ($data) {
+                    $m->to('ursula@skydivecuautla.com', 'Ursula Osnaya')
                         ->subject('Notificacion de Reserva de '.$data['InputName'])
                         ->cc('reservationform@skydivecuautla.com')
-                        ->from('reservationform@skydivecuautla.com','Reservaciones ('.$data['InputName'].')');
-                });
+                        ->from('reservationform@skydivecuautla.com', 'Reservaciones ('.$data['InputName'].')');
+                }
+            );
 
-            Mail::send('mail.'.$locale.'.reservation_user',
+            Mail::send(
+                'mail.'.$locale.'.reservation_user',
                 array('name'=>$data{'InputName'},
                     'email'=>$data{'InputEmail'},
                     'phone'=>$data{'InputPhone'},
@@ -165,10 +188,11 @@ class BasicRoutes extends BaseController
                     'comments'=>$data{'InputComments'},
                     'type'=>$data{'InputTypeReservation'}
                 ),
-                function ($m) use($data) {
-                    $m->to($data['InputEmail'],$data['InputEmail'])
+                function ($m) use ($data) {
+                    $m->to($data['InputEmail'], $data['InputEmail'])
                         ->subject('Notificacion de Reserva de '.$data['InputName']);
-                });
+                }
+            );
 
             return redirect()->route('reservas')
                 ->with($success)
@@ -179,11 +203,13 @@ class BasicRoutes extends BaseController
     /*
      * Landings PROMO
      */
-    public function landingPromoUnam(){
+    public function landingPromoUnam()
+    {
         return view('pages/landings/1-unam');
     }
-    public function landingPromoUnamDo(Request $request){
-        $this->validate($request,[
+    public function landingPromoUnamDo(Request $request)
+    {
+        $this->validate($request, [
             'inputName'             => 'required',
             'inputLastName'            => 'required',
             'inputGender'            => 'required',
@@ -206,9 +232,7 @@ class BasicRoutes extends BaseController
         $newLead->flag_subs = ($request->get('inputSubscribe')!=null) ? true : false;
         $newLead->save();
 
-        Session::flash('alert-success','¡Formulario Enviado Satisfactoriamente! En unos minutos nos pondremos en contacto contigo.');
+        Session::flash('alert-success', '¡Formulario Enviado Satisfactoriamente! En unos minutos nos pondremos en contacto contigo.');
         return redirect()->back();
-
     }
-
 }

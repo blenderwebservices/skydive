@@ -21,90 +21,97 @@ class RestBookings extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index($dz,$date)    {
+    public function index($dz, $date)
+    {
         $dropzone = Dropzone::find($dz);
-        if($dropzone==null){
-            return response('Dropzone Not Found',404);
+        if ($dropzone==null) {
+            return response('Dropzone Not Found', 404);
         }
 
         $days = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
         $mydate = Carbon::parse($date);
 
-        $schedules = $dropzone->exceptions()->where('date',$mydate)->orderBy('hour')->get(['id','hour','capacity']);
+        $schedules = $dropzone->exceptions()->where('date', $mydate)->orderBy('hour')->get(['id','hour','capacity']);
 
-        if($schedules->count()>0){
+        if ($schedules->count()>0) {
             $collectSchedules = collect($schedules)
                 ->filter(
-                    function ($item) use ($dropzone,$mydate) {
-                        $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
-                        if(($exception->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour))>0){
+                    function ($item) use ($dropzone, $mydate) {
+                        $exception = $dropzone->exceptions()->where('date', $mydate)->where('hour', $item->hour)->first();
+                        if (($exception->capacity-$dropzone->getBookingsPaxHours($mydate, $item->hour))>0) {
                             return $item;
                         }
-                    })
+                    }
+                )
                 ->each(
-                    function ($item) use ($dropzone,$mydate){
-                        $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
-                        if($exception!=null){
-                            $item['availability'] = $exception->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour);
-                        }else{
-                            $item['availability'] = $item->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour);
+                    function ($item) use ($dropzone, $mydate) {
+                        $exception = $dropzone->exceptions()->where('date', $mydate)->where('hour', $item->hour)->first();
+                        if ($exception!=null) {
+                            $item['availability'] = $exception->capacity-$dropzone->getBookingsPaxHours($mydate, $item->hour);
+                        } else {
+                            $item['availability'] = $item->capacity-$dropzone->getBookingsPaxHours($mydate, $item->hour);
                         }
-                    });
+                    }
+                );
             $myarray = array();
-            foreach ($collectSchedules as $c){
-                array_push($myarray,$c);
+            foreach ($collectSchedules as $c) {
+                array_push($myarray, $c);
             }
             return $myarray;
         }
 
-        $schedules = $dropzone->schedules()->where('day_week',$days[$mydate->dayOfWeek])->get(['day_week','hour','capacity']);
+        $schedules = $dropzone->schedules()->where('day_week', $days[$mydate->dayOfWeek])->get(['day_week','hour','capacity']);
         $collectSchedules = collect($schedules)
             ->filter(
-                function ($item) use ($dropzone,$mydate) {
-                    $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
-                    if($exception!=null){
-                        return $exception->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour)>0;
+                function ($item) use ($dropzone, $mydate) {
+                    $exception = $dropzone->exceptions()->where('date', $mydate)->where('hour', $item->hour)->first();
+                    if ($exception!=null) {
+                        return $exception->capacity-$dropzone->getBookingsPaxHours($mydate, $item->hour)>0;
                     } else {
-                        return $item->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour)>0;
+                        return $item->capacity-$dropzone->getBookingsPaxHours($mydate, $item->hour)>0;
                     }
-            })
+                }
+            )
             ->filter(
-                function ($item) use ($dropzone,$mydate) {
-                    $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
-                    if($exception!=null){
+                function ($item) use ($dropzone, $mydate) {
+                    $exception = $dropzone->exceptions()->where('date', $mydate)->where('hour', $item->hour)->first();
+                    if ($exception!=null) {
                         return $item;
-                    }else{
+                    } else {
                         return $item->pivot->is_enabled==true;
                     }
-                })
+                }
+            )
             ->each(
-                function ($item) use ($dropzone,$mydate){
-                    $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
-                    if($exception!=null){
-                        $item['availability'] = $exception->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour);
-                    }else{
-                        $item['availability'] = $item->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour);
+                function ($item) use ($dropzone, $mydate) {
+                    $exception = $dropzone->exceptions()->where('date', $mydate)->where('hour', $item->hour)->first();
+                    if ($exception!=null) {
+                        $item['availability'] = $exception->capacity-$dropzone->getBookingsPaxHours($mydate, $item->hour);
+                    } else {
+                        $item['availability'] = $item->capacity-$dropzone->getBookingsPaxHours($mydate, $item->hour);
                     }
-            });
+                }
+            );
 
         $myarray = array();
-        foreach ($collectSchedules as $c){
-            array_push($myarray,$c);
+        foreach ($collectSchedules as $c) {
+            array_push($myarray, $c);
         }
         return $myarray;
     }
 
-    public function indexAdmin($dz,$date)    {
+    public function indexAdmin($dz, $date)
+    {
         $dropzone = Dropzone::find($dz);
-        if($dropzone==null){
-            return response('Dropzone Not Found',404);
+        if ($dropzone==null) {
+            return response('Dropzone Not Found', 404);
         }
 
         $days = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
         $mydate = Carbon::parse($date);
 
-        $schedules = $dropzone->exceptions()->where('date',$mydate)->orderBy('hour')->get(['id','hour','capacity']);
-        if($schedules->count()>0){/*
+        $schedules = $dropzone->exceptions()->where('date', $mydate)->orderBy('hour')->get(['id','hour','capacity']);
+        if ($schedules->count()>0) {/*
             $collectSchedules = collect($schedules)
                 ->filter(
                     function ($item) use ($dropzone,$mydate) {
@@ -131,114 +138,122 @@ class RestBookings extends Controller
         }
 
         $schedules = $dropzone->schedules()
-            ->where('day_week',$days[$mydate->dayOfWeek])
+            ->where('day_week', $days[$mydate->dayOfWeek])
             /*->where('capacity','!=',0)*/
             ->orderBy('hour')
             ->get(['day_week','hour','capacity']);
 
         $myarray = array();
-        foreach ($schedules as $c){
-            array_push($myarray,$c);
+        foreach ($schedules as $c) {
+            array_push($myarray, $c);
         }
         return $myarray;
     }
 
-    public function indexPeople($dz,$date,$people)    {
+    public function indexPeople($dz, $date, $people)
+    {
         $dropzone = Dropzone::find($dz);
-        if($dropzone==null){
-            return response('Dropzone Not Found',404);
+        if ($dropzone==null) {
+            return response('Dropzone Not Found', 404);
         }
 
         $days = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
         $mydate = Carbon::parse($date);
 
-        $schedules = $dropzone->exceptions()->where('date',$mydate)->get(['hour','capacity']);
-        if($schedules->count()<=0){
-            $schedules = $dropzone->schedules()->where('day_week',$days[$mydate->dayOfWeek])->orderBy('hour')->get(['day_week','hour','capacity']);
+        $schedules = $dropzone->exceptions()->where('date', $mydate)->get(['hour','capacity']);
+        if ($schedules->count()<=0) {
+            $schedules = $dropzone->schedules()->where('day_week', $days[$mydate->dayOfWeek])->orderBy('hour')->get(['day_week','hour','capacity']);
         }
 
         $collectSchedules = collect($schedules)
             ->filter(
-                function ($item) use ($dropzone,$mydate, $people) {
-                    $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
-                    if($exception!=null){
-                        return $exception->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour)>0;
+                function ($item) use ($dropzone, $mydate, $people) {
+                    $exception = $dropzone->exceptions()->where('date', $mydate)->where('hour', $item->hour)->first();
+                    if ($exception!=null) {
+                        return $exception->capacity-$dropzone->getBookingsPaxHours($mydate, $item->hour)>0;
                     } else {
-                        $diff = $item->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour);
+                        $diff = $item->capacity-$dropzone->getBookingsPaxHours($mydate, $item->hour);
                         return ($diff>0) and ($diff>=$people);
                     }
-                })
+                }
+            )
             ->filter(
-                function ($item) use ($dropzone,$mydate) {
-                    $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
-                    if($exception!=null){
+                function ($item) use ($dropzone, $mydate) {
+                    $exception = $dropzone->exceptions()->where('date', $mydate)->where('hour', $item->hour)->first();
+                    if ($exception!=null) {
                         return $item;
-                    }else{
+                    } else {
                         return $item->pivot->is_enabled==true;
                     }
-                })
+                }
+            )
             ->each(
-                function ($item) use ($dropzone,$mydate){
-                    $exception = $dropzone->exceptions()->where('date',$mydate)->where('hour',$item->hour)->first();
-                    if($exception!=null){
-                        $item['availability'] = $exception->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour);
-                    }else{
-                        $item['availability'] = $item->capacity-$dropzone->getBookingsPaxHours($mydate,$item->hour);
+                function ($item) use ($dropzone, $mydate) {
+                    $exception = $dropzone->exceptions()->where('date', $mydate)->where('hour', $item->hour)->first();
+                    if ($exception!=null) {
+                        $item['availability'] = $exception->capacity-$dropzone->getBookingsPaxHours($mydate, $item->hour);
+                    } else {
+                        $item['availability'] = $item->capacity-$dropzone->getBookingsPaxHours($mydate, $item->hour);
                     }
-                });
+                }
+            );
 
         $myarray = array();
-        foreach ($collectSchedules as $c){
-            array_push($myarray,$c);
+        foreach ($collectSchedules as $c) {
+            array_push($myarray, $c);
         }
         return $myarray;
     }
     /**
      * JUMPS
      */
-    public function getAjaxJump ($jid){
+    public function getAjaxJump($jid)
+    {
         $j = Jump::find($jid);
-        if($j==null){
-            return response('Jump not Found',404);
+        if ($j==null) {
+            return response('Jump not Found', 404);
         }
         return $j;
     }
 
-    public function ajaxDropzoneJumps ($did,$jid){
+    public function ajaxDropzoneJumps($did, $jid)
+    {
         $d = Dropzone::find($did);
-        if($d==null){
-            return response('Dz not Found',404);
+        if ($d==null) {
+            return response('Dz not Found', 404);
         }
 
-        $j = $d->jumps()->where('jump_id',$jid)->first();
-        if($j==null){
-            return response('Jump not Found',404);
+        $j = $d->jumps()->where('jump_id', $jid)->first();
+        if ($j==null) {
+            return response('Jump not Found', 404);
         }
 
         return $j;
     }
 
-    public function ajaxDropzoneOffers ($did,$oid){
+    public function ajaxDropzoneOffers($did, $oid)
+    {
         $d = Dropzone::find($did);
-        if($d==null){
-            return response('Dz not Found',404);
+        if ($d==null) {
+            return response('Dz not Found', 404);
         }
 
-        $o = $d->offers()->where('offer_id',$oid)->first();
-        if($o==null){
-            return response('Offer not Found',404);
+        $o = $d->offers()->where('offer_id', $oid)->first();
+        if ($o==null) {
+            return response('Offer not Found', 404);
         }
 
         return $o;
     }
 
-    public function getBookingsFromCode4App($code) {
-      if($code==null){
-        return response('Not Found', 402);
-      }
+    public function getBookingsFromCode4App($code)
+    {
+        if ($code==null) {
+            return response('Not Found', 402);
+        }
 
       // get your main collection with all the attributes...
-      $bookings = Booking::where('code',$code)->first();
+        $bookings = Booking::where('code', $code)->first();
       // build your second collection with a subset of attributes. this new
       // collection will be a collection of plain arrays, not Users models.
       //$bookingSubset = $bookings->map(function ($booking) {
@@ -252,10 +267,11 @@ class RestBookings extends Controller
         // Recuperar el nombre de zona e integrarlo
         $idDropZone = $bookings->dropzone_id;
         $DropZone = Dropzone::find($idDropZone);
-        if ($DropZone == null)
+        if ($DropZone == null) {
             $nameDropZone = "*** Not Found ***";
-        else
+        } else {
             $nameDropZone = $DropZone->name;
+        }
         
 
         // agregar los campos de tipo datetime en formato date DD/MM/YYYY
@@ -263,20 +279,21 @@ class RestBookings extends Controller
         // created_at sera created_at_dmy
         // updated_at sera updated_at_dmy
         $d = substr($bookings->jump_date, 0, 10);
-        $jumpDateDMY    = substr($d,8,2) . '/' . substr($d,5,2) . '/' . substr($d,0,4);
+        $jumpDateDMY    = substr($d, 8, 2) . '/' . substr($d, 5, 2) . '/' . substr($d, 0, 4);
         $d = substr($bookings->created_at, 0, 10);
-        $createdAtDMY   = substr($d,8,2) . '/' . substr($d,5,2) . '/' . substr($d,0,4);
+        $createdAtDMY   = substr($d, 8, 2) . '/' . substr($d, 5, 2) . '/' . substr($d, 0, 4);
         $d = substr($bookings->updated_at, 0, 10);
-        $updatedAtDMY     = substr($d,8,2) . '/' . substr($d,5,2) . '/' . substr($d,0,4);
+        $updatedAtDMY     = substr($d, 8, 2) . '/' . substr($d, 5, 2) . '/' . substr($d, 0, 4);
 
-        $arrayExtraFields = compact('nameDropZone','jumpDateDMY','createdAtDMY','updatedAtDMY');
+        $arrayExtraFields = compact('nameDropZone', 'jumpDateDMY', 'createdAtDMY', 'updatedAtDMY');
         $arrayBooking = $bookings->toArray();
-        $arrayFinal = array_merge($arrayExtraFields,  $arrayBooking);
+        $arrayFinal = array_merge($arrayExtraFields, $arrayBooking);
 
-        return response()->json( $arrayFinal );
+        return response()->json($arrayFinal);
     }
 
-    public function getBookingsInvitesFromCode4App($code) {
+    public function getBookingsInvitesFromCode4App($code)
+    {
         if ($code == null) {
             return response('Not Found', 402);
         }
@@ -300,7 +317,8 @@ class RestBookings extends Controller
         return response()->json($invites->toArray());
     }
 
-    public function getBookingsPaymentsFromCode4App($code) {
+    public function getBookingsPaymentsFromCode4App($code)
+    {
         if ($code == null) {
             return response('Not Found', 402);
         }
@@ -315,46 +333,46 @@ class RestBookings extends Controller
         return response()->json($payments->toArray());
     }
 
-    public function getBookingsPaymentsFromCode4Divers($code) {
+    public function getBookingsPaymentsFromCode4Divers($code)
+    {
         if ($code == null) {
             return response('Not Found', 402);
         }
 
       // get your main collection with all the attributes...
         $bookings = Booking::where('code', $code)->first();
-        $invitaciones = $bookings->payments()->where('type','INVITACION')->get();
-        $redenciones = $bookings->payments()->where('type','REDENCION')->get();
+        $invitaciones = $bookings->payments()->where('type', 'INVITACION')->get();
+        $redenciones = $bookings->payments()->where('type', 'REDENCION')->get();
 
-        if ($invitaciones == null)
+        if ($invitaciones == null) {
             $countInvitaciones = 0;
-        else
+        } else {
             $countInvitaciones = $invitaciones->count();
+        }
 
-        if ($redenciones == null)
+        if ($redenciones == null) {
             $countRedenciones = 0;
-        else 
+        } else {
             $countRedenciones = $redenciones->count();
+        }
         
-        if (($countInvitaciones > 0) && ($countRedenciones > 0)) 
-            $arrayAmigos = array_merge ($invitaciones->toArray(), $redenciones->toArray());
-        
-        else
-            if (($countInvitaciones > 0) && ($countRedenciones == 0)) 
+        if (($countInvitaciones > 0) && ($countRedenciones > 0)) {
+            $arrayAmigos = array_merge($invitaciones->toArray(), $redenciones->toArray());
+        } else if (($countInvitaciones > 0) && ($countRedenciones == 0)) {
                 $arrayAmigos = $invitaciones->toArray();
-            
-            else
-                if (($countInvitaciones == 0) && ($countRedenciones > 0))
+        } else if (($countInvitaciones == 0) && ($countRedenciones > 0)) {
                     $arrayAmigos = $redenciones->toArray();
-                
-                else
-                    return response('Sin Invitaciones ni Redenciones', 402);
+        } else {
+            return response('Sin Invitaciones ni Redenciones', 402);
+        }
             
         
         return response()->json($arrayAmigos);
     }
 
 
-    public function getBookingsTotalsFromCode4App($code) {
+    public function getBookingsTotalsFromCode4App($code)
+    {
         if ($code == null) {
             return response('Not Found', 402);
         }
@@ -378,14 +396,14 @@ class RestBookings extends Controller
         
         //dias para el salto
         $created = Carbon::createFromDate(
-            intval(substr($fechaDelSalto, 0, 4)), 
-            intval(substr($fechaDelSalto, 5, 2)), 
-            intval(substr($fechaDelSalto, 8, 2)));
+            intval(substr($fechaDelSalto, 0, 4)),
+            intval(substr($fechaDelSalto, 5, 2)),
+            intval(substr($fechaDelSalto, 8, 2))
+        );
         $now = \Carbon\Carbon::now();
-       if ($now->greaterThanOrEqualTo($created)) {
+        if ($now->greaterThanOrEqualTo($created)) {
             $vigencia = 'CADUCADO';
-        }
-        else {
+        } else {
             $vigencia = 'VIGENTE';
         }
         $diasParaElSalto = $now->diffInDays($created);
@@ -393,24 +411,34 @@ class RestBookings extends Controller
         $TotalxPagar = $invites->sum('pivot.has_price');
         $TotalAbonos = $payments->sum('amount');
         //NumInvitados
-        $numInvitadosQueAceptaron = $payments->where('type','INVITACION')->count();
+        $numInvitadosQueAceptaron = $payments->where('type', 'INVITACION')->count();
         $DiferenciaxPagar = $TotalxPagar - $TotalAbonos;
         $is_confirmed = $bookings->is_confirmed;
         $is_pending = $bookings->is_pending;
         $budget = $bookings->budget;
         $org_name = $bookings->org_name;
-        $array_name = explode (" ", $org_name);
+        $array_name = explode(" ", $org_name);
         $first_name = $array_name[0];
 
         return compact(
-            'code','first_name','org_name','fechaDelSalto','vigencia','diasParaElSalto',
+            'code',
+            'first_name',
+            'org_name',
+            'fechaDelSalto',
+            'vigencia',
+            'diasParaElSalto',
             'numInvitadosQueAceptaron',
-            'TotalxPagar','TotalAbonos','DiferenciaxPagar',
-            'budget','is_confirmed','is_pending'
-        );   
+            'TotalxPagar',
+            'TotalAbonos',
+            'DiferenciaxPagar',
+            'budget',
+            'is_confirmed',
+            'is_pending'
+        );
     }
 
-    public function getBookingsTotalsFromCode4Divers($code) {
+    public function getBookingsTotalsFromCode4Divers($code)
+    {
         if ($code == null) {
             return response('Not Found', 402);
         }
@@ -434,14 +462,14 @@ class RestBookings extends Controller
         
         //dias para el salto
         $created = Carbon::createFromDate(
-            intval(substr($fechaDelSalto, 0, 4)), 
-            intval(substr($fechaDelSalto, 5, 2)), 
-            intval(substr($fechaDelSalto, 8, 2)));
+            intval(substr($fechaDelSalto, 0, 4)),
+            intval(substr($fechaDelSalto, 5, 2)),
+            intval(substr($fechaDelSalto, 8, 2))
+        );
         $now = \Carbon\Carbon::now();
-       if ($now->greaterThanOrEqualTo($created)) {
+        if ($now->greaterThanOrEqualTo($created)) {
             $vigencia = 'CADUCADO';
-        }
-        else {
+        } else {
             $vigencia = 'VIGENTE';
         }
         $diasParaElSalto = $now->diffInDays($created);
@@ -449,8 +477,8 @@ class RestBookings extends Controller
         $TotalxPagar = $invites->sum('pivot.has_price');
         $TotalAbonos = $payments->sum('amount');
         //NumInvitados
-        $totalRedenciones = $payments->where('type','REDENCION')->count();
-        $totalTicketsxRedimir = $payments->where('type','INVITACION')->count();
+        $totalRedenciones = $payments->where('type', 'REDENCION')->count();
+        $totalTicketsxRedimir = $payments->where('type', 'INVITACION')->count();
         $totalAmigos =  $totalTicketsxRedimir + $totalRedenciones;
 
         $DiferenciaxPagar = $TotalxPagar - $TotalAbonos;
@@ -458,19 +486,31 @@ class RestBookings extends Controller
         $is_pending = $bookings->is_pending;
         $budget = $bookings->budget;
         $org_name = $bookings->org_name;
-        $array_name = explode (" ", $org_name);
+        $array_name = explode(" ", $org_name);
         $first_name = $array_name[0];
 
         return compact(
-            'code','first_name','org_name','fechaDelSalto','vigencia','diasParaElSalto',
-            'totalRedenciones','totalTicketsxRedimir','totalAmigos',
-            'TotalxPagar','TotalAbonos','DiferenciaxPagar',
-            'budget','is_confirmed','is_pending'
-        );   
+            'code',
+            'first_name',
+            'org_name',
+            'fechaDelSalto',
+            'vigencia',
+            'diasParaElSalto',
+            'totalRedenciones',
+            'totalTicketsxRedimir',
+            'totalAmigos',
+            'TotalxPagar',
+            'TotalAbonos',
+            'DiferenciaxPagar',
+            'budget',
+            'is_confirmed',
+            'is_pending'
+        );
     }
 
 
-    public function getBookingsFromCode($code)    {
+    public function getBookingsFromCode($code)
+    {
         if ($code == null) {
             return response('Not Found', 402);
         }
@@ -500,7 +540,8 @@ class RestBookings extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()    {
+    public function create()
+    {
         //
     }
 
@@ -510,7 +551,8 @@ class RestBookings extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)    {
+    public function store(Request $request)
+    {
         //
     }
 
@@ -520,7 +562,8 @@ class RestBookings extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($date)    {
+    public function show($date)
+    {
         Carbon::parse($date);
 
 
@@ -533,7 +576,8 @@ class RestBookings extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)    {
+    public function edit($id)
+    {
         //
     }
 
@@ -544,7 +588,8 @@ class RestBookings extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)    {
+    public function update(Request $request, $id)
+    {
         //
     }
 
@@ -554,7 +599,8 @@ class RestBookings extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)    {
+    public function destroy($id)
+    {
         //
     }
 }

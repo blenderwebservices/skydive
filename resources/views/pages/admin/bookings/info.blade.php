@@ -1,4 +1,4 @@
-<?php 
+<?php
 use Collective\Html\FormFacade;
 use Cartalyst\Sentinel\Laravel\Facades\Sentinel;
 ?>

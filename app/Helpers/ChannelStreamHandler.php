@@ -39,7 +39,7 @@ class ChannelStreamHandler extends StreamHandler
     {
         //Handle if Level high enough to be handled (default mechanism)
         //AND CHANNELS MATCHING!
-        if( isset($record['channel']) ){
+        if (isset($record['channel'])) {
             return (
                 $record['level'] >= $this->level &&
                 $record['channel'] == $this->channel

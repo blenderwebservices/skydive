@@ -19,7 +19,7 @@ class Logs extends Controller
     public function index()
     {
         return view(LOG.'index')
-            ->with('logs',Log::all());
+            ->with('logs', Log::all());
     }
 
     /**

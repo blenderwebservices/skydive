@@ -138,7 +138,7 @@
         <tbody>
           @foreach($b->customers as $c)
             <tr>
-              <td style="border-spacing: 0;border: 1px solid #ddd;padding: 10px">{{ $c->Fullname() }}</td>
+              <td style="border-spacing: 0;border: 1px solid #ddd;padding: 10px">{{ $c->FullName() }}</td>
               <td style="border-spacing: 0;border: 1px solid #ddd;padding: 10px">$ {{ $c->pivot->has_price }} MXN</td>
             </tr>
           @endforeach

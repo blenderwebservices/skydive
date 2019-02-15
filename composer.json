@@ -28,7 +28,9 @@
     "lcobucci/jwt": "^3.2",
     "nategood/httpful": "^0.2.20",
     "giggsey/libphonenumber-for-php": "^8.7",
-    "jadjoubran/laravel-angular": "^0.4.0"
+    "jadjoubran/laravel-angular": "^0.4.0",
+    "magentron/laravel-blade-lint": "^1.0",
+    "squizlabs/php_codesniffer": "*"
   },
   "require-dev": {
     "fzaninotto/faker": "~1.4",

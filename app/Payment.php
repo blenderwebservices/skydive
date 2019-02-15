@@ -28,9 +28,10 @@ class Payment extends Model
 
     protected $dates = ['deleted_at'];
 
-    public function getCustomerFullName (){
+    public function getCustomerFullName()
+    {
         $c = Customer::find($this->customer_id);
-        if($c!=null){
+        if ($c!=null) {
             return $c->first_name.' '.$c->last_name;
         } else {
             return 'N/A';
@@ -42,8 +43,8 @@ class Payment extends Model
         return $this->belongsTo('App\Booking');
     }
 
-    public function conciliatedBy (){
+    public function conciliatedBy()
+    {
         return User::find($this->is_conciliated_by);
     }
-
 }

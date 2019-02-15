@@ -124,7 +124,7 @@
                                         @foreach($b->customers as $c)
                                             <tr>
                                                 <td>
-                                                    {{ $c->Fullname() }}
+                                                    {{ $c->FullName() }}
                                                 </td>
                                                 <td>
                                                     $ {{ $c->pivot->has_price }} MXN
