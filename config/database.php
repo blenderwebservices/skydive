@@ -5,12 +5,12 @@ return [
     'default' => 'mysql',
     'connections' => [
         'mysql' => [
-            // THIS SHOULD BE NEVER PUSED TO PRODUCTION SERVER
+            // THIS SHOULD BE NEVER PUSHED TO PRODUCTION SERVER
             'driver'    => 'mysql',
-            'host'      => 'localhost',
+            'host'      => '0.0.0.0',
             'database'  => 'skydive_cuautla',
             'username'  => 'root',
-            'password'  => 'rootpass',
+            'password'  => 'root',
             'charset'   => 'utf8',
             'collation' => 'utf8_unicode_ci',
             'port'      => '3306',
