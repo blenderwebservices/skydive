@@ -1,8 +1,8 @@
 <?php use Carbon\Carbon; ?>
 @extends('layouts.admin')
 
-@section('title', 'Dashboard <small>Weekly Statistics</small>')
-
+@section('title', 'Dashboard')
+@section('subtitle', 'Weekly Statistics')
 @section('header-scripts')
 
 @endsection

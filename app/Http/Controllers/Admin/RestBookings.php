@@ -369,7 +369,60 @@ class RestBookings extends Controller
         
         return response()->json($arrayAmigos);
     }
+    public function getBookingsRedimidosFromCode4Divers($code)
+    {
+        if ($code == null) {
+            return response('Not Found', 402);
+        }
 
+      // get your main collection with all the attributes...
+        $bookings = Booking::where('code', $code)->first();
+    
+        $redenciones = $bookings->payments()->where('type', 'REDENCION')->get();
+
+
+        if ($redenciones == null) {
+            $countRedenciones = 0;
+        } else {
+            $countRedenciones = $redenciones->count();
+        }
+
+            
+   
+        if ($countRedenciones > 0) {
+            $arrayAmigos = $redenciones->toArray();
+        } else {
+            return response('Sin Redenciones', 402);
+        }
+            
+        
+        return response()->json($arrayAmigos);
+    }
+
+    public function getBookingsxRedimirFromCode4Divers($code)
+    {
+        if ($code == null) {
+            return response('Not Found', 402);
+        }
+
+      // get your main collection with all the attributes...
+        $bookings = Booking::where('code', $code)->first();
+        $invitaciones = $bookings->payments()->where('type', 'INVITACION')->get();
+
+        if ($invitaciones == null) {
+            $countInvitaciones = 0;
+        } else {
+            $countInvitaciones = $invitaciones->count();
+        }
+        
+        if ($countInvitaciones > 0) {
+            $arrayAmigos = $invitaciones->toArray();
+        } else {
+             return response('Sin Invitaciones', 402);
+        }
+        
+        return response()->json($arrayAmigos);
+    }
 
     public function getBookingsTotalsFromCode4App($code)
     {
@@ -540,6 +593,68 @@ class RestBookings extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+
+    public function sendMessage($message, $segments, $filters)
+    {
+            
+        $content = array(
+        "en" => $message
+        );
+        
+        $hashes_array = array();
+        
+        array_push($hashes_array, array(
+        "id" => "like-button",
+        "text" => "Like",
+        "icon" => "http://i.imgur.com/N8SN8ZS.png",
+        "url" => "https://skydivecuautla.com"
+        ));
+        
+        array_push($hashes_array, array(
+        "id" => "like-button-2",
+        "text" => "Like2",
+        "icon" => "http://i.imgur.com/N8SN8ZS.png",
+        "url" => "https://skydivecuautla.com"
+        ));
+        
+        $fields = array(
+        'app_id' => "7b9c9fb7-244d-457c-a6b0-5b4aedce08d3",
+        'included_segments' => array(
+        'All'
+        ),
+        'data' => array(
+        "foo" => "bar"
+        ),
+        'contents' => $content,
+        'web_buttons' => $hashes_array
+        );
+        
+        $fields = json_encode($fields);
+        //print("\nJSON sent:\n");
+        print($fields);
+        
+        
+        $ch = curl_init();
+        
+        curl_setopt($ch, CURLOPT_URL, "https://onesignal.com/api/v1/notifications");
+        curl_setopt($ch, CURLOPT_HTTPHEADER, array(
+        'Content-Type: application/json; charset=utf-8',
+        'Authorization: Basic YjdjYWMwMTctZDM1MS00YWY2LTkxNzgtZDRiM2Y2Yjc4ZjU4'
+        ));
+        
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_HEADER, false);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $fields);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        
+        
+        $response = curl_exec($ch);
+        curl_close($ch);
+        
+        return $response;
+    }
+
     public function create()
     {
         //

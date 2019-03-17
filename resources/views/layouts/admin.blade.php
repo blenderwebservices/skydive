@@ -36,16 +36,28 @@
             <!-- Left side column. contains the logo and sidebar -->
     @if(Sentinel::getUser()->is_partner)
         @include('parts.admin.sidebar-partners')
-    @elseif(Sentinel::inRole('sj-seller'))
-        @include('parts.admin.sidebar-secondjump')
     @elseif(Sentinel::inRole('partners'))
         @include('parts.admin.sidebar-partners-seller')
+    @elseif(Sentinel::inRole('sj-seller'))
+        @include('parts.admin.sidebar-secondjump')
+        <!-- Se agrego el siguiente Rol a la base de datos pues no existia -->
     @elseif(Sentinel::inRole('staff-dz-divers'))
         @include('parts.admin.sidebar-divers')
     @elseif(Sentinel::inRole('staff-file-access'))
         @include('parts.admin.sidebar-download-files')
-    @else
+        <!-- Se agrego el siguiente rol con el mismo menu que el anterior rol -->
+    @elseif(Sentinel::inRole('staff-seller') or Sentinel::inRole('moderator'))          
+        @include('parts.admin.sidebar-partners-seller')
+    @elseif(Sentinel::inRole('accounting'))
         @include('parts.admin.sidebar')
+    @elseif(Sentinel::inRole('admin') or Sentinel::inRole('super-user'))     
+        @include('parts.admin.sidebar')
+    @elseif(Sentinel::inRole('agency'))
+        @include('parts.admin.sidebar-partners')
+    @elseif(Sentinel::inRole('payment-access'))
+        @include('parts.admin.sidebar-partners')
+    @else
+        @include('sidebar-download-files')
     @endif
 
             <!-- Content Wrapper. Contains page content -->
