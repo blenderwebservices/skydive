@@ -148,55 +148,6 @@
                                 @endfor
                             </div>
                             @endif
-                            <h4>Seleccione Metodo de Pago</h4>
-                            <div class="row">
-                                <div class="col-xs-12 col-sm-8 col-sm-offset-2 text-justify">
-                                    <div class="radio">
-                                        <input type="radio" class="form-control" name="paymentType" id="paymentTypeD" value="D" checked="checked" required="required" >
-                                        <label for="paymentTypeD">
-                                            Pagar solo Depósitos - $ {{ $jump->online_deposit * $sb['people'] }} MXN.
-                                            ($ {{ $jump->desired_price }} MXN c/u)
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="col-xs-12 col-sm-8 col-sm-offset-2 text-justify">
-                                    <div class="radio">
-                                        <input type="radio" class="form-control" name="paymentType" id="paymentTypeD" value="F" checked="checked" required="required" >
-                                        <label for="paymentTypeD">
-                                            Pagar total de contado - $ {{ $jump->desired_price * $sb['people'] }} MXN.
-                                            ($ {{ $jump->desired_price }} MXN c/u)
-                                        </label>
-                                    </div>
-                                </div>
-                                @if($jump->msi)
-                                    <div class="col-xs-12 col-sm-8 col-sm-offset-2 text-justify">
-                                        <div class="radio">
-                                            <input type="radio" class="form-control" name="paymentType" id="paymentTypeMSI" value="MSI" required="required">
-                                            <label for="paymentTypeF">
-                                                Pagar total a MSI - $ {{ $jump->msi_price * $sb['people'] }} MXN
-                                                ($ {{ $jump->msi_price }} MXN c/u)
-                                            </label>
-                                        </div>
-                                    </div>
-                                @endif
-                            </div>
-                            <div class="row">
-                                <div class="col-xs-12 text-center">
-                                    <p class="text-muted" style="color: red">
-                                        * Es necesario que se presente el titular de la tarjeta el día del salto con identificación oficial y la tarjeta que se será utilizada para el pago *
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="row " style="margin-top: 20px; padding: 10px;">
-                                <div class="col-sm-6 col-xs-12 alert alert-success text-center">
-                                    Total a Pagar en Línea
-                                    <h3 id="total_shown">$ - MXN</h3>
-                                </div>
-                                <div class="col-sm-6 col-xs-12 alert alert-warning text-center">
-                                    Total a Pagar en la Zona de Salto
-                                    <h3 id="total_dz">$ - MXN</h3>
-                                </div>
-                            </div>
                         </div>
                         <div class="panel-footer">
                             <div class="row">
@@ -274,8 +225,7 @@
 @endsection
 
 @section('customscripts')
-
-        <style>
+    <style>
         .container {
             padding: 0;
         }

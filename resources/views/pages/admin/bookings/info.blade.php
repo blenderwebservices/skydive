@@ -287,23 +287,4 @@ use Cartalyst\Sentinel\Laravel\Facades\Sentinel;
 @endsection
 
 @section('page-scripts')
-
-    <script src="{{ asset('bower_components/moment/moment.js') }}"></script>
-    <script src="{{ asset('bower_components/datetimepicker/build/js/bootstrap-datetimepicker.min.js') }}"></script>
-    <link href="{{ asset('bower_components/datetimepicker/build/css/bootstrap-datetimepicker.min.css') }}"/>
-
-
-    <script>
-        $(function () {
-            $('#jump_date').datetimepicker({
-                format: 'DD-MM-YYYY'
-            });
-
-            $('#jump_time').datetimepicker({
-                format: 'HH:mm',
-                stepping: 15
-            });
-
-        });
-    </script>
 @endsection

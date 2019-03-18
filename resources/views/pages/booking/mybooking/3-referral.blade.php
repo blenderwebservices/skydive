@@ -167,9 +167,25 @@
                                                 </tr>
                                             @endforeach
                                             <tr>
-                                                <th colspan="4" style="text-align: center">Total de Pagos Realizados</th>
+                                                @if(count($b->getReceiptTaxesDiff()) == 0)
+                                                    <th colspan="4" style="text-align: center">Total Pagos</th>
+                                                @else
+                                                    <th colspan="4" style="text-align: center">Sub Total</th>
+                                                @endif
                                                 <td> $ {{$b->getPaymentsTotal()}} MXN</td>
                                             </tr>
+                                            @if(count($b->getReceiptTaxesDiff()) > 0)
+                                                @foreach ($b->getReceiptTaxesDiff() as $taxes)
+                                                    <tr style="font-size: .8em">
+                                                        <td colspan="4" style="text-align: center">{!! $taxes->concept !!}</th>
+                                                        <td> $ {{ $taxes->amount }} MXN</td>
+                                                    </tr>
+                                                @endforeach    
+                                                <tr>
+                                                    <th colspan="4" style="text-align: center">Total de Pagos Realizados</th>
+                                                    <td> $ {{$b->getPaymentsTotalReceipt()}} MXN</td>
+                                                </tr>
+                                            @endif
                                         @endif
                                     </table>
                                 </div>

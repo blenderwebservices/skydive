@@ -73,7 +73,9 @@
     "post-autoload-dump": [
       "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
       "@php artisan package:discover"
-    ]
+    ],
+    "lint": "vendor/bin/phpcs --extensions=php --warning-severity=0 --report=full --standard=PSR2 app",
+    "lint-fix": "vendor/bin/phpcbf --extensions=php --warning-severity=0 --report=full --standard=PSR2 app"
   },
   "config": {
     "preferred-install": "dist"

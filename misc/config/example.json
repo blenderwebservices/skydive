@@ -1,0 +1,52 @@
+[
+  {
+    "cardType": "visa/master",
+    "paymentType": [
+      {
+        "payments": 1,
+        "extraFeePercentage": 0
+      },
+      {
+        "payments": 3,
+        "extraFeePercentage": 0.09
+      },
+      {
+        "payments": 6,
+        "extraFeePercentage": 0.125
+      },
+      {
+        "payments": 9,
+        "extraFeePercentage": 0.160
+      },
+      {
+        "payments": 12,
+        "extraFeePercentage": 0.190
+      }
+    ]
+  },
+  {
+    "cardType": "amex",
+    "paymentType": [
+      {
+        "payments": 1,
+        "extraFeePercentage": 0
+      },
+      {
+        "payments": 3,
+        "extraFeePercentage": 0.08
+      },
+      {
+        "payments": 6,
+        "extraFeePercentage": 0.105
+      },
+      {
+        "payments": 9,
+        "extraFeePercentage": 0.125
+      },
+      {
+        "payments": 12,
+        "extraFeePercentage": 0.150
+      }
+    ]
+  }
+]

@@ -366,7 +366,11 @@ Route::group([
             /*
              * Logs
              */
-            Route::resource('/logs', '\Rap2hpoutre\LaravelLogViewer\LogViewerController@index');
+            Route::get('/logs', '\Rap2hpoutre\LaravelLogViewer\LogViewerController@index')->name('logs.index');
+            /*
+             * Jumps
+             */
+            Route::resource('/app-config', 'Admin\AppConfigs');
 
             /*
              * Pending

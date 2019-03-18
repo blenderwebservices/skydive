@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use Rap2hpoutre\LaravelLogViewer\LaravelLogViewer;
 
 const LOG = 'pages/admin/logs/';
 class Logs extends Controller
@@ -16,13 +17,23 @@ class Logs extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+
     public function index()
     {
-        return view(LOG.'index')
-            ->with('logs', Log::all());
+        if (\Input::get('l')) {
+            LaravelLogViewer::setFile(base64_decode(\Input::get('l')));
+        }
+        $logs = LaravelLogViewer::all();
+
+        return View::make('backend.log.index', [
+            'logs' => $logs,
+            'files' => LaravelLogViewer::getFiles(true),
+            'current_file' => LaravelLogViewer::getFileName()
+        ]);
     }
 
     /**
+     *
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response

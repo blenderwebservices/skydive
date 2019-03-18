@@ -99,6 +99,44 @@
                             @endif
                         </div>
                     </div>
+                    <div class="col-xs-12 text-center">
+                        <h3>Seleccione una opción de pago:</h3>
+                    </div>
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <div class="form-check text-center">
+                                    <label class="form-check-label">
+                                        <input class="form-check-input" type="radio" name="paymentSelection" value="DEPOSIT" checked>
+                                        $ {{ $jump->online_deposit * $sb['people'] }} MXN
+                                        <br />
+                                        <h5 class="text-muted" style="margin:0; padding:0;">
+                                            Pago de Anticipo
+                                        </h5>
+                                        <span class="text-muted" style="font-size: 1rem">
+                                            ($ {{ $jump->online_deposit }} MXN c/u)
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-6">
+                                <div class="form-check text-center">
+                                    <label class="form-check-label">
+                                        <input class="form-check-input" type="radio" name="paymentSelection" value="TOTAL">
+                                        $ {{ $jump->desired_price * $sb['people'] }} MXN
+                                        <br />
+                                        <h5 class="text-muted" style="margin:0; padding:0;">
+                                            Pago Total
+                                        </h5>
+                                        <span class="text-muted" style="font-size: 1rem">
+                                            ($ {{ $jump->desired_price }} MXN c/u)
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="row">
                         <div class="col-xs-12 text-center">
                             <p class="text-muted" style="color: red">
@@ -112,30 +150,32 @@
                         <div class="form-group">
                             <div class="col-sm-8 col-sm-offset-2">
                                 <label for="cardholderName">Nombre (así como aparece en la tarjeta)</label>
-                                <input type="text" class="form-control" id="cardholderName" name="cardholderName" data-openpay-card="holder_name"/>
+                                <input type="text" class="form-control" id="cardholderName" name="cardholderName" data-openpay-card="holder_name" required/>
                             </div>
                         </div>
                         <div class="form-group">
                             <div class="col-sm-8 col-sm-offset-2">
                                 <label for="cardNumber">Número de la tarjeta</label>
-                                <input type="text" class="form-control" id="cardNumber" data-checkout="cardNumber" placeholder="4509 9535 6623 3704" data-openpay-card="card_number"/>
+                                <input type="text" class="form-control" id="cardNumber" data-checkout="cardNumber" placeholder="4509 9535 6623 3704" data-openpay-card="card_number" required/>
                             </div>
                         </div>
-                        @if(\App\Jump::find($sb['jump_id'])->msi == true && Session::get('paymentType')==='MSI' )
-                        <div class="form-group">
+                        @if($jump->msi == true)
+                        <div class="form-group" id="msiSelector" style="display:none">
                             <div class="col-sm-8 col-sm-offset-2">
-                                <label for="cardNumber">Mensualidades</label>
+                                <label >Mensualidades</label>
                                 <div class="row">
-                                    <div class="col-sm-6">
-                                        <select id="paymentPlan" name="paymentPlan" class="form-control">
-                                            <option value="3">3 Meses sin intereses</option>
-                                            <option value="6">6 Meses sin intereses</option>
-                                            <option value="9">9 Meses sin intereses</option>
-                                            <option value="12">12 Meses sin intereses</option>
-                                        </select>
+                                    <div class="col-sm-12">
+                                        <input class="form-check-input" type="text" id="paymentPlanCard" name="paymentPlanCard" style="display:none">
+                                        @foreach ($options as $option)
+                                            <select id="paymentPlan_{{$option->cardType}}" name="paymentPlan_{{$option->cardType}}" class="form-control">
+                                                @foreach ($option->paymentType as $pt)
+                                                    <option value="{{$pt->payments}}">{{$pt->payments > 1 ? $pt->payments.' Meses sin Intereses **' : 'Pago de Contado'}}</option>
+                                                @endforeach
+                                            </select>
+                                        @endforeach
                                     </div>
-                                    <div class="col-sm-6">
-                                        <p id="descMSI" class="text-muted text-center"></p>
+                                    <div class="col-sm-12">
+                                        <p id="descMSI" class="text-muted text-center" style="color: darkred;"></p>
                                     </div>
                                 </div>
                             </div>
@@ -144,7 +184,7 @@
                         <div class="form-group">
                             <div class="col-sm-8 col-sm-offset-2">
                                 <label for="securityCode">Código de seguridad (CVV)</label>
-                                <input type="text" class="form-control" id="securityCode" data-checkout="securityCode" placeholder="123" data-openpay-card="cvv2"/>
+                                <input type="text" class="form-control" id="securityCode" data-checkout="securityCode" placeholder="123" data-openpay-card="cvv2" required/>
                             </div>
                         </div>
                         <div class="form-group">
@@ -169,8 +209,6 @@
                                     </div>
                                     <div class="col-sm-6">
                                         <select id="cardExpirationYear" class="form-control" data-checkout="cardExpirationYear" data-openpay-card="expiration_year">
-                                            <option value="17">2017</option>
-                                            <option value="18">2018</option>
                                             <option value="19">2019</option>
                                             <option value="20">2020</option>
                                             <option value="21">2021</option>
@@ -178,6 +216,8 @@
                                             <option value="23">2023</option>
                                             <option value="24">2024</option>
                                             <option value="25">2025</option>
+                                            <option value="25">2026</option>
+                                            <option value="25">2027</option>
                                         </select>
                                     </div>
                                 </div>
@@ -187,22 +227,20 @@
                         <div class="form-group">
                             <div class="col-sm-8 col-sm-offset-2">
                                 <span>Transacciones realizadas vía:</span>
-                                <img class="img-responsive" src="{{ asset('img/openpay/openpay.png') }}" alt="openpay logo img">
+                                <img src="{{ asset('img/openpay/openpay.png') }}" alt="openpay logo img">
                             </div>
-                            <div class="col-sm-6  col-sm-offset-4">
-                                <a id="pay-button" class="btn btn-flat btn-primary btn-block lead"><i class="fa fa-lock" aria-hidden="true"></i> Pagar <span>
-                                    @if(isset($b))
-                                    @else
-                                        ${{ $sb['total_payment'] }} MXN
-                                    @endif
-                                </span></a>
+                            <div class="col-sm-8 col-sm-offset-2" style="padding: 2rem 0">
+                                <a id="pay-button" class="btn btn-flat btn-primary btn-block lead">
+                                    <i class="fa fa-lock" aria-hidden="true"></i>
+                                    <span id="payment-text">Pagar</span>
+                                </a>
                             </div>
                         </div>
                     </fieldset>
                     <div class="form-group">
-                        <div class="col-sm-8 col-sm-offset-2">
-                            <img class="img-responsive" src="{{ asset('img/openpay/security.png') }}" alt="security img">
-                            <p>Tus pagos se ejecutan de forma segura con encriptación de 256 bits.</p>
+                        <div class="col-sm-8 col-sm-offset-2" style="display:flex; flex-direction:row; justify-content: center; ">
+                            <img src="{{ asset('img/openpay/security.png') }}" alt="security img">
+                            <p style="margin: 0; padding-left: 1rem;">Tus pagos se ejecutan de forma segura con encriptación de 256 bits.</p>
                         </div>
                     </div>
                     <div class="row">
@@ -330,7 +368,28 @@
         }
     </style>
 
-    <script>
+<script>
+        let globalCardType;
+        let globalPaymentSelection;
+        
+        $('input[type=radio][name=paymentSelection]').change(handlePaymentSelection);
+
+        $('#paymentPlan_visa-master').change(updatePaymentOptionsForVisa);
+        $('#paymentPlan_amex').change(updatePaymentOptionsForAmex);
+
+        function handlePaymentSelection() {
+            globalPaymentSelection = $('input[type=radio][name=paymentSelection]:checked').val();
+            updateAmounts();
+        }
+
+        function updateAmounts() {
+            if (!globalCardType) {
+                updateSubmitText();
+            } else {
+                displayCorrectMSI(globalCardType);
+            }
+        }
+
         function hasClass(el, className) {
             if (el.classList)
                 return el.classList.contains(className)
@@ -399,17 +458,28 @@
 
             if (event.type == "keyup") {
                 if (cardNumber.length >=6) {
-                    typeCard = OpenPay.card.cardType(cardNumber)
-                    var cardClass = typeOfCard(typeCard)
-                    addClass(cardNumberInput, cardClass)
+                    typeCard = OpenPay.card.cardType(cardNumber);
+                    var cardClass = typeOfCard(typeCard);
+                    addClass(cardNumberInput, cardClass);
+                    globalCardType = typeCard;
                 }
+
+                if (cardNumber.length === 0) {
+                    globalCardType = undefined;
+                }
+                updateAmounts();
             } else {
                 setTimeout(function() {
                     if (cardNumber.length >=6) {
                         typeCard = OpenPay.card.cardType(cardNumber)
                         var cardClass = typeOfCard(typeCard)
                         addClass(cardNumberInput,cardClass)
+                        globalCardType = typeCard;
                     }
+                    if (cardNumber.length === 0) {
+                        globalCardType = undefined;
+                    }
+                    updateAmounts();
                 }, 100);
             }
         }
@@ -439,12 +509,14 @@
             // PRODUCTION DATA
             OpenPay.setId('m2ebhc55gei4camqqsmp');
             OpenPay.setApiKey('pk_b6b39458ae2a47c9b22617239668f24d');
+            var sandbox = false;
 
             // SANDBOX DATA
             // OpenPay.setId('mk7e0z5xras6v7qblvuo');
             // OpenPay.setApiKey('pk_d884a8ace1514b91b05ed0c21c6bae1f');
+            // var sandbox = true;
 
-            OpenPay.setSandboxMode(false);
+            OpenPay.setSandboxMode(sandbox);
 
             //Se genera el id de dispositivo
             var deviceSessionId = OpenPay.deviceData.setup("pay", "device_session_id");
@@ -454,7 +526,7 @@
             pay.appendChild(flashMessage)
             pay.insertBefore(flashMessage, pay.childNodes[0]);
 
-            var cardField = document.querySelector("#cardNumber");
+            var cardField = document.getElementById('cardNumber');
             addEvent( cardField, 'change', guessingPaymentMethod);
             addEvent( cardField, 'keyup', guessingPaymentMethod);
 
@@ -463,24 +535,88 @@
             var payButton = document.querySelector("#pay-button")
             addEvent(payButton, 'click', openpayDoPay)
 
-            updateMSI();
-
+            updatePaymentOptions('#paymentPlan_visa-master');
         });
 
+        function displayCorrectMSI(cardType) {
+            if (cardType === 'American Express') {
+                return updatePaymentOptionsForAmex();
+            }
 
-        $('#paymentPlan').on('change', function() {
-            updateMSI();
-        });
+            if (cardType === 'Visa' || cardType === 'Mastercard') {
+                return updatePaymentOptionsForVisa();
+            }
+        }
 
-        function updateMSI (){
-            total = {!! $sb['total_payment'] !!};
-            months = $('#paymentPlan').val();
-            msi = total/months;
-            $('#descMSI').html("a " + months + " meses sin intereses de $ " + round(msi,2) + " MXN");
+        function updatePaymentOptionsForVisa() {
+            $('#paymentPlan_amex').hide();
+            $('#paymentPlan_visa-master').show();
+            $('#paymentPlanCard').val('paymentPlan_visa-master');
+            updatePaymentOptions('#paymentPlan_visa-master')
+        }
+        
+        function updatePaymentOptionsForAmex() {
+            $('#paymentPlan_visa-master').hide();
+            $('#paymentPlan_amex').show();
+            $('#paymentPlanCard').val('paymentPlan_amex');
+            updatePaymentOptions('#paymentPlan_amex');
+        }
+
+        function updatePaymentOptions (msiSelector) {
+            updatePaymentText(msiSelector);
+            updateMSI(msiSelector);
+        }
+
+        function updateMSI(msiSelector){
+            if (typeof msiSelector !== 'string') {
+                return;
+            }
+
+            const total = {!! $jump->desired_price * $sb['people'] !!};
+            const deposit = {!! $jump->online_deposit * $sb['people'] !!};
+            const selection = $('input[type=radio][name=paymentSelection]:checked').val();
+            const amount = (selection === 'TOTAL') ? total : deposit;
+            
+            const months = $(msiSelector).val();            
+            const rawOptions = {!! json_encode($options) !!};
+            const paymentOptions = msiSelector.includes('amex') ? rawOptions.find((option) => option.cardType === 'amex').paymentType : rawOptions.find((option) => option.cardType === 'visa-master').paymentType ;
+            const msiOption = paymentOptions.find((paymentOption) => paymentOption.payments === parseInt(months, 10));
+            const extraFee = (amount * msiOption.extraFeePercentage);
+            const computedAmount = amount + extraFee; 
+            const msi = computedAmount/months;
+            
+            
+            let message = ''
+            if (months === '1') {
+                message += `$${amount} MXN en Pago de Contado`;
+            } else {
+                message = `<table style='width: 100%'>`;
+                message += `<tr><td colspan='2'>** $${round(computedAmount,2)} MXN a ${months} MSI de $${round(msi,2)} MXN</td></tr>`;
+                message += `</table>`;
+            }
+
+            $('#descMSI').html(message);
+            $("#payment-text").html("Pagar $ " + computedAmount + " MXN");
+        }
+
+        function updateSubmitText() {
+            const total = {!! $jump->desired_price * $sb['people'] !!};
+            const deposit = {!! $jump->online_deposit * $sb['people'] !!};
+            const selection = $('input[type=radio][name=paymentSelection]:checked').val();
+            const amount = (selection === 'TOTAL') ? total : deposit;
+            
+            $("#payment-text").html(`Pagar $ ${amount} MXN`);
         }
 
         function round(value, decimals) {
             return Number(Math.round(value+'e'+decimals)+'e-'+decimals);
         }
+
+        function updatePaymentText(selector) {
+            const cardNumber = $('#cardNumber').val();
+            const msiSelector = $("#msiSelector");
+            (cardNumber.length > 0) ? msiSelector.css('display', 'block') : msiSelector.css('display', 'none');
+        }
+
     </script>
 @endsection

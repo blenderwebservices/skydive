@@ -163,6 +163,20 @@ class Booking extends Model
         return $this->getJump()->desired_price*$this->customers()->count();
     }
 
+    public function getReceiptTaxesDiff()
+    {
+        $diffArray = [];
+
+        foreach ($this->payments as $payment) {
+            $diff = $payment->receipt_amount - $payment->amount;
+            if ($diff > 0) {
+                array_push($diffArray, (object) array('concept' => 'Cargo Financiero | '.$payment->concept, 'amount' => $diff));
+            }
+        }
+
+        return $diffArray;
+    }
+
 
     public function getPayments()
     {
@@ -220,7 +234,17 @@ class Booking extends Model
         return $counter;
     }
 
-
+    public function getPaymentsTotalReceipt()
+    {
+        $payments = Payment::where('booking_id', $this->id)->get();
+        $counter = 0;
+        foreach ($payments as $p) {
+            if ($p->is_verified==true) {
+                $counter += $p->receipt_amount;
+            }
+        }
+        return $counter;
+    }
 
     public function getPaymentsTotal()
     {

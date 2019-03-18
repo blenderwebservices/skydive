@@ -59,6 +59,21 @@ class Dropzone extends Model
         return $this->hasMany('App\Promotion');
     }
 
+    public function appConfigs()
+    {
+        return $this->belongsToMany('App\AppConfig', 'dropzone_app_config')
+                    ->withTimestamps();
+    }
+
+    public function getConfigByName($name)
+    {
+        return $this->appConfigs()
+            ->where('status', 'ENABLED')
+            ->whereNull('deleted_at')
+            ->where('name', $name)
+            ->first();
+    }
+
     public function getPromoActive()
     {
         return $this->promotions()

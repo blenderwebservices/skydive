@@ -8,6 +8,7 @@ use App\Jump;
 use App\Multimedia;
 use App\Offer;
 use App\Schedule;
+use App\AppConfig;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -78,13 +79,15 @@ class Dropzones extends Controller
         $schedules = Schedule::orderBy('day_week', 'ASC')->orderBy('hour', 'ASC')->get();
         $offers = Offer::all();
         $multimedia = Multimedia::all();
+        $configs = AppConfig::all();
 
         return view(DZ.'show')
             ->with('dz', $dz)
             ->with('jumps', $jumps)
             ->with('offers', $offers)
             ->with('schedules', $schedules)
-            ->with('multimedia', $multimedia);
+            ->with('multimedia', $multimedia)
+            ->with('configs', $configs);
     }
 
     public function attachProperty(Request $request, $id)
@@ -93,6 +96,14 @@ class Dropzones extends Controller
         if ($dz==null) {
             Session::flash('alert-success', 'Error, Dropzone not Found');
             return redirect()->route('dropzones.index');
+        }
+
+        if ($request->get('config')!=null) {
+            $appConfig = AppConfig::find($request->get('config'));
+            if ($appConfig != null) {
+                Session::flash('alert-success', 'App Config Successfully Attached');
+                $dz->appConfigs()->attach($appConfig);
+            }
         }
 
         if ($request->get('jump')!=null) {
@@ -135,6 +146,14 @@ class Dropzones extends Controller
         if ($dz==null) {
             Session::flash('alert-success', 'Error, Dropzone not Found');
             return redirect()->route('dropzones.index');
+        }
+
+        if ($request->get('config')!=null) {
+            $appConfig = AppConfig::find($request->get('config'));
+            if ($appConfig != null) {
+                Session::flash('alert-success', 'App Config Successfully Detached');
+                $dz->appConfigs()->detach($appConfig);
+            }
         }
 
         if ($request->get('jump')!=null) {

@@ -363,7 +363,7 @@ class PaypalController extends Controller
             return redirect()->back();
         }
 
-        return view('pages/booking/booking_payment_selection')->with('b', $b);
+        return view('pages/booking/booking_payment_selection')->with('b', $b)->with('jump', $b->getJump());
     }
 
     public function confirmExistingBookingPayment($id = 0)
@@ -374,63 +374,56 @@ class PaypalController extends Controller
             return redirect()->back();
         }
 
-        return view('pages/booking/booking_payment_selection')->with('b', $b);
+        return view('pages/booking/booking_payment_selection')->with('b', $b)->with('jump', $b->getJump());
     }
 
     public function confirmPaymentPlaceholder(Request $request, $id = 0)
     {
-
-        $this->validate($request, [
-            'paymentTotal' => 'required',
-            'paymentType' => 'required',
-        ]);
         $people = $request->session()->get('people');
         $jump = Jump::find($request->session()->get('jump_id'));
-        $paymentTotal = intval($request->get('paymentTotal'));
-        $paymentType = $request->get('paymentType');
-
-        switch ($paymentType) {
-            case 'D':
-                if ($paymentTotal == $people*$jump->online_deposit) {
-                    $request->session()->put('total_payment', $paymentTotal);
-                }
-                break;
-            case 'F':
-                if ($paymentTotal == $people*$jump->desired_price) {
-                    $request->session()->put('total_payment', $paymentTotal);
-                }
-                break;
-            case 'MSI':
-                if ($paymentTotal == $people*$jump->msi_price) {
-                    $request->session()->put('total_payment', $paymentTotal);
-                }
-                break;
-            default:
-                return redirect()->back();
-        }
-        $request->session()->put('paymentType', $paymentType);
+        $dropzone = Dropzone::find($request->session()->get('dropzone'));
+        $config = $dropzone->appConfigs()->where('name', 'CustomMSIPrices')->first();
 
         if ($request->session()->get('code')!=null and $id==$request->session()->get('code')) {
+            $viewToReturn =  view('pages/booking/booking_payment_selection');
+            $viewToReturn->with('jump', $jump);
+            $viewToReturn->with('sb', $request->session()->all());
+
             if ($request->session()->get('ref')!=null) {
                 $ref = Booking::where('code', $request->session()->get('ref'))->first();
-                return view('pages/booking/booking_payment_selection')
-                    ->with('ref', $ref)
-                    ->with('sb', $request->session()->all());
+
+                $viewToReturn->with('ref', $ref);
             }
-            return view('pages/booking/booking_payment_selection')->with('sb', $request->session()->all());
+
+            if ($config!=null) {
+                $viewToReturn->with('config', $config);
+                $viewToReturn->with('options', json_decode($config->options));
+            }
+
+            return $viewToReturn;
         } else {
             $b = Booking::where('code', $id)->first();
+
             if ($b==null) {
                 Session::flash('alert-danger', 'Error. Reservación no encontrada');
                 return redirect()->back();
             }
+
+            $viewToReturn = view('pages/booking/booking_payment_selection');
+            $viewToReturn->with('b', $b);
+            $viewToReturn->with('jump', $jump);
+            
+            if ($config!=null) {
+                $viewToReturn->with('config', $config);
+                $viewToReturn->with('options', json_decode($config->options));
+            }
+
             if ($request->session()->get('ref')!=null) {
                 $ref = Booking::where('code', $request->session()->get('ref'))->first();
-                return view('pages/booking/booking_payment_selection')
-                    ->with('ref', $ref)
-                    ->with('b', $b);
+                $viewToReturn->with('ref', $ref);
             }
-            return view('pages/booking/booking_payment_selection')->with('b', $b);
+
+            return $viewToReturn;
         }
     }
 

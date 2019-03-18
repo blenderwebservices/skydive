@@ -27,10 +27,6 @@
             </li>
             <li><a href="{{ route('month') }}"><i class="fa fa-calendar"></i> <span>Calendar</span></a></li>
 
-            <!--<li class="header">Reservations</li>
-            <li><a href="/dashboard/bookings">Booking List</a></li>
-             <li><a href="/dashboard/bookings/create">New Reservation</a></li> -->
-
             <li class="header">Options</li>
             <li>
                 <a href="{{ route('management.portal') }}">
@@ -111,6 +107,12 @@
                         <a href="{{ route('exceptions.index') }}">
                             <i class="fa fa-list"></i>
                             Exceptions
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('app-config.index') }}">
+                            <i class="fa fa-list"></i>
+                            Custom Configurations
                         </a>
                     </li>
                     <li>
