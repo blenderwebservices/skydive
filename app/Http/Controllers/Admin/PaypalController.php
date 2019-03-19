@@ -134,7 +134,6 @@ class PaypalController extends Controller
      */
     public function postPaymentProcess(Request $request)
     {
-        Log::info('Method Store!!!>>>>>>>>');
         $dz=Dropzone::find($request->get('InputDz'));
         if ($dz==null) {
             Session::flash('alert-danger', 'Error. Zona de Salto no Encontrada');
@@ -282,7 +281,6 @@ class PaypalController extends Controller
             return redirect()->back();
         }
 
-        Log::info($request);
         $leader = $b->getLeader();
         if ($request->get('InputName')!=null) {
             $leader->first_name = $request->get('InputName');
@@ -298,7 +296,6 @@ class PaypalController extends Controller
         }
         $leader->update();
 
-        Log::info($request->get('g-recaptcha-response'));
         $recaptcha = new ReCaptcha(CAPTCHA_SECRET);
         /*$resp = $recaptcha->verify($request->get('g-recaptcha-response'),$request->getClientIp());
         if(!$resp->isSuccess()){
@@ -385,11 +382,16 @@ class PaypalController extends Controller
         $dropzone = Dropzone::find($request->session()->get('dropzone'));
         $config = $dropzone->getConfigByName('CustomMSIPrices');
         $paymentLimit = $dropzone->getConfigByName('OpenPayAmountLimit');
+        $budgetPriceConfig = $dropzone->getConfigByName('CustomBudgetPrices');
+        $budgetPriceOptions = ($budgetPriceConfig != null) ? json_decode($budgetPriceConfig->options) : DefaultSettings::budgetPriceOptions();
 
         $viewToReturn = view('pages/booking/booking_payment_selection');
         $viewToReturn->with('options', ($config!=null) ? json_decode($config->options) : DefaultSettings::onlineMsiOptions());
         $viewToReturn->with('maxPaymentLimit', ($paymentLimit!=null) ? json_decode($paymentLimit->options)->maxAmount : DefaultSettings::ONLINE_PAYMENT_MAX_AMOUNT);
         $viewToReturn->with('minPaymentLimit', ($paymentLimit!=null) ? json_decode($paymentLimit->options)->minAmount : DefaultSettings::ONLINE_PAYMENT_MIN_AMOUNT);
+
+        $viewToReturn->with('budgetCustomPrice', null);
+
         $viewToReturn->with('jump', $jump);
 
         if ($request->session()->get('code')!=null and $id==$request->session()->get('code')) {
@@ -398,14 +400,20 @@ class PaypalController extends Controller
             if ($request->session()->get('ref')!=null) {
                 $ref = Booking::where('code', $request->session()->get('ref'))->first();
                 $viewToReturn->with('ref', $ref);
+                
+                foreach ($budgetPriceOptions as $bpOption) {
+                    if ($bpOption->budgetType == $ref->budget) {
+                        $viewToReturn->with('budgetCustomPrice', $bpOption->customPrice);
+                    }
+                }
             }
         } else {
-            $b = Booking::where('code', $id)->first();
-            if ($b==null) {
+            $booking = Booking::where('code', $id)->first();
+            if ($booking==null) {
                 Session::flash('alert-danger', 'Error. Reservación no encontrada');
                 return redirect()->back();
             }
-            $viewToReturn->with('b', $b);
+            $viewToReturn->with('b', $booking);
 
             if ($request->session()->get('ref')!=null) {
                 $ref = Booking::where('code', $request->session()->get('ref'))->first();
@@ -461,7 +469,6 @@ class PaypalController extends Controller
 
         $finalprice = 0;
 
-        Log::info('DATE-SESSION - '.$request->session()->get('jump_date'));
         switch ($opt) {
             case 'paypal_deposit':
                 $finalprice = $jump->desired_deposit;
@@ -618,7 +625,6 @@ class PaypalController extends Controller
         $payment->setRedirectUrls($redirectUrls);
         $payment->setTransactions(array($transaction));
 
-        Log::info($payment);
         try {
             $payment->create($apiContext);
         } catch (\PayPal\Exception\PPConnectionException $ex) {
@@ -766,7 +772,6 @@ class PaypalController extends Controller
             ->setRedirectUrls($redirectUrls)
             ->setTransactions(array($transaction));
 
-        Log::info($payment);
         try {
             $payment->create($apiContext);
         } catch (\PayPal\Exception\PPConnectionException $ex) {
@@ -793,8 +798,6 @@ class PaypalController extends Controller
             // redirect to paypal
             return Redirect::away($redirect_url);
         }
-
-        Log::info($cred);
     }
 
     public function getPaymentProcessDo(Request $request, $code)

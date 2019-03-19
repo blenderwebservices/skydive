@@ -108,13 +108,13 @@
                                 <div class="form-check text-center">
                                     <label class="form-check-label">
                                         <input class="form-check-input" type="radio" name="paymentSelection" value="DEPOSIT" checked>
-                                        $ {{ $jump->online_deposit * $sb['people'] }} MXN
+                                        $ {{ number_format($jump->online_deposit * $sb['people'],0,'.',',') }} MXN
                                         <br />
                                         <h5 class="text-muted" style="margin:0; padding:0;">
                                             Pago de Anticipo
                                         </h5>
                                         <span class="text-muted" style="font-size: 1rem">
-                                            ($ {{ $jump->online_deposit }} MXN c/u)
+                                            ($ {{ number_format($jump->online_deposit,0,'.',',') }} MXN c/u)
                                         </span>
                                     </label>
                                 </div>
@@ -125,13 +125,21 @@
                                     <div class="form-check text-center">
                                         <label class="form-check-label">
                                             <input class="form-check-input" type="radio" name="paymentSelection" value="TOTAL">
-                                            $ {{ $jump->desired_price * $sb['people'] }} MXN
+                                            @if($budgetCustomPrice == null)
+                                                $ {{ number_format($jump->desired_price * $sb['people'],0,'.',',') }} MXN
+                                            @else
+                                                $ {{ number_format($budgetCustomPrice * $sb['people'],0,'.',',') }} MXN
+                                            @endif
                                             <br />
                                             <h5 class="text-muted" style="margin:0; padding:0;">
                                                 Pago Total
                                             </h5>
                                             <span class="text-muted" style="font-size: 1rem">
-                                                ($ {{ $jump->desired_price }} MXN c/u)
+                                                @if($budgetCustomPrice == null)
+                                                    $ {{ number_format($jump->desired_price,0,'.',',') }} MXN
+                                                @else
+                                                    $ {{ number_format($budgetCustomPrice,0,'.',',') }} MXN
+                                                @endif
                                             </span>
                                         </label>
                                     </div>
@@ -140,7 +148,11 @@
                                 <div class="col-xs-6">
                                     <div class="form-check text-center">
                                         <label class="form-check-label">
-                                            $ {{ $jump->desired_price * $sb['people'] }} MXN
+                                            @if($budgetCustomPrice == null)
+                                                $ {{ number_format($jump->desired_price * $sb['people'],0,'.',',') }} MXN
+                                            @else
+                                                $ {{ number_format($budgetCustomPrice,0,'.',',') }} MXN
+                                            @endif
                                             <br />
                                             <h5 class="text-muted" style="margin:0; padding:0;">
                                                 Pago Total
@@ -523,14 +535,14 @@
 
         $(document).ready(function() {
             // PRODUCTION DATA
-            OpenPay.setId('m2ebhc55gei4camqqsmp');
-            OpenPay.setApiKey('pk_b6b39458ae2a47c9b22617239668f24d');
-            var sandbox = false;
+            // OpenPay.setId('m2ebhc55gei4camqqsmp');
+            // OpenPay.setApiKey('pk_b6b39458ae2a47c9b22617239668f24d');
+            // var sandbox = false;
 
             // SANDBOX DATA
-            // OpenPay.setId('mk7e0z5xras6v7qblvuo');
-            // OpenPay.setApiKey('pk_d884a8ace1514b91b05ed0c21c6bae1f');
-            // var sandbox = true;
+            OpenPay.setId('mk7e0z5xras6v7qblvuo');
+            OpenPay.setApiKey('pk_d884a8ace1514b91b05ed0c21c6bae1f');
+            var sandbox = true;
 
             OpenPay.setSandboxMode(sandbox);
 
@@ -588,7 +600,7 @@
                 return;
             }
 
-            const total = {!! $jump->desired_price * $sb['people'] !!};
+            const total = {!! ($budgetCustomPrice == null) ? $jump->desired_price * $sb['people'] : $budgetCustomPrice * $sb['people'] !!};
             const deposit = {!! $jump->online_deposit * $sb['people'] !!};
             const selection = $('input[type=radio][name=paymentSelection]:checked').val();
             const amount = (selection === 'TOTAL') ? total : deposit;
@@ -616,7 +628,7 @@
         }
 
         function updateSubmitText() {
-            const total = {!! $jump->desired_price * $sb['people'] !!};
+            const total = {!! ($budgetCustomPrice == null) ? $jump->desired_price * $sb['people'] : $budgetCustomPrice * $sb['people'] !!};
             const deposit = {!! $jump->online_deposit * $sb['people'] !!};
             const selection = $('input[type=radio][name=paymentSelection]:checked').val();
             const amount = (selection === 'TOTAL') ? total : deposit;

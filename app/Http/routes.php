@@ -58,13 +58,8 @@ Route::group([
         Route::get('/mi-reserva⁄{bookings}/actualizar', 'Admin\PaypalController@showBankData')->name('my.booking.info.edit');
         Route::post('/mi-reserva⁄{bookings}/actualizar', 'Admin\PaypalController@showBankData')->name('my.booking.info.update');
 
-    /*Route::get('/paypal','Admin\PaypalController@getPaymentProcess')->name('paypal.form.do');*/
-    /*Route::get('/paypal/status','Admin\PaypalController@getPaymentStatus')->name('paypal.test.2');*/
-
-    //Route::get('/reservaciones/{dropzone}/salto-tandem', 'Admin\ReferralsController@tandemReferral')->name('referral.tandem');
         Route::get('/salto-tandem/tabla-altura-peso', 'Admin\ReferralsController@restrictionsHeightWeight')->name('referral.tandem.restrictions.height');
         Route::get('/salto-tandem/restricciones', 'Admin\ReferralsController@restrictions')->name('referral.tandem.restrictions');
-    //Route::get('/referidos/{referral?}/invitacion', 'Admin\ReferralsController@inviteReferral')->name('referral.invite');
         Route::get('/', 'Admin\OnlineBooking@selectionDropzone')->name('online.step.zero');
         Route::get('/{dropzone}/salto/{referral?}', 'Admin\OnlineBooking@selectionJump')->name('online.step.one');
         Route::get('/{dropzone}/pax/{jump}', 'Admin\OnlineBooking@selectionPax')->name('online.step.two');

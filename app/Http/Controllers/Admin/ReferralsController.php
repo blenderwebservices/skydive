@@ -18,6 +18,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
 
+use App\Http\Controllers\DefaultSettings;
+
 class ReferralsController extends Controller
 {
     private $_api_context;
@@ -45,6 +47,9 @@ class ReferralsController extends Controller
                 Session::flash('alert-danger', 'Código de Referencia Inválido');
                 return redirect()->route('online.step.zero');
             }
+            $request->session()->put('code', $referral);
+            $budgetPriceConfig = $booking->dropzone->getConfigByName('CustomBudgetPrices');
+            $budgetPriceOptions = ($budgetPriceConfig != null) ? json_decode($budgetPriceConfig->options) : DefaultSettings::budgetPriceOptions();
 
             if (Carbon::now()>$booking->promotion->is_active_to) { // Enviar a Invitacion 2
                 return view('pages/booking/invite2')->with('ref', $booking);
@@ -57,8 +62,17 @@ class ReferralsController extends Controller
                 return view('pages/booking/invite_success')->with('ref', $booking);
             }
 
-            $request->session()->put('code', $referral);
-            return view('pages/booking/invite')->with('ref', $booking);// Se envia a Invitación Principal
+            $viewToReturn = view('pages/booking/invite');
+            $viewToReturn->with('ref', $booking);
+            $viewToReturn->with('budgetCustomPrice', null);
+            
+            foreach ($budgetPriceOptions as $bpOption) {
+                if ($bpOption->budgetType == $booking->budget) {
+                    $viewToReturn->with('budgetCustomPrice', $bpOption->customPrice);
+                }
+            }
+
+            return $viewToReturn;
         }
     }
 

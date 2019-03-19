@@ -96,7 +96,6 @@
             </div>
         </div>
     @endif
-
     <div class="row">
         <div class="col-sm-8 col-xs-12">
             <div class="row">
@@ -113,7 +112,11 @@
                                 <div class="pricing-box-price">
     
                                     <h3 style="font-weight: bolder">
-                                        $ {{ number_format($jump->regular_price,0,'.',',') }} MXN
+                                        @if($budgetCustomPrice == null)
+                                            $ {{ number_format($jump->regular_price,0,'.',',') }} MXN
+                                        @else
+                                            $ {{ number_format($budgetCustomPrice,0,'.',',') }} MXN
+                                        @endif
                                     </h3>
                                     <h3 style="font-size: 2rem">
                                         en pago de contado
@@ -123,7 +126,7 @@
                                             ó
                                         </h3>
                                         <h3 style="font-size: 1.5rem">
-                                            12 mensualidades de $ {{ number_format($jump->msi_price/12,2,'.',',') }} MXN
+                                            hasta 12 meses sin intereses
                                         </h3>
                                     @endif
                                 </div>

@@ -43,7 +43,11 @@
                     <strong>
                       <a class="btn btn-success btn-lg" href="{{ route('online.step.one',[$ref->dropzone_id, $ref->code]) }}"
                          target="_blank">
-                        RESERVA AHORA ($ 2,600 MXN)
+                        @if ($budgetCustomPrice === null)
+                          RESERVA AHORA ($ 2,600 MXN)     
+                        @else
+                          RESERVA AHORA ($ {{$budgetCustomPrice}} MXN)
+                        @endif
                       </a>
                     </strong>
                   </h3>
@@ -65,7 +69,11 @@
                     <strong>
                       <a class="btn btn-success btn-lg" href="{{ route('online.step.one',[$ref->dropzone_id, $ref->code]) }}"
                          target="_blank">
-                        RESERVA AHORA ($2,600 MXN)
+                        @if ($budgetCustomPrice === null)
+                          RESERVA AHORA ($ 2,600 MXN)     
+                        @else
+                          RESERVA AHORA ($ {{$budgetCustomPrice}} MXN)
+                        @endif
                       </a>
                     </strong>
                   </h3>

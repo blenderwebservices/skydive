@@ -58,39 +58,48 @@ class OnlineBooking extends Controller
     }
     public function selectionJump(Request $request, $iDz, $ref = null)
     {
-        $dz = Dropzone::find($iDz);
-        if ($dz==null) {
+        $dropzone = Dropzone::find($iDz);
+        if ($dropzone==null) {
             Session::flash('alert-danger', 'Zona de Salto Inválida');
             return redirect()->route('home');
         }
 
+        $budgetPriceConfig = $dropzone->getConfigByName('CustomBudgetPrices');
+        $budgetPriceOptions = ($budgetPriceConfig != null) ? json_decode($budgetPriceConfig->options) : DefaultSettings::budgetPriceOptions();
+
+        $viewToReturn = view('pages/booking/selection');
+        $viewToReturn->with('dz', $dropzone);
+        $viewToReturn->with('budgetCustomPrice', null);
+
         if ($ref!=null) {
+            $request->session()->put('ref', $ref);
+
             $booking = Booking::where('code', $ref)->first();
             if ($booking==null) {
                 Session::flash('alert-danger', 'Código de Referencia Inválido');
-                return view('pages/booking/selection')
-                    ->with('code', 'INVALIDO')
-                    ->with('dz', $dz);
+                $viewToReturn->with('code', 'INVALIDO');
+            } else {
+                $viewToReturn->with('ref', $booking);
             }
 
             if (Carbon::now()->gte($booking->jump_date->setTime(0, 0, 0))) { // Fuera de Fecha / Invitación Expirada
-                return view('pages/booking/selection')
-                    ->with('dz', $dz)
-                    ->with('code', 'EXPIRADO')
-                    ->with('ref', $booking);
+                $viewToReturn->with('code', 'EXPIRADO');
+                $viewToReturn->with('ref', $booking);
             }
 
             if ($booking->getReservationDiff()==0) { // Enviar a Objetivo Cumplido
-                return view('pages/booking/selection')
-                    ->with('dz', $dz)
-                    ->with('code', 'CUMPLIDO')
-                    ->with('ref', $booking);
+                $viewToReturn->with('code', 'CUMPLIDO');
+                $viewToReturn->with('ref', $booking);
             }
 
-            $request->session()->put('ref', $ref);
-            return view('pages/booking/selection')->with('dz', $dz)->with('ref', $booking);
+            foreach ($budgetPriceOptions as $bpOption) {
+                if ($bpOption->budgetType == $booking->budget) {
+                    $viewToReturn->with('budgetCustomPrice', $bpOption->customPrice);
+                }
+            }
         }
-        return view('pages/booking/selection')->with('dz', $dz);
+
+        return $viewToReturn;
     }
     public function selectionPax(Request $request, $iDz, $iDj)
     {
@@ -155,6 +164,28 @@ class OnlineBooking extends Controller
             ->with('dz', $dz)
             ->with('jp', $jp);
     }
+
+    public function calculateTotalBasedOnBudget($people, $originalJumpPrice, $budgetPriceOptions, $refCode)
+    {
+        if ($refCode == null) {
+            return (object) array(
+                'each' => $originalJumpPrice,
+                'total' => $originalJumpPrice * $people
+            );
+        }
+
+        $referral = Booking::where('code', $refCode)->first();
+
+        foreach ($budgetPriceOptions as $bpOption) {
+            if ($bpOption->budgetType == $referral->budget) {
+                return (object) array(
+                    'each' => $bpOption->customPrice,
+                    'total' => $bpOption->customPrice * $people
+                );
+            }
+        }
+    }
+
     public function paymentDo(Request $request, $iDz)
     {
 
@@ -198,8 +229,12 @@ class OnlineBooking extends Controller
         ]);
 
         $dropzone = Dropzone::find($request->session()->get('dropzone'));
+
         $config = $dropzone->getConfigByName('CustomMSIPrices');
         $configOptions = ($config!=null) ? json_decode($config->options) : DefaultSettings::onlineMsiOptions();
+        $budgetPriceConfig = $dropzone->getConfigByName('CustomBudgetPrices');
+        $budgetPriceOptions = ($budgetPriceConfig != null) ? json_decode($budgetPriceConfig->options) : DefaultSettings::budgetPriceOptions();
+
         $paymentSelection = $request->get('paymentSelection'); // either "TOTAL" or "DEPOSIT"
         $paymentPlanCard = $request->get('paymentPlanCard'); // either "amex" or "visa-master"
         $selectedPaymentPlan = $request->get($paymentPlanCard);
@@ -213,9 +248,10 @@ class OnlineBooking extends Controller
         $has_ref = $request->session()->get('ref');
 
         $deposit = $jump->online_deposit * $people;
-        $total = $jump->desired_price * $people;
+        // total = {each: 'individual customer price', booking: 'full booking amount'}
+        $jumpPrice = $this->calculateTotalBasedOnBudget($people, $jump->desired_price, $budgetPriceOptions, $has_ref);
 
-        $totalArray = $this->calculateTotalAmount($deposit, $total, $paymentSelection, $msiOptions, $selectedPaymentPlan);
+        $totalArray = $this->calculateTotalAmount($deposit, $jumpPrice->total, $paymentSelection, $msiOptions, $selectedPaymentPlan);
         /*
          * OpenPay process
          */
@@ -242,9 +278,9 @@ class OnlineBooking extends Controller
         if ($payment_is_valid) {
             $booking = $this->createOnlineBooking($request, $dz, $code, $jump_date, $jump_time);
             
-            $this->createOrganizer($request, $booking, $jump);
+            $this->createOrganizer($request, $booking, $jump, $jumpPrice->each);
             
-            $this->createGroupCustomers($request, $booking, $jump, $people);
+            $this->createGroupCustomers($request, $booking, $jump, $people, $jumpPrice->each);
 
             $this->saveBookingPayment($payment, $booking, $totalArray, $paymentSelection);
 
@@ -1222,13 +1258,8 @@ class OnlineBooking extends Controller
     /**
      * Utility Methods
      */
-    public function createOrganizer(Request $request, $booking, $jump)
+    public function createOrganizer(Request $request, $booking, $jump, $has_price)
     {
-        $has_price = $this->setPrice(
-            $jump,
-            $request->session()->get('paymentType')
-        );
-
         $customer = new Customer();
         $customer->first_name = $request->session()->get('org_firstname');
         $customer->last_name = $request->session()->get('org_lastname');
@@ -1253,15 +1284,11 @@ class OnlineBooking extends Controller
         $booking->org_phone = $customer->phone;
         $booking->update();
     }
-    public function createGroupCustomers(Request $request, $booking, $jump, $max)
+
+    public function createGroupCustomers(Request $request, $booking, $jump, $max, $has_price)
     {
         if ($max>1) {
             for ($i=2; $i<=$max; $i++) {
-                $has_price = $this->setPrice(
-                    $jump,
-                    $request->session()->get('paymentType')
-                );
-
                 $customer = new Customer();
                 $customer->first_name = $request->session()->get('name_pax'.$i);
                 $customer->last_name =  $request->session()->get('last_pax'.$i);
@@ -1283,18 +1310,7 @@ class OnlineBooking extends Controller
             }
         }
     }
-    public function hasPrice($jump, $pay_pax, $referral)
-    {
-        $has_price = $jump->regular_price;
-        if ($pay_pax=='F') {
-            if ($referral!=null) {
-                $has_price = $jump->referral_price;
-            } else {
-                $has_price = $jump->regular_price;
-            }
-        }
-        return $has_price;
-    }
+
     public function setPrice($jump, $paymentType)
     {
         switch ($paymentType) {
@@ -1309,7 +1325,8 @@ class OnlineBooking extends Controller
                 return $jump->desired_price;
         }
     }
-    public function checkInBookingReferrals(Request $request, $booking, $max)
+
+    public function checkInBoriginalJumpPriceookingReferrals(Request $request, $booking, $max)
     {
         if ($booking->promo_id==1 and  $booking->getReservationDiff()!=0) {
             if ($booking->customers()->count()>1) {
