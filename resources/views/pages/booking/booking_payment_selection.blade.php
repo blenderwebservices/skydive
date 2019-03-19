@@ -120,21 +120,39 @@
                                 </div>
                             </div>
 
-                            <div class="col-xs-6">
-                                <div class="form-check text-center">
-                                    <label class="form-check-label">
-                                        <input class="form-check-input" type="radio" name="paymentSelection" value="TOTAL">
-                                        $ {{ $jump->desired_price * $sb['people'] }} MXN
-                                        <br />
-                                        <h5 class="text-muted" style="margin:0; padding:0;">
-                                            Pago Total
-                                        </h5>
-                                        <span class="text-muted" style="font-size: 1rem">
-                                            ($ {{ $jump->desired_price }} MXN c/u)
-                                        </span>
-                                    </label>
+                            @if(($jump->desired_price * $sb['people']) < $maxPaymentLimit)
+                                <div class="col-xs-6">
+                                    <div class="form-check text-center">
+                                        <label class="form-check-label">
+                                            <input class="form-check-input" type="radio" name="paymentSelection" value="TOTAL">
+                                            $ {{ $jump->desired_price * $sb['people'] }} MXN
+                                            <br />
+                                            <h5 class="text-muted" style="margin:0; padding:0;">
+                                                Pago Total
+                                            </h5>
+                                            <span class="text-muted" style="font-size: 1rem">
+                                                ($ {{ $jump->desired_price }} MXN c/u)
+                                            </span>
+                                        </label>
+                                    </div>
                                 </div>
-                            </div>
+                            @else
+                                <div class="col-xs-6">
+                                    <div class="form-check text-center">
+                                        <label class="form-check-label">
+                                            $ {{ $jump->desired_price * $sb['people'] }} MXN
+                                            <br />
+                                            <h5 class="text-muted" style="margin:0; padding:0;">
+                                                Pago Total
+                                            </h5>
+                                            <span class="text-muted" style="font-size: 1rem">
+                                                Para Montos mayores a {{ $maxPaymentLimit }} MXN por favor comuniquese con nostros.
+                                            </span>
+                                            
+                                        </label>
+                                    </div>
+                                </div>
+                            @endif
                         </div>
                     </div>
                     <div class="row">

@@ -103,7 +103,7 @@
                                             </label>
                                         </div>
                                     </div>
-                                    @if($b->hasAmountBelowOpenPayLimit())
+                                    @if( $b->getReservationDiffExisting() < $maxPaymentLimit)
                                     <div class="col-xs-6">
                                         <div class="form-check text-center">
                                             <label class="form-check-label">

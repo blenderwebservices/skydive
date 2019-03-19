@@ -965,6 +965,7 @@ class OnlineBooking extends Controller
     {
         $booking = Booking::where('code', $code)->first();
         $config = $booking->dropzone->appConfigs()->where('name', 'CustomMSIPrices')->first();
+        $paymentLimit = $dropzone->appConfigs()->where('name', 'OpenPayAmountLimit')->first()->options;
 
         if ($booking==null) {
             Session::flash('alert-danger', 'Error. Reservación no encontrada');
@@ -982,6 +983,11 @@ class OnlineBooking extends Controller
         if ($config!=null) {
             $viewToReturn->with('config', $config);
             $viewToReturn->with('options', json_decode($config->options));
+        }
+
+        if ($paymentLimit!=null) {
+            $viewToReturn->with('maxPaymentLimit', json_decode($paymentLimit)->maxAmount);
+            $viewToReturn->with('minPaymentLimit', json_decode($paymentLimit)->minAmount);
         }
 
         return $viewToReturn;

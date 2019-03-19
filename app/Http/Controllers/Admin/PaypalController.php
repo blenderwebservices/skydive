@@ -383,6 +383,7 @@ class PaypalController extends Controller
         $jump = Jump::find($request->session()->get('jump_id'));
         $dropzone = Dropzone::find($request->session()->get('dropzone'));
         $config = $dropzone->appConfigs()->where('name', 'CustomMSIPrices')->first();
+        $paymentLimit = $dropzone->appConfigs()->where('name', 'OpenPayAmountLimit')->first()->options;
 
         if ($request->session()->get('code')!=null and $id==$request->session()->get('code')) {
             $viewToReturn =  view('pages/booking/booking_payment_selection');
@@ -398,6 +399,11 @@ class PaypalController extends Controller
             if ($config!=null) {
                 $viewToReturn->with('config', $config);
                 $viewToReturn->with('options', json_decode($config->options));
+            }
+
+            if ($paymentLimit!=null) {
+                $viewToReturn->with('maxPaymentLimit', json_decode($paymentLimit)->maxAmount);
+                $viewToReturn->with('minPaymentLimit', json_decode($paymentLimit)->minAmount);
             }
 
             return $viewToReturn;
@@ -421,6 +427,11 @@ class PaypalController extends Controller
             if ($request->session()->get('ref')!=null) {
                 $ref = Booking::where('code', $request->session()->get('ref'))->first();
                 $viewToReturn->with('ref', $ref);
+            }
+
+            if ($paymentLimit!=null) {
+                $viewToReturn->with('maxPaymentLimit', $paymentLimit->maxAmount);
+                $viewToReturn->with('minPaymentLimit', $paymentLimit->minAmount);
             }
 
             return $viewToReturn;
