@@ -20,6 +20,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
 
+use App\Http\Controllers\DefaultSettings;
+
 use ChannelLog;
 use Mockery\Exception;
 use Openpay;
@@ -196,13 +198,14 @@ class OnlineBooking extends Controller
         ]);
 
         $dropzone = Dropzone::find($request->session()->get('dropzone'));
-        $config = $dropzone->appConfigs()->where('name', 'CustomMSIPrices')->first();
+        $config = $dropzone->getConfigByName('CustomMSIPrices');
+        $configOptions = ($config!=null) ? json_decode($config->options) : DefaultSettings::onlineMsiOptions();
         $paymentSelection = $request->get('paymentSelection'); // either "TOTAL" or "DEPOSIT"
         $paymentPlanCard = $request->get('paymentPlanCard'); // either "amex" or "visa-master"
         $selectedPaymentPlan = $request->get($paymentPlanCard);
 
         // ie [{payments: 1, extraFee: 0.10}... etc]
-        $msiOptions = $this->getMSIOptions($paymentPlanCard, json_decode($config->options));
+        $msiOptions = $this->getMSIOptions($paymentPlanCard, $configOptions);
 
         $jump_date = Carbon::parse($request->session()->get('jump_date'));
         $jump_time = $request->session()->get('jump_time');
@@ -964,8 +967,8 @@ class OnlineBooking extends Controller
     public function myBookingPayment(Request $request, $code, $promo = 0)
     {
         $booking = Booking::where('code', $code)->first();
-        $config = $booking->dropzone->appConfigs()->where('name', 'CustomMSIPrices')->first();
-        $paymentLimit = $dropzone->appConfigs()->where('name', 'OpenPayAmountLimit')->first()->options;
+        $config = $booking->dropzone->getConfigByName('CustomMSIPrices');
+        $paymentLimit = $booking->dropzone->getConfigByName('OpenPayAmountLimit');
 
         if ($booking==null) {
             Session::flash('alert-danger', 'Error. Reservación no encontrada');
@@ -980,15 +983,9 @@ class OnlineBooking extends Controller
             $viewToReturn->with('promo', 1);
         }
 
-        if ($config!=null) {
-            $viewToReturn->with('config', $config);
-            $viewToReturn->with('options', json_decode($config->options));
-        }
-
-        if ($paymentLimit!=null) {
-            $viewToReturn->with('maxPaymentLimit', json_decode($paymentLimit)->maxAmount);
-            $viewToReturn->with('minPaymentLimit', json_decode($paymentLimit)->minAmount);
-        }
+        $viewToReturn->with('options', ($config!=null) ? json_decode($config->options) : DefaultSettings::onlineMsiOptions());
+        $viewToReturn->with('maxPaymentLimit', ($paymentLimit!=null) ? json_decode($paymentLimit->options)->maxAmount : DefaultSettings::ONLINE_PAYMENT_MAX_AMOUNT);
+        $viewToReturn->with('minPaymentLimit', ($paymentLimit!=null) ? json_decode($paymentLimit->options)->minAmount : DefaultSettings::ONLINE_PAYMENT_MIN_AMOUNT);
 
         return $viewToReturn;
     }
@@ -1054,13 +1051,14 @@ class OnlineBooking extends Controller
             'paymentPlan_visa-master'=>'required',
         ]);
 
-        $config = $booking->dropzone->appConfigs()->where('name', 'CustomMSIPrices')->first();
+        $config = $booking->dropzone->getConfigByName('CustomMSIPrices');
+        $configOptions = ($config!=null) ? json_decode($config->options) : DefaultSettings::onlineMsiOptions();
         $paymentSelection = $request->get('paymentSelection'); // either "TOTAL" or "DEPOSIT"
         $paymentPlanCard = $request->get('paymentPlanCard'); // either "amex" or "visa-master"
         $selectedPaymentPlan = $request->get($paymentPlanCard);
 
         // ie [{payments: 1, extraFee: 0.10}... etc]
-        $msiOptions = $this->getMSIOptions($paymentPlanCard, json_decode($config->options));
+        $msiOptions = $this->getMSIOptions($paymentPlanCard, $configOptions);
 
         $jump_date = $booking->jump_date;
         $jump_time = $booking->jump_time;

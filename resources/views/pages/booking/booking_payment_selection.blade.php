@@ -177,7 +177,6 @@
                                 <input type="text" class="form-control" id="cardNumber" data-checkout="cardNumber" placeholder="4509 9535 6623 3704" data-openpay-card="card_number" required/>
                             </div>
                         </div>
-                        @if($jump->msi == true)
                         <div class="form-group" id="msiSelector" style="display:none">
                             <div class="col-sm-8 col-sm-offset-2">
                                 <label >Mensualidades</label>
@@ -198,7 +197,6 @@
                                 </div>
                             </div>
                         </div>
-                        @endif
                         <div class="form-group">
                             <div class="col-sm-8 col-sm-offset-2">
                                 <label for="securityCode">Código de seguridad (CVV)</label>

@@ -43,6 +43,7 @@ use Paypal\Api;
 use PayPal\Rest\ApiContext;
 use phpDocumentor\Reflection\DocBlock\Tags\Return_;
 use ReCaptcha\ReCaptcha;
+use App\Http\Controllers\DefaultSettings;
 
 define('CAPTCHA_SECRET', '6Le-miQTAAAAAJU4uA2IDxNICB7-a_z_t6bQKL2K');
 
@@ -382,60 +383,37 @@ class PaypalController extends Controller
         $people = $request->session()->get('people');
         $jump = Jump::find($request->session()->get('jump_id'));
         $dropzone = Dropzone::find($request->session()->get('dropzone'));
-        $config = $dropzone->appConfigs()->where('name', 'CustomMSIPrices')->first();
-        $paymentLimit = $dropzone->appConfigs()->where('name', 'OpenPayAmountLimit')->first()->options;
+        $config = $dropzone->getConfigByName('CustomMSIPrices');
+        $paymentLimit = $dropzone->getConfigByName('OpenPayAmountLimit');
+
+        $viewToReturn = view('pages/booking/booking_payment_selection');
+        $viewToReturn->with('options', ($config!=null) ? json_decode($config->options) : DefaultSettings::onlineMsiOptions());
+        $viewToReturn->with('maxPaymentLimit', ($paymentLimit!=null) ? json_decode($paymentLimit->options)->maxAmount : DefaultSettings::ONLINE_PAYMENT_MAX_AMOUNT);
+        $viewToReturn->with('minPaymentLimit', ($paymentLimit!=null) ? json_decode($paymentLimit->options)->minAmount : DefaultSettings::ONLINE_PAYMENT_MIN_AMOUNT);
+        $viewToReturn->with('jump', $jump);
 
         if ($request->session()->get('code')!=null and $id==$request->session()->get('code')) {
-            $viewToReturn =  view('pages/booking/booking_payment_selection');
-            $viewToReturn->with('jump', $jump);
             $viewToReturn->with('sb', $request->session()->all());
 
             if ($request->session()->get('ref')!=null) {
                 $ref = Booking::where('code', $request->session()->get('ref'))->first();
-
                 $viewToReturn->with('ref', $ref);
             }
-
-            if ($config!=null) {
-                $viewToReturn->with('config', $config);
-                $viewToReturn->with('options', json_decode($config->options));
-            }
-
-            if ($paymentLimit!=null) {
-                $viewToReturn->with('maxPaymentLimit', json_decode($paymentLimit)->maxAmount);
-                $viewToReturn->with('minPaymentLimit', json_decode($paymentLimit)->minAmount);
-            }
-
-            return $viewToReturn;
         } else {
             $b = Booking::where('code', $id)->first();
-
             if ($b==null) {
                 Session::flash('alert-danger', 'Error. Reservación no encontrada');
                 return redirect()->back();
             }
-
-            $viewToReturn = view('pages/booking/booking_payment_selection');
             $viewToReturn->with('b', $b);
-            $viewToReturn->with('jump', $jump);
-            
-            if ($config!=null) {
-                $viewToReturn->with('config', $config);
-                $viewToReturn->with('options', json_decode($config->options));
-            }
 
             if ($request->session()->get('ref')!=null) {
                 $ref = Booking::where('code', $request->session()->get('ref'))->first();
                 $viewToReturn->with('ref', $ref);
             }
-
-            if ($paymentLimit!=null) {
-                $viewToReturn->with('maxPaymentLimit', $paymentLimit->maxAmount);
-                $viewToReturn->with('minPaymentLimit', $paymentLimit->minAmount);
-            }
-
-            return $viewToReturn;
         }
+
+        return $viewToReturn;
     }
 
     public function printDepositData($id)
