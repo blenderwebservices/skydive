@@ -240,7 +240,7 @@
                     <th colspan="2" style="border-spacing: 0;border: 1px solid #ddd;padding: 10px;text-align: center">{{ $taxes->concept }}</th>
                     <th colspan="2" style="border-spacing: 0;border: 1px solid #ddd;padding: 10px">$ {{ $taxes->amount }} MXN</th>
                 </tr>
-            @endforeach    
+            @endforeach
             <tr>
                 <th colspan="2" style="border-spacing: 0;border: 1px solid #ddd;padding: 10px;text-align: center">Total de Pagos Realizados</th>
                 <th colspan="2" style="border-spacing: 0;border: 1px solid #ddd;padding: 10px">$ {{$b->getPaymentsTotalReceipt()}} MXN</th>
@@ -409,6 +409,33 @@
         </tr>
         </tbody>
     </table>
+
+
+    <table style="margin: 0 auto;margin-top:20px;">
+        <tbody>
+        <tr>
+            <td class="title-slogan" style=""><h3>Descarga Nuestra App</h3></td>
+        </tr>
+        <tr>
+            <td style="padding: 0 20px 0 20px">
+                <p>Para acceder usa:</p>
+                <ul class="">
+                    <li>Usuario: <strong>{{ $b->org_phone  }}</strong></li>
+                    <li>Contraseña: <strong>{{ $b->code  }}</strong></li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td class="app-download-button">
+                <a href="https://itunes.apple.com/mx/app/skydive-en-mexico/id1459576315?mt=8" style="display:inline-block;overflow:hidden;background:url(https://linkmaker.itunes.apple.com/en-us/badge-lrg.svg?releaseDate=2019-04-17&kind=iossoftware&bubble=ios_apps) no-repeat;width:135px;height:40px;"></a>
+            </td>
+            <td class="app-download-button">
+                <a href='https://play.google.com/store/apps/details?id=com.skydive.enmexico&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1'><img alt='Disponible en Google Play' src='https://play.google.com/intl/en_us/badges/images/generic/es-419_badge_web_generic.png'/></a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
     <table style="margin: 0 auto;margin-top:30px;">
         <tbody>
         <tr>

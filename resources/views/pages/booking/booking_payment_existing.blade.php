@@ -360,7 +360,7 @@
     <script>
         let globalCardType;
         let globalPaymentSelection;
-        
+
         $('input[type=radio][name=paymentSelection]').change(handlePaymentSelection);
 
         $('#paymentPlan_visa-master').change(updatePaymentOptionsForVisa);
@@ -543,7 +543,7 @@
             $('#paymentPlanCard').val('paymentPlan_visa-master');
             updatePaymentOptions('#paymentPlan_visa-master')
         }
-        
+
         function updatePaymentOptionsForAmex() {
             $('#paymentPlan_visa-master').hide();
             $('#paymentPlan_amex').show();
@@ -565,22 +565,22 @@
             const deposit = {!! $b->getDepositTotalExisting() !!}
             const selection = $('input[type=radio][name=paymentSelection]:checked').val();
             const amount = (selection === 'TOTAL') ? total : deposit;
-            
-            const months = $(msiSelector).val();            
+
+            const months = $(msiSelector).val();
             const rawOptions = {!! json_encode($options) !!};
             const paymentOptions = msiSelector.includes('amex') ? rawOptions.find((option) => option.cardType === 'amex').paymentType : rawOptions.find((option) => option.cardType === 'visa-master').paymentType ;
             const msiOption = paymentOptions.find((paymentOption) => paymentOption.payments === parseInt(months, 10));
             const extraFee = (amount * msiOption.extraFeePercentage);
-            const computedAmount = amount + extraFee; 
+            const computedAmount = amount + extraFee;
             const msi = computedAmount/months;
-            
-            
+
+
             let message = ''
             if (months === '1') {
                 message += `$${amount} MXN en Pago de Contado`;
             } else {
                 message = `<table style='width: 100%'>`;
-                message += `<tr><td colspan='2'>** $${round(computedAmount,2)} MXN a ${months} MSI de $${round(msi,2)} MXN</td></tr>`;
+                message += `<tr><td colspan='2'>** $${round(msi,2)} MXN a ${months} MSI, total de $${round(computedAmount,2)} MXN </td></tr>`;
                 message += `</table>`;
             }
 
@@ -593,7 +593,7 @@
             const deposit = {!! $b->getDepositTotalExisting() !!}
             const selection = $('input[type=radio][name=paymentSelection]:checked').val();
             const amount = (selection === 'TOTAL') ? total : deposit;
-            
+
             $("#payment-text").html(`Pagar $${amount} MXN`);
         }
 

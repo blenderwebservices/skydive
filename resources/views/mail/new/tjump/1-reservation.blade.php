@@ -331,6 +331,7 @@
         </tr>
         </tbody>
     </table>
+
     <table style="margin: 0 auto;margin-top:30px;">
         <tbody>
         <tr>
@@ -371,7 +372,7 @@
         <tr>
             <td>
                 <p style="text-align: justify;">
-                    * En caso de exceder los 90 kg, en salto T-Jump (13,000 pies SNM) el tabulador de precio se modificará en automático a $1,850 más el costo adicional por peso extra (éste se determinará en la zona de salto, una vez que tu instructor te evalúa y pesa). En salto tándem Premium (17,000 pies SNM) solo se aplicará el costo adicional por peso extra.  Si rebasas los 105 kg no podrás realizar la actividad por cuestiones de seguridad. 
+                    * En caso de exceder los 90 kg, en salto T-Jump (13,000 pies SNM) el tabulador de precio se modificará en automático a $1,850 más el costo adicional por peso extra (éste se determinará en la zona de salto, una vez que tu instructor te evalúa y pesa). En salto tándem Premium (17,000 pies SNM) solo se aplicará el costo adicional por peso extra.  Si rebasas los 105 kg no podrás realizar la actividad por cuestiones de seguridad.
                 </p>
             </td>
         </tr>

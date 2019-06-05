@@ -52,7 +52,7 @@ use Cartalyst\Sentinel\Laravel\Facades\Sentinel;
                                 <tr>
                                     <th class="col-xs-4">Status</th>
                                     <td>
-                                        
+
                                         @If($b->customers_jumped==true)
                                             <span class="label label-success" >JUMPED {{$b->customers_qty}}/{{$b->customers->count()}}</span>
                                         @endif
@@ -109,6 +109,35 @@ use Cartalyst\Sentinel\Laravel\Facades\Sentinel;
                                     <th class="col-xs-4">Organizer Phone</th>
                                     <td>{{ $b->org_phone }}</td>
                                 </tr>
+                            </table>
+                        </div>
+                        <div class="col-xs-12 col-md-6">
+                            <h4 class="text-blue text-bold">Referral Info</h4>
+                            <table class="table table-hover table-responsive">
+                                @if($b->getReferralBySon()!=null)
+                                    <tr>
+                                        <th class="col-xs-4">Referred by:</th>
+                                        <td>
+                                            (<a href="{{ route('bookings.info',[$b->getParentBooking()->id]) }}">
+                                                {{ $b->getParentBooking()->code }}
+                                            </a>)
+                                            - {{ $b->getParentBooking()->org_name }}
+                                        </td>
+                                    </tr>
+                                @endif
+                                @if(count($b->getChildReferrals()) > 0)
+                                <tr>
+                                    <th class="col-xs-4">Children:</th>
+                                    <td>
+                                        @foreach ($b->getChildReferrals() as $child)
+                                            (<a href="{{ route('bookings.info',[$child->id]) }}">
+                                                {{ $child->code }}
+                                            </a>)
+                                            - {{ $child->organizer }} <br />
+                                        @endforeach
+                                    </td>
+                                </tr>
+                                @endif
                             </table>
                         </div>
                     </div>
@@ -193,7 +222,18 @@ use Cartalyst\Sentinel\Laravel\Facades\Sentinel;
                         </div>
                     </div>
 
-                    
+                    @if(Sentinel::inRole('staff-seller') && $b->confirmed==0)
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-4">
+                                <form method="post" action="{{ route('bookings.info.payments.confirm',[$b->id]) }}">
+                                    {{ csrf_field() }}
+                                    <input type="radio" name="status" value="2" checked="checked" style="display:none">
+                                    <input type="submit" class="btn btn-flat btn-block btn-warning" value="Force Confirmation">
+                                </form>
+                            </div>
+                        </div>
+                    @endif
+
                     <div class="row">
                         <div class="col-xs-12">
                             <h4 class="text-blue text-bold">Payment Details</h4>
@@ -233,7 +273,7 @@ use Cartalyst\Sentinel\Laravel\Facades\Sentinel;
                                 </tr>
                                 </tfoot>
                             </table>
-                            @if($b->payments->count() > 0 && $b->canBeModified()) 
+                            @if($b->payments->count() > 0 && $b->canBeModified())
                                 <form action="{{ route('bookings.info.payments.send-mail',[$b->id]) }}" method="post">
                                     {{ csrf_field() }}
                                     <div class="col-xs-4 pull-right">
@@ -242,14 +282,8 @@ use Cartalyst\Sentinel\Laravel\Facades\Sentinel;
                                 </form>
                             @endif
                         </div>
-                        <div class="col-xs-12 ">
-                            <div class="form-group">
-                                <label for="dropzone" class="control-label">Comments</label>
-                                <p class="comment-text">{{ $b->comments }}</p>
-                            </div>
-                        </div>
                     </div>
-                    
+
                     <div class="row">
                         <div class="col-xs-4 pull-left">
                             <a href="{{ route('bookings.view.date',[$b->dropzone_id,$b->jump_date->format('Y-m-d')]) }}" class="btn btn-danger btn-block btn-flat">Back to Bookings</a>

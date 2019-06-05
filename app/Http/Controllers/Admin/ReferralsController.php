@@ -38,12 +38,12 @@ class ReferralsController extends Controller
 
     public function inviteReferral(Request $request, $referral = null)
     {
-        if ($referral==null) {
+        if ($referral == null) {
             Session::flash('alert-danger', 'Código de Referencia Inválido');
             return redirect()->route('online.step.zero');
         } else {
             $booking = Booking::where('code', $referral)->first();
-            if ($booking==null) {
+            if ($booking == null) {
                 Session::flash('alert-danger', 'Código de Referencia Inválido');
                 return redirect()->route('online.step.zero');
             }
@@ -51,21 +51,19 @@ class ReferralsController extends Controller
             $budgetPriceConfig = $booking->dropzone->getConfigByName('CustomBudgetPrices');
             $budgetPriceOptions = ($budgetPriceConfig != null) ? json_decode($budgetPriceConfig->options) : DefaultSettings::budgetPriceOptions();
 
-            if (Carbon::now()>$booking->promotion->is_active_to) { // Enviar a Invitacion 2
-                return view('pages/booking/invite2')->with('ref', $booking);
-            }
-            
-            if (Carbon::now()->gte($booking->jump_date->setTime(0, 0, 0))) { // Fuera de Fecha / Invitación Expirada
-                return view('pages/booking/invite_expired')->with('ref', $booking);
-            }
-            if ($booking->getReservationDiff()<=0) { // Enviar a Objetivo Cumplido
-                return view('pages/booking/invite_success')->with('ref', $booking);
+            if (Carbon::now() > $booking->promotion->is_active_to) { // Enviar a Invitacion 2
+                $viewToReturn = view('pages/booking/invite2');
+            } else if (Carbon::now()->gte($booking->jump_date->setTime(0, 0, 0))) { // Fuera de Fecha / Invitación Expirada
+                $viewToReturn = view('pages/booking/invite_expired');
+            } else if ($booking->getReservationDiff() <= 0) { // Enviar a Objetivo Cumplido
+                $viewToReturn = view('pages/booking/invite_success');
+            } else {
+                $viewToReturn = view('pages/booking/invite');
             }
 
-            $viewToReturn = view('pages/booking/invite');
             $viewToReturn->with('ref', $booking);
             $viewToReturn->with('budgetCustomPrice', null);
-            
+
             foreach ($budgetPriceOptions as $bpOption) {
                 if ($bpOption->budgetType == $booking->budget) {
                     $viewToReturn->with('budgetCustomPrice', $bpOption->customPrice);
@@ -79,7 +77,7 @@ class ReferralsController extends Controller
     public function tandemReferral(Request $request, $code)
     {
         $b = Booking::where('code', $code)->first();
-        if ($b==null) {
+        if ($b == null) {
             Session::flash('alert-danger', 'Codigo de Reservación Inválida');
             return redirect()->back();
         }
@@ -97,12 +95,12 @@ class ReferralsController extends Controller
 
     public function selectionDropzone(Request $request, $referral = null)
     {
-        if ($referral==null) {
+        if ($referral == null) {
             Session::flash('alert-danger', 'Código de Referencia Inválido');
             return redirect()->route('online.step.zero');
         } else {
             $booking = Booking::where('code', $referral)->first();
-            if ($booking==null) {
+            if ($booking == null) {
                 Session::flash('alert-danger', 'Código de Referencia Inválido');
                 return redirect()->route('online.step.zero');
             }
@@ -114,14 +112,14 @@ class ReferralsController extends Controller
     {
 
         $dz = Dropzone::find($iDz);
-        if ($dz==null) {
+        if ($dz == null) {
             Session::flash('alert-danger', 'Zona de Salto Inválida');
             return redirect()->route('home');
         }
 
-        if ($ref!=null) {
+        if ($ref != null) {
             $booking = Booking::where('code', $ref)->first();
-            if ($booking==null) {
+            if ($booking == null) {
                 Session::flash('alert-danger', 'Código de Referencia Inválido');
                 return view('pages/booking/selection')->with('dz', $dz);
             }
@@ -133,13 +131,13 @@ class ReferralsController extends Controller
     public function selectionPax(Request $request, $iDz, $iDj)
     {
         $dz = Dropzone::find($iDz);
-        if ($dz==null) {
+        if ($dz == null) {
             Session::flash('alert-danger', 'Zona de Salto Inválida');
             return redirect()->route('online.step.zero');
         }
 
         $jp = Jump::find($iDj);
-        if ($dz==null) {
+        if ($dz == null) {
             Session::flash('alert-danger', 'Tipo de Salto Inválida');
             return redirect()->route('online.step.zero');
         }
@@ -155,14 +153,14 @@ class ReferralsController extends Controller
     public function selectionPaxPost(Request $request, $iDz, $iDj)
     {
         $dz = Dropzone::find($iDz);
-        if ($dz==null) {
+        if ($dz == null) {
             Session::flash('alert-danger', 'Zona de Salto Inválida');
             return redirect()->back();
         }
 
         $jp = Jump::find($iDj);
 
-        if ($dz==null) {
+        if ($dz == null) {
             Session::flash('alert-danger', 'Tipo de Salto Inválida');
             return redirect()->back();
         }
@@ -182,19 +180,19 @@ class ReferralsController extends Controller
     public function paymentDo(Request $request, $iDz)
     {
         $dz = Dropzone::find($iDz);
-        if ($dz==null) {
+        if ($dz == null) {
             Session::flash('alert-danger', 'Zona de Salto Inválida');
             return redirect()->back();
         }
 
         $jump = Jump::find($request->session()->get('jump_id'));
-        if ($dz==null) {
+        if ($dz == null) {
             Session::flash('alert-danger', 'Tipo de Salto Inválida');
             return redirect()->back();
         }
 
         $code = $request->session()->get('code');
-        if ($code==null) {
+        if ($code == null) {
             Session::flash('alert-danger', 'Error');
             return redirect()->back();
         }
@@ -207,11 +205,11 @@ class ReferralsController extends Controller
         $payment_data = array(
             "transaction_amount" => $total_payment,
             "token" => $card_token,
-            "description" => $people." x ".$jump->description,
+            "description" => $people . " x " . $jump->description,
             "installments" => 1,
             "payment_method_id" => $request->get('paymentMethodId'),
             "external_reference" => $request->session()->get('code'),
-            "payer" => array (
+            "payer" => array(
                 "email" => $request->get('email')
             ),
             "additional_info" => array(
@@ -224,18 +222,18 @@ class ReferralsController extends Controller
 
         $payment = $this->_api_context->post("/v1/payments", $payment_data);
 
-        if ($payment['status']==201) {
+        if ($payment['status'] == 201) {
             $payment_status = null;
             switch ($payment['response']['status']) {
                 case "approved":
-                    if ($payment['response']['status_detail']=="accredited") {
+                    if ($payment['response']['status_detail'] == "accredited") {
                         $payment_status = 'accredited';
                     }
                     break;
                 case "in_process":
-                    if ($payment['response']['status_detail']=="pending_contingency") {
+                    if ($payment['response']['status_detail'] == "pending_contingency") {
                         $payment_status = 'pending_contingency';
-                    } else if ($payment['response']['status_detail']=="pending_review_manual") {
+                    } else if ($payment['response']['status_detail'] == "pending_review_manual") {
                         $payment_status = 'pending_review_manual';
                     }
                     break;
@@ -257,10 +255,10 @@ class ReferralsController extends Controller
                             Session::flash('alert-danger', 'Pago Rechazado: No pudimos procesar tu pago.');
                             return redirect()->back();
                         case "cc_rejected_call_for_authorize":
-                            Session::flash('alert-danger', 'Pago Rechazado: Debes autorizar ante '.$payment['response']['payment_method_id'].' el pago de '.$payment['response']['transaction_amount'].' a MercadoPago');
+                            Session::flash('alert-danger', 'Pago Rechazado: Debes autorizar ante ' . $payment['response']['payment_method_id'] . ' el pago de ' . $payment['response']['transaction_amount'] . ' a MercadoPago');
                             return redirect()->back();
                         case "cc_rejected_card_disabled":
-                            Session::flash('alert-danger', 'Pago Rechazado: Llama a '.$payment['response']['payment_method_id'].' para que active tu tarjeta. El teléfono está al dorso de tu tarjeta.');
+                            Session::flash('alert-danger', 'Pago Rechazado: Llama a ' . $payment['response']['payment_method_id'] . ' para que active tu tarjeta. El teléfono está al dorso de tu tarjeta.');
                             return redirect()->back();
                         case "cc_rejected_card_error":
                             Session::flash('alert-danger', 'Pago Rechazado: No pudimos procesar tu pago.');
@@ -275,13 +273,13 @@ class ReferralsController extends Controller
                             Session::flash('alert-danger', 'Pago Rechazado: Fondos Insuficientes.');
                             return redirect()->back();
                         case "cc_rejected_invalid_installments":
-                            Session::flash('alert-danger', 'Pago Rechazado: '.$payment['response']['payment_method_id'].' no procesa pagos en '.$payment['response']['additional_info']['installments'].' cuotas.');
+                            Session::flash('alert-danger', 'Pago Rechazado: ' . $payment['response']['payment_method_id'] . ' no procesa pagos en ' . $payment['response']['additional_info']['installments'] . ' cuotas.');
                             return redirect()->back();
                         case "cc_rejected_max_attempts":
                             Session::flash('alert-danger', 'Pago Rechazado: Llegaste al límite de intentos permitidos. Elige otra tarjeta u otro medio de pago.');
                             return redirect()->back();
                         case "cc_rejected_other_reason":
-                            Session::flash('alert-danger', 'Pago Rechazado: '.$payment['response']['payment_method_id'].' no procesó el pago.');
+                            Session::flash('alert-danger', 'Pago Rechazado: ' . $payment['response']['payment_method_id'] . ' no procesó el pago.');
                             return redirect()->back();
                         default:
                             Session::flash('alert-danger', 'Pago Rechazado: Por razones desconocidas no pudimos procesar tu pago.');
@@ -307,7 +305,7 @@ class ReferralsController extends Controller
             $dz->bookings()->save($b);
 
             $deposit = true;
-            if ($request->session()->get('org_payment')=="D") {
+            if ($request->session()->get('org_payment') == "D") {
                 $deposit = false;
             }
 
@@ -316,49 +314,49 @@ class ReferralsController extends Controller
             $c->last_name = $request->session()->get('org_lastname');
             $c->email = $request->session()->get('org_email');
             $c->phone = $request->session()->get('org_phone');
-            $c->phone_work = '123'.str_random(4);
-            $c->phone_mobile = '123'.str_random(4);
+            $c->phone_work = '123' . str_random(4);
+            $c->phone_mobile = '123' . str_random(4);
             $b->customers()->save(
                 $c,
                 [
-                    'jump_id'=>$jump->id,
-                    'multimedia_id'=>null,
-                    'is_leader'=>true,
-                    'has_jumped'=>$deposit,
-                    'has_price'=>$jump->desired_price,
-                    'clave_budget'=>'ONLINE BOOKING',
+                    'jump_id' => $jump->id,
+                    'multimedia_id' => null,
+                    'is_leader' => true,
+                    'has_jumped' => $deposit,
+                    'has_price' => $jump->desired_price,
+                    'clave_budget' => 'ONLINE BOOKING',
                 ]
             );
 
-            $b->org_name = $c->first_name.' '.$c->last_name;
+            $b->org_name = $c->first_name . ' ' . $c->last_name;
             $b->org_email = $c->email;
             $b->org_phone = $c->phone;
             $b->update();
 
             $max = $request->session()->get('people');
-            if ($max>1) {
-                for ($i=2; $i<=$max; $i++) {
+            if ($max > 1) {
+                for ($i = 2; $i <= $max; $i++) {
                     $c = new Customer();
 
                     $deposit = true;
-                    if ($request->session()->put('paym_pax'.$i, $request->get('InputPayment'.$i))=="D") {
+                    if ($request->session()->put('paym_pax' . $i, $request->get('InputPayment' . $i)) == "D") {
                         $deposit = false;
                     }
-                    $c->first_name = $request->session()->get('name_pax'.$i);
-                    $c->last_name =  $request->session()->get('last_pax'.$i);
-                    $c->email = 'Jumper#'.$i.'@mail.com';
-                    $c->phone = '123'.str_random(4);
-                    $c->phone_work = '123'.str_random(4);
-                    $c->phone_mobile = '123'.str_random(4);
+                    $c->first_name = $request->session()->get('name_pax' . $i);
+                    $c->last_name =  $request->session()->get('last_pax' . $i);
+                    $c->email = 'Jumper#' . $i . '@mail.com';
+                    $c->phone = '123' . str_random(4);
+                    $c->phone_work = '123' . str_random(4);
+                    $c->phone_mobile = '123' . str_random(4);
                     $b->customers()->save(
                         $c,
                         [
-                            'jump_id'=>$jump->id,
-                            'multimedia_id'=>null,
-                            'is_leader'=>true,
-                            'has_jumped'=>$deposit,
-                            'has_price'=>$jump->desired_price,
-                            'clave_budget'=>'ONLINE BOOKING',
+                            'jump_id' => $jump->id,
+                            'multimedia_id' => null,
+                            'is_leader' => true,
+                            'has_jumped' => $deposit,
+                            'has_price' => $jump->desired_price,
+                            'clave_budget' => 'ONLINE BOOKING',
                         ]
                     );
                 }
@@ -367,69 +365,69 @@ class ReferralsController extends Controller
             /*
              * REGISTER PAYMENT
              */
-            if ($payment_status!=null and ($payment['response']['status']=='approved' or  $payment['response']['status']=='in_process')) {
+            if ($payment_status != null and ($payment['response']['status'] == 'approved' or  $payment['response']['status'] == 'in_process')) {
                 $p = new Payment();
                 $p->id = $payment["response"]["id"];
                 $p->booking_id = $b->id;
                 $p->created_at = Carbon::now();
-                $p->transaction_string = $payment['response']['status'].' | '.$payment["response"]["id"];
-                $p->concept = $payment["response"]["statement_descriptor"].
-                    ' | '.$payment["response"]["payment_type_id"].
-                    ' | '.$payment["response"]["payment_method_id"];
+                $p->transaction_string = $payment['response']['status'] . ' | ' . $payment["response"]["id"];
+                $p->concept = $payment["response"]["statement_descriptor"] .
+                    ' | ' . $payment["response"]["payment_type_id"] .
+                    ' | ' . $payment["response"]["payment_method_id"];
 
-                $p->type = 'Pago en Linea | '.$payment["response"]["statement_descriptor"];
+                $p->type = 'Pago en Linea | ' . $payment["response"]["statement_descriptor"];
                 $p->amount = $payment["response"]["transaction_amount"];
                 $p->currency = $payment["response"]["currency_id"];
                 $p->additional_data = json_encode($payment);
 
-                if ($payment['response']['status']=='approved') {
+                if ($payment['response']['status'] == 'approved') {
                     $p->is_verified = true;
                 } else {
                     $p->is_verified = false;
                 }
                 $p->save();
 
-                if ($payment_status=="pending_contingency") {
+                if ($payment_status == "pending_contingency") {
                     Mail::send(
                         'mail/mail_inprocess',
-                        array('b' => $b,'pending'=>$payment_status),
+                        array('b' => $b, 'pending' => $payment_status),
                         function ($m) use ($b) {
                             $m->to($b->org_email, $b->org_name)
                                 ->bcc('info@skydivecuautla.com', 'info@skydivecuautla.com')
-                                ->subject('Confirmación de Reservación de '.$b->org_name.' en '.$b->dropzone->description);
+                                ->subject('Confirmación de Reservación de ' . $b->org_name . ' en ' . $b->dropzone->description);
                         }
                     );
-                } else if ($payment_status=="pending_review_manual") {
+                } else if ($payment_status == "pending_review_manual") {
                     Mail::send(
                         'mail/mail_inprocess',
-                        array('b' => $b,'pending'=>$payment_status),
+                        array('b' => $b, 'pending' => $payment_status),
                         function ($m) use ($b) {
                             $m->to($b->org_email, $b->org_name)
                                 ->bcc('info@skydivecuautla.com', 'info@skydivecuautla.com')
-                                ->subject('Confirmación de Reservación de '.$b->org_name.' en '.$b->dropzone->description);
+                                ->subject('Confirmación de Reservación de ' . $b->org_name . ' en ' . $b->dropzone->description);
                         }
                     );
                 } else {
                     Mail::send(
                         'mail/mail_success_approved',
-                        array('b' => $b,'ps'=>$b->getPayments()),
+                        array('b' => $b, 'ps' => $b->getPayments()),
                         function ($m) use ($b) {
                             $m->to($b->org_email, $b->org_name)
                                 ->bcc('info@skydivecuautla.com', 'info@skydivecuautla.com')
-                                ->subject('Confirmación de Reservación de '.$b->org_name.' en '.$b->dropzone->description);
+                                ->subject('Confirmación de Reservación de ' . $b->org_name . ' en ' . $b->dropzone->description);
                         }
                     );
                 }
 
-                return redirect()->route('online.step.seven', [$b->dropzone->id,$b->code]);
+                return redirect()->route('online.step.seven', [$b->dropzone->id, $b->code]);
             } else {
                 Mail::send(
                     'mail.booking_confirmation',
-                    array('b'=>$b),
+                    array('b' => $b),
                     function ($m) use ($b) {
                         $m->to($b->org_email, $b->org_name)
                             ->bcc('info@skydivecuautla.com', 'info@skydivecuautla.com')
-                            ->subject($b->dropzone->description.' '.$b->org_name);
+                            ->subject($b->dropzone->description . ' ' . $b->org_name);
                     }
                 );
                 Session::flash('alert-danger', 'Error, Tarjeta Rechazada, por favor intente de nuevo en unos segundos o con otra tarjeta');
@@ -457,12 +455,12 @@ class ReferralsController extends Controller
     public function paymentSuccess(Request $request, $iDz, $code)
     {
         $dz = Dropzone::find($iDz);
-        if ($dz==null) {
+        if ($dz == null) {
             Session::flash('alert-danger', 'Zona de Salto Inválida');
             return redirect()->back();
         }
         $b = $dz->bookings()->where('code', $code)->first();
-        if ($b==null) {
+        if ($b == null) {
             Session::flash('alert-danger', 'Zona de Salto Inválida');
             return redirect()->back();
         }
@@ -472,7 +470,7 @@ class ReferralsController extends Controller
     public function receivePayment(Request $request)
     {
 
-        if ($request->get('type')!=null and $request->get('data')!=null) {
+        if ($request->get('type') != null and $request->get('data') != null) {
             $type = $request->get('type');
             $data = $request->get('data');
 
@@ -494,79 +492,79 @@ class ReferralsController extends Controller
             Log::info('RESPONSE'.$json['data']['id']);*/
 
             Mail::raw(
-                'NEW PAYMENT: \n | ID:' .$json['id']
-                .' | Live_mode: '.$json['live_mode']
-                .' | TYPE:'.$json['type']
-                .' | ACTION: '.$json['action']
-                .' | DATA-ID:'.$json['data']['id']
-                .' | DATE_CREATED: '.$json['date_created']
-                .' ||| FULL STRING: '.implode($data),
+                'NEW PAYMENT: \n | ID:' . $json['id']
+                    . ' | Live_mode: ' . $json['live_mode']
+                    . ' | TYPE:' . $json['type']
+                    . ' | ACTION: ' . $json['action']
+                    . ' | DATA-ID:' . $json['data']['id']
+                    . ' | DATE_CREATED: ' . $json['date_created']
+                    . ' ||| FULL STRING: ' . implode($data),
                 function ($m) use ($json) {
                     $m->to('webmaster@skydivecuautla.com')
-                        ->subject('Payment Received #'.$json['id']);
+                        ->subject('Payment Received #' . $json['id']);
                 }
             );
 
             if ($json['type'] == 'payment') { // IF THE TRANSACTION IS A PAYMENT
-                $payment = $this->_api_context->get('/v1/payments/'.$json['data']['id']); // GETS THE PAYMENT
+                $payment = $this->_api_context->get('/v1/payments/' . $json['data']['id']); // GETS THE PAYMENT
 
                 if ($payment["status"] == 200) { // GOT THE PAYMENT SUCCESSFULLY
                     $code = $payment['response']['external_reference'];
 
-                    if (Payment::find($payment["response"]["id"])!=null) {
+                    if (Payment::find($payment["response"]["id"]) != null) {
                         $p = Payment::find($payment["response"]["id"]);
                     } else {
                         $p = new Payment();
                         $p->id = $payment["response"]["id"];
                     }
 
-                    if (Booking::where('code', 'LIKE', $code)->whereNull('deleted_at')->first()!=null) {
+                    if (Booking::where('code', 'LIKE', $code)->whereNull('deleted_at')->first() != null) {
                         $b = Booking::where('code', 'LIKE', $code)->whereNull('deleted_at')->first();
                         $p->booking_id = $b->id;
                     }
 
                     $p->created_at = Carbon::now();
-                    $p->transaction_string = $payment['response']['status'].' | '.$payment["response"]["id"];
-                    $p->concept = $payment["response"]["statement_descriptor"].
-                        ' | '.$payment["response"]["payment_type_id"].
-                        ' | '.$payment["response"]["payment_method_id"].
-                        ' | '.$payment["response"]["transaction_amount"];
-                    $p->type = 'Pago en Linea | '.$payment["response"]["statement_descriptor"];
+                    $p->transaction_string = $payment['response']['status'] . ' | ' . $payment["response"]["id"];
+                    $p->concept = $payment["response"]["statement_descriptor"] .
+                        ' | ' . $payment["response"]["payment_type_id"] .
+                        ' | ' . $payment["response"]["payment_method_id"] .
+                        ' | ' . $payment["response"]["transaction_amount"];
+                    $p->type = 'Pago en Linea | ' . $payment["response"]["statement_descriptor"];
                     $p->amount = $payment["response"]["transaction_amount"];
                     $p->currency = $payment["response"]["currency_id"];
                     $p->additional_data = json_encode($payment);
                     $p->is_verified = false;
 
-                    if (Payment::find($payment["response"]["id"])!=null) {
+                    if (Payment::find($payment["response"]["id"]) != null) {
                         $p->update();
                     } else {
                         $p->save();
                     }
 
-                    if ($payment['response']['status']=='approved') { // CHECKS THE PAYMENT APPROVAL
+                    if ($payment['response']['status'] == 'approved') { // CHECKS THE PAYMENT APPROVAL
                         $p->is_verified = true;
                         $p->update();
                         $template = 'mail/mail_success_approved';
-                    } else if ($payment['response']['status']=='in_process') { // PAYMENT IS IN PROCESS OF APPROVAL OR REJECTION
+                    } else if ($payment['response']['status'] == 'in_process') { // PAYMENT IS IN PROCESS OF APPROVAL OR REJECTION
                         $p->is_verified = false;
                         $p->update();
                         $template = 'mail/mail_inprocess';
-                    } else if ($payment['response']['status']=='rejected') { // PAYMENT IS NOT APPROVED
+                    } else if ($payment['response']['status'] == 'rejected') { // PAYMENT IS NOT APPROVED
                         $p->is_verified = false;
                         $p->amount = 0;
                         $p->update();
                         $template = 'mail/mail_rejected';
                     }
 
-                    if ($b!=null) { // CHECK THAT A BOOKING EXISTS
+                    if ($b != null) { // CHECK THAT A BOOKING EXISTS
                         $this->checkConfirmationStatus($b);
                         Mail::send(
                             $template,
-                            array('b' => $b,'ps'=>$b->getPayments()),
+                            array('b' => $b, 'ps' => $b->getPayments()),
                             function ($m) use ($b) {
                                 $m->to($b->org_email, $b->org_name)
                                     ->bcc('info@skydivecuautla.com', 'info@skydivecuautla.com')
-                                    ->subject($b->dropzone->description.' '.$b->org_name);
+                                    ->subject($b->dropzone->description . ' ' . $b->org_name);
                             }
                         );
                     } else { // DIDN'T FIND A BOOKING
@@ -594,16 +592,16 @@ class ReferralsController extends Controller
 
     public function checkConfirmationStatus($b)
     {
-        if ($b->getPaymentsTotal()>=$b->getDepositTotal()) {
-            $b->is_confirmed=3;
+        if ($b->getPaymentsTotal() >= $b->getDepositTotal()) {
+            $b->is_confirmed = 3;
         } else {
-            if ($b->getPaymentsTotal()>=($b->getDepositTotal()/2)) {
-                $b->is_confirmed=2;
+            if ($b->getPaymentsTotal() >= ($b->getDepositTotal() / 2)) {
+                $b->is_confirmed = 2;
             } else {
-                if ($b->getPaymentsTotal()>0) {
-                    $b->is_confirmed=1;
+                if ($b->getPaymentsTotal() > 0) {
+                    $b->is_confirmed = 1;
                 } else {
-                    $b->is_confirmed=0;
+                    $b->is_confirmed = 0;
                 }
             }
         }
@@ -620,12 +618,12 @@ class ReferralsController extends Controller
     public function myBookingDo(Request $request)
     {
         $this->validate($request, [
-            'code'=>'required|max:255'
+            'code' => 'required|max:255'
         ]);
         $code = $request->get('code');
         $b = Booking::where('code', 'LIKE', $code)->first();
 
-        if ($b!=null) {
+        if ($b != null) {
             return redirect()->route('ref.booking.code', [$b->code]);
         } else {
             Session::flash('alert-danger', 'Código no Válido');
@@ -636,7 +634,7 @@ class ReferralsController extends Controller
     {
         $b = Booking::where('code', 'LIKE', $code)->first();
 
-        if ($b!=null) {
+        if ($b != null) {
             $ref = Referral::where('taken_booking_id', $b->id)->first();
             return view('pages/referrals/mybooking/2-booking')->with('b', $b)->with('dz', $b->dropzone)->with('ref', $ref);
         } else {
@@ -647,14 +645,14 @@ class ReferralsController extends Controller
     public function myBookingInfoConfirm(Request $request, $code)
     {
         $b = Booking::where('code', 'LIKE', $code)->first();
-        if ($b!=null) {
+        if ($b != null) {
             foreach ($b->customers as $c) {
-                $c->first_name = ($request->get('first_name'.$c->id)!=$c->first_name) ? $request->get('first_name'.$c->id) : $c->first_name;
-                $c->last_name = ($request->get('last_name'.$c->id)!=$c->last_name) ? $request->get('last_name'.$c->id) : $c->last_name;
+                $c->first_name = ($request->get('first_name' . $c->id) != $c->first_name) ? $request->get('first_name' . $c->id) : $c->first_name;
+                $c->last_name = ($request->get('last_name' . $c->id) != $c->last_name) ? $request->get('last_name' . $c->id) : $c->last_name;
                 $c->update();
             }
-            if ($b->is_confirmed==1 or $b->is_confirmed==0) {
-                $b->is_confirmed=2;
+            if ($b->is_confirmed == 1 or $b->is_confirmed == 0) {
+                $b->is_confirmed = 2;
             }
 
             $b->update();

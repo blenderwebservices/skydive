@@ -712,9 +712,9 @@ class Bookings extends Controller
     public function paymentsSendMail(Request $request, $id)
     {
         $b = Booking::find($id);
-        if ($b==null) {
+        if ($b == null) {
             Session::flash('alert-danger', 'Booking or Customer Not Found');
-            return redirect()-back();
+            return redirect() - back();
         }
 
         if (!$b->canBeModified()) {
@@ -722,16 +722,16 @@ class Bookings extends Controller
             return redirect()->back();
         }
 
-        $dropzone=Dropzone::find($b->dropzone_id);
+        $dropzone = Dropzone::find($b->dropzone_id);
 
         $cl = $b->getLeader();
         $p = $b->getPayments();
         $jump = $b->getJump();
 
-        $template = $jump->template_mail."/2-payment";
-        $subject = 'Confirmación de '.$b->org_name.' en '.$b->dropzone->name;
+        $template = $jump->template_mail . "/2-payment";
+        $subject = 'Confirmación de ' . $b->org_name . ' en ' . $b->dropzone->name;
 
-        Log::info("The Dropzone is: ".$b->dropzone_id);
+        Log::info("The Dropzone is: " . $b->dropzone_id);
         switch ($b->dropzone_id) {
             case 1:
                 $file = [
@@ -743,7 +743,7 @@ class Bookings extends Controller
                 Log::info(implode(" ", $file));
                 Mail::send(
                     $template,
-                    array('b' => $b,'ps'=>$p),
+                    array('b' => $b, 'ps' => $p),
                     function ($m) use ($b, $cl, $subject, $file) {
                         $m->to($b->org_email, $cl->org_name)
                             ->subject($subject)
@@ -768,7 +768,7 @@ class Bookings extends Controller
                 ];
                 Mail::send(
                     $template,
-                    array('b' => $b,'ps'=>$p),
+                    array('b' => $b, 'ps' => $p),
                     function ($m) use ($b, $cl, $subject, $files) {
                         $m->to($b->org_email, $cl->org_name)
                             ->subject($subject)
@@ -782,7 +782,7 @@ class Bookings extends Controller
             case 3:
                 Mail::send(
                     $template,
-                    array('b' => $b,'ps'=>$p),
+                    array('b' => $b, 'ps' => $p),
                     function ($m) use ($b, $cl, $subject) {
                         $m->to($b->org_email, $cl->org_name)
                             ->subject($subject)
@@ -794,7 +794,7 @@ class Bookings extends Controller
             default:
                 Mail::send(
                     $template,
-                    array('b' => $b,'ps'=>$p),
+                    array('b' => $b, 'ps' => $p),
                     function ($m) use ($b, $cl, $subject) {
                         $m->to($b->org_email, $cl->org_name)
                             ->subject($subject)
@@ -827,9 +827,9 @@ class Bookings extends Controller
     public function resendMail(Request $request, $id)
     {
         $b = Booking::find($id);
-        if ($b==null) {
+        if ($b == null) {
             Session::flash('alert-danger', 'Booking or Customer Not Found');
-            return redirect()-back();
+            return redirect() - back();
         }
 
         if (!$b->canBeModified()) {
@@ -841,8 +841,8 @@ class Bookings extends Controller
 
         $jump = $b->getJump();
 
-        $template = $jump->template_mail."/1-reservation";
-        $subject = 'Reserva de '.$b->org_name;
+        $template = $jump->template_mail . "/1-reservation";
+        $subject = 'Reserva de ' . $b->org_name;
 
         switch ($b->dropzone_id) {
             case 1:
@@ -932,9 +932,9 @@ class Bookings extends Controller
     public function certify(Request $request, $id)
     {
         $b = Booking::find($id);
-        if ($b==null) {
+        if ($b == null) {
             Session::flash('alert-danger', 'Booking or Customer Not Found');
-            return redirect()-back();
+            return redirect() - back();
         }
         $b->is_confirmed = 3;
         $b->update();
@@ -944,32 +944,32 @@ class Bookings extends Controller
     public function changeCustomerDetails(Request $request, $bId, $cId)
     {
         $b = Booking::find($bId);
-        $c =$b->customers()->where('customer_id', $cId)->get()->last();
+        $c = $b->customers()->where('customer_id', $cId)->get()->last();
 
-        if ($b==null || $c==null) {
+        if ($b == null || $c == null) {
             Session::flash('alert-danger', 'Booking or Customer Not Found');
-            return redirect()-back();
+            return redirect() - back();
         }
 
         $price = 0;
         $idPromo = $request->get('clave_promo');
 
         $priceOverPromo = false;
-        if ($idPromo==$c->pivot->clave_promo) {
+        if ($idPromo == $c->pivot->clave_promo) {
             $priceOverPromo = true;
         }
 
         if ($priceOverPromo) {
             $price = $request->get('has_price');
         } else {
-            if ($idPromo!=null) {
+            if ($idPromo != null) {
                 $promo = Offer::find($idPromo);
-                if ($promo==null and $idPromo!=0) {
+                if ($promo == null and $idPromo != 0) {
                     Session::flash('alert-danger', 'Booking or Customer Not Found');
-                    return redirect()-back();
+                    return redirect() - back();
                 }
 
-                if ($idPromo==0) {
+                if ($idPromo == 0) {
                     $price = $b->getJump()->regular_price;
                 } else {
                     $price = $promo->price;
@@ -977,12 +977,12 @@ class Bookings extends Controller
             }
         }
 
-        $c->first_name = ($request->get('first_name')==$c->first_name) ? $c->first_name : $request->get('first_name') ;
-        $c->last_name = ($request->get('last_name')==$c->first_name) ? $c->last_name : $request->get('last_name') ;
-        $c->email = ($request->get('email')==$c->email) ? $c->email : $request->get('email') ;
-        $c->phone = ($request->get('phone')==$c->phone) ? $c->phone : $request->get('phone') ;
+        $c->first_name = ($request->get('first_name') == $c->first_name) ? $c->first_name : $request->get('first_name');
+        $c->last_name = ($request->get('last_name') == $c->first_name) ? $c->last_name : $request->get('last_name');
+        $c->email = ($request->get('email') == $c->email) ? $c->email : $request->get('email');
+        $c->phone = ($request->get('phone') == $c->phone) ? $c->phone : $request->get('phone');
         $c->pivot->clave_promo = $idPromo;
-        $c->pivot->clave_budget = ($request->get('clave_budget')==$c->pivot->clave_budget) ? $c->pivot->clave_budget : $request->get('clave_budget') ;
+        $c->pivot->clave_budget = ($request->get('clave_budget') == $c->pivot->clave_budget) ? $c->pivot->clave_budget : $request->get('clave_budget');
         $c->pivot->has_price = $price;
         $c->update();
         $c->pivot->update();
@@ -1005,16 +1005,16 @@ class Bookings extends Controller
     public function addCustomer($idB)
     {
         $b = Booking::find($idB);
-        if ($b==null) {
+        if ($b == null) {
             Session::flash('alert-danger', 'Error. Booking not found!');
             return redirect()->back();
         }
 
-        $i = $b->customers->count()+1;
+        $i = $b->customers->count() + 1;
 
         $c = new Customer();
-        $c->first_name = 'First name #'.$i;
-        $c->last_name = 'Last name #'.$i;
+        $c->first_name = 'First name #' . $i;
+        $c->last_name = 'Last name #' . $i;
         $c->identification = '';
         $c->email = '';
         $c->phone = '';
@@ -1025,14 +1025,15 @@ class Bookings extends Controller
         $b->customers()->save(
             $c,
             [
-                'jump_id'=>$j->id,
-                'multimedia_id'=>null,
-                'is_leader'=>false,
-                'has_jumped'=>false,
-                'has_deposit'=>0,
-                'has_price'=>$j->office_price,
-                'clave_promo'=>0,
-            'clave_budget'=>'NORMAL']
+                'jump_id' => $j->id,
+                'multimedia_id' => null,
+                'is_leader' => false,
+                'has_jumped' => false,
+                'has_deposit' => 0,
+                'has_price' => $j->office_price,
+                'clave_promo' => 0,
+                'clave_budget' => 'NORMAL'
+            ]
         );
 
         Session::flash('alert-success', 'Success. Customer Added!');
@@ -1048,7 +1049,7 @@ class Bookings extends Controller
 
         $b = Booking::find($idB);
 
-        if ($b==null) {
+        if ($b == null) {
             Session::flash('alert-danger', 'Error. Booking not found!');
             return redirect()->back();
         }
@@ -1061,12 +1062,12 @@ class Bookings extends Controller
             }
         }
 
-        if ($c==null) {
+        if ($c == null) {
             Session::flash('alert-danger', 'Error. Customer not found!');
             return redirect()->back();
         }
 
-        if ($b->customers->count() >= 1 && $c->pivot->is_leader==true) {
+        if ($b->customers->count() >= 1 && $c->pivot->is_leader == true) {
             Session::flash('alert-danger', 'Error. Can\'t delete Leader, Only by Deleting Booking');
             return redirect()->back();
         }
@@ -1084,7 +1085,7 @@ class Bookings extends Controller
     public function changeBudget(Request $request, $bId)
     {
         $booking = Booking::find($bId);
-        if ($booking==null) {
+        if ($booking == null) {
             Session::flash('alert-warning', 'Error. Dropzone not Found');
             return redirect()->back();
         }
@@ -1102,7 +1103,7 @@ class Bookings extends Controller
     public function changePromo(Request $request, $bId)
     {
         $booking = Booking::find($bId);
-        if ($booking==null) {
+        if ($booking == null) {
             Session::flash('alert-warning', 'Error. Dropzone not Found');
             return redirect()->back();
         }
@@ -1118,14 +1119,14 @@ class Bookings extends Controller
     public function changeComments(Request $request, $bId)
     {
         $booking = Booking::find($bId);
-        if ($booking==null) {
+        if ($booking == null) {
             Session::flash('alert-warning', 'Error. Dropzone not Found');
             return redirect()->back();
         }
 
         $c = $request->get('comments');
 
-        if ($booking->comments!=$c) {
+        if ($booking->comments != $c) {
             $booking->comments = $c;
             $booking->update();
             Session::flash('alert-success', 'Budget Type Updated!');
@@ -1139,18 +1140,18 @@ class Bookings extends Controller
     public function changeDropzone(Request $request, $bId)
     {
         $booking = Booking::find($bId);
-        if ($booking==null) {
+        if ($booking == null) {
             Session::flash('alert-warning', 'Error. Booking not Found');
             return redirect()->back();
         }
 
         $dzId = $request->get('dz');
-        if ($dzId==$booking->dropzone->id) {
+        if ($dzId == $booking->dropzone->id) {
             return redirect()->back();
         }
 
         $dz = Dropzone::find($dzId);
-        if ($dz==null) {
+        if ($dz == null) {
             Session::flash('alert-warning', 'Error. Dropzone not Found');
             return redirect()->back();
         }
@@ -1165,30 +1166,30 @@ class Bookings extends Controller
     public function changeJumpType(Request $request, $bId)
     {
         $booking = Booking::find($bId);
-        if ($booking==null) {
+        if ($booking == null) {
             Session::flash('alert-warning', 'Error. Booking not Found');
             return redirect()->back();
         }
 
         $jumpId = $request->get('jump');
-        if ($jumpId==$booking->getJump()->id) {
+        if ($jumpId == $booking->getJump()->id) {
             return redirect()->back();
         }
 
         $jump = $booking->dropzone->jumps()->where('id', $jumpId)->first();
-        if ($jump==null) {
+        if ($jump == null) {
             Session::flash('alert-warning', 'Error. Jump not Found');
             return redirect()->back();
         }
 
         foreach ($booking->customers as $c) {
             $c->pivot->jump_id = $jump->id;
-            $c->pivot->has_price=$jump->desired_price;
+            $c->pivot->has_price = $jump->desired_price;
 
-            if ($c->pivot->clave_promo!="0" and $c->pivot->clave_promo!=null) {
+            if ($c->pivot->clave_promo != "0" and $c->pivot->clave_promo != null) {
                 $promo = Offer::find($c->pivot->clave_promo);
-                if ($promo!=null) {
-                    $c->has_price= $promo->price;
+                if ($promo != null) {
+                    $c->has_price = $promo->price;
                 }
             }
             $c->pivot->update();
@@ -1201,9 +1202,9 @@ class Bookings extends Controller
     public function sendReminder($idDz, $d)
     {
         $dropzone = Dropzone::find($idDz);
-        if ($dropzone==null) {
+        if ($dropzone == null) {
             Session::flash('alert-danger', 'Error. Booking not found!');
-            return redirect()->route('bookings.view.date', [$idDz,$d]);
+            return redirect()->route('bookings.view.date', [$idDz, $d]);
         }
 
         $date = Carbon::parse($d);
@@ -1214,7 +1215,7 @@ class Bookings extends Controller
             ->where('is_pending', false)
             ->get();
 
-        if ($bookings->count()>0) {
+        if ($bookings->count() > 0) {
             foreach ($bookings as $b) {
                 $cl = $b->getLeader();
 
@@ -1223,25 +1224,25 @@ class Bookings extends Controller
                     array('b' => $b),
                     function ($m) use ($b, $cl) {
                         $m->to($b->org_email, $b->org_name)
-                            ->subject('Reserva de '.$b->org_name)
+                            ->subject('Reserva de ' . $b->org_name)
                             ->bcc($b->seller->email)
                             ->bcc(Sentinel::getUser()->email)
-                            ->from($b->seller->email, 'Recordatorio de Pago '.$b->dropzone->name);
+                            ->from($b->seller->email, 'Recordatorio de Pago ' . $b->dropzone->name);
                     }
                 );
             }
         }
 
         Session::flash('alert-info', 'Email reminder sent successfully!');
-        return redirect()->route('bookings.view.date', [$idDz,$date->format('Y-m-d')]);
+        return redirect()->route('bookings.view.date', [$idDz, $date->format('Y-m-d')]);
     }
 
     public function sendSmsReminder($idDz, $d)
     {
         $dropzone = Dropzone::find($idDz);
-        if ($dropzone==null) {
+        if ($dropzone == null) {
             Session::flash('alert-danger', 'Error. Booking not found!');
-            return redirect()->route('bookings.view.date', [$idDz,$d]);
+            return redirect()->route('bookings.view.date', [$idDz, $d]);
         }
 
         $date = Carbon::parse($d);
@@ -1252,7 +1253,7 @@ class Bookings extends Controller
             ->where('is_pending', false)
             ->get();
 
-        if ($bookings->count()>0) {
+        if ($bookings->count() > 0) {
             foreach ($bookings as $b) {
                 $jump_time = Carbon::parse($b->jump_time);
                 //$smsMessage = "Te recordamos realizar el pago por \${$b->getDepositTotal()} correspondiente a tu reserva en {$dropzone->name} con fecha  {$b->jump_date->format('d-m-Y')} a las {$jump_time->toTimeString()}.";
@@ -1262,25 +1263,25 @@ class Bookings extends Controller
         }
 
         Session::flash('alert-info', 'SMS reminder sent successfully!');
-        return redirect()->route('bookings.view.date', [$idDz,$date->format('Y-m-d')]);
+        return redirect()->route('bookings.view.date', [$idDz, $date->format('Y-m-d')]);
     }
 
     public function changeOrganizer(Request $request, $bId)
     {
         $booking = Booking::find($bId);
-        if ($booking==null) {
+        if ($booking == null) {
             Session::flash('alert-warning', 'Error. Dropzone not Found');
             return redirect()->back();
         }
 
-        if ($request->get('org_name')==null || $request->get('org_email')==null || $request->get('org_phone')==null) {
+        if ($request->get('org_name') == null || $request->get('org_email') == null || $request->get('org_phone') == null) {
             Session::flash('alert-warning', 'Error. No Data');
             return redirect()->route('bookings.edit', [$bId]);
         }
 
-        $booking->org_name = ($request->get('org_name')!=$booking->org_name) ? $request->get('org_name') : $booking->org_name;
-        $booking->org_email = ($request->get('org_email')!=$booking->org_email) ? $request->get('org_email') : $booking->org_email;
-        $booking->org_phone = ($request->get('org_phone')!=$booking->org_phone) ? $request->get('org_phone') : $booking->org_phone;
+        $booking->org_name = ($request->get('org_name') != $booking->org_name) ? $request->get('org_name') : $booking->org_name;
+        $booking->org_email = ($request->get('org_email') != $booking->org_email) ? $request->get('org_email') : $booking->org_email;
+        $booking->org_phone = ($request->get('org_phone') != $booking->org_phone) ? $request->get('org_phone') : $booking->org_phone;
 
         $booking->update();
 
@@ -1296,12 +1297,12 @@ class Bookings extends Controller
         }
 
         $b = Booking::find($bId);
-        if ($b==null) {
+        if ($b == null) {
             Session::flash('alert-warning', 'Error. Booking Does Not Exist!');
             return redirect()->back();
         }
 
-        return view(BOOK.'changeSchedule')->with('b', $b);
+        return view(BOOK . 'changeSchedule')->with('b', $b);
     }
 
     public function changeScheduleDo(Request $request, $bId)
@@ -1312,42 +1313,42 @@ class Bookings extends Controller
         }
 
         $b = Booking::find($bId);
-        if ($b==null) {
+        if ($b == null) {
             Session::flash('alert-warning', 'Error. Booking Does Not Exist!');
             return redirect()->back();
         }
 
-        
-        if ($request->get('schedule')==null or $request->get('date')==null) {
+
+        if ($request->get('schedule') == null or $request->get('date') == null) {
             Session::flash('alert-warning', 'You must chose date & time');
             return redirect()->back();
         }
 
         $newDate = Carbon::parse($request->get('date'));
-        
-        if ($b->jump_date->lt(Carbon::now())==true && Sentinel::inRole('admin')==false) {
+
+        if ($b->jump_date->lt(Carbon::now()) == true && Sentinel::inRole('admin') == false) {
             Session::flash('alert-warning', 'You do not have permissions to change past bookings');
             return redirect()->back();
         }
 
-        if ($request->get('exception')!=null) {
+        if ($request->get('exception') != null) {
             $schedule = $b->dropzone->exceptions()->where('exception_id', $request->get('schedule'))->first();
-            if ($schedule==null) {
+            if ($schedule == null) {
                 Session::flash('alert-warning', 'Exception Does Not Exist');
                 return redirect()->back();
             }
         } else {
             $schedule = $b->dropzone->schedules()->where('schedule_id', $request->get('schedule'))->first();
-            if ($schedule==null) {
+            if ($schedule == null) {
                 Session::flash('alert-warning', 'Schedule Does Not Exist');
                 return redirect()->back();
             }
         }
 
-        $b->jump_date = ($b->jump_date!=$newDate) ? $newDate : $b->jump_date;
-        $b->jump_time = ($b->jump_time!=$schedule->hour)? $schedule->hour : $b->jump_time;
+        $b->jump_date = ($b->jump_date != $newDate) ? $newDate : $b->jump_date;
+        $b->jump_time = ($b->jump_time != $schedule->hour) ? $schedule->hour : $b->jump_time;
 
-        if ($b->is_pending==true and $b->budget=='SS') {
+        if ($b->is_pending == true and $b->budget == 'SS') {
             $b->seller_id = Sentinel::getUser()->id;
         }
 
@@ -1367,13 +1368,20 @@ class Bookings extends Controller
     public function destroy($id)
     {
         $b = Booking::find($id);
-        if ($b==null) {
+        $isSuperUser = Sentinel::getUser()->inRole('super-admin');
+
+        if ($b == null) {
             Session::flash('alert-warning', 'Error. Booking Does Not Exist!');
             return redirect()->back();
         }
 
-        if ($b->canBeModified()==false) {
+        if ($b->canBeModified() == false) {
             Session::flash('alert-warning', 'Can\'t be Destroyed!');
+            return redirect()->back();
+        }
+
+        if ($b->payments->count() > 0 && !$isSuperUser) {
+            Session::flash('alert-warning', 'Can\'t Delete Booking with Payments ');
             return redirect()->back();
         }
 
@@ -1420,7 +1428,7 @@ class Bookings extends Controller
             ->orderBy('created_at', 'ASC')
             ->get();
 
-        return view(BOOK.'byPendingDate')
+        return view(BOOK . 'byPendingDate')
             ->with('bookings', $bookings)
             ->with('date', Carbon::now()->format('Y-m-d'))
             ->with('from', $from->format('Y-m-d'))
@@ -1444,13 +1452,13 @@ class Bookings extends Controller
         ]);
 
         $dz = Dropzone::find($request->get('dropzone'));
-        if ($dz==null) {
+        if ($dz == null) {
             Session::flash('alert-danger', 'Zona de Salto Inválida');
             return redirect()->back();
         }
 
         $jump = $dz->jumps()->first();
-        if ($jump==null) {
+        if ($jump == null) {
             Session::flash('alert-danger', 'Tipo de Salto Inválida');
             return redirect()->back();
         }
@@ -1460,7 +1468,7 @@ class Bookings extends Controller
 
         // INICIO New Booking
         $b = new Booking();
-        $b->code = 'SS-'.str_random(5);
+        $b->code = 'SS-' . str_random(5);
         $b->jump_date = $jump_date;
         $b->jump_time = $jump_time;
         $b->budget = 'SS';
@@ -1468,13 +1476,13 @@ class Bookings extends Controller
         $b->comments = 'N/A';
         $b->is_confirmed = 3; // Crear usuario onlinebooking
         $b->seller_id = Sentinel::getUser()->id;
-        if ($dz->getPromoActive()!=null) {
+        if ($dz->getPromoActive() != null) {
             $b->promo_id = $dz->getPromoActive()->id;
         }
 
         $b->is_pending = true;
 
-        $b->org_name = $request->get('first_name').' '.$request->get('last_name');
+        $b->org_name = $request->get('first_name') . ' ' . $request->get('last_name');
         $b->org_email = $request->get('email');
         $b->org_phone = $request->get('phone');
 
@@ -1485,17 +1493,17 @@ class Bookings extends Controller
         $c->last_name = $request->get('last_name');
         $c->email = $request->get('email');
         $c->phone = $request->get('phone');
-        $c->phone_work = '123'.str_random(4);
-        $c->phone_mobile = '123'.str_random(4);
+        $c->phone_work = '123' . str_random(4);
+        $c->phone_mobile = '123' . str_random(4);
         $b->customers()->save(
             $c,
             [
-                'jump_id'=>$jump->id,
-                'multimedia_id'=>null,
-                'is_leader'=>true,
-                'has_jumped'=>false,
-                'has_price'=>1800,
-                'clave_budget'=>'SS',
+                'jump_id' => $jump->id,
+                'multimedia_id' => null,
+                'is_leader' => true,
+                'has_jumped' => false,
+                'has_price' => 1800,
+                'clave_budget' => 'SS',
             ]
         );
 
@@ -1510,7 +1518,7 @@ class Bookings extends Controller
         $p->is_verified = true;
         $p->save();
 
-        $subject = 'Registro de Segundo Salto de '.$b->org_name.' en '.$b->dropzone->name;
+        $subject = 'Registro de Segundo Salto de ' . $b->org_name . ' en ' . $b->dropzone->name;
 
         Mail::send(
             'mail/associate_notification',
@@ -1522,7 +1530,7 @@ class Bookings extends Controller
             }
         );
 
-        Session::flash('alert-success', 'Booking #'.$b->code.' Successfully Created');
+        Session::flash('alert-success', 'Booking #' . $b->code . ' Successfully Created');
         return redirect()->route('dz', [$dz->id]);
     }
 
@@ -1537,7 +1545,7 @@ class Bookings extends Controller
         $dEnd = Carbon::parse($request->get('due-date-end'));
         $dz = $request->get('dropzone');
         $dropzone = Dropzone::find($dz);
-        if ($dropzone==null) {
+        if ($dropzone == null) {
             return redirect()->back();
         }
 
@@ -1551,14 +1559,10 @@ class Bookings extends Controller
 
 
         $headers = [
-            'Cache-Control'       => 'must-revalidate, post-check=0, pre-check=0'
-            ,   'Content-type'        => 'text/csv'
-            ,   'Content-Disposition' => 'attachment; filename=bookings.csv'
-            ,   'Expires'             => '0'
-            ,   'Pragma'              => 'public'
+            'Cache-Control'       => 'must-revalidate, post-check=0, pre-check=0',   'Content-type'        => 'text/csv',   'Content-Disposition' => 'attachment; filename=bookings.csv',   'Expires'             => '0',   'Pragma'              => 'public'
         ];
 
-        $filename = 'SegundosSaltos_'.$dropzone->name.'-'.$dSta->format('Ymd').'_'.$dEnd->format('Ymd').'.csv';
+        $filename = 'SegundosSaltos_' . $dropzone->name . '-' . $dSta->format('Ymd') . '_' . $dEnd->format('Ymd') . '.csv';
 
         $csvconfig = new ExporterConfig();
         $csvconfig->setDelimiter(",")
@@ -1566,10 +1570,10 @@ class Bookings extends Controller
         $exporter = new Exporter($csvconfig);
 
         $zoneFile = array();
-        array_push($zoneFile, array('code','fecha_reserva','fecha_salto','nombre','apellido','email','telefono','enlace_referidos','enlace_invitacion'));
+        array_push($zoneFile, array('code', 'fecha_reserva', 'fecha_salto', 'nombre', 'apellido', 'email', 'telefono', 'enlace_referidos', 'enlace_invitacion'));
         foreach ($bookings as $b) {
-            $link = 'https://reservaparacaidismo.com/mi-reserva/'.$b->code;
-            $invite = 'https://reservaparacaidismo.com/referidos/'.$b->code.'/invitacion';
+            $link = 'https://reservaparacaidismo.com/mi-reserva/' . $b->code;
+            $invite = 'https://reservaparacaidismo.com/referidos/' . $b->code . '/invitacion';
             array_push(
                 $zoneFile,
                 array(
@@ -1593,11 +1597,11 @@ class Bookings extends Controller
     public function sendSecondJumpMail($bid)
     {
         $b = Booking::find($bid);
-        if ($b==null) {
+        if ($b == null) {
             Session::flash('alert-danger', 'Error. Booking not found');
             return redirect()->back();
         }
-        $subject = 'Registro de Segundo Salto de '.$b->org_name.' en '.$b->dropzone->name;
+        $subject = 'Registro de Segundo Salto de ' . $b->org_name . ' en ' . $b->dropzone->name;
 
         Mail::send(
             'mail/associate_notification',
@@ -1625,7 +1629,7 @@ class Bookings extends Controller
         $dEnd = Carbon::parse($request->get('due-date-end'));
         $dz = $request->get('dropzone');
         $dropzone = Dropzone::find($dz);
-        if ($dropzone==null) {
+        if ($dropzone == null) {
             return redirect()->back();
         }
 
@@ -1635,11 +1639,7 @@ class Bookings extends Controller
 
 
         $headers = [
-            'Cache-Control'       => 'must-revalidate, post-check=0, pre-check=0'
-            ,   'Content-type'        => 'text/csv'
-            ,   'Content-Disposition' => 'attachment; filename=bookings.csv'
-            ,   'Expires'             => '0'
-            ,   'Pragma'              => 'public'
+            'Cache-Control'       => 'must-revalidate, post-check=0, pre-check=0',   'Content-type'        => 'text/csv',   'Content-Disposition' => 'attachment; filename=bookings.csv',   'Expires'             => '0',   'Pragma'              => 'public'
         ];
 
         $filename = 'Frequents-ALL-2017-08-28.csv';
@@ -1650,10 +1650,10 @@ class Bookings extends Controller
         $exporter = new Exporter($csvconfig);
 
         $zoneFile = array();
-        array_push($zoneFile, array('code','fecha_reserva','fecha_salto','nombre','apellido','email','telefono','enlace_referidos','enlace_invitacion'));
+        array_push($zoneFile, array('code', 'fecha_reserva', 'fecha_salto', 'nombre', 'apellido', 'email', 'telefono', 'enlace_referidos', 'enlace_invitacion'));
         foreach ($bookings as $b) {
-            $link = 'https://reservaparacaidismo.com/mi-reserva/'.$b->code;
-            $invite = 'https://reservaparacaidismo.com/referidos/'.$b->code.'/invitacion';
+            $link = 'https://reservaparacaidismo.com/mi-reserva/' . $b->code;
+            $invite = 'https://reservaparacaidismo.com/referidos/' . $b->code . '/invitacion';
             array_push(
                 $zoneFile,
                 array(

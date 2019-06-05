@@ -160,7 +160,7 @@
                                             <span class="text-muted" style="font-size: 1rem">
                                                 Para Montos mayores a {{ $maxPaymentLimit }} MXN por favor comuniquese con nostros.
                                             </span>
-                                            
+
                                         </label>
                                     </div>
                                 </div>
@@ -399,7 +399,7 @@
 <script>
         let globalCardType;
         let globalPaymentSelection;
-        
+
         $('input[type=radio][name=paymentSelection]').change(handlePaymentSelection);
 
         $('#paymentPlan_visa-master').change(updatePaymentOptionsForVisa);
@@ -535,14 +535,14 @@
 
         $(document).ready(function() {
             // PRODUCTION DATA
-            // OpenPay.setId('m2ebhc55gei4camqqsmp');
-            // OpenPay.setApiKey('pk_b6b39458ae2a47c9b22617239668f24d');
-            // var sandbox = false;
+            OpenPay.setId('m2ebhc55gei4camqqsmp');
+            OpenPay.setApiKey('pk_b6b39458ae2a47c9b22617239668f24d');
+            var sandbox = false;
 
             // SANDBOX DATA
-            OpenPay.setId('mk7e0z5xras6v7qblvuo');
-            OpenPay.setApiKey('pk_d884a8ace1514b91b05ed0c21c6bae1f');
-            var sandbox = true;
+            // OpenPay.setId('mk7e0z5xras6v7qblvuo');
+            // OpenPay.setApiKey('pk_d884a8ace1514b91b05ed0c21c6bae1f');
+            // var sandbox = true;
 
             OpenPay.setSandboxMode(sandbox);
 
@@ -582,7 +582,7 @@
             $('#paymentPlanCard').val('paymentPlan_visa-master');
             updatePaymentOptions('#paymentPlan_visa-master')
         }
-        
+
         function updatePaymentOptionsForAmex() {
             $('#paymentPlan_visa-master').hide();
             $('#paymentPlan_amex').show();
@@ -604,22 +604,22 @@
             const deposit = {!! $jump->online_deposit * $sb['people'] !!};
             const selection = $('input[type=radio][name=paymentSelection]:checked').val();
             const amount = (selection === 'TOTAL') ? total : deposit;
-            
-            const months = $(msiSelector).val();            
+
+            const months = $(msiSelector).val();
             const rawOptions = {!! json_encode($options) !!};
             const paymentOptions = msiSelector.includes('amex') ? rawOptions.find((option) => option.cardType === 'amex').paymentType : rawOptions.find((option) => option.cardType === 'visa-master').paymentType ;
             const msiOption = paymentOptions.find((paymentOption) => paymentOption.payments === parseInt(months, 10));
             const extraFee = (amount * msiOption.extraFeePercentage);
-            const computedAmount = amount + extraFee; 
+            const computedAmount = amount + extraFee;
             const msi = computedAmount/months;
-            
-            
+
+
             let message = ''
             if (months === '1') {
                 message += `$${amount} MXN en Pago de Contado`;
             } else {
                 message = `<table style='width: 100%'>`;
-                message += `<tr><td colspan='2'>** $${round(computedAmount,2)} MXN a ${months} MSI de $${round(msi,2)} MXN</td></tr>`;
+                message += `<tr><td colspan='2'>** $${round(msi,2)} MXN a ${months} MSI, total de $${round(computedAmount,2)} MXN </td></tr>`;
                 message += `</table>`;
             }
 
@@ -632,7 +632,7 @@
             const deposit = {!! $jump->online_deposit * $sb['people'] !!};
             const selection = $('input[type=radio][name=paymentSelection]:checked').val();
             const amount = (selection === 'TOTAL') ? total : deposit;
-            
+
             $("#payment-text").html(`Pagar $ ${amount} MXN`);
         }
 
