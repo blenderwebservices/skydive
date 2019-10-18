@@ -10,7 +10,7 @@ return [
             'host'      => '0.0.0.0',
             'database'  => 'skydive_cuautla',
             'username'  => 'root',
-            'password'  => 'root',
+            'password'  => '@araque',
             'charset'   => 'utf8',
             'collation' => 'utf8_unicode_ci',
             'port'      => '3306',

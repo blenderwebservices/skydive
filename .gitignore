@@ -16,3 +16,4 @@ public_html
 
 # Laravel Modules
 vendor
+config/database.php
