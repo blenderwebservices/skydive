@@ -7,7 +7,7 @@ return [
         'mysql' => [
             // THIS SHOULD BE NEVER PUSHED TO PRODUCTION SERVER
             'driver'    => 'mysql',
-            'host'      => '0.0.0.0',
+            'host'      => 'localhost',
             'database'  => 'skydive_cuautla',
             'username'  => 'root',
             'password'  => '@araque',

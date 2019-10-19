@@ -29,7 +29,7 @@
     <![endif]-->
 </head>
 
-<body class="hold-transition skin-black sidebar-mini fixed">
+<body class="hold-transition skin-black sidebar-fixed fixed">
 <div class="wrapper">
     <!-- Main Header -->
     @include('parts.admin.header')
