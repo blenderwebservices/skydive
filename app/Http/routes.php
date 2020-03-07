@@ -34,7 +34,7 @@ Route::group([
 
      Route::get('/aviso-privacidad', 'BasicRoutes@avisoPrivacidad')->name('avisoPrivacidad');
 
-     Route::get('/reservaçcion', 'Admin\PaypalController@select')->name('paypal.calendar');
+     Route::get('/reservacion', 'Admin\PaypalController@select')->name('paypal.calendar');
      Route::get('/reservacion/seleccionar-fechas', 'Admin\PaypalController@index')->name('paypal.calendar');
      Route::get('/reservacion/{bookings?}/estado', 'Admin\PaypalController@getPaymentProcessDo')->name('paypal.status');
 

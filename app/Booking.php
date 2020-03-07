@@ -334,6 +334,7 @@ class Booking extends Model
     {
         return ($this->getPaymentsTotal() != 0) ? true : false;
     }
+    
     public function getDepositOrFullAmount()
     {
         return ($this->hasDeposit()) ? $this->getDepositTotal() : $this->getReservationDiff();
