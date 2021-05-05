@@ -28,7 +28,7 @@
                                 @if($d->id == $dz->id)
                                     <option selected value="{{ route('agency.month',['dropzone'=>$d->id]) }}">{{ $d->name }}</option>
                                 @else
-                                    <option value="{{ route('agency.month',['dropzone'=>$d->id]) }}">{{ $d->name }}</option>
+                                    <option          value="{{ route('agency.month',['dropzone'=>$d->id]) }}">{{ $d->name }}</option>
                                 @endif
                             @endforeach
                         </select>

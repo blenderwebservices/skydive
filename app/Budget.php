@@ -12,7 +12,7 @@ class budget extends Model
     protected $table = 'budgets';
     protected $fillable = [
         'name',
-        'oscode', // Codigo para el segmento de OnSignal
+        'oscode', // Codigo para el segmento de OneSignal
         'description', // Descripcion
         'type',  // 1 - Cliente Directo, 2 - Cliente Frecuente
         'staff', // 1 o 0 - Cliente tipo interno
