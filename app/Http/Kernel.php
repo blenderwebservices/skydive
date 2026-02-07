@@ -15,7 +15,10 @@ class Kernel extends HttpKernel
      */
     protected $middleware = [
         \Illuminate\Foundation\Http\Middleware\CheckForMaintenanceMode::class,
-        \Barryvdh\Cors\HandleCors::class,
+        \Illuminate\Foundation\Http\Middleware\ValidatePostSize::class,
+        \App\Http\Middleware\TrimStrings::class,
+        \Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull::class,
+        \Fruitcake\Cors\HandleCors::class,
     ];
 
     /**
@@ -34,9 +37,7 @@ class Kernel extends HttpKernel
 
         'api' => [
             'throttle:60,1',
-        ],
-        'cors' => [
-            \Barryvdh\Cors\HandleCors::class,
+            \Illuminate\Routing\Middleware\SubstituteBindings::class,
         ],
     ];
 
